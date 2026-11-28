@@ -1,0 +1,95 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "a92d443b9d8e5ee8fe9d686f4c457b3b0e2ed85882a2ecc431adcb138ed34843",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/5c2c4cf34879cceab54754749fa6216199492106c6e09a0b98afd230c91c2d3d-a92d443b9d8e5ee8fe9d686f4c457b3b0e2ed85882a2ecc431adcb138ed34843-155dc9aa-a3d9-4f43-8361-e25233abc02b/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004204",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_a380f7bdb2469ad8013dd1ad322f8be5c8227c9a1caf57636c876cbedcbcb386.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4204,
+          "sourceName": "ВСЭК 5х2х0.35",
+          "productName": "ВСЭК 5х2х0.35",
+          "primaryCores": 5,
+          "cores": 10,
+          "section": 0.35,
+          "visualKey": "mkshv__10c__stranded__round__colors-unknown__p-01b0b60761d2b48d",
+          "sha256": "a92d443b9d8e5ee8fe9d686f4c457b3b0e2ed85882a2ecc431adcb138ed34843",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мкшв",
+              "productType": "cable",
+              "cores": 10,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "pairedGroupSize": 2,
+              "visualizationType": "MULTICORE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a92d443b9d8e5ee8fe9d686f4c457b3b0e2ed85882a2ecc431adcb138ed34843",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T09:55:42.754Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "63424a8c-c8ba-4e41-b94b-4137a7b59946"
+  },
+  "galleryPlacement": true
+}

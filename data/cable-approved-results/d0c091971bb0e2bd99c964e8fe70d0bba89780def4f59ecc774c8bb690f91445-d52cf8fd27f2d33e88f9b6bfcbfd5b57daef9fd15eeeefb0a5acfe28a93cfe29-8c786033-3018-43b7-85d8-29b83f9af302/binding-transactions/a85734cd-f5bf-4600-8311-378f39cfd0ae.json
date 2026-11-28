@@ -1,0 +1,316 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "d52cf8fd27f2d33e88f9b6bfcbfd5b57daef9fd15eeeefb0a5acfe28a93cfe29",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/d0c091971bb0e2bd99c964e8fe70d0bba89780def4f59ecc774c8bb690f91445-d52cf8fd27f2d33e88f9b6bfcbfd5b57daef9fd15eeeefb0a5acfe28a93cfe29-8c786033-3018-43b7-85d8-29b83f9af302/image.png",
+    "changes": [
+      {
+        "sku": "YU-0005512",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_114211deb1d5f14e27f95d14b728bb3b4d5122eb39c884c3b5a3f9e7db0e8627.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5512,
+          "sourceName": "ПРКА  1 черн",
+          "productName": "ПРКА 1х1 чёрный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 1,
+          "visualKey": "prka__1c__stranded__round__colors-unknown__p-e4f9b61fe4e576e8",
+          "sha256": "d52cf8fd27f2d33e88f9b6bfcbfd5b57daef9fd15eeeefb0a5acfe28a93cfe29",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "прка",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "black"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Кремнийорганическая резина",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ПРКА"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"scope\":\"ПРКА\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "d52cf8fd27f2d33e88f9b6bfcbfd5b57daef9fd15eeeefb0a5acfe28a93cfe29",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T17:38:39.717Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0005516",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_114211deb1d5f14e27f95d14b728bb3b4d5122eb39c884c3b5a3f9e7db0e8627.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5516,
+          "sourceName": "ПРКА  2.5 черн",
+          "productName": "ПРКА 1х2.5 чёрный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 2.5,
+          "visualKey": "prka__1c__stranded__round__colors-unknown__p-e4f9b61fe4e576e8",
+          "sha256": "d52cf8fd27f2d33e88f9b6bfcbfd5b57daef9fd15eeeefb0a5acfe28a93cfe29",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "прка",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "black"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Кремнийорганическая резина",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ПРКА"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"scope\":\"ПРКА\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "d52cf8fd27f2d33e88f9b6bfcbfd5b57daef9fd15eeeefb0a5acfe28a93cfe29",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T17:38:39.717Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0005517",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_114211deb1d5f14e27f95d14b728bb3b4d5122eb39c884c3b5a3f9e7db0e8627.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5517,
+          "sourceName": "ПРКА 16 черн",
+          "productName": "ПРКА 1х16 чёрный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 16,
+          "visualKey": "prka__1c__stranded__round__colors-unknown__p-e4f9b61fe4e576e8",
+          "sha256": "d52cf8fd27f2d33e88f9b6bfcbfd5b57daef9fd15eeeefb0a5acfe28a93cfe29",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "прка",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "black"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Кремнийорганическая резина",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ПРКА"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"scope\":\"ПРКА\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "d52cf8fd27f2d33e88f9b6bfcbfd5b57daef9fd15eeeefb0a5acfe28a93cfe29",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T17:38:39.717Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "a85734cd-f5bf-4600-8311-378f39cfd0ae"
+  },
+  "galleryPlacement": true
+}

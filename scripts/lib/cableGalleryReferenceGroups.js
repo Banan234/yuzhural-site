@@ -11,6 +11,7 @@ export function galleryReferenceGroups(library, family) {
     const familyId = cableFamilyScope(profile?.family);
     if (!visualKey || issues.length || !familyId || !library.listed.has(product.sku)) continue;
     const id = cableReferenceGroupId(profile);
+    if (!id) continue;
     if (!groups.has(id)) {
       groups.set(id,{id, family:familyId, name:product.name, skus:[], families:new Set(), profiles:new Map()});
     }

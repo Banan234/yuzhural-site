@@ -1,0 +1,118 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "aa36ec46e3edc3162fb89d1bf4215f6866d59ab1fa202f9f14be469eccdd0186",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/8fae701ddff89a0b2dc6d0bd2b2ab7f2b7699c504edab6c46a78b912aa7df995-aa36ec46e3edc3162fb89d1bf4215f6866d59ab1fa202f9f14be469eccdd0186-1fc38272-c2ea-448b-adc8-4f27bdc27b4b/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002890",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_7c5feb1cf277e1c3a02e64b6e114de07a73720ffdbe4204be04178a41cb6f1cb.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2890,
+          "sourceName": "КВВГ 14х 1 з",
+          "productName": "КВВГз 14х1",
+          "primaryCores": 14,
+          "cores": 14,
+          "section": 1,
+          "visualKey": "kvvg__14c__solid__round__colors-unknown__p-4457de5df90078b0",
+          "sha256": "aa36ec46e3edc3162fb89d1bf4215f6866d59ab1fa202f9f14be469eccdd0186",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "кввг",
+              "productType": "cable",
+              "cores": 14,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "present",
+                  "material": null,
+                  "placement": "between-insulated-cores"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":14,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"interstitial-filling\",\"between-insulated-cores\",\"between-insulated-cores\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "aa36ec46e3edc3162fb89d1bf4215f6866d59ab1fa202f9f14be469eccdd0186",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-26T15:27:56.990Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "f9ba6e82-25ed-4737-9c65-317a20aa43d8"
+  },
+  "galleryPlacement": true
+}

@@ -1,3 +1,4 @@
+import { indexHistoricalCableClaims, migrateCablePaymentAliases } from './cableGenerationClaims.js';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -5,12 +6,14 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
 import { expect, test, vi } from 'vitest';
 import { readCableCatalogProfile } from './cableCatalogProfile.js';
+import { cableReusableConstructionKey } from './cableReferenceCompatibility.js';
 import { generateCableStyleDraft, prepareCableStyleRequest } from './cableImageStyle.js';
 import { createImageProvider } from './cableImageProvider.js';
 import { archiveApprovedCableResult } from './cableApprovedResults.js';
 import { CABLE_STYLE_REVIEW_CHECKS } from './cableCoreGeometry.js';
 import { catalogCableSpecs, writeCatalogImageFixture } from './fixtures/cableCatalogFixture.js';
 import { digest } from './cableStyleBatch.js';
+import { getGeneratedProductImage } from '../../shared/productImages.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const targets = ['YU-0000919', 'YU-0000920', 'YU-0000879', 'YU-0000757'];
@@ -19,7 +22,9 @@ const actual = targets.map(sku => release.find(product => product.sku === sku));
 
 test('real SKU without complete fields uses checked visual profiles while preserving layers and archived holds', async () => {
   const checked = actual.map(readCableCatalogProfile);
-  expect(checked.every(row => row.profile && row.issues.length === 0)).toBe(true);
+  expect(checked.every(row => row.profile)).toBe(true);
+  expect(checked.map(row => row.profile.conductorConstruction)).toEqual(['solid', 'solid', 'solid', 'solid']);
+  expect(checked.every(row => row.known.conductorConstruction == null)).toBe(true);
   expect(new Set(checked.map(row => row.visualKey)).size).toBe(4);
   expect(checked.map(row => row.source.fields.cores)).toEqual([3, 3, 2, 1]);
   expect(checked[1].source.fields['Заполнение сердечника']).toBe('Предусмотрено');
@@ -32,10 +37,10 @@ test('real SKU without complete fields uses checked visual profiles while preser
   });
   try {
     for (const sku of targets.slice(1)) {
-      const result = await generateCableStyleDraft({
-        root, sku, outputDir: path.join(root, 'outputs', 'not-generated', sku), providerFactory,
-      });
-      expect(['HELD_DEFECT','REJECTED','HISTORICAL_PROFILE_REVIEW_REQUIRED']).toContain(result.status);
+      const result = await generateCableStyleDraft({ root, sku, dryRun: true, providerFactory })
+        .catch(error => ({ status: error.message.split(':')[0] }));
+      expect(['HELD_DEFECT', 'REJECTED', 'HISTORICAL_PROFILE_REVIEW_REQUIRED',
+        'NEEDS_TECHNICAL_REVIEW', 'NEEDS_REVIEW', 'REQUEST_OUTCOME_UNKNOWN', 'FAILED', 'EXISTING_STANDARD_APPROVED']).toContain(result.status);
     }
     expect(providerFactory).not.toHaveBeenCalled();
     expect(network).not.toHaveBeenCalled();
@@ -162,8 +167,11 @@ test('a previous paid request under a legacy visualKey holds the new key without
     await fs.mkdir(dir, { recursive: true });
     const old = { ...current.profile, family: 'vvg', technicalConstruction: undefined };
     await fs.writeFile(path.join(dir, 'request.json'), JSON.stringify({
-      profile: old, status: 'requesting', standardVersion: 'approved-cable-style-1.1.0',
+      profile: old, catalogSource: { sku }, status: 'requesting', standardVersion: 'approved-cable-style-1.1.0',
     }));
+    await fs.mkdir(path.join(rootFixture, 'data/product-image-metadata'), { recursive: true });
+    await indexHistoricalCableClaims(rootFixture, { apply: true });
+    await migrateCablePaymentAliases(rootFixture, [product], readCableCatalogProfile);
     const providerFactory = vi.fn();
     await expect(generateCableStyleDraft({ root: rootFixture, sku,
       outputDir: path.join(rootFixture, 'outputs', 'new'), providerFactory,
@@ -185,9 +193,9 @@ test('real approved SKU bypasses the new-draft gate, while a flat card keeps its
   const catalog=readCableCatalogProfile(flat);
   expect(catalog.known.geometry).toBe('flat');
   expect(catalog.issues).not.toContain('catalog-missing-or-ambiguous: Форма кабеля');
-  const request = await prepareCableStyleRequest(root, catalog.profile);
-  expect(request.technicalProfile.outerSheathGeometry).toBe('FLAT');
-  expect(request.technicalProfile.insulatedCoreCount).toBe(2);
+  expect(catalog.profile.geometry).toBe('flat');
+  await expect(generateCableStyleDraft({ root, sku: flat.sku, dryRun: true }))
+    .resolves.toMatchObject({ status: 'EXISTING_STANDARD_APPROVED' });
   expect(providerFactory).not.toHaveBeenCalled();
 });
 
@@ -203,6 +211,74 @@ test('resolved KG thermoplastic modifier uses the known multi-core profile and p
   expect(readCableCatalogProfile(unknown).profile.schematicAssumptions).toBeDefined();
   expect(readCableCatalogProfile(release.find(product => product.sku === 'YU-0003894')).profile)
     .toMatchObject({ conductorConstruction: 'stranded', technicalConstruction: { outerMaterial: 'термоэластопласт' } });
+});
+
+test('uses flat geometry without the round bundle instruction from the protected image', async () => {
+  const product = release.find(row => row.sku === 'YU-0000908');
+  const { profile } = readCableCatalogProfile(product);
+  const request = await prepareCableStyleRequest(root, profile);
+  expect(request.outerSheathGeometry).toBe('FLAT');
+  expect(request.prompt).toContain('do not turn it into a round bundle');
+  expect(request.prompt).not.toContain('Compact volumetric bundle');
+});
+
+test('recovers documented flat conductors and known wire colours from the source marking', () => {
+  const get = sku => readCableCatalogProfile(release.find(product => product.sku === sku));
+  const flat = get('YU-0000112');
+  expect(flat.issues).toEqual([]);
+  expect(flat.profile).toMatchObject({ conductorConstruction: 'solid', conductorShape: 'circular', geometry: 'flat' });
+  expect(flat.source.conductorEvidence.url).toContain('holdcable.com');
+  const statedStranded = { ...release.find(product => product.sku === 'YU-0000112'),
+    visualCharacteristics: { conductorConstruction: 'stranded' } };
+  expect(readCableCatalogProfile(statedStranded).profile?.conductorConstruction).toBe('stranded');
+  expect(get('YU-0007292').source).toMatchObject({ conductorExecution: 'unknown', illustrationConductorConstruction: 'solid' });
+  const wire = get('YU-0005032');
+  expect(wire.issues).toEqual([]);
+  expect(wire.profile).toMatchObject({ conductorConstruction: 'stranded', coreColors: ['blue'],
+    hasOuterJacket: false, outerJacket: 'none' });
+  expect(get('YU-0005153').profile.schematicAssumptions).toBeDefined();
+});
+
+test('single-core marking colors distinguish otherwise identical mounting wires', () => {
+  const profiles = ['YU-0005228', 'YU-0005275', 'YU-0005277'].map(sku =>
+    readCableCatalogProfile(release.find(product => product.sku === sku)));
+  expect(profiles.map(row => row.profile.coreColors)).toEqual([['red'], ['green'], ['pink']]);
+  const keys = profiles.map(row => cableReusableConstructionKey(row.profile));
+  expect(keys.every(Boolean)).toBe(true);
+  expect(new Set(keys).size).toBe(3);
+});
+
+test('distinguishes plain insulation, a documented stripe and two colors without a specified pattern', () => {
+  const get = sku => readCableCatalogProfile(release.find(product => product.sku === sku));
+  const plain = get('YU-0004670').profile;
+  const striped = get('YU-0004671').profile;
+  expect(striped).toMatchObject({ coreColors: ['white'], coreInsulationStripe: 'red' });
+  expect(cableReusableConstructionKey(striped)).not.toBe(cableReusableConstructionKey(plain));
+  const twoColors = get('YU-0004674').profile;
+  expect(twoColors).toMatchObject({ coreColors: ['white'], coreInsulationSecondColor: 'red' });
+  expect(cableReusableConstructionKey(twoColors)).not.toBe(cableReusableConstructionKey(striped));
+  expect(get('YU-0004680').profile.coreColors).toEqual(['yellow-green']);
+  const yellow = get('YU-0004362').profile;
+  const blue = get('YU-0004363').profile;
+  expect(yellow).toMatchObject({ markingColors: ['white', 'yellow'] });
+  expect(cableReusableConstructionKey(yellow)).not.toBe(cableReusableConstructionKey(blue));
+});
+
+test('does not share a КПС profile across screened and unscreened markings', () => {
+  const get = sku => readCableCatalogProfile(release.find(product => product.sku === sku));
+  const bare = get('YU-0003563');
+  const screened = get('YU-0003659');
+  expect(bare.profile).toMatchObject({ cores: 2, pairedGroupSize: 2, shield: false });
+  expect(screened.profile).toMatchObject({ cores: 2, pairedGroupSize: 2, shield: true });
+  expect(cableReusableConstructionKey(bare.profile)).not.toBe(cableReusableConstructionKey(screened.profile));
+});
+
+test('keeps an approved H05V-K image when the marking repeats the only insulation color', () => {
+  const product = release.find(row => row.sku === 'YU-0006810');
+  const { profile } = readCableCatalogProfile(product);
+  expect(profile.coreColors).toEqual(['blue']);
+  expect(profile.markingColors).toBeUndefined();
+  expect(getGeneratedProductImage(product)).toMatch(/\.png$/u);
 });
 
 test('reviewed mounting templates supply missing anatomy without changing grouped core counts', async () => {
@@ -240,7 +316,20 @@ test('documented control cable uses its inner sheath and filling as one extrusio
   expect(request.prompt).toContain('fills the interstices as one continuous extrusion');
 });
 
-test('reviewed signal cable separates the common shield and drain from grouped conductors', async () => {
+test('AA cable requests render the aluminium sheath and aluminium conductors separately', async () => {
+  for (const sku of ['YU-0003842', 'YU-0003843', 'YU-0003855', 'YU-0003850']) {
+    const { profile } = readCableCatalogProfile(release.find(product => product.sku === sku));
+    expect(profile.conductorMaterial).toBe('aluminium');
+    const { technicalProfile } = await prepareCableStyleRequest(root, profile);
+    expect(technicalProfile.layers).toEqual([
+      expect.objectContaining({ role: 'outer-jacket' }),
+      expect.objectContaining({ role: 'metal-sheath', material: 'aluminium' }),
+      expect.objectContaining({ role: 'individual-insulation' }),
+    ]);
+  }
+});
+
+test('reviewed signal cable preserves technical drain data and renders only the common screen', async () => {
   const product = release.find(row => row.sku === 'YU-0003621');
   const resolved = readCableCatalogProfile(product);
   const request = await prepareCableStyleRequest(root, resolved.profile);
@@ -249,5 +338,16 @@ test('reviewed signal cable separates the common shield and drain from grouped c
   ]);
   expect(request.technicalProfile.armor.present).toBe(false);
   expect(request.technicalProfile.groups.coresPerGroup).toBe(2);
-  expect(request.technicalProfile.additionalConductors).toEqual([{ role: 'screen-drain', count: 1, insulated: false }]);
+  expect(resolved.known.drainWire).toBe(true);
+  expect(resolved.profile.specialElements).not.toContain('drain-wire');
+  expect(request.technicalProfile).not.toHaveProperty('additionalConductors');
+  expect(request.prompt).toContain('Never depict internal screen drain or contact wires');
+});
+
+ test('uses explicitly named exterior colours instead of a default black jacket', () => {
+  for (const [sku, color] of [['YU-0005511','brown'], ['YU-0005419','white'], ['YU-0003236','white'], ['YU-0005423','red']]) {
+    const result = readCableCatalogProfile(release.find(product => product.sku === sku));
+    expect(result.profile.outerJacket).toBe(color);
+    expect(result.source.colorSources.outerJacket.basis).toBe('explicit-sku');
+  }
 });

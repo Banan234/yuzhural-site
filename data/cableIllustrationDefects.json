@@ -2,6 +2,19 @@
   "version": "cable-illustration-defects-1",
   "defects": [
     {
+      "id": "DEF-KVVGE-DRAIN-001",
+      "family": "КВВГэнг(А)-LS",
+      "description": "На PNG не показан отдельный дренажный проводник экрана.",
+      "status": "CATALOG_ACCEPTED",
+      "catalogAcceptances": [
+        {
+          "sha256": "ca449f57817d94ab700cd595d2247751516773d7871f6d1377cfa89e6627945e",
+          "checks": ["profile-mismatch-additionalConductorCount", "layers", "real-core-geometry-and-layer-roles"],
+          "reason": "Пользователь утвердил исходный PNG для каталога без изображения дренажного проводника."
+        }
+      ]
+    },
+    {
       "id": "DEF-VVGZ-001",
       "family": "ВВГз",
       "description": "Заполнение визуально выступает влево за плоскость среза.",

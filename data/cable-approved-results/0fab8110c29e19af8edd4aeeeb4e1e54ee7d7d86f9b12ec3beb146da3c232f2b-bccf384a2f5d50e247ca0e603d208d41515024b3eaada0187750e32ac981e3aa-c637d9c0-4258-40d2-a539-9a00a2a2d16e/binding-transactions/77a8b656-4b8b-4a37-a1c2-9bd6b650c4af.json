@@ -1,0 +1,133 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "bccf384a2f5d50e247ca0e603d208d41515024b3eaada0187750e32ac981e3aa",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/0fab8110c29e19af8edd4aeeeb4e1e54ee7d7d86f9b12ec3beb146da3c232f2b-bccf384a2f5d50e247ca0e603d208d41515024b3eaada0187750e32ac981e3aa-c637d9c0-4258-40d2-a539-9a00a2a2d16e/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001096",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_7e9bf19f3348f022865bae55fb872376d62d2bc5b63c45b44ef02a8ead95f807.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1096,
+          "sourceName": "ВЭкВКВ-ВП нг(А)FRLS 6х2х1.5",
+          "productName": "ВЭкВКВ-ВПнг(А)-FRLS 6х2х1.5",
+          "primaryCores": 6,
+          "cores": 12,
+          "section": 1.5,
+          "visualKey": "vekvkv-vp__12c__solid__round__colors-unknown__p-6a2e002dcce677be",
+          "sha256": "bccf384a2f5d50e247ca0e603d208d41515024b3eaada0187750e32ac981e3aa",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "вэквкв-вп",
+              "productType": "cable",
+              "cores": 12,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "steel-wires",
+              "shield": true,
+              "shieldType": "combined-foil-and-braid",
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown"
+              ],
+              "outerJacket": "black",
+              "specialElements": [
+                "fire-barrier"
+              ],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат пониженной пожароопасности",
+                "outerMaterial": "ПВХ-пластикат пониженной пожароопасности",
+                "screen": true,
+                "screenType": "combined-foil-and-braid",
+                "screenPlacement": "under-outer-jacket",
+                "armor": true,
+                "armorType": "steel-wires",
+                "fireBarrier": true,
+                "fireBarrierMaterial": "mica-containing-tapes",
+                "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+                "innerSheath": "ПВХ-пластикат",
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "separatorStatus": "unknown",
+                "innerSheathOverScreen": true,
+                "basis": "СПКБ Техно, руководство ТехноКИМ: Эк — общий комбинированный экран, КВ — проволочная броня со шлангом, ВП — пары без индивидуальных экранов"
+              },
+              "pairedGroupSize": 2,
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Огнестойкий барьер": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Материал огнестойкого барьера": {
+                  "value": "Слюдосодержащие ленты",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение огнестойкого барьера": {
+                  "value": "Под индивидуальной изоляцией каждой жилы",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":12,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":true,\"armor\":\"steel-wires\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"inner-sheath\",\"overall-over-screen\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null],[\"fire-barrier\",\"each-core-under-individual-insulation\",null,\"around-each-conductor-under-individual-insulation\"]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "bccf384a2f5d50e247ca0e603d208d41515024b3eaada0187750e32ac981e3aa",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T08:22:33.124Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "77a8b656-4b8b-4a37-a1c2-9bd6b650c4af"
+  },
+  "galleryPlacement": true
+}

@@ -211,7 +211,7 @@ describe('visual profile grouping and existing image safety', () => {
         field === 'coreColors'
           ? ['brown', 'black', 'grey']
           : field === 'specialElements'
-            ? ['drain-wire']
+            ? ['fire-barrier']
             : typeof a[field] === 'boolean'
               ? !a[field]
               : `${a[field]}-different`,
@@ -333,4 +333,14 @@ describe('visual profile grouping and existing image safety', () => {
     );
     expect(auditCsv([row])).toContain("'=danger");
   });
+});
+
+it('uses one visual identity for the same foil screen with and without a drain wire', () => {
+  const foil = { family: 'kvvge', cores: 4, geometry: 'round', conductorConstruction: 'solid',
+    shield: true, shieldType: 'overall-foil', specialElements: [], technicalConstruction: { screenType: 'overall-foil' } };
+  const withDrain = { ...foil, shieldType: 'overall-foil-with-drain', specialElements: ['drain-wire'],
+    technicalConstruction: { screenType: 'overall-foil-with-drain', drainWire: true } };
+  expect(makeVisualIdentity(withDrain).visualKey).toBe(makeVisualIdentity(foil).visualKey);
+  expect(makeVisualIdentity({ ...foil, shield: false, shieldType: null }).visualKey)
+    .not.toBe(makeVisualIdentity(foil).visualKey);
 });

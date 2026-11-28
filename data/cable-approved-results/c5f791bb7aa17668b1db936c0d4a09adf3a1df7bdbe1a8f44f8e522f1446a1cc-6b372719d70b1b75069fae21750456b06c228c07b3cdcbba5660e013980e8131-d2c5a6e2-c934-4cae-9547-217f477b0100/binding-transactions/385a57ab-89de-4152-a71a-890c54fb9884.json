@@ -1,0 +1,124 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "6b372719d70b1b75069fae21750456b06c228c07b3cdcbba5660e013980e8131",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/c5f791bb7aa17668b1db936c0d4a09adf3a1df7bdbe1a8f44f8e522f1446a1cc-6b372719d70b1b75069fae21750456b06c228c07b3cdcbba5660e013980e8131-d2c5a6e2-c934-4cae-9547-217f477b0100/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001422",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_b51ee02e5a31975bef41f2d51f0385ba0ed8a6e727c936f4715e4e364786bfc7.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1422,
+          "sourceName": "КВЭВБМ хл  5х2х1",
+          "productName": "КВЭВБМхл 5х2х1",
+          "primaryCores": 5,
+          "cores": 10,
+          "section": 1,
+          "visualKey": "kvevbm__10c__stranded__round__colors-unknown__p-884ff8fe1e94811d",
+          "sha256": "6b372719d70b1b75069fae21750456b06c228c07b3cdcbba5660e013980e8131",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "квэвбм",
+              "productType": "cable",
+              "cores": 10,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "steel-wires",
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": true,
+                "armorType": "steel-wires",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "pairedGroupSize": 2,
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":10,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-wires\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "6b372719d70b1b75069fae21750456b06c228c07b3cdcbba5660e013980e8131",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T10:01:10.531Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "385a57ab-89de-4152-a71a-890c54fb9884"
+  },
+  "galleryPlacement": true
+}

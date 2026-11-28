@@ -21,7 +21,7 @@ it('separates documented copper screen and per-core mica from armor', () => {
   expect(t.layers.find((x) => x.role === 'fire-barrier').scope).toBe(
     'each-core-under-individual-insulation'
   );
-  expect(t.additionalConductors).toHaveLength(0);
+  expect(t).not.toHaveProperty('additionalConductors');
   expect(t.screenType).toBe('copper-foil');
   expect(t.fireBarrierMaterial).toBe('mica-containing-tapes');
   expect(t.fireBarrierPlacement).toBe(
@@ -165,18 +165,17 @@ it('allows known screen presence without inventing unknown actual screen type', 
   expect(no.layers.some((l) => l.role === 'screen')).toBe(false);
 });
 
-it('preserves catalogue-confirmed drain wire when no manufacturer override exists', () => {
+it('omits the historical drain instruction and preserves the screen and main conductors', () => {
   const t = build({
     ...base,
     family: 'kvvgeng-a-ls',
     specialElements: ['drain-wire'],
   });
-  expect(t.additionalConductors).toEqual([
-    { role: 'screen-drain', count: 1, insulated: false },
-  ]);
+  expect(t).not.toHaveProperty('additionalConductors');
+  expect(t.layers.some(layer => layer.role === 'screen')).toBe(true);
   expect(t.coreMetalEndCount).toBe(7);
   expect(technicalProfilePrompt(t)).toContain(
-    'Exactly ONE documented thin bare screen drain'
+    'Never depict internal screen drain or contact wires'
   );
 });
 

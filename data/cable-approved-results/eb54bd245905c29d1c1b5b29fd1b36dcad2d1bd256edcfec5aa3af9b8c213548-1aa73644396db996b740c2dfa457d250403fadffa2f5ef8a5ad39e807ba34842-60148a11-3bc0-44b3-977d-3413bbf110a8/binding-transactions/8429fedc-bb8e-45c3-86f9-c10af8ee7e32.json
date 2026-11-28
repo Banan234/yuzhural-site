@@ -1,0 +1,137 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "1aa73644396db996b740c2dfa457d250403fadffa2f5ef8a5ad39e807ba34842",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/eb54bd245905c29d1c1b5b29fd1b36dcad2d1bd256edcfec5aa3af9b8c213548-1aa73644396db996b740c2dfa457d250403fadffa2f5ef8a5ad39e807ba34842-60148a11-3bc0-44b3-977d-3413bbf110a8/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004724",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_4936c9add390e09b1ac3e32d6af98695e6ba8eff4260f75160267795d86e67f2.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4724,
+          "sourceName": "СИП-2 3х 70+1х54.6 0,6/1",
+          "productName": "СИП-2 3х70+1х54.6 0,6/1",
+          "primaryCores": 3,
+          "cores": 4,
+          "section": 70,
+          "visualKey": "sip-2__4c__stranded__twisted-bundle__colors-unknown__p-9778f4665d6a4eeb",
+          "sha256": "1aa73644396db996b740c2dfa457d250403fadffa2f5ef8a5ad39e807ba34842",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "сип-2",
+              "productType": "sip",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "twisted-bundle",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "outerJacket": null,
+              "specialElements": [
+                "twisted-insulated-cores"
+              ],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Светостабилизированный сшитый полиэтилен",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "conductorDetail": "three aluminium phase cores and one smaller aluminium-alloy neutral messenger; four individually black-insulated cores helically stranded together without a common jacket"
+              },
+              "coreLayout": {
+                "sectionGroups": [
+                  {
+                    "count": 3,
+                    "section": 70
+                  },
+                  {
+                    "count": 1,
+                    "section": 54.6,
+                    "role": "N"
+                  }
+                ]
+              },
+              "visualizationType": "MULTICORE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":4,\"geometry\":\"twisted-bundle\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":\"sip-2\",\"sheath\":false,\"jacket\":null,\"colors\":[\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":[{\"count\":3,\"shape\":\"circular\",\"strands\":\"stranded\",\"diameter\":\"equal\"},{\"count\":1,\"shape\":\"circular\",\"strands\":\"stranded\",\"diameter\":\"reduced\"}],\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[\"twisted-insulated-cores\"]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "1aa73644396db996b740c2dfa457d250403fadffa2f5ef8a5ad39e807ba34842",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T08:44:35.039Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "8429fedc-bb8e-45c3-86f9-c10af8ee7e32"
+  },
+  "galleryPlacement": true
+}

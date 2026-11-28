@@ -1,0 +1,124 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "681c57877d4249c5983e3a6698a9825605d26dc41437329bc7d3ec6d4ef313da",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/110fd1f0a3b7d53190e517168f8c6576c9d90ade8d338d0b4a7d4c8686dad1ad-681c57877d4249c5983e3a6698a9825605d26dc41437329bc7d3ec6d4ef313da-1801fb19-f729-4695-9cef-79522ae44776/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001994",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_25367926f22c94da8db6d7976f0d539706d302a4fd973202ae43e9cc56e9c74c.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1994,
+          "sourceName": "A-DQ(ZN)(SR)2Y 1x4 OS2",
+          "productName": "A-DQ(ZN)(SR)2Y 1х4 OS2",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 4,
+          "visualKey": "a-dq-zn-sr-2y__1c__solid__round__colors-unknown__p-5b263b14191264da",
+          "sha256": "681c57877d4249c5983e3a6698a9825605d26dc41437329bc7d3ec6d4ef313da",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "a-dq(zn)(sr)2y",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "schematic-armor",
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": true,
+                "armorType": "schematic-armor",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "LAYERED",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Тип брони": {
+                  "value": "Условная броня",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "A-DQ(ZN)(SR)2Y"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"scope\":\"A-DQ(ZN)(SR)2Y\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"schematic-armor\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "681c57877d4249c5983e3a6698a9825605d26dc41437329bc7d3ec6d4ef313da",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-26T19:09:54.469Z"
+          },
+          "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "9f7dbe12-44f0-4341-9361-2b6a763dbeb7"
+  },
+  "galleryPlacement": true
+}

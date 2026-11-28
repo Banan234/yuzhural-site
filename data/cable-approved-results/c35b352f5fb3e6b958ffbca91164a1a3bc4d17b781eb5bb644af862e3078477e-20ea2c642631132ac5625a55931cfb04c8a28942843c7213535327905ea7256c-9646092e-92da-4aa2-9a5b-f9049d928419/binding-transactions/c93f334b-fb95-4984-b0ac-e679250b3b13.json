@@ -1,0 +1,125 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "20ea2c642631132ac5625a55931cfb04c8a28942843c7213535327905ea7256c",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/c35b352f5fb3e6b958ffbca91164a1a3bc4d17b781eb5bb644af862e3078477e-20ea2c642631132ac5625a55931cfb04c8a28942843c7213535327905ea7256c-9646092e-92da-4aa2-9a5b-f9049d928419/image.png",
+    "changes": [
+      {
+        "sku": "YU-0003743",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_171a4713d6c2fb522680144a04e968e00b2d2e003eb79546a732a2d2339abd51.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 3743,
+          "sourceName": "РК 75-4-13",
+          "productName": "РК 75-4-13",
+          "primaryCores": null,
+          "cores": 1,
+          "section": null,
+          "visualKey": "rk75-4-13__1c__solid__round__colors-unknown__p-422414914c2679bd",
+          "sha256": "20ea2c642631132ac5625a55931cfb04c8a28942843c7213535327905ea7256c",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "рк75-4-13",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "coaxial": true,
+              "visualizationType": "LAYERED",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "РК75-4-13"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"scope\":\"РК75-4-13\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":true,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "20ea2c642631132ac5625a55931cfb04c8a28942843c7213535327905ea7256c",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T18:45:00.802Z"
+          },
+          "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "c93f334b-fb95-4984-b0ac-e679250b3b13"
+  },
+  "galleryPlacement": true
+}

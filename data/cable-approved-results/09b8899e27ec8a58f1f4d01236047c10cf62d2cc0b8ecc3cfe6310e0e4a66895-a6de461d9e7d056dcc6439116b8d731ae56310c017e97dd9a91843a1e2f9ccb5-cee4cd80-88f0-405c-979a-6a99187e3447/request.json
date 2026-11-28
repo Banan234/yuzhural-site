@@ -1,0 +1,248 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "reference": {
+    "path": "assets/cable-style-reference/multicore-layered.png",
+    "source": "outputs/visual-reference-position-options/variant-C.png",
+    "sha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+  },
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "вэфву",
+    "unconfirmedRenderingAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "insulatedCoreCount": 4,
+    "coreMetalEndCount": 4,
+    "groups": {
+      "count": 2,
+      "coresPerGroup": 2
+    },
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": true,
+      "type": null
+    },
+    "screenVisualStandard": {
+      "version": "universal-screen-1.0.0",
+      "mode": "symbolic-catalog-illustration",
+      "appliesTo": "every profile with confirmed screen presence",
+      "materialClaim": false,
+      "visualType": "silver-mesh-foil",
+      "color": "silver-metallic",
+      "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+      "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+      "technicalDisclaimer": "User-approved symbolic visual convention; neither actual screen material nor actual manufacturer construction is asserted. Retain confirmed technical data separately; never recolor the core conductors to match this symbolic screen."
+    },
+    "screenType": null,
+    "screenFunction": "electromagnetic-screening",
+    "armorFunction": null,
+    "screenRendering": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": "catalog-construction-1",
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "fireBarrierStatus": "unknown",
+    "separatorStatus": "unknown",
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black",
+        "material": null
+      },
+      {
+        "role": "screen",
+        "scope": "overall",
+        "type": null,
+        "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+        "visualType": "silver-mesh-foil",
+        "materialClaim": false,
+        "placement": "under-outer-jacket",
+        "function": "electromagnetic-screening"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 3,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "cores": [
+      {
+        "id": 1,
+        "color": "white",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 1
+      },
+      {
+        "id": 2,
+        "color": "blue",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 1
+      },
+      {
+        "id": 3,
+        "color": "orange",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 2
+      },
+      {
+        "id": 4,
+        "color": "green",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 2
+      }
+    ],
+    "innerSheath": {
+      "status": "absent",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "profile": {
+    "family": "вэфву",
+    "productType": "cable",
+    "cores": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": false,
+    "armorType": null,
+    "shield": true,
+    "shieldType": null,
+    "coreColors": [
+      "white",
+      "blue",
+      "orange",
+      "green"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": null,
+      "outerMaterial": null,
+      "screen": true,
+      "screenType": null,
+      "screenPlacement": "under-outer-jacket",
+      "armor": false,
+      "armorType": null,
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "pairedGroupSize": 2,
+    "visualizationType": "MULTICORE + LAYERED",
+    "schematicAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    }
+  },
+  "status": "MANUAL_REUSE",
+  "reusedFrom": {
+    "sku": "YU-0001788",
+    "sha256": "a6de461d9e7d056dcc6439116b8d731ae56310c017e97dd9a91843a1e2f9ccb5",
+    "source": "outputs/cable-sku-drafts/1e5df30a-5fe8-4cb0-8382-15330c57ccf3",
+    "provenance": "Owner-approved visual reuse for a different catalog SKU; no new provider request"
+  }
+}

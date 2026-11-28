@@ -1,0 +1,118 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "100b7df31db4bd5e2c7b31f7f63f827b6bdde6f92926fcb26b4740f708c7f0eb",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/739bb565c6ddd5fcd49dc1b95d4ec1c2ec1f650b26f5da6385cb909eca1659dd-100b7df31db4bd5e2c7b31f7f63f827b6bdde6f92926fcb26b4740f708c7f0eb-c34d1ffd-7d8f-4e9a-adc9-f420fe3ebe2c/image.png",
+    "changes": [
+      {
+        "sku": "YU-0003249",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_f137770a75f294851db5f45ec3141c9ca3988f745f725b1e863afa775157079a.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 3249,
+          "sourceName": "КУГ ППГ 2х0.75 нг(А)HF",
+          "productName": "КУГ ППГнг(А)-HF 2х0.75",
+          "primaryCores": 2,
+          "cores": 2,
+          "section": 0.75,
+          "visualKey": "kugppg__2c__solid__round__colors-unknown__p-4522588b2886bd5a",
+          "sha256": "100b7df31db4bd5e2c7b31f7f63f827b6bdde6f92926fcb26b4740f708c7f0eb",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "кугппг",
+              "productType": "power-cable",
+              "cores": 2,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "brown",
+                "blue"
+              ],
+              "specialElements": [],
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "outerJacket": "black"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "100b7df31db4bd5e2c7b31f7f63f827b6bdde6f92926fcb26b4740f708c7f0eb",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T09:55:51.594Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "a3256534-6f83-405b-bfd9-f049bbc200d3"
+  },
+  "galleryPlacement": true
+}

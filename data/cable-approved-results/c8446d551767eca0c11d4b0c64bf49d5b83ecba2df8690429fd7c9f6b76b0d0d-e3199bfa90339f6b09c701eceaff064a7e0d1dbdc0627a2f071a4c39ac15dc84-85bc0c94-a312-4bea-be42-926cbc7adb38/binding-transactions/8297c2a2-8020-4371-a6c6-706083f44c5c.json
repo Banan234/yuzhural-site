@@ -1,0 +1,98 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "e3199bfa90339f6b09c701eceaff064a7e0d1dbdc0627a2f071a4c39ac15dc84",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/c8446d551767eca0c11d4b0c64bf49d5b83ecba2df8690429fd7c9f6b76b0d0d-e3199bfa90339f6b09c701eceaff064a7e0d1dbdc0627a2f071a4c39ac15dc84-85bc0c94-a312-4bea-be42-926cbc7adb38/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001605",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_5d0498ab147a0f2b962802aa6ace4d6d899f6d4b6e932029a1a3e9960646ed8a.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1605,
+          "sourceName": "МКЭКШВ нг(А)LS  4х1",
+          "productName": "МКЭКШВнг(А)-LS 4х1",
+          "primaryCores": 4,
+          "cores": 4,
+          "section": 1,
+          "visualKey": "mkekshv__4c__stranded__round__colors-unknown__p-6c666a818088819c",
+          "sha256": "e3199bfa90339f6b09c701eceaff064a7e0d1dbdc0627a2f071a4c39ac15dc84",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мкэкшв",
+              "productType": "cable",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "steel-wires",
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": true,
+                "armorType": "steel-wires",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": null,
+                "innerSheathPresent": true,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "schematicAssumptions": {
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":4,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"green\",\"orange\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-wires\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"inner-sheath\",\"overall-under-screen-if-present\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "e3199bfa90339f6b09c701eceaff064a7e0d1dbdc0627a2f071a4c39ac15dc84",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T09:36:49.994Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "8297c2a2-8020-4371-a6c6-706083f44c5c"
+  },
+  "galleryPlacement": true
+}

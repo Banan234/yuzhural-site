@@ -1,0 +1,108 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "35dc4ddfc29235dc8d1454fa9f491a6901d04d5dcceb056fcda063e7e1ddb65f",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/1eaf8a5e883586163289682e8dd0bc051d69663754e8801d7e2adb4cc244eb89-35dc4ddfc29235dc8d1454fa9f491a6901d04d5dcceb056fcda063e7e1ddb65f-8bf5fff2-2ec8-43d7-8a10-21226aa97be3/image.png",
+    "changes": [
+      {
+        "sku": "YU-0005237",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_f9d95b23f0f003d80e43373457380f268c5e3fe77076fc4dc7ce693c76c739c7.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5237,
+          "sourceName": "МПО 33-11 1х0.5 фиолетовый",
+          "productName": "МПО 33-11 1х0.5 фиолетовый",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 0.5,
+          "visualKey": "mpo33-11__1c__stranded__round__colors-unknown__p-11627dce6cf43dc3",
+          "sha256": "35dc4ddfc29235dc8d1454fa9f491a6901d04d5dcceb056fcda063e7e1ddb65f",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мпо33-11",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "violet"
+              ],
+              "outerJacket": "violet",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Фторопласт-4",
+                "outerMaterial": "Полиэфирная оплётка с кремнийорганическим лаком",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "visualizationType": "SIMPLE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"violet\",\"colors\":[\"violet\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "35dc4ddfc29235dc8d1454fa9f491a6901d04d5dcceb056fcda063e7e1ddb65f",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T10:25:23.886Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "7fb3b0b4-0ba1-434b-b67c-879b9a4f0ac1"
+  },
+  "galleryPlacement": true
+}

@@ -1,0 +1,99 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "9038e3c196b95c10f2989ef827b1dd058c15c463ec019e9b469d1c531a90f271",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/ec667494893de9c29858494217a7dd1e024d3ff1843f08fad13062ca60cebe84-9038e3c196b95c10f2989ef827b1dd058c15c463ec019e9b469d1c531a90f271-eeedb4df-cc67-4bb6-9213-1141591cac6a/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007154",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_549bd5416f17cf3dc0bb85377305ac2134074f2cb1bf561fc60a01eff5560d8c.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7154,
+          "sourceName": "КВБВ 14х1 нг(А)LS",
+          "productName": "КВБВнг(А)-LS 14х1",
+          "primaryCores": 14,
+          "cores": 14,
+          "section": 1,
+          "visualKey": "kvbv__14c__solid__round__colors-unknown__p-70aca767024c9447",
+          "sha256": "9038e3c196b95c10f2989ef827b1dd058c15c463ec019e9b469d1c531a90f271",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "квбв",
+              "productType": "cable",
+              "cores": 14,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "steel-tapes",
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": true,
+                "armorType": "steel-tapes",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": null,
+                "innerSheathPresent": true,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": "Thin non-metallic PET tape immediately around the insulated core assembly",
+                "fireBarrierStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":14,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"blue\",\"blue\",\"brown\",\"brown\",\"green\",\"green\",\"orange\",\"orange\",\"red\",\"red\",\"white\",\"white\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-tapes\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"inner-sheath\",\"overall-under-screen-if-present\",null,null],[\"separator\",\"documented-interface-only\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "9038e3c196b95c10f2989ef827b1dd058c15c463ec019e9b469d1c531a90f271",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T09:55:48.975Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "f56d3bc4-c11a-49d5-8a97-61f8eb326025"
+  },
+  "galleryPlacement": true
+}

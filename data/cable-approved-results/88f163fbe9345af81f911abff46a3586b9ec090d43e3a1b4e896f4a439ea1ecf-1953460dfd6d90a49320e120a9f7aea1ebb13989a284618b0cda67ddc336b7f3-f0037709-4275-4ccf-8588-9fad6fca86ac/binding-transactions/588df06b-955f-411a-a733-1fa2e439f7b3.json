@@ -1,0 +1,97 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "1953460dfd6d90a49320e120a9f7aea1ebb13989a284618b0cda67ddc336b7f3",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/88f163fbe9345af81f911abff46a3586b9ec090d43e3a1b4e896f4a439ea1ecf-1953460dfd6d90a49320e120a9f7aea1ebb13989a284618b0cda67ddc336b7f3-f0037709-4275-4ccf-8588-9fad6fca86ac/image.png",
+    "changes": [
+      {
+        "sku": "YU-0000317",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_f3a517bc5cc6bd4d77a3579a04090ed39bb4f7bf83b29ddd7820e2d994878684.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 317,
+          "sourceName": "АКВВГ 27х2.5",
+          "productName": "АКВВГ 27х2.5",
+          "primaryCores": 27,
+          "cores": 27,
+          "section": 2.5,
+          "visualKey": "akvvg__27c__solid__round__27core-control-black__p-849242a176e3cf59",
+          "sha256": "1953460dfd6d90a49320e120a9f7aea1ebb13989a284618b0cda67ddc336b7f3",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "akvvg",
+              "productType": "control-cable",
+              "cores": 27,
+              "conductorMaterial": "aluminium",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "coreColorScheme": "27core-control-black",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":27,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"aluminium\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "1953460dfd6d90a49320e120a9f7aea1ebb13989a284618b0cda67ddc336b7f3",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-22T14:10:31.910Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "588df06b-955f-411a-a733-1fa2e439f7b3"
+  },
+  "galleryPlacement": true
+}

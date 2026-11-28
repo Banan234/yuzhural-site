@@ -1,0 +1,134 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "eda82df785e9b4950eda6de1d197130da8bfa6dbcd4e464759deac593cb39efe",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/dca1183b12576c41b99614d10446a739e441a330f4b83808adf4aa87faba8cb1-eda82df785e9b4950eda6de1d197130da8bfa6dbcd4e464759deac593cb39efe-7347b087-2f8c-4e3c-89b5-2a7413225c3e/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007244",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_8e07f8dad601e832fa1f971014f171ea59c673b9b23733390ce8903072f269bb.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7244,
+          "sourceName": "СБЗПуЭ  7х2х0.9",
+          "productName": "СБЗПуЭ 7х2х0.9",
+          "primaryCores": 7,
+          "cores": 14,
+          "section": 0.9,
+          "visualKey": "sbzpu__14c__solid__round__colors-unknown__p-c7661eec53f7aa59",
+          "sha256": "eda82df785e9b4950eda6de1d197130da8bfa6dbcd4e464759deac593cb39efe",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "сбзпу",
+              "productType": "cable",
+              "cores": 14,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Полиэтилен",
+                "outerMaterial": null,
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "present",
+                  "material": null,
+                  "placement": "between-insulated-cores"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "pairedGroupSize": 2,
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":14,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"interstitial-filling\",\"between-insulated-cores\",\"between-insulated-cores\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "eda82df785e9b4950eda6de1d197130da8bfa6dbcd4e464759deac593cb39efe",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T18:44:57.644Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "03ff278b-0084-4abf-8141-bcba264ef364"
+  },
+  "galleryPlacement": true
+}

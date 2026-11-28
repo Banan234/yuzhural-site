@@ -1,0 +1,148 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "087acf10e2ee1250145f4ce4b19bb1417ae52455744d22cd99415f3e4ec1152a",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/cbb923e52c955b48b3437add0d0f0d654bb9eec1d8f16c4d7d1d5c5b452d2701-087acf10e2ee1250145f4ce4b19bb1417ae52455744d22cd99415f3e4ec1152a-fb21d2f8-35f6-454b-b97e-f445566e3000/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002156",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_c1d78be9df0996526faee0f08b6f3959fb420867beb693b3f729fc8fef50b4f7.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2156,
+          "sourceName": "OLFLEX EBCY 25х1.5",
+          "productName": "OLFLEX EBCY 25х1.5",
+          "primaryCores": 25,
+          "cores": 25,
+          "section": 1.5,
+          "visualKey": "olflexebcy__25c__solid__round__colors-unknown__p-64ad8eed8bc3216d",
+          "sha256": "087acf10e2ee1250145f4ce4b19bb1417ae52455744d22cd99415f3e4ec1152a",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "olflexebcy",
+              "productType": "cable",
+              "cores": 25,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":25,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"blue\",\"blue\",\"blue\",\"brown\",\"brown\",\"brown\",\"brown\",\"green\",\"green\",\"green\",\"green\",\"orange\",\"orange\",\"orange\",\"orange\",\"red\",\"red\",\"red\",\"red\",\"white\",\"white\",\"white\",\"white\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "087acf10e2ee1250145f4ce4b19bb1417ae52455744d22cd99415f3e4ec1152a",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T06:29:36.990Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "42fe01fa-5b99-41ca-9cf0-16bdf1ab52b9"
+  },
+  "galleryPlacement": true
+}

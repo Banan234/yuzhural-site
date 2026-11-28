@@ -1,0 +1,118 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "f781e49281c89b22030983c607bd170f3df6a23ce6bee8063972ba0781a0a559",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/228836ddc8d6beb11a2ad36d6ace1f5a32f3810e131e67d19466504d1edbe115-f781e49281c89b22030983c607bd170f3df6a23ce6bee8063972ba0781a0a559-29735f42-51ef-4ce2-86f8-cb71abcbf0ba/image.png",
+    "changes": [
+      {
+        "sku": "YU-0005301",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_bec8b245a46e94693bcd260d6b7fb7760dbaf86b4167229bc05c6d02783f8b84.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5301,
+          "sourceName": "МГШВэ 1.5 С",
+          "productName": "МГШВэ 1х1.5 С",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 1.5,
+          "visualKey": "mgshv__1c__solid__round__colors-unknown__p-15f46e0eca595a9a",
+          "sha256": "f781e49281c89b22030983c607bd170f3df6a23ce6bee8063972ba0781a0a559",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мгшв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "blue"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "LAYERED",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "f781e49281c89b22030983c607bd170f3df6a23ce6bee8063972ba0781a0a559",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T18:22:44.903Z"
+          },
+          "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "a458fd7e-35c8-4563-a825-00a3f002bbd9"
+  },
+  "galleryPlacement": true
+}

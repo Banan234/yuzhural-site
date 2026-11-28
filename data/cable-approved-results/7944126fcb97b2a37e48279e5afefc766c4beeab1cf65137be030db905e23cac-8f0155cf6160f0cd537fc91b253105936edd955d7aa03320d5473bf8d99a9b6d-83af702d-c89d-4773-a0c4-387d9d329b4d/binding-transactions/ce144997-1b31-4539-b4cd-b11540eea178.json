@@ -1,0 +1,165 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "8f0155cf6160f0cd537fc91b253105936edd955d7aa03320d5473bf8d99a9b6d",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/7944126fcb97b2a37e48279e5afefc766c4beeab1cf65137be030db905e23cac-8f0155cf6160f0cd537fc91b253105936edd955d7aa03320d5473bf8d99a9b6d-83af702d-c89d-4773-a0c4-387d9d329b4d/image.png",
+    "changes": [
+      {
+        "sku": "YU-0003306",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_d8f9ce2ccf517a0fcfc9195e460315602fe74d6b09d38dd448663353ba19a570.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 3306,
+          "sourceName": "КМЭЛ-1-МПКПЭнг(А)FRHF 37х1.5",
+          "productName": "КМЭЛ-1-МПКПЭнг(А)-FRHF 37х1.5",
+          "primaryCores": 37,
+          "cores": 37,
+          "section": 1.5,
+          "visualKey": "kmel-1-mpkp__37c__stranded__round__colors-unknown__p-1d57fa669482f673",
+          "sha256": "8f0155cf6160f0cd537fc91b253105936edd955d7aa03320d5473bf8d99a9b6d",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "кмэл-1-мпкп",
+              "productType": "cable",
+              "cores": 37,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "steel-wires",
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white"
+              ],
+              "outerJacket": "black",
+              "specialElements": [
+                "fire-barrier"
+              ],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": true,
+                "armorType": "steel-wires",
+                "fireBarrier": true,
+                "fireBarrierMaterial": "mica-containing-tapes",
+                "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "separatorStatus": "unknown"
+              },
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Огнестойкий барьер": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Материал огнестойкого барьера": {
+                  "value": "Слюдосодержащие ленты",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение огнестойкого барьера": {
+                  "value": "Под индивидуальной изоляцией каждой жилы",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":37,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"blue\",\"blue\",\"blue\",\"blue\",\"blue\",\"brown\",\"brown\",\"brown\",\"brown\",\"brown\",\"brown\",\"green\",\"green\",\"green\",\"green\",\"green\",\"green\",\"orange\",\"orange\",\"orange\",\"orange\",\"orange\",\"orange\",\"red\",\"red\",\"red\",\"red\",\"red\",\"red\",\"white\",\"white\",\"white\",\"white\",\"white\",\"white\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":true,\"armor\":\"steel-wires\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null],[\"fire-barrier\",\"each-core-under-individual-insulation\",null,\"around-each-conductor-under-individual-insulation\"]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "8f0155cf6160f0cd537fc91b253105936edd955d7aa03320d5473bf8d99a9b6d",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-26T15:27:45.590Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "ce144997-1b31-4539-b4cd-b11540eea178"
+  },
+  "galleryPlacement": true
+}

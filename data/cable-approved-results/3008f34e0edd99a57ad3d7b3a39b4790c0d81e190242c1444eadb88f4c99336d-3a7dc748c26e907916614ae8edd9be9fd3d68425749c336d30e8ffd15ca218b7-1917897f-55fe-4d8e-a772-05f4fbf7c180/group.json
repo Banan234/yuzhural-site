@@ -1,0 +1,212 @@
+{
+  "status": "APPROVED",
+  "visualKey": "aash-1__4c__solid__round__colors-unknown__p-ca2ede3400e317eb",
+  "profile": {
+    "family": "ааш-1",
+    "productType": "power-cable",
+    "cores": 4,
+    "conductorMaterial": "aluminium",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "coreColors": [
+      "brown",
+      "black",
+      "grey",
+      "yellow-green"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": "Пропитанная бумага",
+      "outerMaterial": null,
+      "metalSheath": "aluminium",
+      "screen": false,
+      "screenType": null,
+      "screenPlacement": null,
+      "armor": false,
+      "armorType": null,
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "coreLayout": {
+      "sectionGroups": [
+        {
+          "count": 3,
+          "section": 1
+        },
+        {
+          "count": 1,
+          "section": 0.5
+        }
+      ],
+      "qualitative": true
+    },
+    "visualizationType": "MULTICORE + LAYERED",
+    "schematicAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "coreColorScheme": null
+  },
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c",
+  "draftKey": "e504640b4ba051f291b247151cb8f4c7fcd81294b46005f28ea858c16fd8807e",
+  "catalogSource": {
+    "version": "catalog-construction-1",
+    "sku": "YU-0003842",
+    "family": "ААШ-1",
+    "fields": {
+      "cores": 4
+    },
+    "renderingAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Конструкция токопроводящей жилы": {
+        "value": "Однопроволочная",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "colorSources": {
+      "insulation": {
+        "value": [
+          "brown",
+          "black",
+          "grey",
+          "yellow-green"
+        ],
+        "basis": "family-catalogue-palette",
+        "status": "TYPICAL"
+      },
+      "outerJacket": {
+        "value": "black",
+        "basis": "illustrative"
+      },
+      "conductor": {
+        "value": "copper",
+        "basis": "schematic-default"
+      }
+    },
+    "provenance": {
+      "cores": [
+        {
+          "value": 4,
+          "source": "parsed grouping and auxiliary conductors"
+        }
+      ]
+    },
+    "recovered": {},
+    "derivations": {
+      "hasOuterJacket": "Материал оболочки"
+    },
+    "conductorExecution": "unknown",
+    "illustrationConductorConstruction": "solid"
+  },
+  "members": [
+    {
+      "sku": "YU-0003842",
+      "name": "ААШ- 1нг 3х50+1х25",
+      "productHash": "aa543e97493fcad6d5dc3a053ca3ae78822c4c18cfc6e85281510a5917aa9fd1",
+      "oldBinding": null
+    }
+  ],
+  "sourceReview": {
+    "draft": "outputs/cable-sku-drafts/recolored-GQRRgZ",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "sha256": "3a7dc748c26e907916614ae8edd9be9fd3d68425749c336d30e8ffd15ca218b7"
+  },
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "ааш-1",
+      "skus": [
+        "YU-0003842"
+      ]
+    },
+    "defectRules": [],
+    "sha256": "3a7dc748c26e907916614ae8edd9be9fd3d68425749c336d30e8ffd15ca218b7",
+    "reviewer": "Владелец каталога",
+    "note": "Owner approved the original PNG. The original generation standard is recorded in sourceReview.",
+    "status": "APPROVED",
+    "archiveOnly": false,
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": false,
+    "manualGallery": true,
+    "ownerVisualApproval": true,
+    "visualKey": "aash-1__4c__solid__round__colors-unknown__p-ca2ede3400e317eb",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-22T11:31:31.005Z"
+  },
+  "automaticProductionBinding": false
+}

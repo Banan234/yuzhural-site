@@ -1,6 +1,6 @@
 import profiles from './fixtures/cableRequestProfiles.json' with { type: 'json' };
 import { it, expect } from 'vitest';
-import { deriveStrippingCompositionPreference } from './cableStrippingComposition.js';
+import { deriveStrippingCompositionPreference } from './cableMulticoreComposition.js';
 import { prepareCableStyleRequest } from './cableImageStyle.js';
 it('is conditional on a confirmed common sheath and safe multi-core anatomy', () => {
   for (const p of [

@@ -1,0 +1,121 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "11af2353bbd4c23f6f1d897feb1f6fec66733611f4c8876d673dd64a8efdaa5a",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/61a4d8cf83776ee0f63454aa742e7680e1699348d034417e0ca912fa056a0cc8-11af2353bbd4c23f6f1d897feb1f6fec66733611f4c8876d673dd64a8efdaa5a-d43d4f3d-a903-4d4e-a847-35c21bd9c1a0/image.png",
+    "changes": [
+      {
+        "sku": "YU-0003825",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_5c55a3bdc20652378e8b2a934232e097358d594ea5db2537c3ad25d7e6ddc87e.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 3825,
+          "sourceName": "ААБ2лШв-10 3х 35",
+          "productName": "ААБ2лШв-10 3х35",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 35,
+          "visualKey": "aab2lshv-10__3c__solid__round__colors-unknown__p-7aa5f1c3b3141026",
+          "sha256": "11af2353bbd4c23f6f1d897feb1f6fec66733611f4c8876d673dd64a8efdaa5a",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "ааб2лшв-10",
+              "productType": "power-cable",
+              "cores": 3,
+              "conductorMaterial": "aluminium",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "schematic-armor",
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "brown",
+                "blue",
+                "yellow-green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Пропитанная бумага",
+                "outerMaterial": "ПВХ-пластикат",
+                "metalSheath": "aluminium",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": true,
+                "armorType": "schematic-armor",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Тип брони": {
+                  "value": "Условная броня",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":3,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"aluminium\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"пропитанная бумага|пвх-пластикат\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"brown\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"schematic-armor\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"metal-sheath\",\"overall\",null,\"aluminium\"],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "11af2353bbd4c23f6f1d897feb1f6fec66733611f4c8876d673dd64a8efdaa5a",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T19:21:15.142Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "74f0f1ae-346b-40e5-9430-d12592c37475"
+  },
+  "galleryPlacement": true
+}

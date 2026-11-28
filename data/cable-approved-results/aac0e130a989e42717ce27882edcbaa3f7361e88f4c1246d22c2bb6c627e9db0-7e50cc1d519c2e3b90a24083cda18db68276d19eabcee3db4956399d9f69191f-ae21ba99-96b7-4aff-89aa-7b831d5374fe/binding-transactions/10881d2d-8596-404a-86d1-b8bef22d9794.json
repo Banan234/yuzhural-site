@@ -1,0 +1,125 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "7e50cc1d519c2e3b90a24083cda18db68276d19eabcee3db4956399d9f69191f",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/aac0e130a989e42717ce27882edcbaa3f7361e88f4c1246d22c2bb6c627e9db0-7e50cc1d519c2e3b90a24083cda18db68276d19eabcee3db4956399d9f69191f-ae21ba99-96b7-4aff-89aa-7b831d5374fe/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002394",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_7470918deb9abb13e2b2185c55cca2e7a16b18136270e6aa9f730d9a7faea80f.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2394,
+          "sourceName": "КВБбШв  7х1 нг(А)FRLS",
+          "productName": "КВБбШвнг(А)-FRLS 7х1",
+          "primaryCores": 7,
+          "cores": 7,
+          "section": 1,
+          "visualKey": "kvbbshv__7c__solid__round__colors-unknown__p-b7871f4ee40573c9",
+          "sha256": "7e50cc1d519c2e3b90a24083cda18db68276d19eabcee3db4956399d9f69191f",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "квббшв",
+              "productType": "cable",
+              "cores": 7,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "steel-tapes",
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "outerJacket": "black",
+              "specialElements": [
+                "fire-barrier"
+              ],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": true,
+                "armorType": "steel-tapes",
+                "fireBarrier": true,
+                "fireBarrierMaterial": "mica-containing-tapes",
+                "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Огнестойкий барьер": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Материал огнестойкого барьера": {
+                  "value": "Слюдосодержащие ленты",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение огнестойкого барьера": {
+                  "value": "Под индивидуальной изоляцией каждой жилы",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":7,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":true,\"armor\":\"steel-tapes\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null],[\"fire-barrier\",\"each-core-under-individual-insulation\",null,\"around-each-conductor-under-individual-insulation\"]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "7e50cc1d519c2e3b90a24083cda18db68276d19eabcee3db4956399d9f69191f",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-26T15:28:05.741Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "10881d2d-8596-404a-86d1-b8bef22d9794"
+  },
+  "galleryPlacement": true
+}

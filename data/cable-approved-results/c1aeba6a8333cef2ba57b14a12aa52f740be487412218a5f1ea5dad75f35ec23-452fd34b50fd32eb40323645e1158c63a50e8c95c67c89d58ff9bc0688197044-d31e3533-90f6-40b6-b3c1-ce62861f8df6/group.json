@@ -1,0 +1,500 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f",
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "kvvgeng-a",
+    "insulatedCoreCount": 5,
+    "coreMetalEndCount": 5,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": true,
+      "type": "overall-foil-with-drain"
+    },
+    "screenVisualStandard": {
+      "version": "universal-screen-1.0.0",
+      "mode": "symbolic-catalog-illustration",
+      "appliesTo": "every profile with confirmed screen presence",
+      "materialClaim": false,
+      "visualType": "silver-mesh-foil",
+      "color": "silver-metallic",
+      "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+      "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+      "technicalDisclaimer": "User-approved symbolic visual convention; neither actual screen material nor actual manufacturer construction is asserted. Retain confirmed technical data separately; never recolor the core conductors to match this symbolic screen."
+    },
+    "screenType": "overall-foil-with-drain",
+    "screenFunction": "electromagnetic-screening",
+    "armorFunction": null,
+    "screenRendering": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": null,
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black"
+      },
+      {
+        "role": "screen",
+        "scope": "overall",
+        "type": "overall-foil-with-drain",
+        "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+        "visualType": "silver-mesh-foil",
+        "materialClaim": false,
+        "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+        "function": "electromagnetic-screening"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 3,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "additionalConductors": [
+      {
+        "role": "screen-drain",
+        "count": 1,
+        "insulated": false
+      }
+    ],
+    "cores": [
+      {
+        "id": 1,
+        "color": "black",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "brown",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 3,
+        "color": "grey",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 4,
+        "color": "blue",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 5,
+        "color": "yellow-green",
+        "metalEndId": 5,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "unknown",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "profile": {
+    "family": "kvvgeng-a",
+    "productType": "control-cable",
+    "cores": 5,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": true,
+    "shieldType": "overall-foil-with-drain",
+    "specialElements": [
+      "drain-wire"
+    ],
+    "coreColors": [
+      "black",
+      "brown",
+      "grey",
+      "blue",
+      "yellow-green"
+    ],
+    "coreColorScheme": "5core-black-brown-grey-blue-yellow-green",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "LAYERED"
+  },
+  "visualKey": "kvvgeng-a__5c__solid__round__5core-black-brown-grey-blue-yellow-green__p-02822d17e8431723",
+  "members": [
+    {
+      "sku": "YU-0002639",
+      "name": "КВВГэнг 5х0.75",
+      "productHash": "99c0fc8e55ec36bfa15b8404f4f3c936e597c33188042cbaf3c971a5d8fcf187",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002649",
+      "name": "КВВГэ 5х1",
+      "productHash": "ce70482ba9aed9832266a868a4f660d652f3e7ffc90ac7bd10a446a041efdd07",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002652",
+      "name": "КВВГэнг(А) 5х1",
+      "productHash": "a6889c01cb7802bdbeebf427dee11df7c61f0842a72217fe996ecb6fa3954d61",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002654",
+      "name": "КВВГэнг(А)-LS 5х1",
+      "productHash": "55332d826dde57c1db59dfadc22ad61e6fe719a60203e07a5987f8693d3f9402",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002666",
+      "name": "КВВГэ 5х1.5",
+      "productHash": "cb011622c62e312e1cb043d323ad1d97510a9af01a7fcd2a6082a6915737b558",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002667",
+      "name": "КВВГэнг 5х1.5",
+      "productHash": "6be639c078e3bbdf230d3ab001753d708692eefe614ba1ea9a2bafb549a2d4e8",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002670",
+      "name": "КВВГэнг(А) 5х1.5",
+      "productHash": "f0ff6150dc30ef9253ecc3295d03419a1292d8062fe6781f109e87e2ea682499",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002672",
+      "name": "КВВГэнг(А)-LS 5х1.5",
+      "productHash": "8273a8ed72980b0f19dc6dc01a4f1ea12b2ec40622a50d35e6889618915a0ebe",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002675",
+      "name": "КВВГэнг(А)-ХЛ 5х1.5",
+      "productHash": "265a8f31c9290b445525e6f6cb04f9614b2a064a5ddfce38d67f83245eb91f82",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002681",
+      "name": "КВВГэнг 5х2.5",
+      "productHash": "4f0b4b0a7c528ce62e322e1691bf5513ca947229d2f9a22085e4e7fed14657e1",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002683",
+      "name": "КВВГэнг(А) 5х2.5",
+      "productHash": "48ad083fb8615f1ca7a8eef96a4e7a1350281d4eebcf5771c8aea5fe504655ba",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002685",
+      "name": "КВВГэнг(А)-LS 5х2.5",
+      "productHash": "cf28c4f36c9684663fda4ac0697013d23f038333dcd3298b0ff0fd7573d59c82",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002687",
+      "name": "КВВГэнг(А)-ХЛ 5х2.5",
+      "productHash": "5eba1f87cb7a6259a0cb73867c84682e6ac781116ea18eb257780907ced8805f",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002691",
+      "name": "КВВГэнг(А) 5х4",
+      "productHash": "dfbf9b9a989e51578decb35fd5a74c43e2d90f8b7b66341ac459f640fb6f201c",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002692",
+      "name": "КВВГэнг(А)-LS 5х4",
+      "productHash": "381767a239d54f07c955e6964ea7ac5f848b9e52c23c26384ea40cb715e3e383",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002693",
+      "name": "КВВГэнг(А)-ХЛ 5х4",
+      "productHash": "fb8050aab85c00ba9b981f118a5b590a1d90191151419e697dd94a66f0f7dec5",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002696",
+      "name": "КВВГэнг(А)-LS 5х6",
+      "productHash": "eae16f677b00e8ee34a3ede8634405f1fd8960df53469f0352901dfc7c125ed4",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007445",
+      "name": "КВВГэнг-LS 5х1.5",
+      "productHash": "da98450780da89399d175d6a40556025a2eb48562c7dc591e30201d59382619b",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007446",
+      "name": "КВВГэнг(А)-LS-ХЛ 5х1.5",
+      "productHash": "d203278f192b550c258593b40bc92fa79dceb9747ea653426acb8aea939fcacf",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007447",
+      "name": "КВВГэнг-LS 5х2.5",
+      "productHash": "2b7c406819aeb97c29c612a5530127d548b81e58905726b85106867905be4961",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007448",
+      "name": "КВВГэнг(А)-LS-ХЛ 5х2.5",
+      "productHash": "c03db3e9e1ed537cf8b5422226c337612aa4ae1317dea1173558472a3c897d22",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007449",
+      "name": "КВВГэнг(А)-LS-ХЛ 5х6",
+      "productHash": "d1192933cf76b0d3d0ff080cea54d77e66ffb46121ad058016c29f54b3c3a6de",
+      "oldBinding": null
+    }
+  ],
+  "visibleConstructionGroup": true,
+  "validation": {
+    "width": 1774,
+    "height": 887,
+    "has_alpha_channel": true,
+    "touches_right_edge": true,
+    "right_edge_foreground_ratio": 0.5760992108229989,
+    "compositionCheck": {
+      "rightEdge": {
+        "status": "EDGE_EVIDENCE_PRESENT",
+        "supportedPixels": 511,
+        "longestSupportedRun": 511,
+        "minimumRun": 18,
+        "semanticVerification": "MANUAL_REQUIRED: edge pixels must belong to intact sheath/body",
+        "automaticRegeneration": false,
+        "required": true
+      },
+      "leftTips": {
+        "status": "LEFT_MARGIN_PRESENT",
+        "semanticVerification": "MANUAL_REQUIRED: all metal tips fully visible"
+      },
+      "framing": {
+        "horizontalCanvas": true,
+        "occupiedWidthRatio": 0.8816234498308907,
+        "leftMarginRatio": 0.11837655016910936,
+        "topMarginRatio": 0.0665163472378805,
+        "bottomMarginRatio": 0.10822998872604284,
+        "semanticVerification": "MANUAL_REQUIRED: alpha bounds can include residual background"
+      },
+      "automaticRegeneration": false
+    },
+    "has_transparency": true,
+    "transparent_ratio": 0.509844693931764,
+    "non_opaque_ratio": 0.9993956294668448,
+    "foreground_ratio": 0.4895197955181254,
+    "bounds": {
+      "minX": 210,
+      "minY": 59,
+      "maxX": 1773,
+      "maxY": 790
+    },
+    "warnings": [],
+    "sha256": "452fd34b50fd32eb40323645e1158c63a50e8c95c67c89d58ff9bc0688197044",
+    "bytes": 1257780
+  },
+  "draftKey": "a0c0bc18a119ebf7c423ea6d79a39bb6fc70d2a26938c63462f11a9753ef8b97",
+  "status": "APPROVED",
+  "automaticProductionBinding": false,
+  "sourceEdit": {
+    "method": "codex-built-in-imagegen",
+    "sha256": "dc07b3c3d9c4e2191cf554207e81d2c725fc21560e0de589516c54df18f09bb1",
+    "geometrySourceSha256": "1b59baa540d0d0278e7eee014f1d08713972037738d3471c73a78ef9ac7e48f6",
+    "paidRequests": 0
+  },
+  "multicoreComposition": null,
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "kvvgeng-a",
+      "skus": [
+        "YU-0002639",
+        "YU-0002649",
+        "YU-0002652",
+        "YU-0002654",
+        "YU-0002666",
+        "YU-0002667",
+        "YU-0002670",
+        "YU-0002672",
+        "YU-0002675",
+        "YU-0002681",
+        "YU-0002683",
+        "YU-0002685",
+        "YU-0002687",
+        "YU-0002691",
+        "YU-0002692",
+        "YU-0002693",
+        "YU-0002696",
+        "YU-0007445",
+        "YU-0007446",
+        "YU-0007447",
+        "YU-0007448",
+        "YU-0007449"
+      ]
+    },
+    "defectRules": [],
+    "status": "APPROVED",
+    "sha256": "452fd34b50fd32eb40323645e1158c63a50e8c95c67c89d58ff9bc0688197044",
+    "reviewer": "Пользователь",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": true,
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true,
+      "frameAndLeftMargin": true,
+      "visibleConstruction": true,
+      "individualStripping": true
+    },
+    "note": "Пользователь утвердил вариант без выступающего дренажа для каталога и референсов. Сохранены пять однопроволочных медных жил и серебристый экран. Дренаж скрыт на иллюстрации по явному требованию пользователя, технический профиль сохраняет его наличие.",
+    "observations": {
+      "sha256": "452fd34b50fd32eb40323645e1158c63a50e8c95c67c89d58ff9bc0688197044",
+      "ends": [
+        {
+          "x": 258,
+          "y": 407,
+          "complete": true
+        },
+        {
+          "x": 527,
+          "y": 415,
+          "complete": true
+        },
+        {
+          "x": 241,
+          "y": 577,
+          "complete": true
+        },
+        {
+          "x": 527,
+          "y": 587,
+          "complete": true
+        },
+        {
+          "x": 347,
+          "y": 739,
+          "complete": true
+        }
+      ],
+      "insulatedCoreCount": 5,
+      "additionalConductorCount": 0,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "coreColors": [
+        "black",
+        "brown",
+        "grey",
+        "blue",
+        "yellow-green"
+      ],
+      "layerRoles": [
+        "individual-insulation",
+        "screen",
+        "outer-jacket"
+      ],
+      "screenDrainDepiction": "hidden"
+    },
+    "reviewedRules": {
+      "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+      "ids": [
+        "frame.horizontal",
+        "frame.style",
+        "frame.background",
+        "frame.right-edge",
+        "core.count",
+        "core.geometry",
+        "core.stripping",
+        "layers.contract",
+        "layers.screen",
+        "geometry.sheath",
+        "references.permissions",
+        "catalog.preserve",
+        "generation.claim",
+        "catalog.scope"
+      ],
+      "checks": [
+        "coreCount",
+        "material",
+        "colours",
+        "layers",
+        "direction",
+        "proportions",
+        "stripping",
+        "background",
+        "referenceMatch",
+        "metalEndCount",
+        "equalDiameters",
+        "relativeDiameters",
+        "coaxialStripping",
+        "geometryConsistency",
+        "noExtraCylinders",
+        "frameAndLeftMargin",
+        "visibleConstruction",
+        "individualStripping"
+      ]
+    },
+    "visualKey": "kvvgeng-a__5c__solid__round__5core-black-brown-grey-blue-yellow-green__p-02822d17e8431723",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-17T19:43:21.621Z"
+  }
+}

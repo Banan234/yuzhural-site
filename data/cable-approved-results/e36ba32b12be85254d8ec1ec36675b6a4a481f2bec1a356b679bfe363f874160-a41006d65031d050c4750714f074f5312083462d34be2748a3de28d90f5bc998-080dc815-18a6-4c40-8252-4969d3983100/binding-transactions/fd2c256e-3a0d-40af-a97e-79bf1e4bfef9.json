@@ -1,0 +1,107 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "a41006d65031d050c4750714f074f5312083462d34be2748a3de28d90f5bc998",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/e36ba32b12be85254d8ec1ec36675b6a4a481f2bec1a356b679bfe363f874160-a41006d65031d050c4750714f074f5312083462d34be2748a3de28d90f5bc998-080dc815-18a6-4c40-8252-4969d3983100/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004800",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_82dd77ecd80a2820f476ac4a6cf96b2fa5e99c41680376d9e2d4ac94d9f072f6.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4800,
+          "sourceName": "ПВ3 4 сирень",
+          "productName": "ПВ3 1х4 сиреневый",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 4,
+          "visualKey": "pv3__1c__stranded__round__colors-unknown__p-4384966cb28e7823",
+          "sha256": "a41006d65031d050c4750714f074f5312083462d34be2748a3de28d90f5bc998",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "пв3",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "lilac"
+              ],
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"lilac\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a41006d65031d050c4750714f074f5312083462d34be2748a3de28d90f5bc998",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T09:55:46.651Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "fd2c256e-3a0d-40af-a97e-79bf1e4bfef9"
+  },
+  "galleryPlacement": true
+}

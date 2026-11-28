@@ -114,6 +114,7 @@ export function extractProducts(
           combined: filled.length === 1,
           normalizedName: record.value?.name || record.value?.product || '',
           sourceName:
+            record.sourceName ||
             record.value?.sourceName ||
             (filled.length === 1
               ? String(row[filled[0]] || '')
@@ -275,13 +276,16 @@ export function parsePageRow(
     const parsed = parseCombinedCell(singleValue);
 
     if (parsed) {
-      return createProductRecord(
+      const record = createProductRecord(
         parsed,
         category,
         sourceRow,
         rowIndex,
         applyPriceOverride
       );
+      return record.type === 'excluded'
+        ? { ...record, sourceName: parsed.name }
+        : record;
     }
 
     if (looksLikeCategoryHeading(singleValue)) {

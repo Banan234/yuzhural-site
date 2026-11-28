@@ -2,6 +2,7 @@ import { deriveOuterSheathGeometry } from './cableOuterSheathGeometry.js';
 import { createHash } from 'node:crypto';
 import { parseProductName } from './priceParser.js';
 import { withCableVisualization } from './cableVisualizationType.js';
+import { visibleCableScreenType, visibleCableSpecialElements } from './cableTechnicalProfile.js';
 
 const letters = {
   а: 'a',
@@ -60,6 +61,19 @@ const slug = (value) =>
     .replace(/^-|-$/gu, '');
 // Match trailing execution tokens. FR, filling, screen and armour markers are retained.
 const nonVisualExecution = /(?:[ -]*(?:нг|ng)(?:[ -]*(?:\(\s*[a-dабвгд]\s*\)|[aа]))?|[ -]+(?:ls|hf|ltx|lsltx|hfltx)|(?:[ -]|(?<=\p{L}))(?:ухл|uhl|хл|hl)(?:[1-5](?:\.\d+)?)?|[ -]+(?:тс|тв|ом|т|у|о|м|в)[1-5](?:\.\d+)?)$/iu;
+const fireIndex = /НГ\s*(?:\(([АAБBВCГDД])\))?\s*-?\s*(FRLS|FRHF|LSLTX|LS|HF)?/u;
+const standaloneFireIndex = /(?:^|[-–—\s)])(FRLS|FRHF)(?=$|[-–—\s(/]|LTX|ХЛ|HL)/u;
+const fireIndices = new RegExp(fireIndex.source + '|' + standaloneFireIndex.source, 'giu');
+
+export function cableFireExecution(...codes) {
+  for (const code of codes.flat()) {
+    for (const match of String(code ?? '').matchAll(fireIndices)) {
+      const execution = (match[2] ?? match[3])?.toUpperCase();
+      if (execution?.startsWith('FR')) return execution;
+    }
+  }
+  return null;
+}
 
 export function cableExecutionFamilyName(family) {
   if (typeof family !== 'string') return family;
@@ -141,6 +155,7 @@ const colorNames = {
   син: 'blue',
   голубой: 'blue',
   голубая: 'blue',
+  голуб: 'blue',
   черный: 'black',
   чёрный: 'black',
   черн: 'black',
@@ -156,6 +171,7 @@ const colorNames = {
   красная: 'red',
   желтый: 'yellow',
   желт: 'yellow',
+  жел: 'yellow',
   зеленый: 'green',
   зел: 'green',
   оранжевый: 'orange',
@@ -164,15 +180,22 @@ const colorNames = {
   роз: 'pink',
   фиолетовый: 'violet',
   фиол: 'violet',
+  фиолет: 'violet',
+  сиреневый: 'lilac',
+  бежевый: 'beige',
   'yellow-green': 'yellow-green',
   'ж/з': 'yellow-green',
   'ж/зел': 'yellow-green',
   'жел-зел': 'yellow-green',
+  'жел/зел': 'yellow-green',
+  'желтый/зеленый': 'yellow-green',
+  'зелено-желтый': 'yellow-green',
   'желто-зеленый': 'yellow-green',
   'желто-зеленая': 'yellow-green',
 };
 export function normalizeCoreColor(value) {
-  const c = String(value).toLowerCase().replace(/ё/gu, 'е').trim();
+  const c = String(value).toLowerCase().replace(/ё/gu, 'е').trim()
+    .replace(/\.$/u, '').replace(/\s*\/\s*/gu, '/');
   return (
     colorNames[c] ||
     ([
@@ -187,6 +210,8 @@ export function normalizeCoreColor(value) {
       'orange',
       'pink',
       'violet',
+      'lilac',
+      'beige',
     ].includes(c)
       ? c
       : null)
@@ -266,9 +291,7 @@ export function normalizeCableFamily(product, { knowledge, rules }) {
   ];
   let suffix = heading.startsWith(rawBase) ? heading.slice(rawBase.length) : '';
   const designation = [suffix, ...attributes].join(' ').toUpperCase();
-  const fire = designation.match(
-    /НГ\s*(?:\(([АAБBВCГDД])\))?\s*-?\s*(FRLS|FRHF|LSLTX|LS|HF)?/u
-  );
+  const fire = fireIndex.exec(designation);
   const modification = fire
     ? `ng${fire[1] ? `-${fire[1].replace('А', 'A').toLowerCase()}` : ''}${fire[2] ? `-${fire[2].toLowerCase()}` : ''}`
     : '';
@@ -310,8 +333,16 @@ export function normalizeCableFamily(product, { knowledge, rules }) {
 export function makeVisualIdentity(profile) {
   // Derived composition policy must not invalidate approved visualKey/SKU bindings.
   deriveOuterSheathGeometry(profile);
-  const { visualizationType, outerSheathGeometry, ...identityProfile } =
+  const { visualizationType, outerSheathGeometry, illustrationScope, illustrationCovering, ...identityProfile } =
     profile;
+  if (identityProfile.shieldType) identityProfile.shieldType = visibleCableScreenType(profile.shieldType);
+  if (identityProfile.specialElements?.includes('drain-wire'))
+    identityProfile.specialElements = visibleCableSpecialElements(profile);
+  if (identityProfile.technicalConstruction) {
+    const { drainWire, ...construction } = identityProfile.technicalConstruction;
+    if (construction.screenType) construction.screenType = visibleCableScreenType(construction.screenType);
+    identityProfile.technicalConstruction = construction;
+  }
   const identityHash = visualHash(identityProfile);
   const colorRole = profile.coreColorScheme || 'colors-unknown';
   const key = [
@@ -609,6 +640,7 @@ export function classifyCableVisualProduct(product, context) {
       evidence.coreColors = { basis: 'explicit-core-colors' };
     }
   }
+  if (!context.historicalDrain) values.shieldType = visibleCableScreenType(values.shieldType);
   if (!Array.isArray(values.specialElements)) {
     add('invalid_structured_value', 'specialElements должен быть массивом');
     values.specialElements = ['invalid'];
@@ -728,11 +760,13 @@ export function classifyCableVisualProduct(product, context) {
           };
         }
   }
+  if (!context.historicalDrain) values.shieldType = visibleCableScreenType(values.shieldType);
   if (!Array.isArray(values.specialElements)) {
     add('invalid_structured_value', 'specialElements должен быть массивом');
     values.specialElements = ['invalid'];
   }
-  values.specialElements = [...new Set(values.specialElements)].sort();
+  values.specialElements = [...new Set(context.historicalDrain
+    ? values.specialElements : visibleCableSpecialElements(values))].sort();
   if (
     values.coreColors !== null &&
     (!Array.isArray(values.coreColors) ||
@@ -914,7 +948,11 @@ export function compareVisualAsset(row, asset) {
       if (p[key] !== a[key]) unknown.push(key);
       continue;
     }
-    if (JSON.stringify(p[key]) !== JSON.stringify(a[key])) mismatches.push(key);
+    const pv = key === 'specialElements' ? visibleCableSpecialElements(p) :
+      key === 'shieldType' ? visibleCableScreenType(p[key]) : p[key];
+    const av = key === 'specialElements' ? visibleCableSpecialElements(a) :
+      key === 'shieldType' ? visibleCableScreenType(a[key]) : a[key];
+    if (JSON.stringify(pv) !== JSON.stringify(av)) mismatches.push(key);
   }
   return {
     compatible:

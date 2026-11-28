@@ -1,0 +1,131 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "893d823669006b4fffbdfd3301d487dceb9ea552a328cdfec7012abc3da3a5ef",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/1cb9902dede3f985073eb4ee94a5a2a5f90c903ccf378af4d4b3f8f4eda106a7-893d823669006b4fffbdfd3301d487dceb9ea552a328cdfec7012abc3da3a5ef-9f7ec5ff-e0fb-4518-8edc-77afa6b23cdd/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007160",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_07da74b3f48bfe808828e45d5768ccae9f90d5239d0b067cfce43e9a5c228d2b.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7160,
+          "sourceName": "ELITRONIC-CY LIYCY 18х0.5",
+          "productName": "ELITRONIC-CY LIYCY 18х0.5",
+          "primaryCores": 18,
+          "cores": 18,
+          "section": 0.5,
+          "visualKey": "elitronic-cyliycy__18c__stranded__round__colors-unknown__p-46a16d28dbb82151",
+          "sha256": "893d823669006b4fffbdfd3301d487dceb9ea552a328cdfec7012abc3da3a5ef",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "elitronic-cyliycy",
+              "productType": "cable",
+              "cores": 18,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":18,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"blue\",\"blue\",\"brown\",\"brown\",\"brown\",\"green\",\"green\",\"green\",\"orange\",\"orange\",\"orange\",\"red\",\"red\",\"red\",\"white\",\"white\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "893d823669006b4fffbdfd3301d487dceb9ea552a328cdfec7012abc3da3a5ef",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T06:29:37.889Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "9f0b436b-42a7-409f-a7bf-8b20ef4d0165"
+  },
+  "galleryPlacement": true
+}

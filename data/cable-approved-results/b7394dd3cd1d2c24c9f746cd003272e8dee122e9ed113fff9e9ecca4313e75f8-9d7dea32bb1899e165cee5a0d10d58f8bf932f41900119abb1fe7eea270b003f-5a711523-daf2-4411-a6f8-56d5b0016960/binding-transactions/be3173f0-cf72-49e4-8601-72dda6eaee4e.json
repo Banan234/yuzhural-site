@@ -1,0 +1,118 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "9d7dea32bb1899e165cee5a0d10d58f8bf932f41900119abb1fe7eea270b003f",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/b7394dd3cd1d2c24c9f746cd003272e8dee122e9ed113fff9e9ecca4313e75f8-9d7dea32bb1899e165cee5a0d10d58f8bf932f41900119abb1fe7eea270b003f-5a711523-daf2-4411-a6f8-56d5b0016960/image.png",
+    "changes": [
+      {
+        "sku": "YU-0005297",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_be58ea2ac83ad486caf2533713796c8b1102a81477b39f9caac2e912f7be8ccb.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5297,
+          "sourceName": "МГШВэ 0.5 бел",
+          "productName": "МГШВэ 1х0.5 белый",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 0.5,
+          "visualKey": "mgshv__1c__solid__round__colors-unknown__p-5f34de9cf7d642ab",
+          "sha256": "9d7dea32bb1899e165cee5a0d10d58f8bf932f41900119abb1fe7eea270b003f",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мгшв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white"
+              ],
+              "outerJacket": "white",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Комбинированная волокнистая и ПВХ изоляция",
+                "outerMaterial": null,
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "LAYERED",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"комбинированная волокнистая и пвх изоляция|\",\"sheath\":true,\"jacket\":\"white\",\"colors\":[\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "9d7dea32bb1899e165cee5a0d10d58f8bf932f41900119abb1fe7eea270b003f",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T18:22:45.278Z"
+          },
+          "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "be3173f0-cf72-49e4-8601-72dda6eaee4e"
+  },
+  "galleryPlacement": true
+}

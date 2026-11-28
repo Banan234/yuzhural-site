@@ -1,0 +1,72 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "ac93595ef6ec5ce29cb896c1a4c5cdbb230d5ef481b5a2ac4debaf6c409254ef",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/6766e8afc0ad7407c6d00f3d955de3c4a6a818a23074ceba69145076cfdeb9a2-ac93595ef6ec5ce29cb896c1a4c5cdbb230d5ef481b5a2ac4debaf6c409254ef-2dfba75a-d164-4004-84f2-5b78fa6007bc/image.png",
+    "changes": [
+      {
+        "sku": "YU-0000082",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_828c812b65d8826d0454aa30bc2e52fac6c1ca26fb1dc547797da894b9ddbae3.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 82,
+          "sourceName": "NYМ 3х1.5-O",
+          "productName": "NYМ 3х1.5-O",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 1.5,
+          "visualKey": "nym__3c__solid__round__3core-brown-black-grey__p-859690d10880aa0c",
+          "sha256": "ac93595ef6ec5ce29cb896c1a4c5cdbb230d5ef481b5a2ac4debaf6c409254ef",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "nym",
+              "productType": "power-cable",
+              "cores": 3,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "grey",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "black",
+                "grey"
+              ],
+              "coreColorScheme": "3core-brown-black-grey",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "ac93595ef6ec5ce29cb896c1a4c5cdbb230d5ef481b5a2ac4debaf6c409254ef",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T11:16:59.966Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "86c4d091-6d05-4ce0-a1a2-d575f886b71c"
+  },
+  "galleryPlacement": true
+}

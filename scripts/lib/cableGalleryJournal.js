@@ -1,14 +1,12 @@
+import { acquirePriceImportLock } from './importLock.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
-import { digest, recordCableStyleReview, cableStyleReviewRequirements } from './cableStyleBatch.js';
+import { isDeepStrictEqual } from 'node:util';
+import { digest, recordCableStyleReview } from './cableStyleBatch.js';
 import { archiveApprovedCableResult } from './cableApprovedResults.js';
 import { prepareCableStyleRequest } from './cableImageStyle.js';
-import { compareCableReferenceProfile } from './cableApprovedStyleReference.js';
-import { loadCableReviewDecisions } from './cableReviewDecisions.js';
+import { loadCableReviewDecisions, blocksCableReuse, catalogDecisions, referenceDecisions, appendCableReviewEvent, writeCableReviewRegistry } from './cableReviewPolicy.js';
 import { readGalleryPng } from './cableGalleryFiles.js';
-import { vvgCutHold } from './cableVvgCutQuality.js';
-import { blocksCableReuse, catalogDecisions, referenceDecisions } from './cableReviewPolicy.js';
 
 const empty = { catalog: null, reference: null, referenceScope: null };
 const positive = status => ['PRIMARY', 'ADDITIONAL'].includes(status);
@@ -22,7 +20,7 @@ export function exportGalleryReviews(registry) {
 }
 
 export function galleryRevision(item) {
-  return digest({ journal: item.journal, legacy: item.legacyRevision,
+  return digest({ journal: item.journal, durable: item.decision?.decision ?? null,
     scopes: item.scopes, bindings: item.bindings, hold: item.hold });
 }
 
@@ -32,13 +30,14 @@ export function validateGalleryHistory(sha, events) {
   let previous = null;
   for (const event of events) {
     const { hash, ...data } = event;
-    const { catalog, reference, referenceScope, visualApproval } = event.after ?? {};
+    const { catalog, reference, referenceScope, visualApproval, manuallyChecked } = event.after ?? {};
     if (hash !== digest(data) || data.sha256 !== sha || data.parent !== (previous?.hash ?? null) ||
         (previous && digest(previous.after) !== digest(data.before)) ||
         ![null, ...catalogDecisions].includes(catalog) || ![null, ...referenceDecisions].includes(reference) ||
         (positive(reference) ? !isSha(referenceScope?.profileHash) ||
           typeof referenceScope?.visualKey !== 'string' || referenceScope.APPROVED_AS_REFERENCE !== true ||
           (referenceScope.preferredRole !== undefined && !['FAMILY_PRIMARY','GEOMETRY_MATCH'].includes(referenceScope.preferredRole)) : referenceScope !== null) ||
+        (manuallyChecked !== undefined && typeof manuallyChecked !== 'boolean') ||
         !Number.isFinite(Date.parse(data.at)) || (previous && data.at < previous.at) ||
         (visualApproval !== undefined && (visualApproval?.status !== 'APPROVED' ||
           typeof visualApproval.reason !== 'string' || typeof visualApproval.name !== 'string' ||
@@ -55,29 +54,26 @@ function checkScope(item, state, archiveEntries, { catalog = true, reference = t
     throw Error('Допуск в каталог требует утверждённой записи с точным профилем.');
   if (!reference || !positive(state.reference)) return;
   if (item.hold || blocksCableReuse(state.catalog) ||
-      (state.catalog === null && blocksCableReuse(item.legacyCatalog)) ||
       (blocksCableReuse(item.durableStatus) && state.supersedes !== digest(item.decision.decision)))
     throw Error('Удержание, отклонение или исправление запрещает положительный референс.');
   const { visualKey, profileHash } = state.referenceScope ?? {};
   const archive = archiveEntries.find(entry => entry.visualKey === visualKey && entry.profileHash === profileHash);
   const scope = item.scopes.find(row => row.visualKey === visualKey && row.profileHash === profileHash);
-  if (!archive || !scope || archive.approval?.acceptedCatalogChecks?.some(check => archive.approval.checks?.[check] !== true) ||
-      compareCableReferenceProfile(scope.profile, scope.profile)?.role !== 'GEOMETRY_MATCH')
+  if (!archive || !scope)
     throw Error('Для референса нужен утверждённый PNG с подтверждённым visualKey и профилем.');
 }
 
-export async function commitGalleryReviews(library, body, { importing = false, directApproval = false } = {}) {
+export async function commitGalleryReviews(library, body, { importing = false } = {}) {
   const base = path.join(library.root, 'data/cable-approved-results');
   const file = path.join(base, 'registry.json');
   const lockPath = path.join(base, '.registry.lock');
-  const lock = await fs.open(lockPath, 'wx').catch(error => {
-    if (error.code === 'EEXIST') throw Error('Реестр занят. Повторите сохранение.');
-    throw error;
-  });
+  const lock = await acquirePriceImportLock(lockPath);
+  if (!lock) throw Error('Реестр занят. Повторите сохранение.');
   try {
     const registry = JSON.parse(await fs.readFile(file, 'utf8'));
-    if (digest(registry) !== digest(library.registry))
-      throw Error('Реестр изменился. Обновите галерею и проверьте решения.');
+    const checkOnly = !importing && typeof body.manuallyChecked === 'boolean' &&
+      Object.keys(body).every(key => ['manuallyChecked', 'reviewer', 'rows'].includes(key)) &&
+      digest(registry) === digest(library.registry);
     const [products, bindings, overrides] = await Promise.all([
       'data/catalog-current/products.json', 'shared/generatedProductImages.json', 'data/priceOverrides.json',
     ].map(relative => fs.readFile(path.join(library.root, relative), 'utf8').then(JSON.parse).catch(error => {
@@ -86,11 +82,10 @@ export async function commitGalleryReviews(library, body, { importing = false, d
     })));
     if (library.catalogRevision !== digest({products, bindings, overrides}))
       throw Error('Данные каталога изменились. Обновите галерею и проверьте совместимость.');
-    const durable = new Map((await loadCableReviewDecisions(library.root)).map(row => [row.decision.sha256, row.decision]));
+    const durable = new Map((await loadCableReviewDecisions(library.root, registry)).map(row => [row.decision.sha256, row.decision]));
     registry.reviewBySha256 ??= {};
     const changes = [];
     const prepared = [];
-    const visualCopies = [];
     if (importing && (!body || body.schema !== schema || !body.reviews ||
         Array.isArray(body.reviews) || typeof body.reviews !== 'object' || body.checksum !== digest(body.reviews)))
       throw Error('Неверный формат или контрольная сумма JSON.');
@@ -101,11 +96,18 @@ export async function commitGalleryReviews(library, body, { importing = false, d
     if (!importing && !reviewer) throw Error('Укажите имя проверяющего.');
     const note = typeof body.note === 'string' ? body.note.trim().slice(0, 2000) : '';
     const errors = [];
-    const newCatalogKeys = new Set();
-    for (const row of rows) {
+      for (const row of rows) {
       const item = library.files.get(row?.sha256);
       try {
         if (!item || item.protected) throw Error('PNG отсутствует в инвентаре или является защищённым эталоном.');
+        const keys = new Set(item.scopes.map(scope => scope.visualKey));
+        const relevant = source => ({
+          head: source.reviewBySha256?.[item.sha256]?.at(-1)?.hash ?? null,
+          approvals: [...keys].map(key => source.byVisualKey?.[key]),
+          alternative: source.alternativesBySha256?.[item.sha256],
+        });
+        if (digest(relevant(registry)) !== digest(relevant(library.registry)))
+          throw Error('Решение изменилось. Обновите карточку.');
         if (digest(durable.get(item.sha256) ?? null) !== digest(item.decision?.decision ?? null))
           throw Error('История проверки изменилась. Обновите галерею.');
         const events = registry.reviewBySha256[item.sha256] ?? [];
@@ -116,8 +118,6 @@ export async function commitGalleryReviews(library, body, { importing = false, d
           if (!events.every((event, index) => event.hash === incoming[index]?.hash))
             throw Error('История расходится с текущей или JSON устарел. Откройте карточку и разрешите конфликт вручную.');
           if (events.length === incoming.length) continue;
-          if (incoming.at(-1).legacyRevision !== item.legacyRevision)
-            throw Error('Исходное утверждение или прежнее решение изменилось.');
           await readGalleryPng(library.root, item);
           const after = incoming.at(-1).after;
           if (after.supersedes && (events.at(-1)?.after.supersedes !== after.supersedes) &&
@@ -130,65 +130,38 @@ export async function commitGalleryReviews(library, body, { importing = false, d
         if (row.revision !== galleryRevision(item)) throw Error('Решение изменилось. Обновите карточку.');
         const last = events.at(-1);
         const before = last?.after ?? empty;
-        let after, directVerification, visualOnly;
-        if (directApproval && item.hold) {
-          visualOnly = 'Действует ограничение ' + item.hold + '; текущие привязки сохранены.';
-        } else if (directApproval && !item.archived.some(entry => entry.APPROVED_FOR_CATALOG)) {
-          const scopes = item.scopes.filter(scope => scope.visualKey === row.visualKey);
-          const scope = scopes.length === 1 ? scopes[0] : null;
-          const draft = item.groups.find(({dir, group}) => !dir.startsWith(base + path.sep) &&
-            group.visualKey === scope?.visualKey && digest(group.profile) === scope.profileHash &&
-            group.standardVersion === library.style.version);
-          if (!draft) visualOnly = 'Профиль PNG не подтверждён для текущего каталога.';
-          else if (newCatalogKeys.has(scope.visualKey) ||
-              (registry.byVisualKey[scope.visualKey] && registry.byVisualKey[scope.visualKey].sha256 !== item.sha256))
-            visualOnly = 'Для профиля уже сохранён другой эталон каталога.';
-          else {
-            const { required, composition } = cableStyleReviewRequirements(draft.group, draft.request);
-            const observations = [...item.history, ...item.journal.map(event => event.verification)]
-              .find(record => record?.observations?.sha256 === item.sha256)?.observations;
-            if (composition && !observations)
-              visualOnly = 'Геометрия PNG ещё не подтверждена измерениями.';
-            else {
-              try {
-                directVerification = await recordCableStyleReview({
-                  root:library.root, draftDir:draft.dir, verifyOnly:true,
-                  decision:{ sha256:item.sha256, reviewer, note, status:'APPROVED',
-                    checks:Object.fromEntries(required.map(key=>[key,true])),
-                    observations, preserveExistingApproval:true, manualGallery:true,
-                    APPROVED_FOR_CATALOG:true, visualAttestation:true },
-                });
-              } catch (error) {
-                if (!/^(Catalog |Draft |NEEDS_TECHNICAL_REVIEW:|Multicore verification incomplete:)/u.test(error.message)) throw error;
-                visualOnly = error.message;
-              }
-            }
-          }
-        }
-        if (visualOnly) {
-          after = { ...before, visualApproval:{ status:'APPROVED', reason:visualOnly, name:item.name,
-            family:item.family, visualKey:item.visualKey } };
-        } else if (body.undo) {
-          if (!last) throw Error('В журнале галереи пока нет решения для отмены.');
+        const undoTarget = body.undo ? events.findLast(event => !event.archivedReview) : null;
+        let after;
+        if (body.undo) {
+          if (!undoTarget) throw Error('В журнале галереи пока нет решения для отмены.');
           if (row.expectedHead !== undefined && row.expectedHead !== last.hash)
             throw Error('После утверждения появились новые решения. Отмена остановлена.');
-          after = last.before;
+          after = undoTarget.before;
         } else {
           after = { ...before };
+          if (body.manuallyChecked !== undefined) {
+            if (typeof body.manuallyChecked !== 'boolean') throw Error('Неверная отметка ручной проверки.');
+            after.manuallyChecked = body.manuallyChecked;
+          }
           if (body.catalog) delete after.visualApproval;
           if (body.catalog && body.catalog !== 'NEEDS_CORRECTION') delete after.correction;
           if (body.correction) {
             const { reason, references } = body.correction;
-            if (body.catalog !== 'NEEDS_CORRECTION' || typeof reason !== 'string' || !reason.trim() ||
+            if (!['NEEDS_CORRECTION', 'APPROVED'].includes(body.catalog) || typeof reason !== 'string' || !reason.trim() ||
                 Object.values(references ?? {}).some(value => !isSha(value)))
               throw Error('Укажите причину исправления и допустимые референсы.');
             const scope = item.scopes.find(scope => scope.visualKey === (row.visualKey ?? item.visualKey));
+            const target = row.sku && item.members.has(row.sku) && library.catalog?.get(row.sku);
             if (references?.primary || references?.geometry) {
-              if (!scope) throw Error('Для выбора референса нужен технический профиль.');
-              await prepareCableStyleRequest(library.root, scope.profile, { referenceChoices: references });
+              const profile = target?.profile ?? scope?.profile;
+              if (!profile) throw Error('Для выбора референса нужен технический профиль.');
+              await prepareCableStyleRequest(library.root, profile, { referenceChoices: references });
             }
+            const current = scope && [...(item.members ?? [])].map(sku => library.catalog?.get(sku))
+              .find(entry => entry?.visualKey === scope.visualKey && isDeepStrictEqual(entry.profile, scope.profile));
             after.correction = { reason: reason.trim().slice(0,120),
-              ...(scope && { visualKey:scope.visualKey, profileHash:scope.profileHash }), references: {
+              ...(target?.profile ? { sku:row.sku, visualKey:target.visualKey, profileHash:digest(target.profile) }
+                : scope && { visualKey:scope.visualKey, profileHash:current ? digest(current.profile) : scope.profileHash }), references: {
               ...(references?.primary && { primary:references.primary }),
               ...(references?.geometry && { geometry:references.geometry }),
             } };
@@ -209,10 +182,11 @@ export async function commitGalleryReviews(library, body, { importing = false, d
                 ...(body.preferReferenceRole === true && { preferredRole:after.reference === 'PRIMARY' ? 'FAMILY_PRIMARY' : 'GEOMETRY_MATCH' }) };
             }
           }
-          if (!body.catalog && !body.reference && !note) throw Error('Выберите решение или добавьте комментарий.');
-          if ((item.conflict || (item.legacyCatalog !== 'UNDECIDED' && body.catalog &&
-              body.catalog !== item.legacyCatalog && !(catalogApproval(body.catalog) && item.legacyCatalog === 'APPROVED'))) && body.resolve !== true)
-            throw Error('Подтвердите ручное разрешение расхождения с прежним решением.');
+          if (!body.catalog && !body.reference && body.manuallyChecked === undefined && !note) throw Error('Выберите решение или добавьте комментарий.');
+          if (catalogApproval(body.catalog) && (blocksCableReuse(before.catalog) ||
+              blocksCableReuse(item.durableStatus) && before.supersedes !== digest(item.decision.decision)) &&
+              body.resolve !== true)
+            throw Error('Подтвердите снятие действующего отрицательного решения.');
           if (blocksCableReuse(after.catalog) && positive(after.reference)) {
             if (positive(body.reference)) throw Error('Отклонённый PNG или PNG на исправлении не может быть референсом.');
             // Keep both decisions in history. A negative catalog decision blocks runtime use.
@@ -222,33 +196,37 @@ export async function commitGalleryReviews(library, body, { importing = false, d
             (blocksCableReuse(after.catalog) || (body.undo && item.archived.some(entry =>
               entry.APPROVED_FOR_CATALOG && entry.approval.manualGallery) && !catalogApproval(after.catalog))))
           throw Error('PNG используется в каталоге. Сначала восстановите привязки или выполните штатную миграцию.');
-        const referenceExplicit = !visualOnly && !body.undo && positive(body.reference);
+        const referenceExplicit = !body.undo && positive(body.reference);
         if (digest(before) === digest(after) && !note && !referenceExplicit) continue;
-        const image = await readGalleryPng(library.root, item);
-        if (visualOnly) visualCopies.push({ sha256:item.sha256, image });
+        await readGalleryPng(library.root, item);
         let entries = item.archived;
-        const needsCatalog = !visualOnly && catalogApproval(body.catalog) && !entries.some(entry => entry.APPROVED_FOR_CATALOG);
-        const needsReference = !visualOnly && (positive(body.reference) || catalogApproval(body.catalog)) && positive(after.reference) && !blocksCableReuse(after.catalog) &&
+        const catalogKey = row.visualKey ?? item.visualKey;
+        const needsCatalog = catalogApproval(body.catalog) &&
+          !entries.some(entry => entry.APPROVED_FOR_CATALOG && entry.visualKey === catalogKey);
+        const needsReference = (positive(body.reference) || catalogApproval(body.catalog)) && positive(after.reference) && !blocksCableReuse(after.catalog) &&
           !entries.some(entry => entry.visualKey === after.referenceScope.visualKey && entry.profileHash === after.referenceScope.profileHash);
-        const recertify = !visualOnly && catalogApproval(body.catalog) && blocksCableReuse(item.durableStatus) &&
+        const recertify = catalogApproval(body.catalog) && blocksCableReuse(item.durableStatus) &&
           after.supersedes !== digest(item.decision.decision);
         let staging, verification;
-        if (needsCatalog || needsReference || recertify) {
-          const scope = item.scopes.find(scope => scope.visualKey === (after.referenceScope?.visualKey ?? row.visualKey ?? item.visualKey));
+        const archivedApproval = entries.find(entry=>entry.APPROVED_FOR_CATALOG)?.approval;
+        if (recertify && archivedApproval) {
+          after.supersedes = digest(item.decision.decision);
+          verification = archivedApproval;
+        }
+        if (needsCatalog || needsReference || (recertify && !archivedApproval)) {
+          const scope = item.scopes.find(scope => scope.visualKey === (needsCatalog ? catalogKey : after.referenceScope?.visualKey ?? catalogKey));
+          const referenceForScope = positive(after.reference) && after.referenceScope?.visualKey === scope?.visualKey;
           const draft = item.groups.find(group => group.group.visualKey === scope?.visualKey &&
             group.group.standardVersion === library.style.version && digest(group.group.profile) === scope.profileHash &&
             !group.dir.startsWith(base + path.sep));
-          if (!draft || item.hold || vvgCutHold(item.sha256)) throw Error('Нужен черновик с подтверждённым профилем текущего каталога.');
-          if (needsCatalog && (newCatalogKeys.has(scope.visualKey) ||
-              (registry.byVisualKey[scope.visualKey] && registry.byVisualKey[scope.visualKey].sha256 !== item.sha256)))
-            throw Error('Для этого visualKey уже выбран PNG каталога.');
-          const approval = directVerification ? { ...directVerification, archiveOnly:!needsCatalog,
-            APPROVED_FOR_CATALOG:needsCatalog, APPROVED_AS_REFERENCE:positive(after.reference) } :
-            await recordCableStyleReview({ root: library.root, draftDir: draft.dir, verifyOnly: true,
+          if (!draft || item.hold) throw Error('Нужен черновик с подтверждённым профилем текущего каталога.');
+          const approval = await recordCableStyleReview({ root: library.root, draftDir: draft.dir, verifyOnly: true,
             decision: { sha256: item.sha256, reviewer, note, status: 'APPROVED', checks: row.checks,
-              observations: row.observations, preserveExistingApproval: true, archiveOnly: !needsCatalog,
+              observations: row.observations, archiveOnly: !needsCatalog,
               ...(row.acceptedCatalogChecks && { acceptedCatalogChecks: row.acceptedCatalogChecks }),
-              APPROVED_FOR_CATALOG: needsCatalog, APPROVED_AS_REFERENCE: positive(after.reference), manualGallery: true } });
+              APPROVED_FOR_CATALOG: needsCatalog, APPROVED_AS_REFERENCE: referenceForScope, manualGallery: true,
+              ownerVisualApproval: needsCatalog && !referenceForScope && catalogApproval(body.catalog) &&
+                row.checks === undefined && row.observations === undefined } });
           if (recertify) {
             after.supersedes = digest(item.decision.decision);
             verification = approval;
@@ -261,13 +239,12 @@ export async function commitGalleryReviews(library, body, { importing = false, d
               APPROVED_FOR_CATALOG: needsCatalog, approval }];
           }
         }
-        if (!visualOnly && !blocksCableReuse(after.catalog)) checkScope(item, after, entries, {
+        if (!blocksCableReuse(after.catalog)) checkScope(item, after, entries, {
           catalog: catalogApproval(body.catalog) || Boolean(body.undo),
           reference: positive(after.reference) && (positive(body.reference) || catalogApproval(body.catalog) || Boolean(body.undo)),
         });
         if (staging) {
           prepared.push(staging);
-          if (needsCatalog) newCatalogKeys.add(staging.group.visualKey);
         }
         const event = { sha256: item.sha256, parent: last?.hash ?? null, before, after, reviewer, note,
           at: new Date(Math.max(Date.now(), Date.parse(last?.at) || 0)).toISOString(),
@@ -277,35 +254,34 @@ export async function commitGalleryReviews(library, body, { importing = false, d
           effectiveAfter: { catalog: after.catalog ?? item.legacyCatalog,
             reference: after.reference ?? item.legacyReference },
           ...(verification && { verification }), ...(referenceExplicit && { referenceExplicit }),
-          ...(body.undo && { undoOf: last.hash }) };
-        changes.push([item.sha256, [...events, { ...event, hash: digest(event) }]]);
+          ...(undoTarget && { undoOf: undoTarget.hash }) };
+        changes.push([item.sha256, event]);
       } catch (error) {
         errors.push((item?.name ?? row?.sha256 ?? 'PNG') + ' · ' + error.message);
       }
     }
     if (errors.length) throw Error(errors.join('\n'));
     if (!changes.length) return 0;
-    for (const { sha256, image } of visualCopies) {
-      const dir = path.join(library.root, 'data/product-image-metadata/review-decisions', sha256);
-      await fs.mkdir(dir, { recursive:true });
-      const png = path.join(dir,'image.png');
-      try { await fs.writeFile(png,image,{ flag:'wx' }); }
-      catch (error) {
-        if (error.code !== 'EEXIST' || digest(await fs.readFile(png)) !== sha256) throw error;
-      }
-    }
     for (const approval of prepared) await archiveApprovedCableResult({ ...approval, stagedRegistry: registry });
-    for (const [sha, events] of changes) registry.reviewBySha256[sha] = events;
-    const temp = file + '.' + randomUUID() + '.tmp';
-    try {
-      await fs.writeFile(temp, JSON.stringify(registry, null, 2) + '\n', { flag: 'wx' });
-      await fs.rename(temp, file);
-    } finally {
-      await fs.rm(temp, { force: true });
+    for (const [sha, events] of changes) {
+      if (importing) registry.reviewBySha256[sha] = events;
+      else appendCableReviewEvent(registry, events);
+    }
+    await writeCableReviewRegistry(file, registry);
+    if (checkOnly) {
+      library.registry = registry;
+      for (const [sha, event] of changes) {
+        const item = library.files.get(sha);
+        item.journal = registry.reviewBySha256[sha];
+        Object.assign(item.summary, {
+          manuallyChecked: event.after.manuallyChecked,
+          reviewRevision: galleryRevision(item),
+          journalHead: event.hash,
+        });
+      }
     }
     return changes.length;
   } finally {
-    await lock.close();
-    await fs.unlink(lockPath);
+    await lock();
   }
 }

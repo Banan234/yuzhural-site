@@ -1,0 +1,104 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "c9f897b26564747bf75b995dd6e80ead323e8116bda2fc3a1fe592369bffe135",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/0e32a72aac3b5863821c5961f6a198d55f988500ba4dc35ed531c131a380e3d0-c9f897b26564747bf75b995dd6e80ead323e8116bda2fc3a1fe592369bffe135-2f94370f-ffda-496e-a3ae-48ffa45abceb/image.png",
+    "changes": [
+      {
+        "sku": "YU-0006775",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_a59dbb5ae9a15a9918d80695750c61cf61ccf6f72ac1551f46371ac2c6492757.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 6775,
+          "sourceName": "NYМ 12х 1.5-j",
+          "productName": "NYМ 12х1.5-j",
+          "primaryCores": 12,
+          "cores": 12,
+          "section": 1.5,
+          "visualKey": "nym__12c__solid__round__12core-power-palette-6447e623__p-a8205303b736f7a9",
+          "sha256": "c9f897b26564747bf75b995dd6e80ead323e8116bda2fc3a1fe592369bffe135",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "nym",
+              "productType": "power-cable",
+              "cores": 12,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "grey",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "yellow-green"
+              ],
+              "coreColorScheme": "12core-power-palette-6447e623",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "c9f897b26564747bf75b995dd6e80ead323e8116bda2fc3a1fe592369bffe135",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true,
+              "silhouette-centered-vertically": true,
+              "core-group-balanced-around-sheath-axis": true,
+              "no-diagonal-staircase": true,
+              "all-metal-ends-complete-and-visible": true,
+              "comparable-axial-stripping": true,
+              "real-core-geometry-and-layer-roles": true
+            },
+            "reviewedAt": "2026-11-16T04:12:02.884Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false
+  },
+  "galleryPlacement": true
+}

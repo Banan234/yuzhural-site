@@ -1,0 +1,129 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "7ecc76a27f575cc0625c0d5046498ecec7924030c40fa1e044be56effcd82289",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/df420f15f047ffbc01f0504ede026f6d9d4bf17a7e670949606bd73d2fa41db4-7ecc76a27f575cc0625c0d5046498ecec7924030c40fa1e044be56effcd82289-e2609421-a235-48ca-8d29-a7e161ee7fe3/image.png",
+    "changes": [
+      {
+        "sku": "YU-0003462",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_84b2bc852d06c570006ada57da9faf219c40ee03229411fa60cada880bcc7a0d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 3462,
+          "sourceName": "ОКТЦ 00-1х8",
+          "productName": "ОКТЦ 00-1х8",
+          "primaryCores": null,
+          "cores": 1,
+          "section": null,
+          "visualKey": "oktts00-1h8__1c__solid__round__colors-unknown__p-eb87104b1fefd782",
+          "sha256": "7ecc76a27f575cc0625c0d5046498ecec7924030c40fa1e044be56effcd82289",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "октц00-1х8",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "schematic-armor",
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": true,
+                "armorType": "schematic-armor",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "LAYERED",
+              "schematicAssumptions": {
+                "Количество жил": {
+                  "value": 1,
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Тип брони": {
+                  "value": "Условная броня",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ОКТЦ00-1Х8"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"oktts00-1h8\",\"scope\":\"ОКТЦ00-1Х8\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"schematic-armor\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "7ecc76a27f575cc0625c0d5046498ecec7924030c40fa1e044be56effcd82289",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-26T12:11:06.783Z"
+          },
+          "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "a4a6f807-e1cb-4f4e-b054-9d5f9a31d36f"
+  },
+  "galleryPlacement": true
+}

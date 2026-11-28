@@ -1,0 +1,137 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "435ab38fda7b9bceddb1fcf31341ca0c489db2e4825e3cab55025987b954c8b3",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/84a9d2ed3864f44d140780561849c44744fa4f156bad3b178e613c1dace2f4c2-435ab38fda7b9bceddb1fcf31341ca0c489db2e4825e3cab55025987b954c8b3-c79080c4-81ef-4de0-8709-e20465059224/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002319",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_1ce4ad0ed67cc1fbba35bbd231b919cc32bd5bddae6dcd70f67147b7143ad03f.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2319,
+          "sourceName": "Topflex-EMV 2XSLCH-j 3х4+3x0.75",
+          "productName": "Topflex-EMV 2XSLCH-j 3х4+3х0.75",
+          "primaryCores": 3,
+          "cores": 6,
+          "section": 4,
+          "visualKey": "topflex-emv2xslch-j__6c__solid__round__colors-unknown__p-da659eaf85b4d5e7",
+          "sha256": "435ab38fda7b9bceddb1fcf31341ca0c489db2e4825e3cab55025987b954c8b3",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "topflex-emv2xslch-j",
+              "productType": "cable",
+              "cores": 6,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "grey"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "coreLayout": {
+                "sectionGroups": [
+                  {
+                    "count": 3,
+                    "section": 1
+                  },
+                  {
+                    "count": 3,
+                    "section": 0.1875
+                  }
+                ],
+                "qualitative": true
+              },
+              "visualizationType": "MULTICORE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":6,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"green\",\"grey\",\"orange\",\"red\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":[{\"count\":3,\"shape\":\"circular\",\"strands\":\"solid\",\"diameter\":\"equal\"},{\"count\":3,\"shape\":\"circular\",\"strands\":\"solid\",\"diameter\":\"small\"}],\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "435ab38fda7b9bceddb1fcf31341ca0c489db2e4825e3cab55025987b954c8b3",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T07:49:31.374Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "093bff35-c6e6-4c7f-bfa2-4a562a28d3b7"
+  },
+  "galleryPlacement": true
+}

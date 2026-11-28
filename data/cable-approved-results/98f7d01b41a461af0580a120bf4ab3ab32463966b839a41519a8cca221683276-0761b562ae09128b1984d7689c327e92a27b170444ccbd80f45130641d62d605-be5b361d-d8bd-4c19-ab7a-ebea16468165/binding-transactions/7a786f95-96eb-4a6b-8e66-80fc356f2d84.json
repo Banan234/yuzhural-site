@@ -1,0 +1,90 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "0761b562ae09128b1984d7689c327e92a27b170444ccbd80f45130641d62d605",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/98f7d01b41a461af0580a120bf4ab3ab32463966b839a41519a8cca221683276-0761b562ae09128b1984d7689c327e92a27b170444ccbd80f45130641d62d605-be5b361d-d8bd-4c19-ab7a-ebea16468165/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004804",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_48ebf7a2d35b66dbd3ca088c1ec4e5f7bce2262ac746c0110060afe59691159b.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4804,
+          "sourceName": "ПВ3 6 зелен",
+          "productName": "ПВ3 1х6 зелёный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 6,
+          "visualKey": "h05v-k__1c__stranded__round__1core-green__p-0e152001f7acb75a",
+          "sha256": "0761b562ae09128b1984d7689c327e92a27b170444ccbd80f45130641d62d605",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "green"
+              ],
+              "coreColorScheme": "1core-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "0761b562ae09128b1984d7689c327e92a27b170444ccbd80f45130641d62d605",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-19T15:11:55.109Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "7a786f95-96eb-4a6b-8e66-80fc356f2d84"
+  },
+  "galleryPlacement": true
+}

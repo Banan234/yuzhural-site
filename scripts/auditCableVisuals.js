@@ -23,8 +23,8 @@ async function snapshot() {
     'shared/generatedProductImages.json',
     'data/cableImageConfig.json',
     'data/cableImageColors.json',
-    'scripts/lib/cableImageSpec.js',
-    'scripts/lib/cableImageVisual.js',
+    'scripts/lib/cableCatalogProfile.js',
+    'scripts/lib/cableReferenceCompatibility.js',
   ];
   async function walk(relative) {
     for (const entry of await fs.readdir(path.join(root, relative), {

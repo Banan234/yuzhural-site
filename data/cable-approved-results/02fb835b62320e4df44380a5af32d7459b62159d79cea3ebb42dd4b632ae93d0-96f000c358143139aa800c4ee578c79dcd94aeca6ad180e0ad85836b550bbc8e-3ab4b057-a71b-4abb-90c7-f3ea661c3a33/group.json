@@ -1,0 +1,634 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f",
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "vvgng-a-frls",
+    "insulatedCoreCount": 4,
+    "coreMetalEndCount": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": false,
+      "type": null
+    },
+    "screenVisualStandard": null,
+    "screenType": null,
+    "screenFunction": null,
+    "armorFunction": null,
+    "screenRendering": null,
+    "armorType": null,
+    "fireBarrierMaterial": "mica-containing-tapes",
+    "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": "https://www.uncomtech.ru/marks/download/V13A",
+    "constructionEvidence": {
+      "family": "vvgng-a-frls",
+      "source": "https://www.uncomtech.ru/marks/V13A",
+      "documentedLayers": [
+        "outer-jacket",
+        "inner-sheath",
+        "individual-insulation",
+        "fire-barrier"
+      ],
+      "scope": "Manufacturer construction variant; no individual manufacturer attribution."
+    },
+    "constructionBasis": "Manufacturer documented family construction; catalog illustration, not identification of SKU manufacturer",
+    "fireBarrier": true,
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black"
+      },
+      {
+        "role": "inner-sheath",
+        "scope": "overall-under-screen-if-present",
+        "material": "PVC",
+        "appearance": "ordinary non-metallic polymer inner sheath; neither screen nor armor"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      },
+      {
+        "role": "fire-barrier",
+        "scope": "each-core-under-individual-insulation",
+        "appearance": "thin pale non-metallic mica wrapping, NOT silver armor tapes"
+      }
+    ],
+    "layerRoleCount": 4,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "additionalConductors": [],
+    "cores": [
+      {
+        "id": 1,
+        "color": "brown",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "black",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 3,
+        "color": "grey",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 4,
+        "color": "yellow-green",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "present",
+      "material": "PVC"
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "visualKey": "vvgng-a-frls__4c__solid__round__4core-brown-black-grey-yellow-green__p-dfd2d82eaac43722",
+  "profile": {
+    "family": "vvgng-a-frls",
+    "productType": "power-cable",
+    "cores": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [
+      "fire-barrier"
+    ],
+    "coreColors": [
+      "brown",
+      "black",
+      "grey",
+      "yellow-green"
+    ],
+    "coreColorScheme": "4core-brown-black-grey-yellow-green",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "LAYERED"
+  },
+  "members": [
+    {
+      "sku": "YU-0000979",
+      "name": "ВВГнг(А)-FRLS 4х1",
+      "productHash": "753edf0658abebed0a11cc035c5323b3a634bf3221760959c225ec36b9862836",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_0f292c68aa9ba1f2f969da48b3bc44d43d0137a1870b2733489f85d5d9120ea7.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 979,
+        "sourceName": "ВВГ 4 х 1 нг(А)FRLS",
+        "productName": "ВВГнг(А)-FRLS 4х1",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 1,
+        "visualKey": "vvgng-a-frls__4c__solid__round__4core-brown-black-grey-yellow-green__p-dfd2d82eaac43722",
+        "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.839Z"
+        },
+        "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+      }
+    },
+    {
+      "sku": "YU-0000989",
+      "name": "ВВГнг(А)-FRLS 4х1.5",
+      "productHash": "70b7e2702abdb4a26d3eb01e3a422167d285699b754a2a6ea7d28c5dc04b902f",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_0f292c68aa9ba1f2f969da48b3bc44d43d0137a1870b2733489f85d5d9120ea7.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 989,
+        "sourceName": "ВВГ 4 х 1.5 нг(А)FRLS",
+        "productName": "ВВГнг(А)-FRLS 4х1.5",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 1.5,
+        "visualKey": "vvgng-a-frls__4c__solid__round__4core-brown-black-grey-yellow-green__p-dfd2d82eaac43722",
+        "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.839Z"
+        },
+        "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+      }
+    },
+    {
+      "sku": "YU-0001001",
+      "name": "ВВГнг(А)-FRLS 4х2.5",
+      "productHash": "6632f20589c54aaf84a4c9f0a49d824bda833e57cb674d200bb4c304f8e67a1c",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_0f292c68aa9ba1f2f969da48b3bc44d43d0137a1870b2733489f85d5d9120ea7.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 1001,
+        "sourceName": "ВВГ 4 х 2.5 нг(А)FRLS",
+        "productName": "ВВГнг(А)-FRLS 4х2.5",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 2.5,
+        "visualKey": "vvgng-a-frls__4c__solid__round__4core-brown-black-grey-yellow-green__p-dfd2d82eaac43722",
+        "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.839Z"
+        },
+        "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+      }
+    },
+    {
+      "sku": "YU-0001011",
+      "name": "ВВГнг(А)-FRLS 4х4",
+      "productHash": "57cc3f9f56920a9255e7910f3c8962bdad3d92e70a8fdaa7800b3f4f22a45299",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_0f292c68aa9ba1f2f969da48b3bc44d43d0137a1870b2733489f85d5d9120ea7.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 1011,
+        "sourceName": "ВВГ 4 х 4 нг(А)FRLS",
+        "productName": "ВВГнг(А)-FRLS 4х4",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 4,
+        "visualKey": "vvgng-a-frls__4c__solid__round__4core-brown-black-grey-yellow-green__p-dfd2d82eaac43722",
+        "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.839Z"
+        },
+        "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+      }
+    },
+    {
+      "sku": "YU-0001017",
+      "name": "ВВГнг(А)-FRLS 4х6",
+      "productHash": "3c6e870bb0debac06d3c6f7c2de1afba9b4f719c2c8d53a19ad2fba263513662",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_0f292c68aa9ba1f2f969da48b3bc44d43d0137a1870b2733489f85d5d9120ea7.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 1017,
+        "sourceName": "ВВГ 4 х 6 нг(А)FRLS",
+        "productName": "ВВГнг(А)-FRLS 4х6",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 6,
+        "visualKey": "vvgng-a-frls__4c__solid__round__4core-brown-black-grey-yellow-green__p-dfd2d82eaac43722",
+        "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.839Z"
+        },
+        "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+      }
+    },
+    {
+      "sku": "YU-0001109",
+      "name": "ВВГнг(А)-FRLS 4х25",
+      "productHash": "ced4d0ce97daef9f50d3e836c3bac9b446eb4f9c08732b40f7c328384b325449",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_0f292c68aa9ba1f2f969da48b3bc44d43d0137a1870b2733489f85d5d9120ea7.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 1109,
+        "sourceName": "ВВГ 4х 25 нг(А)FRLS",
+        "productName": "ВВГнг(А)-FRLS 4х25",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 25,
+        "visualKey": "vvgng-a-frls__4c__solid__round__4core-brown-black-grey-yellow-green__p-dfd2d82eaac43722",
+        "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.839Z"
+        },
+        "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+      }
+    },
+    {
+      "sku": "YU-0001116",
+      "name": "ВВГнг(А)-FRLS 4х50",
+      "productHash": "1216a67ee47b0b51eba93102f17a64d49717e6eb5655c616d26acbc0241a8307",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_0f292c68aa9ba1f2f969da48b3bc44d43d0137a1870b2733489f85d5d9120ea7.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 1116,
+        "sourceName": "ВВГ 4х 50 нг(А)FRLS",
+        "productName": "ВВГнг(А)-FRLS 4х50",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 50,
+        "visualKey": "vvgng-a-frls__4c__solid__round__4core-brown-black-grey-yellow-green__p-dfd2d82eaac43722",
+        "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.839Z"
+        },
+        "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+      }
+    }
+  ],
+  "validation": {
+    "width": 1755,
+    "height": 896,
+    "has_alpha_channel": true,
+    "touches_right_edge": true,
+    "right_edge_foreground_ratio": 0.6104910714285714,
+    "compositionCheck": {
+      "rightEdge": {
+        "status": "EDGE_EVIDENCE_PRESENT",
+        "supportedPixels": 546,
+        "longestSupportedRun": 546,
+        "minimumRun": 18,
+        "semanticVerification": "MANUAL_REQUIRED: edge pixels must belong to intact sheath/body",
+        "automaticRegeneration": false,
+        "required": true
+      },
+      "leftTips": {
+        "status": "LEFT_MARGIN_PRESENT",
+        "semanticVerification": "MANUAL_REQUIRED: all metal tips fully visible"
+      },
+      "framing": {
+        "horizontalCanvas": true,
+        "occupiedWidthRatio": 0.9430199430199431,
+        "leftMarginRatio": 0.05698005698005698,
+        "topMarginRatio": 0.021205357142857144,
+        "bottomMarginRatio": 0.17299107142857142,
+        "semanticVerification": "MANUAL_REQUIRED: alpha bounds can include residual background"
+      },
+      "automaticRegeneration": false
+    },
+    "has_transparency": true,
+    "transparent_ratio": 0.49902892246642244,
+    "non_opaque_ratio": 0.9999154202279202,
+    "foreground_ratio": 0.5003790191290192,
+    "bounds": {
+      "minX": 100,
+      "minY": 19,
+      "maxX": 1754,
+      "maxY": 740
+    },
+    "warnings": [],
+    "sha256": "96f000c358143139aa800c4ee578c79dcd94aeca6ad180e0ad85836b550bbc8e",
+    "bytes": 1224240
+  },
+  "draftKey": "0a2967409ec0e1feded8d6dc8847e75b62637de3566c9dd5518cf81141fdbd6e",
+  "status": "APPROVED",
+  "automaticProductionBinding": false,
+  "sourceEdit": {
+    "method": "codex-built-in-imagegen",
+    "geometrySourceSha256": "d5457273866d1c6fc95a188a2b8e9af0db717b9d7a262a63191da74953a22b7b",
+    "replaces": "e88278c1858cd352858353972ca9867611983b2a565dfbc990218dc6b5fcb1e4",
+    "paidRequests": 0
+  },
+  "multicoreComposition": null,
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "vvgng-a-frls",
+      "skus": [
+        "YU-0000979",
+        "YU-0000989",
+        "YU-0001001",
+        "YU-0001011",
+        "YU-0001017",
+        "YU-0001109",
+        "YU-0001116"
+      ]
+    },
+    "defectRules": [],
+    "status": "APPROVED",
+    "sha256": "96f000c358143139aa800c4ee578c79dcd94aeca6ad180e0ad85836b550bbc8e",
+    "reviewer": "Пользователь",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": true,
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true,
+      "frameAndLeftMargin": true,
+      "visibleConstruction": true,
+      "individualStripping": true
+    },
+    "note": "Пользователь полностью утвердил четвёртый PNG для каталога и как референс. На четырёх медных жилах видны отдельные слюдяные манжеты. Внутренняя оболочка не выделена отдельной ступенью на исходном или утверждённом изображении.",
+    "observations": {
+      "sha256": "96f000c358143139aa800c4ee578c79dcd94aeca6ad180e0ad85836b550bbc8e",
+      "ends": [
+        {
+          "x": 138,
+          "y": 468,
+          "complete": true
+        },
+        {
+          "x": 420,
+          "y": 475,
+          "complete": true
+        },
+        {
+          "x": 138,
+          "y": 644,
+          "complete": true
+        },
+        {
+          "x": 420,
+          "y": 663,
+          "complete": true
+        }
+      ],
+      "insulatedCoreCount": 4,
+      "additionalConductorCount": 0,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "coreColors": [
+        "brown",
+        "black",
+        "grey",
+        "yellow-green"
+      ],
+      "layerRoles": [
+        "individual-insulation",
+        "outer-jacket",
+        "fire-barrier"
+      ]
+    },
+    "reviewedRules": {
+      "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+      "ids": [
+        "frame.horizontal",
+        "frame.style",
+        "frame.background",
+        "frame.right-edge",
+        "core.count",
+        "core.geometry",
+        "core.stripping",
+        "layers.contract",
+        "layers.frls",
+        "geometry.sheath",
+        "multi.stripping",
+        "references.permissions",
+        "catalog.preserve",
+        "generation.claim",
+        "catalog.scope"
+      ],
+      "checks": [
+        "coreCount",
+        "material",
+        "colours",
+        "layers",
+        "direction",
+        "proportions",
+        "stripping",
+        "background",
+        "referenceMatch",
+        "metalEndCount",
+        "equalDiameters",
+        "relativeDiameters",
+        "coaxialStripping",
+        "geometryConsistency",
+        "noExtraCylinders",
+        "frameAndLeftMargin",
+        "visibleConstruction",
+        "individualStripping"
+      ]
+    },
+    "visualKey": "vvgng-a-frls__4c__solid__round__4core-brown-black-grey-yellow-green__p-dfd2d82eaac43722",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-17T10:59:38.354Z"
+  }
+}

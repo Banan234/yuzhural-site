@@ -1,0 +1,1588 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/97a53a2d0801f0a41239f8e2a5dfc3fcd0b90d56537e0b744de812986aed2334-46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4-3a4abf6d-76a5-4956-ab41-c72a10144dda/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004744",
+        "before": {
+          "image": "/product-images/generated/style1_3db04b270e85f375ccf5f59ed41a696bc08de1e2e0c5052afe40ad8c32505301.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4744,
+          "sourceName": "ПВ1 10 красн",
+          "productName": "ПВ1 1х10 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 10,
+          "visualKey": "h05v-k__1c__stranded__round__1core-red__p-b615d32588418535",
+          "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "red"
+              ],
+              "coreColorScheme": "1core-red",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-16T16:35:05.392Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0004744",
+            "source": "06972bc244ed843d4df59f754d438a32b350794668efbb52c5d4d4f8c49c029e"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_953a4e42083e58a2761b620cacdb15a22ad83ea8d9378d3ba3a1707832e2265d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4744,
+          "sourceName": "ПВ1 10 красн",
+          "productName": "ПВ1 1х10 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 10,
+          "visualKey": "kuin-pugvv__1c__solid__round__colors-unknown__p-4961369c47027391",
+          "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "куин-пугвв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "red"
+              ],
+              "outerJacket": null,
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "basis": "Owner-directed illustration: one continuous red insulation layer."
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"red\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-23T09:01:16.646Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0004845",
+        "before": {
+          "image": "/product-images/generated/style1_3db04b270e85f375ccf5f59ed41a696bc08de1e2e0c5052afe40ad8c32505301.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4845,
+          "sourceName": "ПВ1  1 красн",
+          "productName": "ПВ1 1х1 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 1,
+          "visualKey": "h05v-k__1c__stranded__round__1core-red__p-b615d32588418535",
+          "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "red"
+              ],
+              "coreColorScheme": "1core-red",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-16T16:35:05.392Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0004845",
+            "source": "06972bc244ed843d4df59f754d438a32b350794668efbb52c5d4d4f8c49c029e"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_953a4e42083e58a2761b620cacdb15a22ad83ea8d9378d3ba3a1707832e2265d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4845,
+          "sourceName": "ПВ1  1 красн",
+          "productName": "ПВ1 1х1 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 1,
+          "visualKey": "kuin-pugvv__1c__solid__round__colors-unknown__p-4961369c47027391",
+          "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "куин-пугвв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "red"
+              ],
+              "outerJacket": null,
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "basis": "Owner-directed illustration: one continuous red insulation layer."
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"red\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-23T09:01:16.646Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0004851",
+        "before": {
+          "image": "/product-images/generated/style1_3db04b270e85f375ccf5f59ed41a696bc08de1e2e0c5052afe40ad8c32505301.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4851,
+          "sourceName": "ПВ1  1.5 красн",
+          "productName": "ПВ1 1х1.5 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 1.5,
+          "visualKey": "h05v-k__1c__stranded__round__1core-red__p-b615d32588418535",
+          "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "red"
+              ],
+              "coreColorScheme": "1core-red",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-16T16:35:05.392Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0004851",
+            "source": "06972bc244ed843d4df59f754d438a32b350794668efbb52c5d4d4f8c49c029e"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_953a4e42083e58a2761b620cacdb15a22ad83ea8d9378d3ba3a1707832e2265d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4851,
+          "sourceName": "ПВ1  1.5 красн",
+          "productName": "ПВ1 1х1.5 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 1.5,
+          "visualKey": "kuin-pugvv__1c__solid__round__colors-unknown__p-4961369c47027391",
+          "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "куин-пугвв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "red"
+              ],
+              "outerJacket": null,
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "basis": "Owner-directed illustration: one continuous red insulation layer."
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"red\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-23T09:01:16.646Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0004863",
+        "before": {
+          "image": "/product-images/generated/style1_3db04b270e85f375ccf5f59ed41a696bc08de1e2e0c5052afe40ad8c32505301.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4863,
+          "sourceName": "ПВ1  4 красн",
+          "productName": "ПВ1 1х4 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 4,
+          "visualKey": "h05v-k__1c__stranded__round__1core-red__p-b615d32588418535",
+          "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "red"
+              ],
+              "coreColorScheme": "1core-red",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-16T16:35:05.392Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0004863",
+            "source": "06972bc244ed843d4df59f754d438a32b350794668efbb52c5d4d4f8c49c029e"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_953a4e42083e58a2761b620cacdb15a22ad83ea8d9378d3ba3a1707832e2265d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4863,
+          "sourceName": "ПВ1  4 красн",
+          "productName": "ПВ1 1х4 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 4,
+          "visualKey": "kuin-pugvv__1c__solid__round__colors-unknown__p-4961369c47027391",
+          "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "куин-пугвв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "red"
+              ],
+              "outerJacket": null,
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "basis": "Owner-directed illustration: one continuous red insulation layer."
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"red\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-23T09:01:16.646Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0004870",
+        "before": {
+          "image": "/product-images/generated/style1_3db04b270e85f375ccf5f59ed41a696bc08de1e2e0c5052afe40ad8c32505301.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4870,
+          "sourceName": "ПВ1  6 красн",
+          "productName": "ПВ1 1х6 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 6,
+          "visualKey": "h05v-k__1c__stranded__round__1core-red__p-b615d32588418535",
+          "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "red"
+              ],
+              "coreColorScheme": "1core-red",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-16T16:35:05.392Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0004870",
+            "source": "06972bc244ed843d4df59f754d438a32b350794668efbb52c5d4d4f8c49c029e"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_953a4e42083e58a2761b620cacdb15a22ad83ea8d9378d3ba3a1707832e2265d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4870,
+          "sourceName": "ПВ1  6 красн",
+          "productName": "ПВ1 1х6 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 6,
+          "visualKey": "kuin-pugvv__1c__solid__round__colors-unknown__p-4961369c47027391",
+          "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "куин-пугвв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "red"
+              ],
+              "outerJacket": null,
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "basis": "Owner-directed illustration: one continuous red insulation layer."
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"red\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-23T09:01:16.646Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0004991",
+        "before": {
+          "image": "/product-images/generated/style1_3db04b270e85f375ccf5f59ed41a696bc08de1e2e0c5052afe40ad8c32505301.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4991,
+          "sourceName": "ПУВ  2.5 красн.",
+          "productName": "ПУВ 1х2.5 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 2.5,
+          "visualKey": "h05v-k__1c__stranded__round__1core-red__p-b615d32588418535",
+          "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "red"
+              ],
+              "coreColorScheme": "1core-red",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-16T16:35:05.392Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0004991",
+            "source": "e54e743f1e8ff9341baa9838414bd13ea6ca3c1156a1039e70820a8e558ccff8"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_953a4e42083e58a2761b620cacdb15a22ad83ea8d9378d3ba3a1707832e2265d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4991,
+          "sourceName": "ПУВ  2.5 красн.",
+          "productName": "ПУВ 1х2.5 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 2.5,
+          "visualKey": "kuin-pugvv__1c__solid__round__colors-unknown__p-4961369c47027391",
+          "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "куин-пугвв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "red"
+              ],
+              "outerJacket": null,
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "basis": "Owner-directed illustration: one continuous red insulation layer."
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"red\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-23T09:01:16.646Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0004992",
+        "before": {
+          "image": "/product-images/generated/style1_3db04b270e85f375ccf5f59ed41a696bc08de1e2e0c5052afe40ad8c32505301.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4992,
+          "sourceName": "ПУВ  2.5 красн. нг(А)LS",
+          "productName": "ПУВнг(А)-LS 1х2.5 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 2.5,
+          "visualKey": "h05v-k__1c__stranded__round__1core-red__p-b615d32588418535",
+          "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "red"
+              ],
+              "coreColorScheme": "1core-red",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-16T16:35:05.392Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0004992",
+            "source": "fd778af9479a3542eeb2da78a22ad510b2b693eea5c10fd45c9b40709d1aecde"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_953a4e42083e58a2761b620cacdb15a22ad83ea8d9378d3ba3a1707832e2265d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4992,
+          "sourceName": "ПУВ  2.5 красн. нг(А)LS",
+          "productName": "ПУВнг(А)-LS 1х2.5 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 2.5,
+          "visualKey": "kuin-pugvv__1c__solid__round__colors-unknown__p-4961369c47027391",
+          "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "куин-пугвв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "red"
+              ],
+              "outerJacket": null,
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "basis": "Owner-directed illustration: one continuous red insulation layer."
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"red\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-23T09:01:16.646Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0005001",
+        "before": {
+          "image": "/product-images/generated/style1_3db04b270e85f375ccf5f59ed41a696bc08de1e2e0c5052afe40ad8c32505301.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 5001,
+          "sourceName": "ПУВ  4 красн нг(А)LS",
+          "productName": "ПУВнг(А)-LS 1х4 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 4,
+          "visualKey": "h05v-k__1c__stranded__round__1core-red__p-b615d32588418535",
+          "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "red"
+              ],
+              "coreColorScheme": "1core-red",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-16T16:35:05.392Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0005001",
+            "source": "fd778af9479a3542eeb2da78a22ad510b2b693eea5c10fd45c9b40709d1aecde"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_953a4e42083e58a2761b620cacdb15a22ad83ea8d9378d3ba3a1707832e2265d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5001,
+          "sourceName": "ПУВ  4 красн нг(А)LS",
+          "productName": "ПУВнг(А)-LS 1х4 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 4,
+          "visualKey": "kuin-pugvv__1c__solid__round__colors-unknown__p-4961369c47027391",
+          "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "куин-пугвв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "red"
+              ],
+              "outerJacket": null,
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "basis": "Owner-directed illustration: one continuous red insulation layer."
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"red\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-23T09:01:16.646Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0005084",
+        "before": {
+          "image": "/product-images/generated/style1_3db04b270e85f375ccf5f59ed41a696bc08de1e2e0c5052afe40ad8c32505301.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 5084,
+          "sourceName": "ПУВ 10 красн нг(А)LS",
+          "productName": "ПУВнг(А)-LS 1х10 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 10,
+          "visualKey": "h05v-k__1c__stranded__round__1core-red__p-b615d32588418535",
+          "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "red"
+              ],
+              "coreColorScheme": "1core-red",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "04913d3bcceefddd5f057b4939b4857b72d3eb6667cb1bed5b0a962864aeed37",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-16T16:35:05.392Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0005084",
+            "source": "fd778af9479a3542eeb2da78a22ad510b2b693eea5c10fd45c9b40709d1aecde"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_953a4e42083e58a2761b620cacdb15a22ad83ea8d9378d3ba3a1707832e2265d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5084,
+          "sourceName": "ПУВ 10 красн нг(А)LS",
+          "productName": "ПУВнг(А)-LS 1х10 красный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 10,
+          "visualKey": "kuin-pugvv__1c__solid__round__colors-unknown__p-4961369c47027391",
+          "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "куин-пугвв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "red"
+              ],
+              "outerJacket": null,
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "basis": "Owner-directed illustration: one continuous red insulation layer."
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"red\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "46392945b1370c3f121c76dea46a4753b7bdefd14173c9f5390308004cbbb8d4",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-23T09:01:16.646Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "0350c7e1-92d6-4ff9-aafb-84993297dad6"
+  },
+  "galleryPlacement": true
+}

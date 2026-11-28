@@ -1,0 +1,70 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "eb44796edb9c14c38417dbed2e54aa9d4985d508ff4b1afa496db4d400daea5a",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/bd41bb2aef568768303009dc014609582fa9ce99edfd0bff86fd2d383762a48e-eb44796edb9c14c38417dbed2e54aa9d4985d508ff4b1afa496db4d400daea5a-8ce7a12d-b2f7-4df5-a111-8896a20e9c0e/image.png",
+    "changes": [
+      {
+        "sku": "YU-0005028",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_bd5874ad8f67348d67a54ff2746c9894145eb50b6421f65f3179c42046035c1b.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5028,
+          "sourceName": "ПУГВ 4 бежевый",
+          "productName": "ПУГВ 1х4 бежевый",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 4,
+          "visualKey": "pugv__1c__stranded__round__1core-beige__p-c5b57128ce53cdea",
+          "sha256": "eb44796edb9c14c38417dbed2e54aa9d4985d508ff4b1afa496db4d400daea5a",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "pugv",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "beige"
+              ],
+              "coreColorScheme": "1core-beige",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "eb44796edb9c14c38417dbed2e54aa9d4985d508ff4b1afa496db4d400daea5a",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T08:23:42.726Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "bfd43d9e-56ae-470a-8247-f25432179095"
+  },
+  "galleryPlacement": true
+}

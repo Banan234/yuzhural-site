@@ -1,0 +1,119 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "a816bfc55890324c7c66b7a64132a6e66d8e0f864f56b33a1b69234d8993ebdc",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/6040bc465be7f45e2d2b6f0da232a71617f0afcc6a9518c9c264a483010aee0d-a816bfc55890324c7c66b7a64132a6e66d8e0f864f56b33a1b69234d8993ebdc-84ebf87e-0c28-4b57-9220-1135b4798f16/image.png",
+    "changes": [
+      {
+        "sku": "YU-0005395",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_23127115c4a82e1464d6af4a6ba3a80dd64fdd409eda2ce092d238b0a2b19776.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5395,
+          "sourceName": "МГТФС 2х 0.12",
+          "productName": "МГТФС 2х0.12",
+          "primaryCores": 2,
+          "cores": 2,
+          "section": 0.12,
+          "visualKey": "mgtfs__2c__stranded__round__colors-unknown__p-cf26c7027b4856ee",
+          "sha256": "a816bfc55890324c7c66b7a64132a6e66d8e0f864f56b33a1b69234d8993ebdc",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мгтфс",
+              "productType": "cable",
+              "cores": 2,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":2,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":\"mgtfs\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a816bfc55890324c7c66b7a64132a6e66d8e0f864f56b33a1b69234d8993ebdc",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T18:22:46.184Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "6008db86-2790-4350-8d84-0b9a4a63e354"
+  },
+  "galleryPlacement": true
+}

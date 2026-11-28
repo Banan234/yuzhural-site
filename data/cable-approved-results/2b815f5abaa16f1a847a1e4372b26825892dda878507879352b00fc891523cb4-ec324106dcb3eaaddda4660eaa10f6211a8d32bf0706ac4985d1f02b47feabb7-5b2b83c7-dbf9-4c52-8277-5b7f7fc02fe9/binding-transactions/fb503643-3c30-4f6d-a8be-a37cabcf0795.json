@@ -1,0 +1,82 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "ec324106dcb3eaaddda4660eaa10f6211a8d32bf0706ac4985d1f02b47feabb7",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/2b815f5abaa16f1a847a1e4372b26825892dda878507879352b00fc891523cb4-ec324106dcb3eaaddda4660eaa10f6211a8d32bf0706ac4985d1f02b47feabb7-5b2b83c7-dbf9-4c52-8277-5b7f7fc02fe9/image.png",
+    "changes": [
+      {
+        "sku": "YU-0000127",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_24fb58374d3b04f36546a0501797e9a10750fbafa5f489c59b2ca5ae119dcecb.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 127,
+          "sourceName": "АВВГ  3х2.5 п",
+          "productName": "АВВГ 3х2.5 плоский",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 2.5,
+          "visualKey": "avvg-p__3c__solid__flat__3core-brown-blue-yellow-green__p-f603dadb38eca158",
+          "sha256": "ec324106dcb3eaaddda4660eaa10f6211a8d32bf0706ac4985d1f02b47feabb7",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "avvg-p",
+              "productType": "power-cable",
+              "cores": 3,
+              "conductorMaterial": "aluminium",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "flat",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "blue",
+                "yellow-green"
+              ],
+              "coreColorScheme": "3core-brown-blue-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE",
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "armor": false,
+                "fireBarrier": false,
+                "reviewedFlatLayout": true
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":3,\"geometry\":\"flat\",\"conductorShape\":\"circular\",\"metal\":\"aluminium\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"brown\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "ec324106dcb3eaaddda4660eaa10f6211a8d32bf0706ac4985d1f02b47feabb7",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T08:44:35.206Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "fb503643-3c30-4f6d-a8be-a37cabcf0795"
+  },
+  "galleryPlacement": true
+}

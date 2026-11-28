@@ -1,0 +1,146 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "5eae7e3162fe5f456a1d891757a2800ef79129b05e6790c70b4bbb9590a431ba",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/fcc8890ba6b31d154366fa20c1340dbfa08864ff98170bef145264392542e190-5eae7e3162fe5f456a1d891757a2800ef79129b05e6790c70b4bbb9590a431ba-a20891f7-5ef9-4fd4-a91e-5cedca30755b/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002824",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_beac330de616dc5b459a634297b66e4c98454470e3b3369bf285946f2e070446.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2824,
+          "sourceName": "КВВГ  7х 4 эшв нг(А)FRLS",
+          "productName": "КВВГ 7х4 эшв нг(А)-FRLS",
+          "primaryCores": 7,
+          "cores": 7,
+          "section": 4,
+          "visualKey": "kvvg__7c__solid__round__colors-unknown__p-823b080edc727c92",
+          "sha256": "5eae7e3162fe5f456a1d891757a2800ef79129b05e6790c70b4bbb9590a431ba",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0002824",
+            "source": "d9c7f99f73b3d3ea41f2784e02dc0fd41894f17ab0f396e4ac7694a3de7e03ee",
+            "basis": "Владелец утвердил PNG по зелёной отметке."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "кввг",
+              "productType": "cable",
+              "cores": 7,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "outerJacket": "black",
+              "specialElements": [
+                "fire-barrier"
+              ],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": true,
+                "fireBarrierMaterial": "mica-containing-tapes",
+                "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Огнестойкий барьер": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Материал огнестойкого барьера": {
+                  "value": "Слюдосодержащие ленты",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение огнестойкого барьера": {
+                  "value": "Под индивидуальной изоляцией каждой жилы",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":7,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":true,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null],[\"fire-barrier\",\"each-core-under-individual-insulation\",null,\"around-each-conductor-under-individual-insulation\"]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "5eae7e3162fe5f456a1d891757a2800ef79129b05e6790c70b4bbb9590a431ba",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T20:07:33.557Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "bcb6374a-b2f5-49b1-8aad-f0e38fbcd257"
+  },
+  "galleryPlacement": true
+}

@@ -1,0 +1,176 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "0e39f87630d5f1a5c7ec5efbeb90a5b0322e2fe04c5292f8efcf603f1c2f086a",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/b4abf36ff8a2269eae06e9677862cbaef7b4c9459e7ede1387a50636e4662bd7-0e39f87630d5f1a5c7ec5efbeb90a5b0322e2fe04c5292f8efcf603f1c2f086a-defbceda-4b68-46bd-962e-658aae4c2026/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004935",
+        "before": {
+          "image": "/product-images/generated/style1_e179574b8c8481209cdcc9901fa8368186d600064202839b5cf77fd9c443565f.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4935,
+          "sourceName": "ПВС 4х 1.5 нг(А)LS черн",
+          "productName": "ПВСнг(А)-LS 4х1.5 чёрный",
+          "primaryCores": 4,
+          "cores": 4,
+          "section": 1.5,
+          "visualKey": "kgvvng-a-ls__4c__stranded__round__4core-brown-black-grey-yellow-green__p-5f2d8b4accf05e10",
+          "sha256": "0e39f87630d5f1a5c7ec5efbeb90a5b0322e2fe04c5292f8efcf603f1c2f086a",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "kgvvng-a-ls",
+              "productType": "flexible-cable",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "black",
+                "grey",
+                "yellow-green"
+              ],
+              "coreColorScheme": "4core-brown-black-grey-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "0e39f87630d5f1a5c7ec5efbeb90a5b0322e2fe04c5292f8efcf603f1c2f086a",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-17T08:54:48.373Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0004935",
+            "source": "6e3662e5a437f2a392517fbd1595b1bd44a16052b5aa3b5d2964980448b4ae0f"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_e179574b8c8481209cdcc9901fa8368186d600064202839b5cf77fd9c443565f.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4935,
+          "sourceName": "ПВС 4х 1.5 нг(А)LS черн",
+          "productName": "ПВСнг(А)-LS 4х1.5 чёрный",
+          "primaryCores": 4,
+          "cores": 4,
+          "section": 1.5,
+          "visualKey": "kgvvng-a-ls__4c__stranded__round__4core-brown-black-grey-yellow-green__p-5f2d8b4accf05e10",
+          "sha256": "0e39f87630d5f1a5c7ec5efbeb90a5b0322e2fe04c5292f8efcf603f1c2f086a",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0004935",
+            "source": "2eb5219d01aaa0612d981db4bffe1db533b2fa64e6a0f0b7b2d7e9dcf3bc684d",
+            "basis": "Владелец утвердил точный PNG по зелёной отметке в таблице «Генерация 11»."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kgvvng-a-ls",
+              "productType": "flexible-cable",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "black",
+                "grey",
+                "yellow-green"
+              ],
+              "coreColorScheme": "4core-brown-black-grey-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":4,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"brown\",\"grey\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "0e39f87630d5f1a5c7ec5efbeb90a5b0322e2fe04c5292f8efcf603f1c2f086a",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-17T08:54:48.373Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "7e3b70ac-e01a-49dd-94a6-0c19d246e8e1"
+  },
+  "galleryPlacement": true
+}

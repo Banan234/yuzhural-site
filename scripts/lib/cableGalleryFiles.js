@@ -1,3 +1,4 @@
+import { PNG } from 'pngjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
@@ -138,4 +139,28 @@ export async function galleryPngSha(root, file, cache) {
   const sha = hash(bytes);
   cache.set(key, sha);
   return sha;
+}
+
+export async function galleryPngAppearance(root, item, cache) {
+  const key = 'appearance:' + item.sha256;
+  if (cache.has(key)) return cache.get(key);
+  let appearance = null;
+  try {
+    const { width, height, data } = PNG.sync.read(await readGalleryPng(root, item));
+    appearance = [];
+    for (let row = 0; row < 8; row++) for (let col = 0; col < 12; col++) {
+      const totals = [0, 0, 0];
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+        const i = 4 * (Math.floor((row * 8 + y + 0.5) * height / 64) * width +
+          Math.floor((col * 8 + x + 0.5) * width / 96));
+        const alpha = data[i + 3] / 255;
+        for (let c = 0; c < 3; c++) totals[c] += 255 + (data[i + c] - 255) * alpha;
+      }
+      appearance.push(...totals.map(total => Math.round(total / 64)));
+    }
+  } catch {
+    // A missing preview never blocks review or generation.
+  }
+  cache.set(key, appearance);
+  return appearance;
 }

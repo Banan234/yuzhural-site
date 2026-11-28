@@ -2,6 +2,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isGeneratedCableImage } from '../shared/generatedCableImagePath.js';
+import { getGeneratedProductImage } from '../shared/productImages.js';
+import { resolveCatalogSnapshot } from './lib/catalogSnapshot.js';
 
 export async function checkResponsiveImages(projectRoot) {
   const publicDir = path.resolve(projectRoot, 'public');
@@ -11,6 +14,8 @@ export async function checkResponsiveImages(projectRoot) {
     )
   );
   let files = 0;
+  let images = 0;
+  let publishedCableImages;
   function asset(url) {
     const file = path.resolve(publicDir, '.' + url);
     if (!url.startsWith('/') || !file.startsWith(publicDir + path.sep))
@@ -18,6 +23,19 @@ export async function checkResponsiveImages(projectRoot) {
     return file;
   }
   for (const [source, record] of Object.entries(manifest.images)) {
+    if (isGeneratedCableImage(source)) {
+      if (!publishedCableImages) {
+        const { productsPath } = await resolveCatalogSnapshot(projectRoot);
+        const [products, bindings, registry] = await Promise.all([
+          productsPath,
+          path.join(projectRoot, 'shared/generatedProductImages.json'),
+          path.join(projectRoot, 'data/cable-approved-results/registry.json'),
+        ].map(file => fs.readFile(file, 'utf8').then(JSON.parse)));
+        publishedCableImages = new Set(products.map(product => getGeneratedProductImage(product, bindings, registry)));
+      }
+      if (!publishedCableImages.has(source)) continue;
+    }
+    images += 1;
     const original = await fs.readFile(asset(source));
     if (
       createHash('sha256').update(original).digest('hex') !==
@@ -46,7 +64,7 @@ export async function checkResponsiveImages(projectRoot) {
       files += 1;
     }
   }
-  return { images: Object.keys(manifest.images).length, files };
+  return { images, files };
 }
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   checkResponsiveImages(

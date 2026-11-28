@@ -1,0 +1,103 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "ab3c361dce53d914ee6159ccbc0ae2707d530735f3124e0ed1051cfc189229bb",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/ef3a3fdc98ff2f37d2fbc7a534a36b76c6ecc8729a37436537c4a3993b023ba8-ab3c361dce53d914ee6159ccbc0ae2707d530735f3124e0ed1051cfc189229bb-466b0862-3059-4d73-82b4-81b822c79a23/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007923",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_b6ff0a63652c5f5088e6290fbd9f746357406670c78282cb37c73e0789961cd6.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7923,
+          "sourceName": "КВВГ 27х 1 э",
+          "productName": "КВВГэ 27х1",
+          "primaryCores": 27,
+          "cores": 27,
+          "section": 1,
+          "visualKey": "kvvge__27c__solid__round__27core-control-black__p-f646c493d37258f8",
+          "sha256": "ab3c361dce53d914ee6159ccbc0ae2707d530735f3124e0ed1051cfc189229bb",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0007923",
+            "source": "fa4bf89f055d68d1905cf9e2a75556ef5d94168514921c94a16d8096204a4979",
+            "basis": "Владелец утвердил PNG по зелёной отметке на скриншоте."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kvvge",
+              "productType": "control-cable",
+              "cores": 27,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": "overall-foil",
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "coreColorScheme": "27core-control-black",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":27,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "ab3c361dce53d914ee6159ccbc0ae2707d530735f3124e0ed1051cfc189229bb",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T17:51:45.005Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "d1c41f73-519b-40b3-8e87-790dfd366ca4"
+  },
+  "galleryPlacement": true
+}

@@ -1,0 +1,125 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "b1cab154e187162d17ac059b2a433c7c949a403e766a8326fa0a5cb3cb90dafa",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/44a798b840edd362b5badb4020e9a1ef996c7aa8d8f154a7c49cba9783473046-b1cab154e187162d17ac059b2a433c7c949a403e766a8326fa0a5cb3cb90dafa-581810df-7184-44f5-9412-3eb4ed67332e/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001856",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_ac6f2cdbc699b8200003c7d9c142ed001c79580dcb3ea9a96351551194514609.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1856,
+          "sourceName": "Греющий кабель 17 КСТМ2-Т",
+          "productName": "Греющий кабель 17 КСТМ2-Т",
+          "primaryCores": null,
+          "cores": 1,
+          "section": null,
+          "visualKey": "greyuschiykabel17kstm2-t__1c__solid__round__colors-unknown__p-c6a8d94b978e800b",
+          "sha256": "b1cab154e187162d17ac059b2a433c7c949a403e766a8326fa0a5cb3cb90dafa",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "греющийкабель17кстм2-т",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Количество жил": {
+                  "value": 1,
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ГРЕЮЩИЙКАБЕЛЬ17КСТМ2-Т"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"greyuschiykabel17kstm2-t\",\"scope\":\"ГРЕЮЩИЙКАБЕЛЬ17КСТМ2-Т\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "b1cab154e187162d17ac059b2a433c7c949a403e766a8326fa0a5cb3cb90dafa",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T13:41:35.337Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "daf6c83c-7948-49db-899d-9b78abb07ceb"
+  },
+  "galleryPlacement": true
+}

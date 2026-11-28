@@ -1,0 +1,354 @@
+{
+  "ruleTrace": {
+    "version": "cable-illustration-rules-2",
+    "sha256": "f888087187445d9aafe0f8872c876eeae6e1952dde013e883ba1c09ad780c3ff",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "layers.screen",
+      "geometry.sheath",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ]
+  },
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f",
+  "model": "gpt-image-2.5-flare",
+  "httpStatus": 200,
+  "requestId": "97b63003-2df7-472e-bd6d-e943922af557",
+  "usage": {
+    "input_tokens": 5863,
+    "input_tokens_details": {
+      "image_tokens": 2916,
+      "text_tokens": 2947
+    },
+    "output_tokens": 458,
+    "output_tokens_details": {
+      "image_tokens": 458,
+      "text_tokens": 0
+    },
+    "total_tokens": 6321
+  },
+  "validation": {
+    "width": 1774,
+    "height": 887,
+    "has_alpha_channel": true,
+    "touches_right_edge": true,
+    "right_edge_foreground_ratio": 0.532130777903044,
+    "compositionCheck": {
+      "rightEdge": {
+        "status": "EDGE_EVIDENCE_PRESENT",
+        "supportedPixels": 472,
+        "longestSupportedRun": 472,
+        "minimumRun": 18,
+        "semanticVerification": "MANUAL_REQUIRED: edge pixels must belong to intact sheath/body",
+        "automaticRegeneration": false,
+        "required": true
+      },
+      "leftTips": {
+        "status": "LEFT_MARGIN_PRESENT",
+        "semanticVerification": "MANUAL_REQUIRED: all metal tips fully visible"
+      },
+      "framing": {
+        "horizontalCanvas": true,
+        "occupiedWidthRatio": 0.9216459977452086,
+        "leftMarginRatio": 0.07835400225479143,
+        "topMarginRatio": 0.09244644870349493,
+        "bottomMarginRatio": 0.2209695603156708,
+        "semanticVerification": "MANUAL_REQUIRED: alpha bounds can include residual background"
+      },
+      "automaticRegeneration": false
+    },
+    "has_transparency": true,
+    "transparent_ratio": 0.5862972486206244,
+    "non_opaque_ratio": 0.9997788423285615,
+    "foreground_ratio": 0.41301576447470606,
+    "bounds": {
+      "minX": 139,
+      "minY": 82,
+      "maxX": 1773,
+      "maxY": 690
+    },
+    "warnings": [],
+    "sha256": "2f15e29cfb08a28000dfc48cdfd9b55222a391389e803764bc2b9268a49a81d2",
+    "bytes": 1128111
+  },
+  "compositionCheck": {
+    "rightEdge": {
+      "status": "EDGE_EVIDENCE_PRESENT",
+      "supportedPixels": 472,
+      "longestSupportedRun": 472,
+      "minimumRun": 18,
+      "semanticVerification": "MANUAL_REQUIRED: edge pixels must belong to intact sheath/body",
+      "automaticRegeneration": false,
+      "required": true
+    },
+    "leftTips": {
+      "status": "LEFT_MARGIN_PRESENT",
+      "semanticVerification": "MANUAL_REQUIRED: all metal tips fully visible"
+    },
+    "framing": {
+      "horizontalCanvas": true,
+      "occupiedWidthRatio": 0.9216459977452086,
+      "leftMarginRatio": 0.07835400225479143,
+      "topMarginRatio": 0.09244644870349493,
+      "bottomMarginRatio": 0.2209695603156708,
+      "semanticVerification": "MANUAL_REQUIRED: alpha bounds can include residual background"
+    },
+    "automaticRegeneration": false
+  },
+  "multicorePixelReview": null,
+  "geometryRequirements": {
+    "status": "REQUIREMENTS_DEFINED_NOT_PIXEL_VERIFIED",
+    "mode": "UNIFORM",
+    "expectedInsulatedCoreCount": 1,
+    "expectedMetalEndCount": 1,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "metalDiameterGroups": [
+      {
+        "count": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "ratioFormula": "all relative diameters = 1",
+    "insulationOuterDiameterRule": "Equal outer diameters when insulation construction and wall thickness are equal",
+    "globalScale": "UNCHANGED_REFERENCE_SCALE",
+    "metalEndRule": "Own centred bare conductor extension per core; constant cylindrical diameter for circular solid conductor; stranded remains stranded",
+    "geometryScope": "Conductor geometry only; preserve approved composition, tilt, stripping length, material and lighting",
+    "pixelVerification": "NOT_AUTOMATED",
+    "automaticApproval": false,
+    "mandatoryReviewChecks": [
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders"
+    ]
+  },
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "рк75-4-15",
+    "coaxial": true,
+    "unconfirmedRenderingAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Расположение экрана": {
+        "value": "Под наружной оболочкой",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "insulatedCoreCount": 1,
+    "coreMetalEndCount": 1,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": true,
+      "type": null
+    },
+    "screenVisualStandard": {
+      "version": "universal-screen-1.0.0",
+      "mode": "symbolic-catalog-illustration",
+      "appliesTo": "every profile with confirmed screen presence",
+      "materialClaim": false,
+      "visualType": "silver-mesh-foil",
+      "color": "silver-metallic",
+      "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+      "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+      "technicalDisclaimer": "User-approved symbolic visual convention; neither actual screen material nor actual manufacturer construction is asserted. Retain confirmed technical data separately; never recolor the core conductors to match this symbolic screen."
+    },
+    "screenType": null,
+    "screenFunction": "electromagnetic-screening",
+    "armorFunction": null,
+    "screenRendering": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": "catalog-construction-1",
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "fireBarrierStatus": "unknown",
+    "separatorStatus": "unknown",
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black",
+        "material": "ПВХ-пластикат"
+      },
+      {
+        "role": "screen",
+        "scope": "overall",
+        "type": null,
+        "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+        "visualType": "silver-mesh-foil",
+        "materialClaim": false,
+        "placement": "under-outer-jacket",
+        "function": "electromagnetic-screening"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 3,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "cores": [
+      {
+        "id": 1,
+        "color": "white",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "absent",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "visualCompositionContract": {
+    "version": "cable-illustration-rules-2",
+    "rulesSha256": "f888087187445d9aafe0f8872c876eeae6e1952dde013e883ba1c09ad780c3ff",
+    "framing": "horizontal with protected slight tilt, all tips intact, roughly 80–90% width where practical, intact cable continuing right",
+    "layout": "preserve target cross-section and core arrangement; keep the visible ends compact",
+    "cutPlane": "match documented interfaces; interstitial fill must stay within the jacket cut plane",
+    "insulationExposure": "PROTECTED_BASELINE",
+    "multicoreComposition": null,
+    "prohibitedChanges": [
+      "core count",
+      "core geometry",
+      "materials",
+      "layer inventory",
+      "layer order"
+    ]
+  },
+  "multicoreStripping": null,
+  "multicoreComposition": null,
+  "strippingComposition": null,
+  "layerContact": {
+    "version": "layer-contact-1.0.0",
+    "scope": "Prospective rendering and manual QA only; never change approved PNGs or visualKey",
+    "confirmedSingleCoreFamilies": [
+      "kgvvng-a-ls",
+      "vvgng-a-ls"
+    ],
+    "basis": "User-confirmed rendering requirement for the existing single-core technical profiles: common jacket tightly encloses the individually insulated core.",
+    "directContact": "For a confirmed directly adjacent jacket/insulation interface, show continuous tight contact, no visible air annulus and no free hollow tube. Preserve the distinct cut edges, order and realistic thickness of actual layers.",
+    "exceptions": "Do not remove or compress documented fillers, separators, screens, armour, fire barriers, spacers, tubes or intentional voids. Unknown adjacency is not evidence of direct contact. Do not infer direct contact from core count alone.",
+    "verification": "Manual pixel inspection required. HTTP success and PNG alpha do not verify layer contact. Unverifiable geometry remains NEEDS_REVIEW.",
+    "mode": "PRESERVE_DOCUMENTED_INTERFACES_NO_ASSUMPTION",
+    "status": "MANUAL_REVIEW_REQUIRED"
+  },
+  "geometryPilot": null,
+  "outerSheathGeometry": "ROUND",
+  "constructionCheck": {
+    "status": "NEEDS_REVIEW",
+    "pixelVerification": "NOT_AUTOMATED",
+    "insulatedCoreCount": null,
+    "coreMetalEndCount": null,
+    "additionalConductorCount": null,
+    "layerRoles": null
+  },
+  "geometryCheck": {
+    "status": "NEEDS_REVIEW",
+    "pixelVerification": "NOT_AUTOMATED",
+    "checks": [
+      "coreCount",
+      "material",
+      "colours",
+      "layers",
+      "direction",
+      "proportions",
+      "stripping",
+      "background",
+      "referenceMatch",
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders"
+    ]
+  },
+  "status": "NEEDS_REVIEW",
+  "automaticProductionBinding": false,
+  "manualChecksRequired": [
+    "coreCount",
+    "material",
+    "colours",
+    "layers",
+    "direction",
+    "proportions",
+    "stripping",
+    "background",
+    "referenceMatch",
+    "metalEndCount",
+    "equalDiameters",
+    "relativeDiameters",
+    "coaxialStripping",
+    "geometryConsistency",
+    "noExtraCylinders",
+    "frameAndLeftMargin",
+    "visibleConstruction",
+    "individualStripping"
+  ]
+}

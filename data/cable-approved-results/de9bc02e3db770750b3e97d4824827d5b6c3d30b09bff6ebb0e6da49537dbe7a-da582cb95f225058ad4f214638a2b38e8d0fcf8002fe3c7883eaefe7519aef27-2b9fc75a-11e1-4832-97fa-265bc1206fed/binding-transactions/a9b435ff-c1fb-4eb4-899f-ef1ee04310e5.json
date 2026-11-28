@@ -1,0 +1,119 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "da582cb95f225058ad4f214638a2b38e8d0fcf8002fe3c7883eaefe7519aef27",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/de9bc02e3db770750b3e97d4824827d5b6c3d30b09bff6ebb0e6da49537dbe7a-da582cb95f225058ad4f214638a2b38e8d0fcf8002fe3c7883eaefe7519aef27-2b9fc75a-11e1-4832-97fa-265bc1206fed/image.png",
+    "changes": [
+      {
+        "sku": "YU-0003457",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_1ab39a86e903b3163a03d57381e261cc65735a0d43043cc476599ed7ae56e26c.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 3457,
+          "sourceName": "ОКПБ  -МУ-ВЕ 2х5",
+          "productName": "ОКПБ -МУ-ВЕ 2х5",
+          "primaryCores": 2,
+          "cores": 2,
+          "section": 5,
+          "visualKey": "okpb-mu-ve__2c__solid__round__colors-unknown__p-ff7e057a52ff5dc0",
+          "sha256": "da582cb95f225058ad4f214638a2b38e8d0fcf8002fe3c7883eaefe7519aef27",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "окпб-му-ве",
+              "productType": "cable",
+              "cores": 2,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":2,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"okpb-mu-ve\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "da582cb95f225058ad4f214638a2b38e8d0fcf8002fe3c7883eaefe7519aef27",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T13:44:14.548Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "a9b435ff-c1fb-4eb4-899f-ef1ee04310e5"
+  },
+  "galleryPlacement": true
+}

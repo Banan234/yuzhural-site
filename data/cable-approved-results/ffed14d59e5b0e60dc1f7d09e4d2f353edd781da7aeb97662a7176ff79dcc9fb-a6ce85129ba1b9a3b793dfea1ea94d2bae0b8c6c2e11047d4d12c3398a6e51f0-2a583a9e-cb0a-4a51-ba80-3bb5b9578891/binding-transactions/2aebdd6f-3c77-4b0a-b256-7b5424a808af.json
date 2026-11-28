@@ -1,0 +1,70 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "a6ce85129ba1b9a3b793dfea1ea94d2bae0b8c6c2e11047d4d12c3398a6e51f0",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/ffed14d59e5b0e60dc1f7d09e4d2f353edd781da7aeb97662a7176ff79dcc9fb-a6ce85129ba1b9a3b793dfea1ea94d2bae0b8c6c2e11047d4d12c3398a6e51f0-2a583a9e-cb0a-4a51-ba80-3bb5b9578891/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004874",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_f4cb323accd2e60db392c6f74035f4b28dcac05ba9370ade796a1225a2d93e2a.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4874,
+          "sourceName": "ПВ1 10 голуб",
+          "productName": "ПВ1 1х10 голубой",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 10,
+          "visualKey": "pv1__1c__solid__round__1core-blue__p-26bbc8fd614a894f",
+          "sha256": "a6ce85129ba1b9a3b793dfea1ea94d2bae0b8c6c2e11047d4d12c3398a6e51f0",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "pv1",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "blue"
+              ],
+              "coreColorScheme": "1core-blue",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a6ce85129ba1b9a3b793dfea1ea94d2bae0b8c6c2e11047d4d12c3398a6e51f0",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T08:23:42.599Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "2aebdd6f-3c77-4b0a-b256-7b5424a808af"
+  },
+  "galleryPlacement": true
+}

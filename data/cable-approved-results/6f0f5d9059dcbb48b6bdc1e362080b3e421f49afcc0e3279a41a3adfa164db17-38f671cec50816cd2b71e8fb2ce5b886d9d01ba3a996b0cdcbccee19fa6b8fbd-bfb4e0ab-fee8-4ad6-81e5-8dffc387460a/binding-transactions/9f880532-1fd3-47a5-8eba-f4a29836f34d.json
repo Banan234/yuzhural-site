@@ -1,0 +1,74 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "38f671cec50816cd2b71e8fb2ce5b886d9d01ba3a996b0cdcbccee19fa6b8fbd",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/6f0f5d9059dcbb48b6bdc1e362080b3e421f49afcc0e3279a41a3adfa164db17-38f671cec50816cd2b71e8fb2ce5b886d9d01ba3a996b0cdcbccee19fa6b8fbd-bfb4e0ab-fee8-4ad6-81e5-8dffc387460a/image.png",
+    "changes": [
+      {
+        "sku": "YU-0000992",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_062da3a202ce23b91615a30ef6c506ac22feed5fd911b30aa09a66952ea8e153.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 992,
+          "sourceName": "ВВГ 4 х 1.5 п",
+          "productName": "ВВГ 4х1.5 плоский",
+          "primaryCores": 4,
+          "cores": 4,
+          "section": 1.5,
+          "visualKey": "vvg-p__4c__solid__flat__4core-brown-black-grey-yellow-green__p-b84b031ffeefaa73",
+          "sha256": "38f671cec50816cd2b71e8fb2ce5b886d9d01ba3a996b0cdcbccee19fa6b8fbd",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "vvg-p",
+              "productType": "power-cable",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "flat",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "black",
+                "grey",
+                "yellow-green"
+              ],
+              "coreColorScheme": "4core-brown-black-grey-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":4,\"geometry\":\"flat\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"brown\",\"grey\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "38f671cec50816cd2b71e8fb2ce5b886d9d01ba3a996b0cdcbccee19fa6b8fbd",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T09:55:42.173Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "9f880532-1fd3-47a5-8eba-f4a29836f34d"
+  },
+  "galleryPlacement": true
+}

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { cableReviewExportVersion, importCableReviewDecisions } from './cableReviewImport.js';
 import { cableStyleReviewRequirements, digest } from './cableStyleBatch.js';
-import { loadCableReviewDecisions } from './cableReviewDecisions.js';
+import { loadCableReviewDecisions } from './cableReviewPolicy.js';
 import { cableGenerationClaimKey, readCableGenerationClaims } from './cableGenerationClaims.js';
 
 const source = fileURLToPath(new URL('../..', import.meta.url));
@@ -44,8 +44,13 @@ async function fixture() {
   return { row, payload, group, dir, key: cableGenerationClaimKey(profile) };
 }
 
-test('JSON preview does not write; correction and rejection survive deletion and refuse stale decisions', async () => {
+test.each([false, true])('JSON preview preserves history and rejection (registry index: %s)', async indexed => {
   const { row, payload, dir, key } = await fixture();
+  const registry = path.join(root, 'data/cable-approved-results/registry.json');
+  if (indexed) {
+    await fs.mkdir(path.dirname(registry), { recursive: true });
+    await fs.writeFile(registry, JSON.stringify({ byVisualKey: {}, reviewJournalVersion: 2 }));
+  }
   expect(await importCableReviewDecisions({ root, payload })).toHaveLength(1);
   expect(await loadCableReviewDecisions(root)).toEqual([]);
   await importCableReviewDecisions({ root, payload, apply: true });
@@ -65,6 +70,11 @@ test('JSON preview does not write; correction and rejection survive deletion and
   const [last] = await loadCableReviewDecisions(root);
   expect(last.previous.map(entry => entry.disposition)).toEqual(['KEEP_PENDING', 'NEEDS_CORRECTION']);
   expect((await readCableGenerationClaims(root, key)).get(key).status).toBe('REJECTED');
+  if (indexed) {
+    const current = JSON.parse(await fs.readFile(registry, 'utf8'));
+    expect(current.reviewBySha256[row.sha256].at(-1).archivedReview.decision.status).toBe('REJECTED');
+    await expect(fs.access(path.join(last.decisionDir, 'decision.json'))).rejects.toMatchObject({ code: 'ENOENT' });
+  }
   Object.assign(row, { action: 'APPROVE', previous: digest(last.decision) });
   await expect(importCableReviewDecisions({ root, payload })).rejects.toThrow('Explicit reopening');
 });

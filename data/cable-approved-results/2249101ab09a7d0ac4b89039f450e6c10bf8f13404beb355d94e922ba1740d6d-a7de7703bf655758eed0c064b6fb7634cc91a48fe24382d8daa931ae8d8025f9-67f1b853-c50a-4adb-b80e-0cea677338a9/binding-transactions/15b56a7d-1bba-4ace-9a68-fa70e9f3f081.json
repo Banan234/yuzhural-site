@@ -1,0 +1,127 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "a7de7703bf655758eed0c064b6fb7634cc91a48fe24382d8daa931ae8d8025f9",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/2249101ab09a7d0ac4b89039f450e6c10bf8f13404beb355d94e922ba1740d6d-a7de7703bf655758eed0c064b6fb7634cc91a48fe24382d8daa931ae8d8025f9-67f1b853-c50a-4adb-b80e-0cea677338a9/image.png",
+    "changes": [
+      {
+        "sku": "YU-0003840",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_ebb2a34389fceb6206055e7f4be254cd789cc99e5231c99e1d12aefe428d7749.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 3840,
+          "sourceName": "ААБнлГ- 6 3х150",
+          "productName": "ААБнлГ- 6 3х150",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 150,
+          "visualKey": "aabnlg-6__3c__solid__round__colors-unknown__p-15d05f6b94e9e745",
+          "sha256": "a7de7703bf655758eed0c064b6fb7634cc91a48fe24382d8daa931ae8d8025f9",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0003840",
+            "source": "79a7ddc34dabb9cdd1fd5923ea96a82fc517ca70d3aaf7aee16ba0bfe93869f5",
+            "basis": "Владелец утвердил PNG по зелёной отметке на скриншоте."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "аабнлг-6",
+              "productType": "power-cable",
+              "cores": 3,
+              "conductorMaterial": "aluminium",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "schematic-armor",
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "brown",
+                "blue",
+                "yellow-green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Пропитанная бумага",
+                "outerMaterial": null,
+                "metalSheath": "aluminium",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": true,
+                "armorType": "schematic-armor",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Тип брони": {
+                  "value": "Условная броня",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":3,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"aluminium\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"пропитанная бумага|\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"brown\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"schematic-armor\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"metal-sheath\",\"overall\",null,\"aluminium\"],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a7de7703bf655758eed0c064b6fb7634cc91a48fe24382d8daa931ae8d8025f9",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T17:51:36.250Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "15b56a7d-1bba-4ace-9a68-fa70e9f3f081"
+  },
+  "galleryPlacement": true
+}

@@ -1,0 +1,198 @@
+{
+  "reviewSchemaVersion": "cable-review-2",
+  "scope": {
+    "family": "kvvgeng-a-ls",
+    "skus": [
+      "YU-0002887",
+      "YU-0002895",
+      "YU-0002964",
+      "YU-0002966",
+      "YU-0002968",
+      "YU-0002976",
+      "YU-0002977",
+      "YU-0002981",
+      "YU-0002982",
+      "YU-0002988",
+      "YU-0002989",
+      "YU-0002992",
+      "YU-0002995",
+      "YU-0007488",
+      "YU-0007489",
+      "YU-0007491",
+      "YU-0007493",
+      "YU-0007494",
+      "YU-0007495"
+    ]
+  },
+  "defectRules": [],
+  "status": "APPROVED",
+  "sha256": "939b6442b8e289d5a35915af82ecb0c9797ffdf0b1ea06cad250b83036753c52",
+  "reviewer": "Пользователь",
+  "APPROVED_FOR_CATALOG": true,
+  "APPROVED_AS_REFERENCE": true,
+  "checks": {
+    "coreCount": true,
+    "material": true,
+    "colours": true,
+    "layers": true,
+    "direction": true,
+    "proportions": true,
+    "stripping": true,
+    "background": true,
+    "referenceMatch": true,
+    "metalEndCount": true,
+    "equalDiameters": true,
+    "relativeDiameters": true,
+    "coaxialStripping": true,
+    "geometryConsistency": true,
+    "noExtraCylinders": true,
+    "frameAndLeftMargin": true,
+    "visibleConstruction": true,
+    "individualStripping": true
+  },
+  "note": "Пользователь утвердил замену предыдущего изображения вариантом с удлинённым серебристым экраном для каталога и референсов. Сохранена геометрия 14 однопроволочных медных жил. Дренаж не выделен видимым проводником, его наличие сохраняется в техническом профиле.",
+  "observations": {
+    "sha256": "939b6442b8e289d5a35915af82ecb0c9797ffdf0b1ea06cad250b83036753c52",
+    "ends": [
+      {
+        "x": 289,
+        "y": 400,
+        "complete": true
+      },
+      {
+        "x": 362,
+        "y": 442,
+        "complete": true
+      },
+      {
+        "x": 207,
+        "y": 479,
+        "complete": true
+      },
+      {
+        "x": 278,
+        "y": 518,
+        "complete": true
+      },
+      {
+        "x": 425,
+        "y": 524,
+        "complete": true
+      },
+      {
+        "x": 190,
+        "y": 581,
+        "complete": true
+      },
+      {
+        "x": 342,
+        "y": 582,
+        "complete": true
+      },
+      {
+        "x": 260,
+        "y": 632,
+        "complete": true
+      },
+      {
+        "x": 429,
+        "y": 626,
+        "complete": true
+      },
+      {
+        "x": 207,
+        "y": 686,
+        "complete": true
+      },
+      {
+        "x": 360,
+        "y": 685,
+        "complete": true
+      },
+      {
+        "x": 274,
+        "y": 750,
+        "complete": true
+      },
+      {
+        "x": 427,
+        "y": 738,
+        "complete": true
+      },
+      {
+        "x": 345,
+        "y": 792,
+        "complete": true
+      }
+    ],
+    "insulatedCoreCount": 14,
+    "additionalConductorCount": 0,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "coreColors": [
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black"
+    ],
+    "layerRoles": [
+      "individual-insulation",
+      "screen",
+      "outer-jacket"
+    ],
+    "screenDrainDepiction": "hidden"
+  },
+  "reviewedRules": {
+    "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "layers.screen",
+      "geometry.sheath",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ],
+    "checks": [
+      "coreCount",
+      "material",
+      "colours",
+      "layers",
+      "direction",
+      "proportions",
+      "stripping",
+      "background",
+      "referenceMatch",
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders",
+      "frameAndLeftMargin",
+      "visibleConstruction",
+      "individualStripping"
+    ]
+  },
+  "visualKey": "kvvgeng-a-ls__14c__solid__round__14core-control-black__p-c0f2377690a8c5f3",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "reviewedAt": "2026-11-18T03:39:40.940Z"
+}

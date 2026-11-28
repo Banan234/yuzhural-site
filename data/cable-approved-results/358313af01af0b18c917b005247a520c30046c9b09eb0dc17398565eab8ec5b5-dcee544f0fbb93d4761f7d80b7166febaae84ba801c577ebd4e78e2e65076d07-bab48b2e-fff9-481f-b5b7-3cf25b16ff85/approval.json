@@ -1,0 +1,113 @@
+{
+  "reviewSchemaVersion": "cable-review-2",
+  "scope": {
+    "family": "vvg",
+    "skus": [
+      "YU-0000777"
+    ]
+  },
+  "defectRules": [],
+  "status": "APPROVED",
+  "sha256": "dcee544f0fbb93d4761f7d80b7166febaae84ba801c577ebd4e78e2e65076d07",
+  "reviewer": "Пользователь",
+  "APPROVED_FOR_CATALOG": true,
+  "APPROVED_AS_REFERENCE": true,
+  "checks": {
+    "coreCount": true,
+    "material": true,
+    "colours": true,
+    "layers": true,
+    "direction": true,
+    "proportions": true,
+    "stripping": true,
+    "background": true,
+    "referenceMatch": true,
+    "metalEndCount": true,
+    "equalDiameters": true,
+    "relativeDiameters": true,
+    "coaxialStripping": true,
+    "geometryConsistency": true,
+    "noExtraCylinders": true,
+    "frameAndLeftMargin": true,
+    "visibleConstruction": true,
+    "individualStripping": true,
+    "flushFilling": true,
+    "compactPack": true
+  },
+  "note": "Пользователь утвердил PNG ВВГз 2×6 с заполнением в плоскости среза для каталога и использования как референса.",
+  "observations": {
+    "sha256": "dcee544f0fbb93d4761f7d80b7166febaae84ba801c577ebd4e78e2e65076d07",
+    "ends": [
+      {
+        "x": 130,
+        "y": 525,
+        "complete": true
+      },
+      {
+        "x": 141,
+        "y": 720,
+        "complete": true
+      }
+    ],
+    "insulatedCoreCount": 2,
+    "additionalConductorCount": 0,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "coreColors": [
+      "brown",
+      "blue"
+    ],
+    "layerRoles": [
+      "individual-insulation",
+      "interstitial-filling",
+      "outer-jacket"
+    ],
+    "screenDrainDepiction": "hidden"
+  },
+  "reviewedRules": {
+    "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "geometry.sheath",
+      "vvg.compact",
+      "vvgz.flush",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ],
+    "checks": [
+      "coreCount",
+      "material",
+      "colours",
+      "layers",
+      "direction",
+      "proportions",
+      "stripping",
+      "background",
+      "referenceMatch",
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders",
+      "frameAndLeftMargin",
+      "visibleConstruction",
+      "individualStripping",
+      "flushFilling",
+      "compactPack"
+    ]
+  },
+  "visualKey": "vvg__2c__solid__round__2core-brown-blue__p-de323cc8a44c2360",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "reviewedAt": "2026-11-18T07:02:04.855Z"
+}

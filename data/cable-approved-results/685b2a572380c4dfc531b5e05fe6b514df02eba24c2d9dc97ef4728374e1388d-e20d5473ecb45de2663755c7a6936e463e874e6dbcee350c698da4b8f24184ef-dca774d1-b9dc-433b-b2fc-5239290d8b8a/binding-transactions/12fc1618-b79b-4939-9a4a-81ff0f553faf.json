@@ -1,0 +1,115 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "e20d5473ecb45de2663755c7a6936e463e874e6dbcee350c698da4b8f24184ef",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/685b2a572380c4dfc531b5e05fe6b514df02eba24c2d9dc97ef4728374e1388d-e20d5473ecb45de2663755c7a6936e463e874e6dbcee350c698da4b8f24184ef-dca774d1-b9dc-433b-b2fc-5239290d8b8a/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007078",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_8c8b6570e276d6ed755d89228206498ed1c9097346a0667a1f094f1f112eb1c6.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7078,
+          "sourceName": "АПвБВ 3х 50/25-10 нг(А)LS",
+          "productName": "АПвБВнг(А)-LS 3х50/25 10кВ",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 50,
+          "visualKey": "apvbv__3c__stranded__round__colors-unknown__p-17ba2201ffa4104c",
+          "sha256": "e20d5473ecb45de2663755c7a6936e463e874e6dbcee350c698da4b8f24184ef",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "апвбв",
+              "productType": "power-cable",
+              "cores": 3,
+              "conductorMaterial": "aluminium",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "steel-tapes",
+              "shield": true,
+              "shieldType": "copper-wires-with-copper-tape",
+              "coreColors": [
+                "brown",
+                "blue",
+                "yellow-green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Сшитый полиэтилен",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": true,
+                "screenType": "copper-wires-with-copper-tape",
+                "screenPlacement": "each-core",
+                "armor": true,
+                "armorType": "steel-tapes",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": "ПВХ-пластикат пониженной пожарной опасности",
+                "interstitialFilling": {
+                  "status": "present",
+                  "material": "ПВХ-пластикат",
+                  "placement": "between insulated phases"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "semiconductingScreens": true,
+                "metallicCoreScreens": true,
+                "basis": "Электротехпром, АПвБВнг(А)-LS-10, заводская конструкция"
+              },
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":3,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"aluminium\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"brown\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-tapes\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"inner-sheath\",\"overall-under-screen-if-present\",null,null],[\"interstitial-filling\",\"between-insulated-cores\",\"between insulated phases\",null],[\"screen\",\"each-core\",null,null],[\"outer-semiconducting-screen\",\"around-individual-insulation\",null,null],[\"individual-insulation\",\"each-core\",null,null],[\"inner-semiconducting-screen\",\"around-conductor-under-individual-insulation\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "e20d5473ecb45de2663755c7a6936e463e874e6dbcee350c698da4b8f24184ef",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T08:07:00.683Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "12fc1618-b79b-4939-9a4a-81ff0f553faf"
+  },
+  "galleryPlacement": true
+}

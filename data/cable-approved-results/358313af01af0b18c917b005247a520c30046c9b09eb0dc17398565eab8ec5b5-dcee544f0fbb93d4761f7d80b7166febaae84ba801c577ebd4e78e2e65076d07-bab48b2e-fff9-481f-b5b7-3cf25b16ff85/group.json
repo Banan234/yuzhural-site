@@ -1,0 +1,310 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "vvg",
+    "insulatedCoreCount": 2,
+    "coreMetalEndCount": 2,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": false,
+      "type": null
+    },
+    "screenVisualStandard": null,
+    "screenType": null,
+    "screenFunction": null,
+    "armorFunction": null,
+    "screenRendering": null,
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": "https://podolskkabel.ru/res/content/docs/f2065_download_0_file.pdf",
+    "constructionEvidence": null,
+    "constructionBasis": "Illustration of the explicitly marked filled VVG execution, with PVC filling between cores. Scope limited to round, solid typage; no claim of manufacturer or lot identity.",
+    "fireBarrier": false,
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black"
+      },
+      {
+        "role": "interstitial-filling",
+        "scope": "between-insulated-cores",
+        "material": "PVC plastic compound",
+        "placement": "only the spaces between insulated cores at the outer jacket mouth; flush with the jacket cut, never a separate sleeve"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 3,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "additionalConductors": [],
+    "cores": [
+      {
+        "id": 1,
+        "color": "brown",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "blue",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "absent",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "present",
+      "material": "PVC plastic compound",
+      "placement": "only the spaces between insulated cores at the outer jacket mouth; flush with the jacket cut, never a separate sleeve"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "profile": {
+    "family": "vvg",
+    "productType": "power-cable",
+    "cores": 2,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [],
+    "coreColors": [
+      "brown",
+      "blue"
+    ],
+    "coreColorScheme": "2core-brown-blue",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "SIMPLE",
+    "technicalConstruction": {
+      "fireBarrier": false,
+      "screen": false,
+      "armor": false,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "present",
+        "material": "PVC plastic compound",
+        "placement": "only the spaces between insulated cores at the outer jacket mouth; flush with the jacket cut, never a separate sleeve"
+      },
+      "maxSection": 35,
+      "source": "https://podolskkabel.ru/res/content/docs/f2065_download_0_file.pdf",
+      "basis": "Illustration of the explicitly marked filled VVG execution, with PVC filling between cores. Scope limited to round, solid typage; no claim of manufacturer or lot identity."
+    }
+  },
+  "visualKey": "vvg__2c__solid__round__2core-brown-blue__p-de323cc8a44c2360",
+  "members": [
+    {
+      "sku": "YU-0000777",
+      "name": "ВВГз 2х6",
+      "productHash": "6fb1a2622ed2b2c4f2b68b8cdbf3fa13efe754e182106566da4b20df5090fc17",
+      "oldBinding": null
+    }
+  ],
+  "visibleConstructionGroup": true,
+  "validation": {
+    "width": 1536,
+    "height": 1024,
+    "has_alpha_channel": true,
+    "touches_right_edge": true,
+    "right_edge_foreground_ratio": 0.451171875,
+    "compositionCheck": {
+      "rightEdge": {
+        "status": "EDGE_EVIDENCE_PRESENT",
+        "supportedPixels": 461,
+        "longestSupportedRun": 461,
+        "minimumRun": 21,
+        "semanticVerification": "MANUAL_REQUIRED: edge pixels must belong to intact sheath/body",
+        "automaticRegeneration": false,
+        "required": true
+      },
+      "leftTips": {
+        "status": "LEFT_MARGIN_PRESENT",
+        "semanticVerification": "MANUAL_REQUIRED: all metal tips fully visible"
+      },
+      "framing": {
+        "horizontalCanvas": true,
+        "occupiedWidthRatio": 0.9361979166666666,
+        "leftMarginRatio": 0.06380208333333333,
+        "topMarginRatio": 0.1298828125,
+        "bottomMarginRatio": 0.248046875,
+        "semanticVerification": "MANUAL_REQUIRED: alpha bounds can include residual background"
+      },
+      "automaticRegeneration": false
+    },
+    "has_transparency": true,
+    "transparent_ratio": 0.6195189158121744,
+    "non_opaque_ratio": 1,
+    "foreground_ratio": 0.3799235026041667,
+    "bounds": {
+      "minX": 98,
+      "minY": 133,
+      "maxX": 1535,
+      "maxY": 769
+    },
+    "warnings": [],
+    "sha256": "dcee544f0fbb93d4761f7d80b7166febaae84ba801c577ebd4e78e2e65076d07",
+    "bytes": 1591723
+  },
+  "draftKey": "fafa75f5f9810cd4e63f91918cd15f73f0566df2cbead36d0603e2e7cc014837",
+  "status": "APPROVED",
+  "automaticProductionBinding": false,
+  "sourceEdit": {
+    "method": "codex-built-in-imagegen",
+    "sha256": "a419f1e7327459b33f9b39c29e6e66c33ae7dfd03a017c8150262e2b9a92a22b",
+    "fillingSourceSha256": "3df8ee1f6e752d2d8c9567951daa957440c3e138fa749143bfbc206ac6a155c8",
+    "paidRequests": 0
+  },
+  "multicoreComposition": null,
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "vvg",
+      "skus": [
+        "YU-0000777"
+      ]
+    },
+    "defectRules": [],
+    "status": "APPROVED",
+    "sha256": "dcee544f0fbb93d4761f7d80b7166febaae84ba801c577ebd4e78e2e65076d07",
+    "reviewer": "Пользователь",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": true,
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true,
+      "frameAndLeftMargin": true,
+      "visibleConstruction": true,
+      "individualStripping": true,
+      "flushFilling": true,
+      "compactPack": true
+    },
+    "note": "Пользователь утвердил PNG ВВГз 2×6 с заполнением в плоскости среза для каталога и использования как референса.",
+    "observations": {
+      "sha256": "dcee544f0fbb93d4761f7d80b7166febaae84ba801c577ebd4e78e2e65076d07",
+      "ends": [
+        {
+          "x": 130,
+          "y": 525,
+          "complete": true
+        },
+        {
+          "x": 141,
+          "y": 720,
+          "complete": true
+        }
+      ],
+      "insulatedCoreCount": 2,
+      "additionalConductorCount": 0,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "coreColors": [
+        "brown",
+        "blue"
+      ],
+      "layerRoles": [
+        "individual-insulation",
+        "interstitial-filling",
+        "outer-jacket"
+      ],
+      "screenDrainDepiction": "hidden"
+    },
+    "reviewedRules": {
+      "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+      "ids": [
+        "frame.horizontal",
+        "frame.style",
+        "frame.background",
+        "frame.right-edge",
+        "core.count",
+        "core.geometry",
+        "core.stripping",
+        "layers.contract",
+        "geometry.sheath",
+        "vvg.compact",
+        "vvgz.flush",
+        "references.permissions",
+        "catalog.preserve",
+        "generation.claim",
+        "catalog.scope"
+      ],
+      "checks": [
+        "coreCount",
+        "material",
+        "colours",
+        "layers",
+        "direction",
+        "proportions",
+        "stripping",
+        "background",
+        "referenceMatch",
+        "metalEndCount",
+        "equalDiameters",
+        "relativeDiameters",
+        "coaxialStripping",
+        "geometryConsistency",
+        "noExtraCylinders",
+        "frameAndLeftMargin",
+        "visibleConstruction",
+        "individualStripping",
+        "flushFilling",
+        "compactPack"
+      ]
+    },
+    "visualKey": "vvg__2c__solid__round__2core-brown-blue__p-de323cc8a44c2360",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-18T07:02:04.855Z"
+  }
+}

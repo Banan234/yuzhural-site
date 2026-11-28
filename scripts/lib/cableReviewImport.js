@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { digest, recordCableStyleReview } from './cableStyleBatch.js';
-import { loadCableReviewDecisions } from './cableReviewDecisions.js';
+import { loadCableReviewDecisions } from './cableReviewPolicy.js';
 
 export const cableReviewExportVersion = 'cable-review-decisions-1';
 const statuses = {

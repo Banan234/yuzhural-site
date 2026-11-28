@@ -1,0 +1,118 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "6c58a11d906b4946172f07b0e68d1f5b9da01f8efcefea0009f576bb7c490d10",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/8f66618a8ce2e339bad98e378a1763fcdca6cdeba04c6667e8934510a1270eed-6c58a11d906b4946172f07b0e68d1f5b9da01f8efcefea0009f576bb7c490d10-065c80c6-00c2-45ed-ac8b-c6705214a350/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004206",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_071fec106f503e1528dc8cee2a0e09fd3effd32aa19e9404cd2fbf04ac8d14f4.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4206,
+          "sourceName": "ЗКП 1х4х0.9 (эа)",
+          "productName": "ЗКП 1х4х0.9 (эа)",
+          "primaryCores": 1,
+          "cores": 4,
+          "section": 0.9,
+          "visualKey": "zkp__4c__solid__round__colors-unknown__p-30d6b3a23274c926",
+          "sha256": "6c58a11d906b4946172f07b0e68d1f5b9da01f8efcefea0009f576bb7c490d10",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "зкп",
+              "productType": "cable",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": "aluminium-tape",
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Полиэтилен",
+                "outerMaterial": "Светостабилизированный полиэтилен",
+                "screen": true,
+                "screenType": "aluminium-tape",
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": "thin nonmetallic polyethylene-based belt insulation around the star quad, inside the overall screen",
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown",
+                "basis": "ЗКП, заводские каталоги Самарской кабельной компании и Uzkabel; индекс эа в исходной позиции"
+              },
+              "pairedGroupSize": 4,
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":4,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":4,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"separator\",\"documented-interface-only\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "6c58a11d906b4946172f07b0e68d1f5b9da01f8efcefea0009f576bb7c490d10",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T08:22:34.896Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "8b26d502-f5f3-4b61-93b3-28a34137ec38"
+  },
+  "galleryPlacement": true
+}

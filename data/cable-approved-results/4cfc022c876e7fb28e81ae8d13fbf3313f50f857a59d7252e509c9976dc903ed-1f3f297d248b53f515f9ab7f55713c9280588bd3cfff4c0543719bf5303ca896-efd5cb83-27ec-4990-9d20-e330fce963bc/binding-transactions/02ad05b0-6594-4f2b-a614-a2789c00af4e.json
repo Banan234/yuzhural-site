@@ -1,0 +1,125 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "1f3f297d248b53f515f9ab7f55713c9280588bd3cfff4c0543719bf5303ca896",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/4cfc022c876e7fb28e81ae8d13fbf3313f50f857a59d7252e509c9976dc903ed-1f3f297d248b53f515f9ab7f55713c9280588bd3cfff4c0543719bf5303ca896-efd5cb83-27ec-4990-9d20-e330fce963bc/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007864",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_f09625b8c3c1a0e01d39d4802571a2e3415a3256be4718e23e2f3a032b74c186.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7864,
+          "sourceName": "Греющий ЭНГКЕх-1 3,40/380",
+          "productName": "Греющий кабель ЭНГКЕх-1 3,40/380",
+          "primaryCores": null,
+          "cores": 1,
+          "section": null,
+          "visualKey": "greyuschiykabelengkeh-13-40-380__1c__solid__round__colors-unknown__p-4b5f771c6f84e0d0",
+          "sha256": "1f3f297d248b53f515f9ab7f55713c9280588bd3cfff4c0543719bf5303ca896",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "греющийкабельэнгкех-13,40/380",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Количество жил": {
+                  "value": 1,
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ГРЕЮЩИЙКАБЕЛЬЭНГКЕХ-13,40/380"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"greyuschiykabelengkeh-13-40-380\",\"scope\":\"ГРЕЮЩИЙКАБЕЛЬЭНГКЕХ-13,40/380\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "1f3f297d248b53f515f9ab7f55713c9280588bd3cfff4c0543719bf5303ca896",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T07:08:30.591Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "02ad05b0-6594-4f2b-a614-a2789c00af4e"
+  },
+  "galleryPlacement": true
+}

@@ -1,0 +1,103 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "f31ac22846c1357a0cf6cdd6d175e5a157f82deb90ad686779556fd79800c17d",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/28e70e3e7970911e2bee57af32a23433759698307d1f8c037cbc4434d7b38edd-f31ac22846c1357a0cf6cdd6d175e5a157f82deb90ad686779556fd79800c17d-d327f6e2-a574-4ddc-a123-e45a46e1ff40/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007424",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_22f9f50c97b6764eeebfa15ccba95503a95a263c6ab291d5e413d60a9f2aef77.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7424,
+          "sourceName": "КВБбШв 27х1.5 нг LS",
+          "productName": "КВБбШвнг-LS 27х1.5",
+          "primaryCores": 27,
+          "cores": 27,
+          "section": 1.5,
+          "visualKey": "kvbbshvng-ls__27c__solid__round__27core-control-black__p-d9c194ccc8433818",
+          "sha256": "f31ac22846c1357a0cf6cdd6d175e5a157f82deb90ad686779556fd79800c17d",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0007424",
+            "source": "c7a28a49018e878d77fd8330d6975c8531e69138b0ad703ef48a4cdf10e14894",
+            "basis": "Владелец утвердил точный PNG по зелёной отметке в таблице «Генерация 11»."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kvbbshvng-ls",
+              "productType": "control-cable",
+              "cores": 27,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": true,
+              "armorType": "steel-tapes",
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "coreColorScheme": "27core-control-black",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":27,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-tapes\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "f31ac22846c1357a0cf6cdd6d175e5a157f82deb90ad686779556fd79800c17d",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T14:29:18.701Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "ef4a04b7-ed08-4e31-ae1b-18ce50c3b9bb"
+  },
+  "galleryPlacement": true
+}

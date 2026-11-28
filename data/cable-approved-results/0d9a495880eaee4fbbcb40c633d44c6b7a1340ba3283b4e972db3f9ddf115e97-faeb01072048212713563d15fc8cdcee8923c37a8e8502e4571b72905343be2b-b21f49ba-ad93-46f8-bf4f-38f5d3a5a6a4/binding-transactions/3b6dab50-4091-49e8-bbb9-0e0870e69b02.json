@@ -1,0 +1,207 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "faeb01072048212713563d15fc8cdcee8923c37a8e8502e4571b72905343be2b",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/0d9a495880eaee4fbbcb40c633d44c6b7a1340ba3283b4e972db3f9ddf115e97-faeb01072048212713563d15fc8cdcee8923c37a8e8502e4571b72905343be2b-b21f49ba-ad93-46f8-bf4f-38f5d3a5a6a4/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001130",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_cc3afcd6b03740b6c2ecaed44d06a0d462cc54ccfe7638fd603c5aafa962fed1.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 1130,
+          "sourceName": "ВВГ 5х1.5 з нг(А)",
+          "productName": "ВВГзнг(А) 5х1.5",
+          "primaryCores": 5,
+          "cores": 5,
+          "section": 1.5,
+          "visualKey": "vvgng__5c__solid__round__5core-brown-black-grey-blue-yellow-green__p-694ffcd72a7b1ce5",
+          "sha256": "faeb01072048212713563d15fc8cdcee8923c37a8e8502e4571b72905343be2b",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "vvgng",
+              "productType": "power-cable",
+              "cores": 5,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "black",
+                "grey",
+                "blue",
+                "yellow-green"
+              ],
+              "coreColorScheme": "5core-brown-black-grey-blue-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE",
+              "technicalConstruction": {
+                "fireBarrier": false,
+                "screen": false,
+                "armor": false,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "present",
+                  "material": "PVC plastic compound",
+                  "placement": "only the spaces between insulated cores at the outer jacket mouth; flush with the jacket cut, never a separate sleeve"
+                },
+                "maxSection": 35,
+                "source": "https://podolskkabel.ru/res/content/docs/f2065_download_0_file.pdf",
+                "basis": "Illustration of the explicitly marked filled VVG execution, with PVC filling between cores. Scope limited to round, solid typage; no claim of manufacturer or lot identity."
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":5,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"blue\",\"brown\",\"grey\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"interstitial-filling\",\"between-insulated-cores\",\"only the spaces between insulated cores at the outer jacket mouth; flush with the jacket cut, never a separate sleeve\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "faeb01072048212713563d15fc8cdcee8923c37a8e8502e4571b72905343be2b",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true,
+              "flushFilling": true,
+              "compactPack": true
+            },
+            "reviewedAt": "2026-11-18T15:13:22.017Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0007913",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_cc3afcd6b03740b6c2ecaed44d06a0d462cc54ccfe7638fd603c5aafa962fed1.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 7913,
+          "sourceName": "ВВГ 5х1.5 нг з",
+          "productName": "ВВГзнг 5х1.5",
+          "primaryCores": 5,
+          "cores": 5,
+          "section": 1.5,
+          "visualKey": "vvgng__5c__solid__round__5core-brown-black-grey-blue-yellow-green__p-694ffcd72a7b1ce5",
+          "sha256": "faeb01072048212713563d15fc8cdcee8923c37a8e8502e4571b72905343be2b",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "vvgng",
+              "productType": "power-cable",
+              "cores": 5,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "black",
+                "grey",
+                "blue",
+                "yellow-green"
+              ],
+              "coreColorScheme": "5core-brown-black-grey-blue-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE",
+              "technicalConstruction": {
+                "fireBarrier": false,
+                "screen": false,
+                "armor": false,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "present",
+                  "material": "PVC plastic compound",
+                  "placement": "only the spaces between insulated cores at the outer jacket mouth; flush with the jacket cut, never a separate sleeve"
+                },
+                "maxSection": 35,
+                "source": "https://podolskkabel.ru/res/content/docs/f2065_download_0_file.pdf",
+                "basis": "Illustration of the explicitly marked filled VVG execution, with PVC filling between cores. Scope limited to round, solid typage; no claim of manufacturer or lot identity."
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":5,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"blue\",\"brown\",\"grey\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"interstitial-filling\",\"between-insulated-cores\",\"only the spaces between insulated cores at the outer jacket mouth; flush with the jacket cut, never a separate sleeve\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "faeb01072048212713563d15fc8cdcee8923c37a8e8502e4571b72905343be2b",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true,
+              "flushFilling": true,
+              "compactPack": true
+            },
+            "reviewedAt": "2026-11-18T15:13:22.017Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "3b6dab50-4091-49e8-bbb9-0e0870e69b02"
+  },
+  "galleryPlacement": true
+}

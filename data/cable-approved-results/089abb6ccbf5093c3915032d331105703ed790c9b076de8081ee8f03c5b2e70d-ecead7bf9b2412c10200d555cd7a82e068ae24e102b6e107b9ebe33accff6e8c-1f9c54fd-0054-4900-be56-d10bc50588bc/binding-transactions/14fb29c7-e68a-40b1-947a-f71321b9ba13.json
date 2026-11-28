@@ -1,0 +1,124 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "ecead7bf9b2412c10200d555cd7a82e068ae24e102b6e107b9ebe33accff6e8c",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/089abb6ccbf5093c3915032d331105703ed790c9b076de8081ee8f03c5b2e70d-ecead7bf9b2412c10200d555cd7a82e068ae24e102b6e107b9ebe33accff6e8c-1f9c54fd-0054-4900-be56-d10bc50588bc/image.png",
+    "changes": [
+      {
+        "sku": "YU-0006153",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_0f52fdcdc88dbbf1c8e1610644fde0686df50c93cb5eda901fc9765e19fc0811.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 6153,
+          "sourceName": "ОКА-М4П-А8-3.0(л)",
+          "productName": "ОКА-М4П-А8-3.0(л)",
+          "primaryCores": null,
+          "cores": 1,
+          "section": null,
+          "visualKey": "oka-m4p-a8-3-0-l__1c__solid__round__colors-unknown__p-1b41b13f3d2390ee",
+          "sha256": "ecead7bf9b2412c10200d555cd7a82e068ae24e102b6e107b9ebe33accff6e8c",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "ока-м4п-а8-3.0(л)",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Количество жил": {
+                  "value": 1,
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ОКА-М4П-А8-3.0(Л)"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"oka-m4p-a8-3-0-l\",\"scope\":\"ОКА-М4П-А8-3.0(Л)\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "ecead7bf9b2412c10200d555cd7a82e068ae24e102b6e107b9ebe33accff6e8c",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-26T12:11:07.085Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "14fb29c7-e68a-40b1-947a-f71321b9ba13"
+  },
+  "galleryPlacement": true
+}

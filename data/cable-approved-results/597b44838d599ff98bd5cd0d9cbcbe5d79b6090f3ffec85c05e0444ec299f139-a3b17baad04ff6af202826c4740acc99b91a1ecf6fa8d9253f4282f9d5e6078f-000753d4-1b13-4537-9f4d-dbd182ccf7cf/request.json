@@ -1,0 +1,155 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "profile": {
+    "family": "ppgeng-a-hf",
+    "productType": "power-cable",
+    "cores": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": true,
+    "shieldType": "overall-copper-tape",
+    "specialElements": [],
+    "coreColors": [
+      "brown",
+      "black",
+      "grey",
+      "yellow-green"
+    ],
+    "coreColorScheme": "4core-brown-black-grey-yellow-green",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "LAYERED"
+  },
+  "reference": {
+    "path": "assets/cable-style-reference/layered.png",
+    "source": "outputs/visual-reference-v2.1/layered-tape-armour.png",
+    "sha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+  },
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "ppgeng-a-hf",
+    "insulatedCoreCount": 4,
+    "coreMetalEndCount": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": true,
+      "type": "overall-copper-tape"
+    },
+    "screenVisualStandard": {
+      "version": "universal-screen-1.0.0",
+      "mode": "symbolic-catalog-illustration",
+      "appliesTo": "every profile with confirmed screen presence",
+      "materialClaim": false,
+      "visualType": "silver-mesh-foil",
+      "color": "silver-metallic",
+      "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+      "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+      "technicalDisclaimer": "User-approved symbolic visual convention; neither actual screen material nor actual manufacturer construction is asserted. Retain confirmed technical data separately; never recolor the core conductors to match this symbolic screen."
+    },
+    "screenType": "overall-copper-tape",
+    "screenFunction": "electromagnetic-screening",
+    "armorFunction": null,
+    "screenRendering": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": null,
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black"
+      },
+      {
+        "role": "screen",
+        "scope": "overall",
+        "type": "overall-copper-tape",
+        "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+        "visualType": "silver-mesh-foil",
+        "materialClaim": false,
+        "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+        "function": "electromagnetic-screening"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 3,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "additionalConductors": [],
+    "cores": [
+      {
+        "id": 1,
+        "color": "brown",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "black",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 3,
+        "color": "grey",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 4,
+        "color": "yellow-green",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "unknown",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "editTarget": {
+    "sha256": "2192999fea84f1323bedee0989307d002f2703c69824c21807531ebcfad28169"
+  },
+  "source": "approved-user-targeted-screen-replacement"
+}

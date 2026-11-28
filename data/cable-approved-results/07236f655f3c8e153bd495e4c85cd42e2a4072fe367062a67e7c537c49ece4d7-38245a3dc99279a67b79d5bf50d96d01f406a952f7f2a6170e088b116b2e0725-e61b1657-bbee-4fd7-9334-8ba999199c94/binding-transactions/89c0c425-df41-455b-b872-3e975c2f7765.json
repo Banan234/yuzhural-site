@@ -1,0 +1,86 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "38245a3dc99279a67b79d5bf50d96d01f406a952f7f2a6170e088b116b2e0725",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/07236f655f3c8e153bd495e4c85cd42e2a4072fe367062a67e7c537c49ece4d7-38245a3dc99279a67b79d5bf50d96d01f406a952f7f2a6170e088b116b2e0725-e61b1657-bbee-4fd7-9334-8ba999199c94/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004007",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_ed3010827f8faa435ff58a282fead22e9fdb966a2f459c5cc436ab8d01e0d5c4.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4007,
+          "sourceName": "КГПэП 3х2.5 нг(А)HF",
+          "productName": "КГПэПнг(А)-HF 3х2.5",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 2.5,
+          "visualKey": "kgpep__3c__stranded__round__colors-unknown__p-7e56b0121c59023e",
+          "sha256": "38245a3dc99279a67b79d5bf50d96d01f406a952f7f2a6170e088b116b2e0725",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "кгпэп",
+              "productType": "cable",
+              "cores": 3,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Безгалогенная полимерная композиция",
+                "outerMaterial": "Безгалогенная полимерная композиция",
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": "Thin non-metallic PET tape immediately around the insulated core assembly",
+                "fireBarrierStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE + LAYERED"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "38245a3dc99279a67b79d5bf50d96d01f406a952f7f2a6170e088b116b2e0725",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T09:55:41.900Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "89c0c425-df41-455b-b872-3e975c2f7765"
+  },
+  "galleryPlacement": true
+}

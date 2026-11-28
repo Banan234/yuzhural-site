@@ -25,8 +25,6 @@
     "check:env": "node scripts/checkEnv.js",
     "images:cables:sku": "node scripts/cableSkuImage.js",
     "images:cables:audit": "node scripts/auditCableVisuals.js --dry-run",
-    "images:cables:production": "node scripts/runCableVisualProduction.js",
-    "images:cables:check": "node scripts/generateCableImages.js --dry-run --missing-only --limit 5",
     "check:product-prerender": "node scripts/checkProductPrerender.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -45,7 +43,6 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "images:cables:gallery": "node scripts/serveCableGallery.js",
-    "images:cables:models": "node scripts/testCableImageModels.js",
     "check:titles": "node scripts/auditProductTitles.js",
     "review:import": "node scripts/reviewImport.js",
     "postbuild": "npm run build:ssr"

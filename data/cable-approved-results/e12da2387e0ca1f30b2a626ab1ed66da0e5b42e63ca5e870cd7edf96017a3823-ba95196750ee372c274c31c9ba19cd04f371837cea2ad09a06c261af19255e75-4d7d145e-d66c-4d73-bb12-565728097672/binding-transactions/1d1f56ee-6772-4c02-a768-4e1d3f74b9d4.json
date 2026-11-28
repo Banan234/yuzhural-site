@@ -1,0 +1,100 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "ba95196750ee372c274c31c9ba19cd04f371837cea2ad09a06c261af19255e75",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/e12da2387e0ca1f30b2a626ab1ed66da0e5b42e63ca5e870cd7edf96017a3823-ba95196750ee372c274c31c9ba19cd04f371837cea2ad09a06c261af19255e75-4d7d145e-d66c-4d73-bb12-565728097672/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001688",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_e49b3e946a25879db7bcd3c118d7fb3e461e6fda147be3390c29a6c4517e7530.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1688,
+          "sourceName": "МКШВ 7х2х1 нг(А)LS",
+          "productName": "МКШВнг(А)-LS 7х2х1",
+          "primaryCores": 7,
+          "cores": 14,
+          "section": 1,
+          "visualKey": "mkshv__14c__stranded__round__colors-unknown__p-d37e245be27dec1c",
+          "sha256": "ba95196750ee372c274c31c9ba19cd04f371837cea2ad09a06c261af19255e75",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мкшв",
+              "productType": "cable",
+              "cores": 14,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "pairedGroupSize": 2,
+              "visualizationType": "MULTICORE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":14,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "ba95196750ee372c274c31c9ba19cd04f371837cea2ad09a06c261af19255e75",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T09:55:41.756Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "1d1f56ee-6772-4c02-a768-4e1d3f74b9d4"
+  },
+  "galleryPlacement": true
+}

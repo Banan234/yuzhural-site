@@ -1,14 +1,10 @@
-import { cableFamilyScope } from './cableVisualClassification.js';
-import { cableVisibleConstructionKey, cableSharedVisualKey, CABLE_SHARED_VISUAL_REUSE, CABLE_VISUAL_GROUP_REUSE } from './cableReferenceCompatibility.js';
-import { cableReviewCheckAccepted } from './cableIllustrationDefects.js';
-import { getGeneratedProductImage, matchesApprovedCableConstruction } from '../../shared/productImages.js';
-import { buildCableTechnicalProfile } from './cableTechnicalProfile.js';
-import { blocksCableCatalogAssignment, blocksFromLegacyReview } from './cableReviewPolicy.js';
-import { historicalCableOverlap } from './cableGenerationClaims.js';
-import { loadCableReviewDecisions } from './cableReviewDecisions.js';
-import { vvgCutHold } from './cableVvgCutQuality.js';
-import { CATALOG_CABLE_VERSION } from './cableCatalogProfile.js';
-import { getVvgIllustrationSignature, VVG_TYPICAL_ILLUSTRATION } from './cableVvgIllustration.js';
+import { cableCorrectionConstruction } from './cableCorrectionConstruction.js';
+import { acquirePriceImportLock } from './importLock.js';
+import { cableIllustrationHold, cableReviewCheckAccepted } from './cableIllustrationDefects.js';
+import { cableReusableConstructionKey, CABLE_CATALOG_REUSE } from './cableReferenceCompatibility.js';
+import { getCableApproval, getGeneratedProductImage } from '../../shared/productImages.js';
+import { buildCableTechnicalProfile, resolveTranscabWireProfile } from './cableTechnicalProfile.js';
+import { cablePermission } from './cableReviewPolicy.js';
 import { deriveOuterSheathGeometry } from './cableOuterSheathGeometry.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -47,12 +43,14 @@ export async function archiveApprovedCableResult({
   if (
     hash(png) !== approval.sha256 ||
     approval.visualKey !== group.visualKey ||
+    !(approval.manualGallery === true && approval.ownerVisualApproval === true && approval.APPROVED_AS_REFERENCE !== true) &&
     !CABLE_STYLE_REVIEW_CHECKS.every(k => cableReviewCheckAccepted(approval, k))
   )
     throw Error('Invalid approval archive');
   const base = location(root);
   await fs.mkdir(base, { recursive: true });
-  const lock = stagedRegistry ? null : await fs.open(path.join(base, '.registry.lock'), 'wx');
+  const lock = stagedRegistry ? null : await acquirePriceImportLock(path.join(base, '.registry.lock'));
+  if (!stagedRegistry && !lock) throw Error('Cable approval registry is busy');
   try {
     const registry = stagedRegistry || (await optional(path.join(base, 'registry.json'))) || {
       schemaVersion: 1,
@@ -62,7 +60,8 @@ export async function archiveApprovedCableResult({
     if (!approval.archiveOnly && approval.preserveExistingApproval && previous &&
         previous.sha256 !== approval.sha256)
       throw Error('Existing approval is preserved; approve as an archive-only alternative');
-    if (!approval.archiveOnly && previous?.APPROVED_FOR_CATALOG === true &&
+    const alternative = previous && previous.sha256 !== approval.sha256;
+    if (!approval.archiveOnly && !alternative && previous?.APPROVED_FOR_CATALOG === true &&
       (previous.sha256 !== approval.sha256 || approval.APPROVED_FOR_CATALOG === false)) {
       const mapping = await optional(path.join(root, 'shared/generatedProductImages.json'));
       const published = Object.values(mapping?.bySku || {}).some(binding =>
@@ -103,6 +102,7 @@ export async function archiveApprovedCableResult({
       sha256: approval.sha256,
       standardVersion: group.standardVersion,
       profileHash: hash(group.profile),
+      constructionKey: cableReusableConstructionKey(group.profile),
       technicalSourceVersion: group.profile.technicalConstruction?.source === 'catalog-construction-1' ? 'catalog-construction-1' : undefined,
       outerSheathGeometry: deriveOuterSheathGeometry(group.profile),
       referenceSha256: request?.reference?.sha256 || group.referenceSha256,
@@ -116,27 +116,28 @@ export async function archiveApprovedCableResult({
           ? [...(previous.previousApprovedResults || []), previous]
           : previous?.previousApprovedResults || [],
     };
-    if (approval.archiveOnly) {
+    if (alternative || approval.archiveOnly) {
       registry.alternativesBySha256 ??= {};
       registry.alternativesBySha256[entry.sha256] = {
-        ...entry, APPROVED_FOR_CATALOG: false, APPROVED_AS_REFERENCE: false, archiveOnly: true,
+        ...entry, ...(approval.archiveOnly && { APPROVED_FOR_CATALOG: false, archiveOnly: true }),
       };
     } else registry.byVisualKey[group.visualKey] = entry;
     if (lock) await atomic(path.join(base, 'registry.json'), registry);
     return entry;
   } finally {
     if (lock) {
-      await lock.close();
-      await fs.unlink(path.join(base, '.registry.lock'));
+      await lock();
     }
   }
 }
 /** An approval depends on the protected standard and anatomy, not today's
  * supplemental-reference availability or ability to prepare a new request. */
 export function approvedCableVerificationContext(style, profile) {
+  profile = resolveTranscabWireProfile(profile);
   return {
     standardVersion: style.version,
     reference: style.references[profile.visualizationType],
+    protectedReferences: style.references,
     technicalProfile: buildCableTechnicalProfile(profile),
   };
 }
@@ -144,12 +145,17 @@ export function approvedCableVerificationContext(style, profile) {
 export async function findExistingCatalogCable({ root, catalog, style, bindings, registry }) {
   bindings ??= await optional(path.join(root, 'shared/generatedProductImages.json'));
   registry ??= await optional(path.join(location(root), 'registry.json'));
-  if (!bindings || !registry || !getGeneratedProductImage(catalog.product, bindings, registry)) return null;
-  const { visualKey, sha256 } = bindings.bySku[catalog.product.sku];
-  if (vvgCutHold(sha256)) throw Error('NEEDS_REVIEW: current catalog PNG is held for a correction');
+  const binding = bindings?.bySku?.[catalog.product.sku];
+  if (!binding) return null;
+  const image = registry && getGeneratedProductImage(catalog.product, bindings, registry, () => catalog);
+  if (!image) throw Error('NEEDS_REVIEW: existing binding requires reconciliation: ' + catalog.product.sku);
+  const { visualKey, sha256 } = binding;
+  if (hash(await fs.readFile(path.join(root, 'public', image.slice(1)))) !== sha256)
+    throw Error('NEEDS_REVIEW: existing catalog PNG SHA mismatch: ' + catalog.product.sku);
+  if (cableIllustrationHold(sha256)) throw Error('NEEDS_REVIEW: current catalog PNG is held for a correction');
   if (catalog.issues.some(reason => reason.startsWith('catalog-conflict:') || reason.startsWith('catalog-unsupported:')))
     throw Error('NEEDS_REVIEW: current catalog evidence requires reconciliation');
-  const entry = registry.byVisualKey[visualKey];
+  const entry = getCableApproval(registry, visualKey, sha256);
   const dir = path.resolve(root, entry.draftDir);
   if (!dir.startsWith(location(root) + path.sep)) throw Error('Invalid approved result path');
   const { profile } = await read(path.join(dir, 'group.json'));
@@ -157,68 +163,81 @@ export async function findExistingCatalogCable({ root, catalog, style, bindings,
   const technical = request.technicalProfile;
   const present = status => status === 'unknown' ? null : status === 'present';
   const archived = {
-    ...profile, filling: present(technical.interstitialFilling.status),
+    ...resolveTranscabWireProfile(profile), filling: present(technical.interstitialFilling.status),
     innerSheath: present(technical.innerSheath.status), fireBarrier: technical.fireBarrier,
-    drainWire: technical.additionalConductors.length > 0,
     separator: technical.separator == null ? null : Boolean(technical.separator),
   };
   for (const [field, current] of Object.entries(catalog.known)) {
-    if (current != null && archived[field] != null && current !== archived[field])
-      throw Error('NEEDS_REVIEW: current catalog construction conflicts with approved PNG: ' + field);
+    const previous = archived[field];
+    const differs = Array.isArray(current) ? hash(current) !== hash(previous ?? null) : current !== previous;
+    if (current != null && differs && (previous != null ||
+        ['coreInsulationStripe', 'coreInsulationSecondColor', 'outerJacket'].includes(field)))
+      throw Object.assign(new Error('NEEDS_REVIEW: current catalog construction conflicts with approved PNG: ' + field), { queueStatus: 'NEEDS_REVIEW' });
   }
-  return findApprovedCableResult({root,visualKey,profile,request});
+  const approved = await verifyApprovedCableResult(root, registry, visualKey, profile, request, { sha256 });
+  return { ...approved, image };
 }
 
-export async function findApprovedCableResult({
-  root,
-  visualKey,
-  profile,
-  request,
-}) {
-  const registry = await optional(path.join(location(root), 'registry.json'));
-  return verifyApprovedCableResult(root, registry, visualKey, profile, request);
+export async function readApprovedCableArchive(root, entry, loadedGroup) {
+  const dir = await fs.realpath(path.resolve(root, entry.draftDir));
+  if (!dir.startsWith(await fs.realpath(location(root)) + path.sep))
+    throw Error('Invalid approved result path');
+  const [png, approval, group] = await Promise.all([
+    fs.readFile(path.join(dir, 'image.png')),
+    read(path.join(dir, 'approval.json')),
+    loadedGroup ?? read(path.join(dir, 'group.json')),
+  ]);
+  if (
+    hash(png) !== entry.sha256 || approval.sha256 !== entry.sha256 ||
+    approval.visualKey !== entry.visualKey || group.visualKey !== entry.visualKey ||
+    hash(group.profile) !== entry.profileHash || approval.status !== 'APPROVED'
+  ) throw Error('Approved result integrity mismatch; no regeneration');
+  return { dir, png, approval, group };
 }
 
-async function verifyApprovedCableResult(root, registry, visualKey, profile, request) {
+export async function verifyApprovedCableResult(root, registry, visualKey, profile, request, {
+  group: loadedGroup, sha256, forReuse = false,
+} = {}) {
   if (!registry) return null;
-  const e = visualKey
-    ? registry.byVisualKey[visualKey]
-    : Object.values(registry.byVisualKey).find(
-        (e) => e.profileHash === hash(profile)
-      );
+  const e = getCableApproval(registry, visualKey, sha256);
   if (!e || e.status !== 'APPROVED') return null;
-  if (blocksCableCatalogAssignment(registry, e))
+  if (cableIllustrationHold(e.sha256) || !cablePermission(registry, e, 'assign'))
     throw Error('NEEDS_REVIEW: manual catalog review blocks reuse and automatic regeneration');
-  if ((await loadCableReviewDecisions(root)).some(({ decision }) => decision.sha256 === e.sha256 &&
-      blocksFromLegacyReview(registry, decision)))
-    throw Error('NEEDS_REVIEW: existing approval conflicts with durable review; no automatic regeneration');
+  const archive = await readApprovedCableArchive(root, e, loadedGroup);
+  let referenceSha256 = request.reference.sha256;
+  let technicalProfile = request.technicalProfile;
+  if (archive.group.members?.length === 1) {
+    const saved = await optional(path.join(archive.dir, 'request.json'));
+    const correction = saved?.galleryCorrection?.note?.startsWith('Уточнённый конструктивный контракт. ') &&
+      cableCorrectionConstruction(archive.group.profile, archive.group.members[0].sku);
+    if (correction && hash(saved.renderingProfile) === hash(correction.profile)) {
+      const expected = request.protectedReferences?.[correction.profile.visualizationType]?.sha256;
+      if (expected && saved.reference?.sha256 === expected &&
+          saved.technicalProfile && hash(saved.technicalProfile) === hash(archive.group.technicalProfile)) {
+        referenceSha256 = expected;
+        technicalProfile = saved.technicalProfile;
+      }
+    }
+  }
   if (
     e.profileHash !== hash(profile) ||
     e.standardVersion !== request.standardVersion ||
-    e.referenceSha256 !== request.reference.sha256 ||
-    (profile.shield &&
-      e.screenVisualVersion !==
-        request.technicalProfile.screenVisualStandard?.version)
+    e.referenceSha256 !== referenceSha256 ||
+    (technicalProfile.screen.present &&
+      e.screenVisualVersion !== technicalProfile.screenVisualStandard?.version)
   )
     throw Error(
       'NEEDS_REVIEW: approved result exists but construction/standard changed; no automatic regeneration'
     );
-  const dir = path.resolve(root, e.draftDir);
-  if (!dir.startsWith(location(root) + path.sep))
-    throw Error('Invalid approved result path');
-  const png = await fs.readFile(path.join(dir, 'image.png')),
-    approval = await read(path.join(dir, 'approval.json')),
-    group = await read(path.join(dir, 'group.json'));
-  if (
-    hash(png) !== e.sha256 ||
-    approval.sha256 !== e.sha256 ||
-    approval.visualKey !== e.visualKey ||
-    group.visualKey !== e.visualKey || hash(group.profile) !== e.profileHash ||
-    approval.standardVersion !== e.standardVersion ||
-    approval.status !== 'APPROVED' ||
-    !approval.reviewer ||
-    !CABLE_STYLE_REVIEW_CHECKS.every(k => cableReviewCheckAccepted(approval, k))
-  )
+  const { dir, png, approval, group } = archive;
+  if (forReuse && (group.technicalProfile?.additionalConductors?.some(item => item.role === 'screen-drain') ||
+      group.profile.technicalConstruction?.drainWire || group.profile.specialElements?.includes('drain-wire')) &&
+      !(approval.acceptedCatalogChecks?.includes('profile-mismatch-additionalConductorCount') &&
+        cableReviewCheckAccepted(approval, 'profile-mismatch-additionalConductorCount')))
+    throw Error('NEEDS_REVIEW: archived PNG needs inspection for an exposed screen drain before reuse');
+  if (approval.standardVersion !== e.standardVersion || !approval.reviewer ||
+      !(approval.manualGallery === true && approval.ownerVisualApproval === true && approval.APPROVED_AS_REFERENCE !== true) &&
+    !CABLE_STYLE_REVIEW_CHECKS.every(k => cableReviewCheckAccepted(approval, k)))
     throw Error('Approved result integrity failed; no regeneration');
   if (
     deriveOuterSheathGeometry(profile) === 'UNKNOWN' ||
@@ -230,119 +249,72 @@ async function verifyApprovedCableResult(root, registry, visualKey, profile, req
     background: 'transparent',
     composition: { rightEdgeCrop: false },
   });
-  return { ...e, absoluteDraftDir: dir, validation };
+  return { ...e, absoluteDraftDir: dir, validation, approval };
 }
 
 
-export async function findReusableCableResult(args) {
-  return (await selectReusableCableResults(args)).selected;
+export async function loadCableApprovalProfiles(root, registry) {
+  registry ??= await optional(path.join(location(root), 'registry.json'));
+  const entries = [...Object.values(registry?.byVisualKey ?? {}),
+    ...Object.values(registry?.alternativesBySha256 ?? {})];
+  const profiles = await Promise.all(entries.filter(entry => entry.status === 'APPROVED').map(async entry => {
+    try {
+      const archive = await fs.realpath(location(root));
+      const dir = await fs.realpath(path.resolve(root, entry.draftDir));
+      if (!dir.startsWith(archive + path.sep)) throw Error('Invalid approved result path');
+      const group = await read(path.join(dir, 'group.json'));
+      const key = cableReusableConstructionKey(group.profile);
+      if (hash(group.profile) !== entry.profileHash || group.visualKey !== entry.visualKey ||
+          (entry.constructionKey != null && entry.constructionKey !== key &&
+            entry.constructionKey !== cableReusableConstructionKey(group.profile, { historicalMarkingColors: true }) &&
+            entry.constructionKey !== cableReusableConstructionKey(group.profile, { historicalDiameterBuckets: true, historicalMarkingColors: true }) &&
+            entry.constructionKey !== cableReusableConstructionKey(group.profile, { historicalDrain: true }) &&
+            entry.constructionKey !== cableReusableConstructionKey(group.profile, { historical: true })))
+        throw Error('Approved result profile integrity mismatch');
+      return { entry, group, key };
+    } catch (error) {
+      return { entry, error };
+    }
+  }));
+  return { registry, profiles };
 }
 
 export async function selectReusableCableResults({
-  root, visualKey, profile, request, family = profile.family, catalog, includeAlternatives = false,
+  root, visualKey, profile, style, approvedSha, approvals, allowIncompatibleApproval = false,
 }) {
-  const registry = await optional(path.join(location(root), 'registry.json'));
-  const exact = await verifyApprovedCableResult(root, registry, visualKey, profile, request);
-  const current = exact && !vvgCutHold(exact.sha256) ? exact : null;
-  const shared = cableSharedVisualKey(profile);
-  if (catalog && current?.APPROVED_FOR_CATALOG === true &&
-      !matchesApprovedCableConstruction(catalog.product, current, undefined, catalog))
-    throw Error('NEEDS_REVIEW: existing approval is incompatible with the current SKU');
-  if (!shared && current?.APPROVED_FOR_CATALOG === true && !includeAlternatives)
-    return { selected: current, alternatives: [] };
-  const matches = !shared && current?.APPROVED_FOR_CATALOG === true ? [current] : [];
-  const familyFallbacks = [];
-  const signature = profile.technicalConstruction?.source === CATALOG_CABLE_VERSION
-    ? null : getVvgIllustrationSignature(profile);
-  const schematic = cableVisibleConstructionKey(profile);
-  let style;
+  const key = cableReusableConstructionKey(profile);
+  if (!key) return { selected: undefined, alternatives: [] };
+  const { registry, profiles } = approvals ?? await loadCableApprovalProfiles(root);
+  let blocked;
   const profileHash = hash(profile);
-  let heldMatch = Boolean(exact && vvgCutHold(exact.sha256));
-  let blockedMatch;
-  const candidates = Object.values(registry?.byVisualKey ?? {}).sort((a, b) =>
-    (shared ? 0 : Number(b.profileHash === profileHash) - Number(a.profileHash === profileHash)) ||
-    a.visualKey.localeCompare(b.visualKey, 'en'));
-  for (const entry of candidates) {
-    if (entry.visualKey === exact?.visualKey) {
-      if (shared && current?.APPROVED_FOR_CATALOG === true) {
-        if (!includeAlternatives) return { selected: current, alternatives: [] };
-        matches.push(current);
-      }
+  const options = new Map();
+  for (const { entry, group, key: approvedKey, error } of profiles) {
+    if (entry.APPROVED_FOR_CATALOG !== true || options.has(entry.sha256)) continue;
+    if (error) {
+      if (entry.visualKey === visualKey || entry.profileHash === profileHash ||
+          entry.constructionKey === key || entry.sha256 === approvedSha)
+        blocked ??= Error('Approved PNG archive is unavailable: ' + entry.sha256, { cause: error });
       continue;
     }
-    if (entry.status !== 'APPROVED' || entry.APPROVED_FOR_CATALOG !== true) continue;
-    const equivalent = entry.profileHash !== profileHash || entry.visualKey !== visualKey;
-    if (equivalent && !schematic && (!signature || !entry.visualKey.startsWith('vvg'))) continue;
-    let group;
+    if (key !== approvedKey) {
+      if (entry.visualKey === visualKey && !allowIncompatibleApproval)
+        blocked ??= Error('NEEDS_REVIEW: existing approval is incompatible with the current SKU');
+      continue;
+    }
     try {
-      const dir = path.resolve(root, entry.draftDir);
-      if (!dir.startsWith(location(root) + path.sep)) throw Error('Invalid approved result path');
-      group = await read(path.join(dir, 'group.json'));
+      const context = approvedCableVerificationContext(style, group.profile);
+      const approved = await verifyApprovedCableResult(root, registry, entry.visualKey, group.profile,
+        context, { group, sha256: entry.sha256, forReuse: true });
+      if (!approved) continue;
+      const equivalent = entry.visualKey !== visualKey || entry.profileHash !== profileHash;
+      options.set(entry.sha256, { ...approved, equivalent,
+        reusePolicy: equivalent ? CABLE_CATALOG_REUSE : undefined });
     } catch (error) {
-      blockedMatch ??= error;
-      continue;
+      blocked ??= error;
     }
-    const sameFamily = cableFamilyScope(group.profile.family) === cableFamilyScope(family);
-    const candidateShared = cableSharedVisualKey(group.profile);
-    const matchesShared = shared && shared === candidateShared;
-    if (!sameFamily && !matchesShared) continue;
-    const matchesVvg = sameFamily && signature && entry.visualKey.startsWith('vvg') &&
-      getVvgIllustrationSignature(group.profile) === signature;
-    const matchesSchematic = matchesShared || (sameFamily && (!shared || !candidateShared) && schematic && cableVisibleConstructionKey(group.profile) === schematic);
-    if (equivalent && !matchesVvg && !matchesSchematic) continue;
-    let candidateRequest = request;
-    if (entry.referenceSha256 !== request.reference.sha256) {
-      if (!matchesSchematic) continue;
-      style ??= await (await import('./cableImageStyle.js')).loadCableImageStyle(root);
-      candidateRequest = approvedCableVerificationContext(style,group.profile);
-      if (entry.referenceSha256 !== candidateRequest.reference.sha256) continue;
-    }
-    if (vvgCutHold(entry.sha256)) {
-      heldMatch = true;
-      continue;
-    }
-    const approved = await findApprovedCableResult({
-      root, visualKey: entry.visualKey, profile: group.profile, request:candidateRequest,
-    }).catch(error => {
-      blockedMatch ??= error;
-      return null;
-    });
-    if (!approved) continue;
-    const match = { ...approved, profile: group.profile, equivalent,
-      reusePolicy: equivalent && matchesSchematic ? (matchesShared ? CABLE_SHARED_VISUAL_REUSE : CABLE_VISUAL_GROUP_REUSE) : undefined };
-    if (catalog && !matchesApprovedCableConstruction(catalog.product, match, equivalent
-      ? { policy: match.reusePolicy ?? VVG_TYPICAL_ILLUSTRATION, profile: match.profile } : undefined, catalog)) {
-      blockedMatch ??= Error('NEEDS_REVIEW: existing approval is incompatible with the current SKU');
-      continue;
-    }
-    if (shared && !matchesShared) {
-      familyFallbacks.push(match);
-      continue;
-    }
-    if (!includeAlternatives) return { selected: match, alternatives: [] };
-    matches.push(match);
   }
-  const available = new Set();
-  const options = [...matches, ...familyFallbacks].filter(({ sha256 }) => {
-    if (available.has(sha256)) return false;
-    available.add(sha256);
-    return true;
-  });
-  const [selected = current, ...alternatives] = options;
-  if (selected?.APPROVED_FOR_CATALOG !== true && blockedMatch) throw blockedMatch;
-  if (!selected && heldMatch)
-    throw Error('Approved VVG source requires a targeted correction before new reuse');
-  return { selected, alternatives };
-}
-
-export async function findHistoricalCatalogApproval(root, sku, profile) {
-  const registry = await optional(path.join(location(root), 'registry.json'));
-  for (const entry of Object.values(registry?.byVisualKey ?? {})) {
-    if (entry.status !== 'APPROVED') continue;
-    const dir = path.resolve(root, entry.draftDir);
-    if (!dir.startsWith(location(root) + path.sep)) throw Error('Invalid approved result path');
-    const group = await read(path.join(dir, 'group.json'));
-    if (historicalCableOverlap(group, sku, profile)) return entry;
-  }
-  return null;
+  if (blocked && (!options.size || (approvedSha && !options.has(approvedSha)))) throw blocked;
+  const selected = approvedSha ? options.get(approvedSha) :
+    options.size === 1 ? options.values().next().value : undefined;
+  return { selected, alternatives: [...options.values()].filter(option => option !== selected) };
 }

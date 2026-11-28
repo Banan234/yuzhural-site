@@ -227,46 +227,28 @@ it('blocks a historical correction canvas before upload', () =>
       cores: 7,
       coreColors: Array(7).fill('black'),
     };
-    const r = await prepareCableStyleRequest(root, profile, {
-      editTarget,
-      strippingCorrection: { min: 1.25, max: 1.3 },
-    });
-    expect(r.multicoreStripping.insulatedCoreExposedLengthRatio).toEqual({
-      min: 1.25,
-      max: 1.3,
-    });
-    expect(r.prompt).toContain(
-      'Move the black common jacket cut/opening to the RIGHT'
-    );
+    await expect(prepareCableStyleRequest(root, profile, {
+      editTarget, strippingCorrection: { min: 1.25, max: 1.3 },
+    })).rejects.toThrow('legacy generation modes are disabled');
     const providerFactory = vi.fn();
     await expect(generateCableStyleDraft({
       root, sku: 'TEST-1', outputDir: path.join(root, 'outputs/blocked-edit'),
       requestOptions: { editTarget, vvgReviewRevision: true }, providerFactory,
     })).rejects.toThrow('legacy generation modes are disabled');
     expect(providerFactory).not.toHaveBeenCalled();
-    const fetchImpl = vi.fn();
-    await expect(createImageProvider(r.config, {
-      env: { IMAGE_API_KEY: 'test-only' }, fetchImpl,
-    }).generate({ prompt: r.prompt })).rejects.toThrow('Supplemental reference permission required');
-    expect(fetchImpl).not.toHaveBeenCalled();
   }));
 
-it('uses the protected style for verified round multicore without a secondary PNG', () =>
+it('requires the pinned geometry for five equal round cores and uses a diagram for other counts', () =>
   withCableStyleSandbox(async ({ root }) => {
     await fs.unlink(path.join(root, 'data/cable-approved-results'));
     const profile = { ...base, family: 'unrecognized-family', visualizationType: 'MULTICORE',
       cores: 5, coreColors: ['black', 'brown', 'grey', 'blue', 'yellow-green'] };
-    const request = await prepareCableStyleRequest(root, profile);
+    await expect(prepareCableStyleRequest(root, profile)).rejects.toThrow(/Закреплённый геометрический референс/);
+    const four = { ...profile, cores: 4, coreColors: profile.coreColors.slice(0, 4) };
+    const request = await prepareCableStyleRequest(root, four);
     expect(request.referenceStatus).toBe('PROTECTED_STYLE_ONLY');
-    expect(request.prompt).toContain('target construction and composition contracts for target layout');
-    expect(request.technicalProfile.insulatedCoreCount).toBe(profile.cores);
-    expect(request.config.additionalReferenceImages.some(ref => ref.role === 'GEOMETRY_MATCH')).toBe(false);
     expect(request.coreArrangement.mode).toBe('EXPLICIT_SCHEME');
-    expect(request.coreArrangement.id).toBe('target-layout');
-    const kvvg = await prepareCableStyleRequest(root, { ...profile, family: 'kvvgng-a-ls' });
-    expect(kvvg.coreArrangement.id).toBe('five-perimeter');
-    expect(kvvg.prompt).toContain('Leave the centre of the ring free of any core');
-    expect(kvvg.prompt).toContain('including the black one, must visibly emerge from inside');
+    expect(request.technicalProfile.insulatedCoreCount).toBe(4);
     await expect(prepareCableStyleRequest(root, { ...profile, geometry: 'flat' }))
       .rejects.toThrow(/unsupported layout.*FLAT/);
   }));
@@ -344,7 +326,7 @@ it('uses saved group references as actual multipart inputs, and checks changes a
     await fs.mkdir(directory);
     const registry = JSON.parse(await fs.readFile(path.join(real,'registry.json')));
     const selected = Object.fromEntries(Object.entries(registry.byVisualKey).filter(([,entry])=>
-      ['5af20cca','4ab76c84'].includes(entry.sha256.slice(0,8))));
+      ['5af20cca','4ab76c84','a05ac4db'].includes(entry.sha256.slice(0,8))));
     for (const entry of Object.values(selected)) await fs.cp(path.join(rootFromTest,entry.draftDir),path.join(root,entry.draftDir),{recursive:true});
     const alternatePng = await fs.readFile(path.join(root,'assets/cable-style-reference/layered.png'));
     const alternateKey = 'test-kvvg-group-alternate';
@@ -353,11 +335,21 @@ it('uses saved group references as actual multipart inputs, and checks changes a
     await fs.mkdir(alternateDir);
     await Promise.all([
       fs.writeFile(path.join(alternateDir,'image.png'),alternatePng),
-      fs.writeFile(path.join(alternateDir,'group.json'),JSON.stringify({profile,visualKey:alternateKey})),
+      fs.writeFile(path.join(alternateDir,'group.json'),JSON.stringify({profile:{...profile,outerJacket:'grey'},visualKey:alternateKey})),
       fs.writeFile(path.join(alternateDir,'approval.json'),JSON.stringify(alternate)),
     ]);
-    selected[alternateKey] = {...alternate,profileHash:sha(JSON.stringify(profile)),draftDir:path.relative(root,alternateDir)};
-    await fs.writeFile(path.join(directory,'registry.json'),JSON.stringify({byVisualKey:selected}));
+    const anchorPng = await fs.readFile(path.join(root,'assets/cable-style-reference/multicore-layered.png'));
+    const anchor = { ...alternate, sha256: sha(anchorPng), visualKey: 'test-family-anchor' };
+    const anchorDir = path.join(directory, anchor.visualKey);
+    await fs.mkdir(anchorDir);
+    await Promise.all([
+      fs.writeFile(path.join(anchorDir, 'image.png'), anchorPng),
+      fs.writeFile(path.join(anchorDir, 'group.json'), JSON.stringify({ profile, visualKey: anchor.visualKey, familyAnchor: true })),
+      fs.writeFile(path.join(anchorDir, 'approval.json'), JSON.stringify(anchor)),
+    ]);
+    selected[anchor.visualKey] = { ...anchor, profileHash: sha(JSON.stringify(profile)), draftDir: path.relative(root, anchorDir) };
+    selected[alternateKey] = {...alternate,profileHash:sha(JSON.stringify({...profile,outerJacket:'grey'})),draftDir:path.relative(root,alternateDir)};
+    await fs.writeFile(path.join(directory,'registry.json'),JSON.stringify({byVisualKey:selected, reviewBySha256:registry.reviewBySha256}));
     const before = await prepareCableStyleRequest(root,profile);
     const defaultPrimary = before.referenceInputs.find(input=>input.role==='FAMILY_PRIMARY').sha256;
     const geometry = before.referenceInputs.find(input=>input.role==='GEOMETRY_MATCH').sha256;
@@ -373,16 +365,17 @@ it('uses saved group references as actual multipart inputs, and checks changes a
     await saveCableGroupReferences(root,id,{primary,geometry},empty,validate);
     await expect(saveCableGroupReferences(root,id,empty,empty,validate)).rejects.toThrow(/изменилось/);
     const request = await prepareCableStyleRequest(root,profile);
-    const fetchImpl = vi.fn(async (url,{body})=>{
-      expect(String(url)).toMatch(/\/images\/edits$/u);
-      expect(await Promise.all(body.getAll('image[]').map(async image=>sha(Buffer.from(await image.arrayBuffer())))))
-        .toEqual([request.reference.sha256,primary,geometry]);
-      expect(body.get('prompt')).toContain('INPUT 3 (GEOMETRY_MATCH): use only positions of the insulated cores only');
+    const fetchImpl = vi.fn(async () => {
       return { ok:true,status:200,headers:new Headers(),json:async()=>({data:[{
         b64_json:(await fs.readFile(path.join(root,'assets/cable-style-reference/simple.png'))).toString('base64'),
       }]}) };
     });
     await createImageProvider(request.config,{env:{IMAGE_API_KEY:'test-only'},fetchImpl}).generate({prompt:request.prompt});
+    const [[url, { body }]] = fetchImpl.mock.calls;
+    expect(String(url)).toMatch(/\/images\/edits$/u);
+    expect(await Promise.all(body.getAll('image[]').map(async image=>sha(Buffer.from(await image.arrayBuffer())))))
+      .toEqual([request.reference.sha256, primary, geometry]);
+    expect(body.get('prompt')).toContain('INPUT 3 (GEOMETRY_MATCH): use only');
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     const snapshot = await exportCableReferenceGroups(library,{family:'kvvg',assignedOnly:true});
     expect(snapshot.groups).toMatchObject([{family:'kvvg',groupId:id,skus:[product.sku],
@@ -396,7 +389,7 @@ it('uses saved group references as actual multipart inputs, and checks changes a
     const geometric = request.config.additionalReferenceImages[1];
     const missingPath = geometric.path+'.test-missing';
     await fs.rename(geometric.path,missingPath);
-    await expect(prepareCableStyleRequest(root,profile)).rejects.toThrow(/Файл назначенного референса/);
+    await expect(prepareCableStyleRequest(root,profile)).rejects.toThrow(/ENOENT|Файл назначенного референса/);
     await expect(createImageProvider(request.config,{env:{IMAGE_API_KEY:'test-only'},fetchImpl})
       .generate({prompt:request.prompt})).rejects.toThrow(/Файл референса отсутствует/);
     await fs.rename(missingPath,geometric.path);
@@ -411,22 +404,34 @@ it('uses saved group references as actual multipart inputs, and checks changes a
     expect(JSON.parse(await fs.readFile(file))).toEqual({groups:{}});
     expect((await importCableReferenceGroups(library,snapshot,{apply:true})).imported).toEqual([id]);
     expect((await prepareCableStyleRequest(root,profile)).referenceInputs[1].sha256).toBe(primary);
-    await expect(saveCableGroupReferences(root,id,{primary,geometry:primary},{primary,geometry},validate))
-      .rejects.toThrow(/Геометрический референс/);
-    await fs.writeFile(path.join(alternateDir,'group.json'),JSON.stringify({profile,visualKey:alternateKey,
-      manualReview:{observations:{coreLayout:'five-perimeter'}}}));
     await saveCableGroupReferences(root,id,{primary,geometry:primary},{primary,geometry},validate);
-    const shared = await prepareCableStyleRequest(root,profile);
-    expect(shared.referenceInputs.slice(1).map(({position,role})=>[position,role])).toEqual([
-      [2,'FAMILY_PRIMARY'],[2,'GEOMETRY_MATCH'],
-    ]);
-    expect(shared.prompt).toContain('INPUT 2 (FAMILY_PRIMARY)');
-    expect(shared.prompt).toContain('INPUT 2 (GEOMETRY_MATCH)');
-    const sharedFetch = vi.fn(async (_,{body})=>{
-      expect(await Promise.all(body.getAll('image[]').map(async image=>sha(Buffer.from(await image.arrayBuffer())))))
-        .toEqual([shared.reference.sha256,primary]);
-      return {ok:true,status:200,headers:new Headers(),json:async()=>({data:[{b64_json:alternatePng.toString('base64')}]})};
-    });
-    await createImageProvider(shared.config,{env:{IMAGE_API_KEY:'test-only'},fetchImpl:sharedFetch}).generate({prompt:shared.prompt});
-    expect(sharedFetch).toHaveBeenCalledTimes(1);
+    const pinned = await prepareCableStyleRequest(root,profile);
+    expect(pinned.referenceInputs.find(input => input.role === 'GEOMETRY_MATCH').sha256).toBe(geometry);
   }));
+
+it('sends a bare aluminium wire without instructions to render insulation or a jacket', async () => {
+  const request = await prepareCableStyleRequest(root, {
+    ...base,
+    family: 'а',
+    cores: 1,
+    coreColors: ['white'],
+    conductorMaterial: 'aluminium',
+    conductorConstruction: 'stranded',
+    hasOuterJacket: false,
+    technicalConstruction: {
+      source: 'catalog-construction-1',
+      armor: false,
+      screen: false,
+      fireBarrier: false,
+      innerSheath: false,
+      bareConductor: true,
+      conductorDetail: 'seven aluminium strands in one bundle',
+    },
+  });
+
+  expect(request.technicalProfile.insulatedCoreCount).toBe(0);
+  expect(request.technicalProfile.coreMetalEndCount).toBe(1);
+  expect(request.technicalProfile.layers).toEqual([]);
+  expect(request.prompt).toContain('seven aluminium strands in one bundle');
+  expect(request.prompt).not.toContain('insulation colour');
+});

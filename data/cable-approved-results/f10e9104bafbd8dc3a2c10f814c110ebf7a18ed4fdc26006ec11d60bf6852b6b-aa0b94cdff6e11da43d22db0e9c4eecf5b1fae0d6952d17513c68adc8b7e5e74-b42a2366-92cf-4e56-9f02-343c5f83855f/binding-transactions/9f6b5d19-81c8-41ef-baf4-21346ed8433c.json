@@ -1,0 +1,130 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "aa0b94cdff6e11da43d22db0e9c4eecf5b1fae0d6952d17513c68adc8b7e5e74",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/f10e9104bafbd8dc3a2c10f814c110ebf7a18ed4fdc26006ec11d60bf6852b6b-aa0b94cdff6e11da43d22db0e9c4eecf5b1fae0d6952d17513c68adc8b7e5e74-b42a2366-92cf-4e56-9f02-343c5f83855f/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004359",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_e71e3d3cbdca59c11ab1def961e584730fda9dba3e88f30d003e06885094a76d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4359,
+          "sourceName": "МКСАШп  4х4х1.2",
+          "productName": "МКСАШп 4х4х1.2",
+          "primaryCores": 4,
+          "cores": 16,
+          "section": 1.2,
+          "visualKey": "mksashp__16c__solid__round__colors-unknown__p-bee0e3102eeb5aff",
+          "sha256": "aa0b94cdff6e11da43d22db0e9c4eecf5b1fae0d6952d17513c68adc8b7e5e74",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мксашп",
+              "productType": "cable",
+              "cores": 16,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "pairedGroupSize": 4,
+              "visualizationType": "MULTICORE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":16,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":4,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "aa0b94cdff6e11da43d22db0e9c4eecf5b1fae0d6952d17513c68adc8b7e5e74",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T07:49:29.733Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "9f6b5d19-81c8-41ef-baf4-21346ed8433c"
+  },
+  "galleryPlacement": true
+}

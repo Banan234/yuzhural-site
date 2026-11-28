@@ -1,7 +1,9 @@
 // Файл создаёт и проверяет резервные копии runtime-данных каталога и чата.
 
 import { createHash } from 'crypto';
-import { promises as fs } from 'fs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { constants, promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 
@@ -9,6 +11,7 @@ import { commitArtifactBatch } from './lib/artifactTransaction.js';
 import { acquirePriceImportLock } from './lib/importLock.js';
 import { rebuildCatalogImagePages } from './lib/rebuildCatalogImagePages.js';
 
+const copyOnWrite = promisify(execFile);
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDir, '..');
 const DEFAULT_BACKUP_RELATIVE_DIR = path.join('data', 'backups');
@@ -36,9 +39,30 @@ export const BACKUP_PUBLIC_ARTIFACTS = 'public';
 
 const CABLE_HISTORY = path.join('product-image-metadata', 'historical-generation-claims.json');
 const CABLE_RESERVATIONS = path.join('product-image-metadata', 'generation-claims');
+const CABLE_REGISTRY_LOCK = path.join('cable-system', 'data', 'cable-approved-results', '.registry.lock');
 const isReservation = name => /^[a-f0-9]{64}\.json$/u.test(name);
 const isCableClaim = relative => relative === CABLE_HISTORY ||
   (path.dirname(relative) === CABLE_RESERVATIONS && isReservation(path.basename(relative)));
+
+const cableProjectPaths = [
+  'data/cable-approved-results',
+  'data/product-image-metadata/review-decisions',
+  'data/product-image-metadata/production-v1',
+  'public/product-images/generated',
+  'shared/generatedProductImages.json',
+  'shared/responsiveImageManifest.json',
+  'shared/designationKnowledgeBase.json',
+  'assets/cable-style-reference',
+  'cable-image-style.json',
+  'data/familyVisualRules.json',
+  'data/catalogOverrides.json',
+  'shared/rejectedProductImages.json',
+  'outputs/cable-sku-drafts',
+];
+const isCableProjectFile = relative => cableProjectPaths.some(name =>
+  relative === name || relative.startsWith(name + path.sep)) ||
+  /^data\/cable[\w-]*\.json$/u.test(relative) ||
+  /^outputs\/[^/]+(?:\/[^/]+)*\/(?:image\.png|(?:approval|group|request|review|binding-transaction)\.json)$/u.test(relative);
 
 function parseRetention(value) {
   const parsed = Number(value);
@@ -94,6 +118,7 @@ async function collectFiles(source, relative = '') {
     const childRelative = relative
       ? path.join(relative, entry.name)
       : entry.name;
+    if (childRelative === CABLE_REGISTRY_LOCK) continue;
     files.push(
       ...(await collectFiles(path.join(source, entry.name), childRelative))
     );
@@ -119,7 +144,10 @@ async function copyEntry(source, target) {
   }
 
   await fs.mkdir(path.dirname(target), { recursive: true });
-  await fs.copyFile(source, target);
+  // Node's COPYFILE_FICLONE is unavailable on macOS. Native cp can clone
+  // on APFS and falls back to copying on volumes without clone support.
+  if (process.platform === 'darwin') await copyOnWrite('/bin/cp', ['-c', source, target]);
+  else await fs.copyFile(source, target, constants.COPYFILE_FICLONE);
 }
 
 async function writeJson(filePath, value) {
@@ -207,6 +235,23 @@ async function createBackupUnlocked({
     for (const relative of [CABLE_HISTORY, ...reservations.filter(isReservation)
       .map(name => path.join(CABLE_RESERVATIONS, name))])
       sources.push({ relative, source: path.join(data, relative) });
+    const configFiles = (await fs.readdir(data)).filter(name => /^cable[\w-]*\.json$/u.test(name));
+    for (const relative of [...cableProjectPaths, ...configFiles.map(name => path.join('data', name))])
+      sources.push({ relative: path.join('cable-system', relative), source: path.join(projectPath, relative) });
+    const indexed = await fs.readFile(path.join(data, CABLE_HISTORY), 'utf8').then(JSON.parse).catch(error => {
+      if (error.code === 'ENOENT') return { claims: [] };
+      throw error;
+    });
+    const claims = await Promise.all(reservations.filter(isReservation).map(name =>
+      fs.readFile(path.join(data, CABLE_RESERVATIONS, name), 'utf8').then(JSON.parse)));
+    for (const dir of new Set([...claims, ...indexed.claims].map(claim => claim.outputDir))) {
+      if (typeof dir !== 'string' || !isSafeRelativePath(dir) || path.normalize(dir) !== dir ||
+          !dir.startsWith('outputs/') || (dir === 'outputs/cable-sku-drafts' || dir.startsWith('outputs/cable-sku-drafts/'))) continue;
+      for (const name of ['image.png', 'request.json', 'group.json', 'approval.json', 'review.json', 'binding-transaction.json']) {
+        const relative = path.join(dir, name);
+        sources.push({ relative: path.join('cable-system', relative), source: path.join(projectPath, relative) });
+      }
+    }
     const active = path.join(projectPath, 'data', 'catalog-current');
     const activeStat = await fs.lstat(active).catch((error) => {
       if (error.code === 'ENOENT') return null;
@@ -226,6 +271,9 @@ async function createBackupUnlocked({
         continue;
       }
 
+      if (relative.startsWith('cable-system/') &&
+          await fs.realpath(source) !== path.join(await fs.realpath(projectPath), relative.slice('cable-system/'.length)))
+        throw Error('Недопустимый путь источника кабельного backup: ' + source);
       const entries = await collectFiles(source, relative);
       for (const entry of entries) {
         const target = path.join(backupPath, entry.relative);
@@ -277,6 +325,7 @@ export async function readBackupManifest(backupPath) {
       seen.has(entry.path) ||
       !(
         BACKUP_FILES.includes(root) || isCableClaim(entry.path) ||
+        (root === 'cable-system' && isCableProjectFile(entry.path.slice('cable-system/'.length))) ||
         (root === 'catalog-release' && manifest.catalogRelease)
       )
     ) {
@@ -395,9 +444,55 @@ export async function restoreBackup(
         }
       }
     }
+    const cableArtifacts = [];
+    const project = await fs.realpath(projectPath);
+    const cablePrefix = 'cable-system' + path.sep;
+    const policyFiles = ['shared/generatedProductImages.json', 'data/cable-approved-results/registry.json'];
+    const policy = policyFiles.every(name => manifest.files.some(entry => entry.path === cablePrefix + name))
+      ? Object.fromEntries(await Promise.all(policyFiles.map(async (name, i) => [
+        ['manifest', 'registry'][i], JSON.parse(await fs.readFile(path.join(stage, cablePrefix, name), 'utf8')),
+      ]))) : undefined;
     const stagedRelease = manifest.catalogRelease ? path.join(stage, 'catalog-release') : stage;
+    const normalized = new Set();
+    if (policy?.registry && policy.registry.reviewJournalVersion !== 2) {
+      const { normalizeCableReviewRegistry } = await import('./lib/cableReviewPolicy.js');
+      if (await normalizeCableReviewRegistry(path.join(stage, cablePrefix), policy.registry)) {
+        const file = path.join(stage, cablePrefix, policyFiles[1]);
+        await fs.writeFile(file, JSON.stringify(policy.registry, null, 2) + '\n');
+        normalized.add(file);
+      }
+    }
+    if (policy?.manifest && policy.manifest.displayVersion !== 1 && manifest.catalogRelease) {
+      const { normalizeCableDisplayBindings } = await import('./migrateCableDisplayBindings.js');
+      const result = await normalizeCableDisplayBindings({
+        products: JSON.parse(await fs.readFile(path.join(stagedRelease, 'products.json'), 'utf8')),
+        mapping: policy.manifest, registry: policy.registry,
+        publicDir: path.join(stage, cablePrefix, 'public'),
+      });
+      if (result.migrated) {
+        policy.manifest = result.mapping;
+        const file = path.join(stage, cablePrefix, policyFiles[0]);
+        await fs.writeFile(file, JSON.stringify(result.mapping, null, 2) + '\n');
+        normalized.add(file);
+      }
+    }
+    for (const entry of manifest.files.filter(entry => entry.path.startsWith(cablePrefix))) {
+      if (entry.path === CABLE_REGISTRY_LOCK) continue;
+      const targetPath = path.join(project, entry.path.slice(cablePrefix.length));
+      let parent = path.dirname(targetPath);
+      while (!(await exists(parent))) parent = path.dirname(parent);
+      if (await fs.realpath(parent) !== parent)
+        throw Error('Недопустимый путь восстановления кабелей: ' + parent);
+      if (await exists(targetPath)) {
+        if (!(await fs.lstat(targetPath)).isFile() || await hashFile(targetPath) !== (normalized.has(path.join(stage, entry.path)) ? await hashFile(path.join(stage, entry.path)) : entry.sha256))
+          throw Error('Действующий файл кабельной системы отличается от backup: ' + targetPath);
+        continue;
+      }
+      cableArtifacts.push({ stagedPath: path.join(stage, entry.path), targetPath, exclusive: true });
+    }
     await rebuildCatalogImagePages({
       projectRoot: projectPath,
+      policy,
       productsPath: path.join(stagedRelease, 'products.json'),
       publicDir: path.join(stagedRelease, 'public'),
       overridesPath: path.join(await exists(path.join(stage, 'priceOverrides.json')) ? stage : data, 'priceOverrides.json'),
@@ -405,6 +500,27 @@ export async function restoreBackup(
     // Reservations are write-once. Keep attempts made after this backup and
     // install missing keys exclusively, just as the generator reserves a key.
     const dataRoot = await fs.realpath(data);
+    const stagedHistory = path.join(stage, CABLE_HISTORY);
+    let restoredHistoryHash;
+    if (policy?.registry && manifest.catalogRelease && await exists(stagedHistory)) {
+      const history = JSON.parse(await fs.readFile(stagedHistory, 'utf8'));
+      if (!history.aliases?.revisionSources && (history.claims?.length || history.aliases)) {
+        const [{ migrateCablePaymentAliases }, { loadCableApprovalProfiles }, { readCableCatalogProfile }] =
+          await Promise.all([
+            import('./lib/cableGenerationClaims.js'),
+            import('./lib/cableApprovedResults.js'),
+            import('./lib/cableCatalogProfile.js'),
+          ]);
+        const cableRoot = path.join(stage, cablePrefix);
+        for (const { path: relative } of manifest.files.filter(entry => isCableClaim(entry.path)))
+          await copyEntry(path.join(stage, relative), path.join(cableRoot, 'data', relative));
+        const products = JSON.parse(await fs.readFile(path.join(stagedRelease, 'products.json'), 'utf8'));
+        const { profiles } = await loadCableApprovalProfiles(cableRoot, policy.registry);
+        await migrateCablePaymentAliases(cableRoot, products, readCableCatalogProfile, profiles,
+          { registry: policy.registry, destination: stagedHistory });
+        restoredHistoryHash = await hashFile(stagedHistory);
+      }
+    }
     for (const { path: relative, sha256 } of manifest.files.filter(entry => isCableClaim(entry.path))) {
       const destination = path.join(dataRoot, relative);
       const parent = path.dirname(destination);
@@ -415,12 +531,12 @@ export async function restoreBackup(
         if (error.code !== 'EEXIST') throw error;
         if (!(await fs.lstat(destination)).isFile())
           throw new Error(`Недопустимый файл журнала запросов: ${destination}`);
-        if (relative === CABLE_HISTORY && await hashFile(destination) !== sha256)
+        if (relative === CABLE_HISTORY && await hashFile(destination) !== (restoredHistoryHash ?? sha256))
           throw new Error('История запросов кабелей в backup отличается от действующего индекса.');
       });
     }
     const roots = (await fs.readdir(stage)).filter(
-      (name) => name !== 'catalog-release' && name !== 'product-image-metadata'
+      (name) => name !== 'catalog-release' && name !== 'product-image-metadata' && name !== 'cable-system'
     );
     const artifacts = roots.map((name) => ({
       stagedPath: path.join(stage, name),
@@ -432,7 +548,7 @@ export async function restoreBackup(
         targetPath: active,
         atomicDirectory: true,
       });
-    await commitArtifactBatch(artifacts);
+    await commitArtifactBatch([...cableArtifacts, ...artifacts]);
     return {
       ...verification,
       applied: true,

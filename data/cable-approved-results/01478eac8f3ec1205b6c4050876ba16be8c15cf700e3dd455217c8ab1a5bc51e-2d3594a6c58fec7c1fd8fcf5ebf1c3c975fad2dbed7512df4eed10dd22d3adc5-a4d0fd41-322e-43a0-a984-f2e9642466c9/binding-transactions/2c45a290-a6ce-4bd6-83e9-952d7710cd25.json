@@ -1,0 +1,120 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "2d3594a6c58fec7c1fd8fcf5ebf1c3c975fad2dbed7512df4eed10dd22d3adc5",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/01478eac8f3ec1205b6c4050876ba16be8c15cf700e3dd455217c8ab1a5bc51e-2d3594a6c58fec7c1fd8fcf5ebf1c3c975fad2dbed7512df4eed10dd22d3adc5-a4d0fd41-322e-43a0-a984-f2e9642466c9/image.png",
+    "changes": [
+      {
+        "sku": "YU-0003716",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_3479833b95721495d32510eae24135390c53850fc19e24b97c030150ad51d57c.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 3716,
+          "sourceName": "КВК-П-2 2х0.5",
+          "productName": "КВК-П-2 2х0.5",
+          "primaryCores": 2,
+          "cores": 2,
+          "section": 0.5,
+          "visualKey": "kvk-p-2__2c__solid__round__colors-unknown__p-561153ff02c39a36",
+          "sha256": "2d3594a6c58fec7c1fd8fcf5ebf1c3c975fad2dbed7512df4eed10dd22d3adc5",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "квк-п-2",
+              "productType": "cable",
+              "cores": 2,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "КВК-П-2"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":2,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"scope\":\"КВК-П-2\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "2d3594a6c58fec7c1fd8fcf5ebf1c3c975fad2dbed7512df4eed10dd22d3adc5",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T10:27:23.859Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "2c45a290-a6ce-4bd6-83e9-952d7710cd25"
+  },
+  "galleryPlacement": true
+}

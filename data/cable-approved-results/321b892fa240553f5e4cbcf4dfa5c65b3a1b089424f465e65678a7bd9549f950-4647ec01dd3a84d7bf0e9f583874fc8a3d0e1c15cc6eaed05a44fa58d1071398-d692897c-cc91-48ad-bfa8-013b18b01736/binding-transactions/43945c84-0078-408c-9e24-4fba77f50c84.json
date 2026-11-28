@@ -1,0 +1,124 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "4647ec01dd3a84d7bf0e9f583874fc8a3d0e1c15cc6eaed05a44fa58d1071398",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/321b892fa240553f5e4cbcf4dfa5c65b3a1b089424f465e65678a7bd9549f950-4647ec01dd3a84d7bf0e9f583874fc8a3d0e1c15cc6eaed05a44fa58d1071398-d692897c-cc91-48ad-bfa8-013b18b01736/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007869",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_1f6f9850458ad504a6ec6977e0086fa55585134343500d228669662d3f560707.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7869,
+          "sourceName": "греющий Deviflex Dsig 0.0508 Ohm/m",
+          "productName": "Греющий кабель Deviflex Dsig 0.0508 Ohm/m",
+          "primaryCores": null,
+          "cores": 1,
+          "section": null,
+          "visualKey": "greyuschiykabeldeviflexdsig0-0508ohm-m__1c__solid__round__colors-unknown__p-96bda309501c1bcc",
+          "sha256": "4647ec01dd3a84d7bf0e9f583874fc8a3d0e1c15cc6eaed05a44fa58d1071398",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "греющийкабельdeviflexdsig0.0508ohm/m",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Количество жил": {
+                  "value": 1,
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ГРЕЮЩИЙКАБЕЛЬDEVIFLEXDSIG0.0508OHM/M"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"greyuschiykabeldeviflexdsig0-0508ohm-m\",\"scope\":\"ГРЕЮЩИЙКАБЕЛЬDEVIFLEXDSIG0.0508OHM/M\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "4647ec01dd3a84d7bf0e9f583874fc8a3d0e1c15cc6eaed05a44fa58d1071398",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-26T16:36:06.128Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "43945c84-0078-408c-9e24-4fba77f50c84"
+  },
+  "galleryPlacement": true
+}

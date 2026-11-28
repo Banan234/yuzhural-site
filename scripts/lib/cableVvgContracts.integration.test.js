@@ -1,7 +1,6 @@
 import { expect, test } from 'vitest';
 import { buildCableTechnicalProfile } from './cableTechnicalProfile.js';
-import { buildCableCompositionContract } from './cableCompositionContract.js';
-import { selectCableIllustrationRules } from './cableIllustrationRules.js';
+import { buildCableCompositionContract, selectCableIllustrationRules } from './cableIllustrationRules.js';
 import { compareCableReferenceProfile } from './cableApprovedStyleReference.js';
 
 const standard = {
@@ -36,6 +35,6 @@ test('FRLS layer allowlist keeps documented mica and PVC, and fill is never infe
     'outer-jacket', 'inner-sheath', 'individual-insulation', 'fire-barrier',
   ]);
   expect(technical.fireBarrierPlacement).toBe('around-each-conductor-under-individual-insulation');
-  expect(technical.additionalConductors).toEqual([]);
+  expect(technical).not.toHaveProperty('additionalConductors');
   expect(buildCableCompositionContract(frls, { editTarget: true }).prohibitedChanges).toContain('layer inventory');
 });

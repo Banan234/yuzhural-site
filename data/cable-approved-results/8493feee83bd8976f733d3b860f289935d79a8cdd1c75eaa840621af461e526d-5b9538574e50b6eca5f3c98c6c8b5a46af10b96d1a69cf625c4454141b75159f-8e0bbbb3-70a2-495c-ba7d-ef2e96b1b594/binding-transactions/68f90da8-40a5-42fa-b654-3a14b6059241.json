@@ -1,0 +1,203 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "5b9538574e50b6eca5f3c98c6c8b5a46af10b96d1a69cf625c4454141b75159f",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/8493feee83bd8976f733d3b860f289935d79a8cdd1c75eaa840621af461e526d-5b9538574e50b6eca5f3c98c6c8b5a46af10b96d1a69cf625c4454141b75159f-8e0bbbb3-70a2-495c-ba7d-ef2e96b1b594/image.png",
+    "changes": [
+      {
+        "sku": "YU-0005468",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_4a0a47f726f2c3021651b8451ad08ff67b3151c75d149e97f38f9df8f5922ac8.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5468,
+          "sourceName": "ПНСВ 1х1.2 черн",
+          "productName": "ПНСВ 1х1.2 чёрный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 1.2,
+          "visualKey": "pnsv__1c__solid__round__colors-unknown__p-96d99e7722930072",
+          "sha256": "5b9538574e50b6eca5f3c98c6c8b5a46af10b96d1a69cf625c4454141b75159f",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "пнсв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "steel",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "black"
+              ],
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ПНСВ"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"steel\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"pnsv\",\"scope\":\"ПНСВ\",\"sheath\":false,\"jacket\":null,\"colors\":[\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "5b9538574e50b6eca5f3c98c6c8b5a46af10b96d1a69cf625c4454141b75159f",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T15:32:53.786Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0005469",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_4a0a47f726f2c3021651b8451ad08ff67b3151c75d149e97f38f9df8f5922ac8.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5469,
+          "sourceName": "ПНСВ 1х1.4 черн",
+          "productName": "ПНСВ 1х1.4 чёрный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 1.4,
+          "visualKey": "pnsv__1c__solid__round__colors-unknown__p-96d99e7722930072",
+          "sha256": "5b9538574e50b6eca5f3c98c6c8b5a46af10b96d1a69cf625c4454141b75159f",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "пнсв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "steel",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "black"
+              ],
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ПНСВ"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"steel\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"pnsv\",\"scope\":\"ПНСВ\",\"sheath\":false,\"jacket\":null,\"colors\":[\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "5b9538574e50b6eca5f3c98c6c8b5a46af10b96d1a69cf625c4454141b75159f",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T15:32:53.786Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "68f90da8-40a5-42fa-b654-3a14b6059241"
+  },
+  "galleryPlacement": true
+}

@@ -32,6 +32,16 @@ const profile = {
   specialElements: [],
 };
 describe('permanent 1.1 core geometry contract', () => {
+  it('keeps three equal sector cores without a diameter formula', () => {
+    const result = deriveCableCoreGeometry(
+      { ...profile, cores: 3, conductorShape: 'sector' },
+      { section: 240 }
+    );
+    expect(result.expectedMetalEndCount).toBe(3);
+    expect(result.metalDiameterGroups).toEqual([{ count: 3, shape: 'sector' }]);
+    expect(result.ratioFormula).toBeNull();
+    expect(coreGeometryPrompt(result)).toContain('wedge-shaped cross-section');
+  });
   it.each([
     [3, 1.5],
     [4, 4],

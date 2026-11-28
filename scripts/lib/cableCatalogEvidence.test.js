@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { readCableCatalogProfile } from './cableCatalogProfile.js';
 import { catalogCableSpecs } from './fixtures/cableCatalogFixture.js';
-import { matchesApprovedCableConstruction } from '../../shared/productImages.js';
+import { matchesApprovedCableConstruction } from '../migrateCableDisplayBindings.js';
 import { digest } from './cableStyleBatch.js';
 
 const fixture = {
@@ -17,16 +17,18 @@ test('explicit catalog evidence can complete profiles without an extra character
   expect(result.visualKey).toBe(readCableCatalogProfile({...fixture,sku:'OTHER',crossSection:10}).visualKey);
 });
 
-test('conflicting evidence and alternative variants cannot fill missing construction',()=>{
+test('uses illustrative conductor execution and keeps other construction checks',()=>{
   const mismatch=readCableCatalogProfile({...fixture,specs:{...fixture.specs,'Конструкция токопроводящей жилы':'Многопроволочная'}});
-  expect(mismatch.issues).toContain('catalog-conflict: Конструкция токопроводящей жилы');
+  expect(mismatch.profile.conductorConstruction).toBe('stranded');
+  expect(mismatch.source.conductorExecution).toBe('conflict');
   const uncertain=readCableCatalogProfile({...fixture,designationDecoded:{tokens:[{code:'test',text:'Медные многопроволочные жилы; однопроволочные в исполнении «ок»'}]}});
-  expect(uncertain.profile.schematicAssumptions['Конструкция токопроводящей жилы'].status).toBe('UNCONFIRMED');
+  expect(uncertain.profile.schematicAssumptions).toBeUndefined();
+  expect(uncertain.source.conductorExecution).toBe('unknown');
   const changed=readCableCatalogProfile({...fixture,designationDecoded:{tokens:[{code:'test',text:'Общий экран из медных лент'}]}});
   expect(changed.issues).toContain('catalog-conflict: Экранированный');
   const fire=readCableCatalogProfile({...fixture,attributes:['нг(А)-FRLS'],
     specs:{...fixture.specs,'Огнестойкий барьер':undefined}});
-  expect(fire.profile.schematicAssumptions.fireBarrier.value).toBe('not-exposed');
+  expect(fire.profile.schematicAssumptions['Огнестойкий барьер'].value).toBe('Да');
 });
 
 test('reuse is recalculated from live catalog evidence after a change in construction',()=>{

@@ -38,6 +38,43 @@ describe('backupData', () => {
     await rm(projectPath, { recursive: true, force: true });
   });
 
+  it('восстанавливает кабельные файлы на чистой копии и сохраняет отличающиеся действующие файлы', async () => {
+    const temp = await mkdtemp(path.join(os.tmpdir(), 'yuzhural-cable-backup-'));
+    const source = path.join(temp, 'source');
+    const target = path.join(temp, 'target');
+    const files = [
+      'data/cable-approved-results/registry.json',
+      'data/cable-approved-results/group-references.json',
+      'data/cable-approved-results/example/image.png',
+      'data/product-image-metadata/review-decisions/example/decision.json',
+      'shared/generatedProductImages.json',
+      'public/product-images/generated/example.png',
+      'data/catalogOverrides.json',
+    ];
+    try {
+      for (const relative of files) {
+        const destination = path.join(source, relative);
+        await mkdir(path.dirname(destination), { recursive: true });
+        await writeFile(destination, '{}');
+      }
+      const registryLock = 'data/cable-approved-results/.registry.lock';
+      await writeFile(path.join(source, registryLock), '');
+      const backup = await createBackup({ projectPath: source,
+        env: { BACKUP_DIR: path.join(temp, 'backup') } });
+      await mkdir(path.join(target, 'data'), { recursive: true });
+      await restoreBackup(backup.backupPath, { projectPath: target, apply: true });
+      for (const relative of files) expect(await readFile(path.join(target, relative), 'utf8')).toBe('{}');
+      await expect(readFile(path.join(target, registryLock))).rejects.toMatchObject({ code: 'ENOENT' });
+      const changed = path.join(target, files[0]);
+      await writeFile(changed, '{"new":true}');
+      await expect(restoreBackup(backup.backupPath, { projectPath: target, apply: true }))
+        .rejects.toThrow('Действующий файл кабельной системы отличается');
+      expect(await readFile(changed, 'utf8')).toBe('{"new":true}');
+    } finally {
+      await rm(temp, { recursive: true, force: true });
+    }
+  });
+
   it('находит повреждение backup', async () => {
     const projectPath = await mkdtemp(
       path.join(os.tmpdir(), 'yuzhural-backup-')

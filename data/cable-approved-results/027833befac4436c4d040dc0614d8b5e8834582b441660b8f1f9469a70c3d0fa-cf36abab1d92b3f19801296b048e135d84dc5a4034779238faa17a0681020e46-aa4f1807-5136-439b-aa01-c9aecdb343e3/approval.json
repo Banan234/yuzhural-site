@@ -1,0 +1,77 @@
+{
+  "reviewSchemaVersion": "cable-review-2",
+  "scope": {
+    "family": "h07v-k",
+    "skus": [
+      "YU-0002175"
+    ]
+  },
+  "defectRules": [],
+  "status": "APPROVED",
+  "sha256": "cf36abab1d92b3f19801296b048e135d84dc5a4034779238faa17a0681020e46",
+  "reviewer": "Пользователь",
+  "APPROVED_FOR_CATALOG": true,
+  "APPROVED_AS_REFERENCE": false,
+  "checks": {
+    "coreCount": true,
+    "material": true,
+    "colours": true,
+    "layers": true,
+    "direction": true,
+    "proportions": true,
+    "stripping": true,
+    "background": true,
+    "referenceMatch": true,
+    "metalEndCount": true,
+    "equalDiameters": true,
+    "relativeDiameters": true,
+    "coaxialStripping": true,
+    "geometryConsistency": true,
+    "noExtraCylinders": true,
+    "frameAndLeftMargin": true,
+    "visibleConstruction": true,
+    "individualStripping": true
+  },
+  "note": "Пользователь утвердил фиолетовый H07V-K для каталога. Проверены одна многопроволочная медная жила, изоляция и прозрачный фон.",
+  "reviewedRules": {
+    "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "geometry.sheath",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ],
+    "checks": [
+      "coreCount",
+      "material",
+      "colours",
+      "layers",
+      "direction",
+      "proportions",
+      "stripping",
+      "background",
+      "referenceMatch",
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders",
+      "frameAndLeftMargin",
+      "visibleConstruction",
+      "individualStripping"
+    ]
+  },
+  "visualKey": "h07v-k__1c__stranded__round__1core-violet__p-54fed6540d4d4d48",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "reviewedAt": "2026-11-19T12:54:55.652Z"
+}

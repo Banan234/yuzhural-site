@@ -1,0 +1,227 @@
+{
+  "status": "APPROVED",
+  "visualKey": "ppg__4c__solid__round__colors-unknown__p-86ac0c0406057f4d",
+  "profile": {
+    "family": "ппг",
+    "productType": "power-cable",
+    "cores": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "coreColors": [
+      "brown",
+      "black",
+      "grey",
+      "yellow-green"
+    ],
+    "outerJacket": "black",
+    "specialElements": [
+      "fire-barrier"
+    ],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": "Основной слой — безгалогенная полимерная композиция",
+      "outerMaterial": "Безгалогенная полимерная композиция",
+      "screen": false,
+      "screenType": null,
+      "screenPlacement": null,
+      "armor": false,
+      "armorType": null,
+      "fireBarrier": true,
+      "fireBarrierMaterial": "mica-containing-tapes",
+      "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "separatorStatus": "unknown"
+    },
+    "visualizationType": "MULTICORE + LAYERED",
+    "schematicAssumptions": {
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Огнестойкий барьер": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Материал огнестойкого барьера": {
+        "value": "Слюдосодержащие ленты",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Расположение огнестойкого барьера": {
+        "value": "Под индивидуальной изоляцией каждой жилы",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    }
+  },
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c",
+  "draftKey": "9d685d7602f2d261ee825f73cc8690aa14e8c348433df862faa5edf93f89d4df",
+  "catalogSource": {
+    "version": "catalog-construction-1",
+    "sku": "YU-0003184",
+    "family": "ППГ",
+    "fields": {
+      "cores": 4,
+      "Материал жилы": "Медь",
+      "Материал изоляции": "Основной слой — безгалогенная полимерная композиция",
+      "Материал оболочки": "Безгалогенная полимерная композиция",
+      "Бронированный": "Нет"
+    },
+    "renderingAssumptions": {
+      "Конструкция токопроводящей жилы": {
+        "value": "Однопроволочная",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Огнестойкий барьер": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Материал огнестойкого барьера": {
+        "value": "Слюдосодержащие ленты",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Расположение огнестойкого барьера": {
+        "value": "Под индивидуальной изоляцией каждой жилы",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "colorSources": {
+      "insulation": {
+        "value": [
+          "brown",
+          "black",
+          "grey",
+          "yellow-green"
+        ],
+        "basis": "family-catalogue-palette",
+        "status": "TYPICAL"
+      },
+      "outerJacket": {
+        "value": "black",
+        "basis": "illustrative"
+      },
+      "conductor": {
+        "value": "copper",
+        "basis": "catalog-evidence"
+      }
+    },
+    "provenance": {
+      "cores": [
+        {
+          "value": 4,
+          "source": "product.cores"
+        }
+      ],
+      "Материал жилы": [
+        {
+          "value": "Медь",
+          "source": "specs.Материал жилы"
+        }
+      ],
+      "Материал изоляции": [
+        {
+          "value": "Основной слой — безгалогенная полимерная композиция",
+          "source": "specs.Материал изоляции"
+        }
+      ],
+      "Наружная оболочка": [],
+      "Материал оболочки": [
+        {
+          "value": "Безгалогенная полимерная композиция",
+          "source": "specs.Материал оболочки"
+        }
+      ],
+      "Бронированный": [
+        {
+          "value": "Нет",
+          "source": "specs.Бронированный"
+        }
+      ]
+    },
+    "recovered": {},
+    "derivations": {
+      "hasOuterJacket": "Материал оболочки"
+    },
+    "conductorExecution": "unknown",
+    "illustrationConductorConstruction": "solid"
+  },
+  "members": [
+    {
+      "sku": "YU-0003184",
+      "name": "ППГнг(А)-FRHF 4х1.5",
+      "productHash": "4e15f61f0ba0e98527bc503b4c125a37f7cccb06e97b0b8bda0fcd8550617263",
+      "oldBinding": null
+    }
+  ],
+  "sourceReview": {
+    "draft": "outputs/cable-generation-queue/v4-drafts/95",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "sha256": "6a02516f773abea6007aea760198473e498d7b248c9c9118478b49361abfa4d5"
+  },
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "ппг",
+      "skus": [
+        "YU-0003184"
+      ]
+    },
+    "defectRules": [],
+    "sha256": "6a02516f773abea6007aea760198473e498d7b248c9c9118478b49361abfa4d5",
+    "reviewer": "Владелец каталога",
+    "note": "Owner approved the original PNG. The original generation standard is recorded in sourceReview.",
+    "status": "APPROVED",
+    "archiveOnly": false,
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": false,
+    "manualGallery": true,
+    "ownerVisualApproval": true,
+    "visualKey": "ppg__4c__solid__round__colors-unknown__p-86ac0c0406057f4d",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-21T19:45:06.606Z"
+  },
+  "automaticProductionBinding": false
+}

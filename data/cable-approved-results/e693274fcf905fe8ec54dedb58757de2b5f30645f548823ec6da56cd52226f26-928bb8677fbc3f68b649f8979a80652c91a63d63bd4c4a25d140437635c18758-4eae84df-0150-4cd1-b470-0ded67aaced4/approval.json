@@ -1,0 +1,143 @@
+{
+  "reviewSchemaVersion": "cable-review-2",
+  "scope": {
+    "family": "kvbshv",
+    "skus": [
+      "YU-0002367",
+      "YU-0002368",
+      "YU-0002370",
+      "YU-0002371",
+      "YU-0002373",
+      "YU-0002374",
+      "YU-0002376",
+      "YU-0002377",
+      "YU-0002378",
+      "YU-0002379",
+      "YU-0002494",
+      "YU-0002496",
+      "YU-0002497",
+      "YU-0002499",
+      "YU-0002550",
+      "YU-0002551",
+      "YU-0002552",
+      "YU-0002553",
+      "YU-0002554",
+      "YU-0002556",
+      "YU-0007428",
+      "YU-0007429",
+      "YU-0007430",
+      "YU-0007431"
+    ]
+  },
+  "defectRules": [],
+  "status": "APPROVED",
+  "sha256": "928bb8677fbc3f68b649f8979a80652c91a63d63bd4c4a25d140437635c18758",
+  "reviewer": "Пользователь",
+  "APPROVED_FOR_CATALOG": true,
+  "APPROVED_AS_REFERENCE": true,
+  "checks": {
+    "coreCount": true,
+    "material": true,
+    "colours": true,
+    "layers": true,
+    "direction": true,
+    "proportions": true,
+    "stripping": true,
+    "background": true,
+    "referenceMatch": true,
+    "metalEndCount": true,
+    "equalDiameters": true,
+    "relativeDiameters": true,
+    "coaxialStripping": true,
+    "geometryConsistency": true,
+    "noExtraCylinders": true,
+    "frameAndLeftMargin": true,
+    "visibleConstruction": true,
+    "individualStripping": true
+  },
+  "note": "Пользователь утвердил точный PNG для каталога и использования как референса. Укладка 2×2, четыре однопроволочных медных конца, чёрная внутренняя оболочка под стальной бронёй по явному требованию пользователя.",
+  "observations": {
+    "sha256": "928bb8677fbc3f68b649f8979a80652c91a63d63bd4c4a25d140437635c18758",
+    "ends": [
+      {
+        "x": 289,
+        "y": 452,
+        "complete": true
+      },
+      {
+        "x": 606,
+        "y": 465,
+        "complete": true
+      },
+      {
+        "x": 271,
+        "y": 649,
+        "complete": true
+      },
+      {
+        "x": 571,
+        "y": 656,
+        "complete": true
+      }
+    ],
+    "insulatedCoreCount": 4,
+    "additionalConductorCount": 0,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "coreColors": [
+      "black",
+      "brown",
+      "blue",
+      "yellow-green"
+    ],
+    "layerRoles": [
+      "individual-insulation",
+      "inner-sheath",
+      "armor",
+      "outer-jacket"
+    ]
+  },
+  "reviewedRules": {
+    "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "geometry.sheath",
+      "multi.stripping",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ],
+    "checks": [
+      "coreCount",
+      "material",
+      "colours",
+      "layers",
+      "direction",
+      "proportions",
+      "stripping",
+      "background",
+      "referenceMatch",
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders",
+      "frameAndLeftMargin",
+      "visibleConstruction",
+      "individualStripping"
+    ]
+  },
+  "visualKey": "kvbshv__4c__solid__round__4core-black-brown-blue-yellow-green__p-99a7613ec691e0b4",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "reviewedAt": "2026-11-17T18:59:02.486Z"
+}

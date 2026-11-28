@@ -1,0 +1,338 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f",
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "ppgeng-a-hf",
+    "insulatedCoreCount": 4,
+    "coreMetalEndCount": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": true,
+      "type": "overall-copper-tape"
+    },
+    "screenVisualStandard": {
+      "version": "universal-screen-1.0.0",
+      "mode": "symbolic-catalog-illustration",
+      "appliesTo": "every profile with confirmed screen presence",
+      "materialClaim": false,
+      "visualType": "silver-mesh-foil",
+      "color": "silver-metallic",
+      "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+      "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+      "technicalDisclaimer": "User-approved symbolic visual convention; neither actual screen material nor actual manufacturer construction is asserted. Retain confirmed technical data separately; never recolor the core conductors to match this symbolic screen."
+    },
+    "screenType": "overall-copper-tape",
+    "screenFunction": "electromagnetic-screening",
+    "armorFunction": null,
+    "screenRendering": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": null,
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black"
+      },
+      {
+        "role": "screen",
+        "scope": "overall",
+        "type": "overall-copper-tape",
+        "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+        "visualType": "silver-mesh-foil",
+        "materialClaim": false,
+        "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+        "function": "electromagnetic-screening"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 3,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "additionalConductors": [],
+    "cores": [
+      {
+        "id": 1,
+        "color": "brown",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "black",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 3,
+        "color": "grey",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 4,
+        "color": "yellow-green",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "unknown",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "profile": {
+    "family": "ppgeng-a-hf",
+    "productType": "power-cable",
+    "cores": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": true,
+    "shieldType": "overall-copper-tape",
+    "specialElements": [],
+    "coreColors": [
+      "brown",
+      "black",
+      "grey",
+      "yellow-green"
+    ],
+    "coreColorScheme": "4core-brown-black-grey-yellow-green",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "LAYERED"
+  },
+  "visualKey": "ppgeng-a-hf__4c__solid__round__4core-brown-black-grey-yellow-green__p-77b3a3ccf8b14e6a",
+  "members": [
+    {
+      "sku": "YU-0003190",
+      "name": "ППГэнг(А)-HF 4х6",
+      "productHash": "8bdca6a81492dc6c20985aded3aa0b8d134b819f7575c4d938f2d5fd9dd7d6bb",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007521",
+      "name": "ППГэнг(А)-HF 4х10",
+      "productHash": "f52ca458beac7a28f0e9bdc4f6ea7e014544ebd1c9c275042600708101517d10",
+      "oldBinding": null
+    }
+  ],
+  "visibleConstructionGroup": true,
+  "validation": {
+    "width": 1774,
+    "height": 887,
+    "has_alpha_channel": true,
+    "touches_right_edge": true,
+    "right_edge_foreground_ratio": 0.5118376550169109,
+    "compositionCheck": {
+      "rightEdge": {
+        "status": "EDGE_EVIDENCE_PRESENT",
+        "supportedPixels": 453,
+        "longestSupportedRun": 453,
+        "minimumRun": 18,
+        "semanticVerification": "MANUAL_REQUIRED: edge pixels must belong to intact sheath/body",
+        "automaticRegeneration": false,
+        "required": true
+      },
+      "leftTips": {
+        "status": "LEFT_MARGIN_PRESENT",
+        "semanticVerification": "MANUAL_REQUIRED: all metal tips fully visible"
+      },
+      "framing": {
+        "horizontalCanvas": true,
+        "occupiedWidthRatio": 0.895152198421646,
+        "leftMarginRatio": 0.10484780157835401,
+        "topMarginRatio": 0.09470124013528748,
+        "bottomMarginRatio": 0.20067643742953778,
+        "semanticVerification": "MANUAL_REQUIRED: alpha bounds can include residual background"
+      },
+      "automaticRegeneration": false
+    },
+    "has_transparency": true,
+    "transparent_ratio": 0.573440870191886,
+    "non_opaque_ratio": 0.9996911418726462,
+    "foreground_ratio": 0.42587404943509466,
+    "bounds": {
+      "minX": 186,
+      "minY": 84,
+      "maxX": 1773,
+      "maxY": 708
+    },
+    "warnings": [],
+    "sha256": "a3b17baad04ff6af202826c4740acc99b91a1ecf6fa8d9253f4282f9d5e6078f",
+    "bytes": 1036512
+  },
+  "draftKey": "4d65f556cbe482e4539ab681fb8f3984e078ceb661b1b0eafdd48f4c2751f11f",
+  "status": "APPROVED",
+  "automaticProductionBinding": false,
+  "sourceEdit": {
+    "method": "codex-built-in-imagegen",
+    "sha256": "2192999fea84f1323bedee0989307d002f2703c69824c21807531ebcfad28169",
+    "geometrySourceSha256": "0e39f87630d5f1a5c7ec5efbeb90a5b0322e2fe04c5292f8efcf603f1c2f086a",
+    "screenSourceSha256": "939b6442b8e289d5a35915af82ecb0c9797ffdf0b1ea06cad250b83036753c52",
+    "paidRequests": 0
+  },
+  "multicoreComposition": null,
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "ppgeng-a-hf",
+      "skus": [
+        "YU-0003190",
+        "YU-0007521"
+      ]
+    },
+    "defectRules": [],
+    "status": "APPROVED",
+    "sha256": "a3b17baad04ff6af202826c4740acc99b91a1ecf6fa8d9253f4282f9d5e6078f",
+    "reviewer": "Пользователь",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": true,
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true,
+      "frameAndLeftMargin": true,
+      "visibleConstruction": true,
+      "individualStripping": true
+    },
+    "note": "Пользователь утвердил вариант с укороченным на 40 пикселей экраном медного цвета и удлинёнными медными концами. Цвет экрана является явным исключением для этого PNG. Броня отсутствует.",
+    "observations": {
+      "sha256": "a3b17baad04ff6af202826c4740acc99b91a1ecf6fa8d9253f4282f9d5e6078f",
+      "ends": [
+        {
+          "x": 215,
+          "y": 450,
+          "complete": true
+        },
+        {
+          "x": 392,
+          "y": 481,
+          "complete": true
+        },
+        {
+          "x": 213,
+          "y": 615,
+          "complete": true
+        },
+        {
+          "x": 385,
+          "y": 648,
+          "complete": true
+        }
+      ],
+      "insulatedCoreCount": 4,
+      "additionalConductorCount": 0,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "coreColors": [
+        "brown",
+        "black",
+        "grey",
+        "yellow-green"
+      ],
+      "layerRoles": [
+        "individual-insulation",
+        "screen",
+        "outer-jacket"
+      ]
+    },
+    "reviewedRules": {
+      "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+      "ids": [
+        "frame.horizontal",
+        "frame.style",
+        "frame.background",
+        "frame.right-edge",
+        "core.count",
+        "core.geometry",
+        "core.stripping",
+        "layers.contract",
+        "layers.screen",
+        "geometry.sheath",
+        "references.permissions",
+        "catalog.preserve",
+        "generation.claim",
+        "catalog.scope"
+      ],
+      "checks": [
+        "coreCount",
+        "material",
+        "colours",
+        "layers",
+        "direction",
+        "proportions",
+        "stripping",
+        "background",
+        "referenceMatch",
+        "metalEndCount",
+        "equalDiameters",
+        "relativeDiameters",
+        "coaxialStripping",
+        "geometryConsistency",
+        "noExtraCylinders",
+        "frameAndLeftMargin",
+        "visibleConstruction",
+        "individualStripping"
+      ]
+    },
+    "visualKey": "ppgeng-a-hf__4c__solid__round__4core-brown-black-grey-yellow-green__p-77b3a3ccf8b14e6a",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-18T04:13:55.650Z"
+  }
+}

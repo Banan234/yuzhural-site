@@ -1,0 +1,109 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "7afe5328afc23bdf30d8cd01829ccbdf4eab3a320dc0204223f6685f8efe03b8",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/95fef798f02a61322d4c623d4dc80c64337075f87e3d0cca1d237d09ea0d4aaa-7afe5328afc23bdf30d8cd01829ccbdf4eab3a320dc0204223f6685f8efe03b8-7a354a2a-8137-4e8e-a3aa-c3e866db1f52/image.png",
+    "changes": [
+      {
+        "sku": "YU-0000210",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_c6fa1dd38d4ecba5ea46af7b20d3027e78fadbda06b49fb758275add991a58ec.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 210,
+          "sourceName": "АВВГ 5х 35 з",
+          "productName": "АВВГз 5х35",
+          "primaryCores": 5,
+          "cores": 5,
+          "section": 35,
+          "visualKey": "avvg__5c__solid__round__colors-unknown__p-9c362db4fe0ea00e",
+          "sha256": "7afe5328afc23bdf30d8cd01829ccbdf4eab3a320dc0204223f6685f8efe03b8",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "аввг",
+              "productType": "power-cable",
+              "cores": 5,
+              "conductorMaterial": "aluminium",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "brown",
+                "black",
+                "grey",
+                "blue",
+                "yellow-green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "present",
+                  "material": "ПВХ-пластикат",
+                  "placement": "between-insulated-cores"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":5,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"aluminium\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"blue\",\"brown\",\"grey\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"interstitial-filling\",\"between-insulated-cores\",\"between-insulated-cores\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "7afe5328afc23bdf30d8cd01829ccbdf4eab3a320dc0204223f6685f8efe03b8",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-22T03:43:48.133Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "9aa4c538-904b-47e9-a526-903c24a2db5a"
+  },
+  "galleryPlacement": true
+}

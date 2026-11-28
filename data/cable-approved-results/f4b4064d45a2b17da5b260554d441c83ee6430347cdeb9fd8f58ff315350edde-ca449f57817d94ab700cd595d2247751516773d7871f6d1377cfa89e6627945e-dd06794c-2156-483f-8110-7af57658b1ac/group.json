@@ -1,0 +1,566 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c",
+  "model": "gpt-image-2.5-flare",
+  "httpStatus": 200,
+  "validation": {
+    "width": 1755,
+    "height": 896,
+    "has_alpha_channel": true,
+    "touches_right_edge": true,
+    "right_edge_foreground_ratio": 0.6819196428571429,
+    "has_transparency": true,
+    "transparent_ratio": 0.45226076007326005,
+    "non_opaque_ratio": 0.9999656593406593,
+    "foreground_ratio": 0.5470460673585673,
+    "bounds": {
+      "minX": 142,
+      "minY": 21,
+      "maxX": 1754,
+      "maxY": 803
+    },
+    "warnings": [
+      "PNG subject touches the frame margin; review cropping"
+    ],
+    "sha256": "ca449f57817d94ab700cd595d2247751516773d7871f6d1377cfa89e6627945e",
+    "bytes": 1642244
+  },
+  "geometryRequirements": {
+    "status": "REQUIREMENTS_DEFINED_NOT_PIXEL_VERIFIED",
+    "mode": "UNIFORM",
+    "expectedInsulatedCoreCount": 7,
+    "expectedMetalEndCount": 7,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "metalDiameterGroups": [
+      {
+        "count": 7,
+        "relativeDiameter": 1
+      }
+    ],
+    "ratioFormula": "all relative diameters = 1",
+    "insulationOuterDiameterRule": "Equal outer diameters when insulation construction and wall thickness are equal",
+    "globalScale": "UNCHANGED_REFERENCE_SCALE",
+    "metalEndRule": "Own centred bare conductor extension per core; constant cylindrical diameter for circular solid conductor; stranded remains stranded",
+    "geometryScope": "Conductor geometry only; preserve approved composition, tilt, stripping length, material and lighting",
+    "pixelVerification": "NOT_AUTOMATED",
+    "automaticApproval": false,
+    "mandatoryReviewChecks": [
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders"
+    ]
+  },
+  "technicalProfile": {
+    "version": "construction-contract-3",
+    "family": "kvvgeng-a-ls",
+    "insulatedCoreCount": 7,
+    "coreMetalEndCount": 7,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": true,
+      "type": "overall-foil-with-drain"
+    },
+    "screenVisualStandard": {
+      "version": "universal-screen-1.0.0",
+      "mode": "symbolic-catalog-illustration",
+      "appliesTo": "every profile with confirmed screen presence",
+      "materialClaim": false,
+      "visualType": "silver-mesh-foil",
+      "color": "silver-metallic",
+      "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+      "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+      "technicalDisclaimer": "User-approved symbolic visual convention; neither actual screen material nor actual manufacturer construction is asserted. Retain confirmed technical data separately; never recolor the core conductors to match this symbolic screen."
+    },
+    "screenType": "overall-foil-with-drain",
+    "screenFunction": "electromagnetic-screening",
+    "armorFunction": null,
+    "screenRendering": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "constructionSource": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black"
+      },
+      {
+        "role": "screen",
+        "scope": "overall",
+        "type": "overall-foil-with-drain",
+        "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+        "visualType": "silver-mesh-foil",
+        "materialClaim": false,
+        "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+        "function": "electromagnetic-screening"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 3,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "additionalConductors": [],
+    "cores": [
+      {
+        "id": 1,
+        "color": "black",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "black",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 3,
+        "color": "black",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 4,
+        "color": "black",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 5,
+        "color": "black",
+        "metalEndId": 5,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 6,
+        "color": "black",
+        "metalEndId": 6,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 7,
+        "color": "black",
+        "metalEndId": 7,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "unknownInternalFillers": "not specified: do not invent visible layers",
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "constructionCheck": {
+    "status": "NEEDS_REVIEW",
+    "pixelVerification": "NOT_AUTOMATED",
+    "insulatedCoreCount": null,
+    "coreMetalEndCount": null,
+    "additionalConductorCount": null,
+    "layerRoles": null
+  },
+  "geometryCheck": {
+    "status": "NEEDS_REVIEW",
+    "pixelVerification": "NOT_AUTOMATED"
+  },
+  "status": "APPROVED",
+  "automaticProductionBinding": false,
+  "manualChecksRequired": [
+    "coreCount",
+    "material",
+    "colours",
+    "layers",
+    "direction",
+    "proportions",
+    "stripping",
+    "background",
+    "referenceMatch",
+    "metalEndCount",
+    "equalDiameters",
+    "relativeDiameters",
+    "coaxialStripping",
+    "geometryConsistency",
+    "noExtraCylinders"
+  ],
+  "visualKey": "kvvgeng-a-ls__7c__solid__round__7core-control-black__p-42c369b1522c96fe",
+  "draftKey": "9e4193e68ef47110fcbd5f1e9f7284dd3f51e78de004c74737eab7d0dacf90f4",
+  "profile": {
+    "family": "kvvgeng-a-ls",
+    "productType": "control-cable",
+    "cores": 7,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": true,
+    "shieldType": "overall-foil-with-drain",
+    "specialElements": [
+      "drain-wire"
+    ],
+    "coreColors": [
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black"
+    ],
+    "coreColorScheme": "7core-control-black",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "MULTICORE + LAYERED"
+  },
+  "members": [
+    {
+      "sku": "YU-0002768",
+      "name": "КВВГэнг(А)-LS 7х0.75",
+      "sourceName": "КВВГ  7х 0.75 э нг(А)LS",
+      "id": 2768,
+      "slug": "kvvg-7h0-75-e-ng-a-ls-24w",
+      "section": 0.75,
+      "primaryCores": 7,
+      "visualKey": "kvvgeng-a-ls__7c__solid__round__7core-control-black__p-42c369b1522c96fe",
+      "visualizationType": "MULTICORE + LAYERED",
+      "productHash": "65111a00a19eb8be0d81194bb91490cad3379c2874d336a2cb8b078f59e2942c",
+      "oldBinding": null,
+      "disposition": {
+        "protected": false,
+        "image": "/category-placeholders/control-cable.svg",
+        "oldGenerated": null
+      },
+      "reason": null,
+      "status": "GENERATE_MISSING"
+    },
+    {
+      "sku": "YU-0002785",
+      "name": "КВВГэнг(А)-LS 7х1",
+      "sourceName": "КВВГ  7х 1 э нг(А)LS",
+      "id": 2785,
+      "slug": "kvvg-7h1-e-ng-a-ls-25d",
+      "section": 1,
+      "primaryCores": 7,
+      "visualKey": "kvvgeng-a-ls__7c__solid__round__7core-control-black__p-42c369b1522c96fe",
+      "visualizationType": "MULTICORE + LAYERED",
+      "productHash": "03c556a788bd1e8d596f606803c1ca060e53bed938baf6593390ba399c30be52",
+      "oldBinding": null,
+      "disposition": {
+        "protected": false,
+        "image": "/category-placeholders/control-cable.svg",
+        "oldGenerated": null
+      },
+      "reason": null,
+      "status": "GENERATE_MISSING"
+    },
+    {
+      "sku": "YU-0002805",
+      "name": "КВВГэнг(А)-LS 7х1.5",
+      "sourceName": "КВВГ  7х 1.5 э нг(А)LS",
+      "id": 2805,
+      "slug": "kvvg-7h1-5-e-ng-a-ls-25x",
+      "section": 1.5,
+      "primaryCores": 7,
+      "visualKey": "kvvgeng-a-ls__7c__solid__round__7core-control-black__p-42c369b1522c96fe",
+      "visualizationType": "MULTICORE + LAYERED",
+      "productHash": "0236f2944dfd7db1e75de99fcbde6417449fc80d1ecf53db7e2f578e95d2a240",
+      "oldBinding": null,
+      "disposition": {
+        "protected": false,
+        "image": "/category-placeholders/control-cable.svg",
+        "oldGenerated": null
+      },
+      "reason": null,
+      "status": "GENERATE_MISSING"
+    },
+    {
+      "sku": "YU-0002818",
+      "name": "КВВГэнг(А)-LS 7х2.5",
+      "sourceName": "КВВГ  7х 2.5 э нг(А)LS",
+      "id": 2818,
+      "slug": "kvvg-7h2-5-e-ng-a-ls-26a",
+      "section": 2.5,
+      "primaryCores": 7,
+      "visualKey": "kvvgeng-a-ls__7c__solid__round__7core-control-black__p-42c369b1522c96fe",
+      "visualizationType": "MULTICORE + LAYERED",
+      "productHash": "f2f9b9e8336173f602d4a403366cc0ba6011a493eff793118cd76c555ce20229",
+      "oldBinding": null,
+      "disposition": {
+        "protected": false,
+        "image": "/category-placeholders/control-cable.svg",
+        "oldGenerated": null
+      },
+      "reason": null,
+      "status": "GENERATE_MISSING"
+    },
+    {
+      "sku": "YU-0002823",
+      "name": "КВВГэнг(А)-LS 7х4",
+      "sourceName": "КВВГ  7х 4 э нг(А)LS",
+      "id": 2823,
+      "slug": "kvvg-7h4-e-ng-a-ls-26f",
+      "section": 4,
+      "primaryCores": 7,
+      "visualKey": "kvvgeng-a-ls__7c__solid__round__7core-control-black__p-42c369b1522c96fe",
+      "visualizationType": "MULTICORE + LAYERED",
+      "productHash": "9f7ea70ebb7a3b5374529597ea26213e242d6e8ef6e78dc8ddf02c2c82871108",
+      "oldBinding": null,
+      "disposition": {
+        "protected": false,
+        "image": "/category-placeholders/control-cable.svg",
+        "oldGenerated": null
+      },
+      "reason": null,
+      "status": "GENERATE_MISSING"
+    },
+    {
+      "sku": "YU-0002829",
+      "name": "КВВГэнг(А)-LS 7х6",
+      "sourceName": "КВВГ  7х 6 э нг(А)LS",
+      "id": 2829,
+      "slug": "kvvg-7h6-e-ng-a-ls-26l",
+      "section": 6,
+      "primaryCores": 7,
+      "visualKey": "kvvgeng-a-ls__7c__solid__round__7core-control-black__p-42c369b1522c96fe",
+      "visualizationType": "MULTICORE + LAYERED",
+      "productHash": "36446c6d711831e0c23dbc3aa8da21663f5e3d8ab8b0f20bb2265d01e66dde78",
+      "oldBinding": null,
+      "disposition": {
+        "protected": false,
+        "image": "/category-placeholders/control-cable.svg",
+        "oldGenerated": null
+      },
+      "reason": null,
+      "status": "GENERATE_MISSING"
+    },
+    {
+      "sku": "YU-0002831",
+      "name": "КВВГэнг(А)-LS 7х10",
+      "sourceName": "КВВГ  7х10 э нг(А)LS",
+      "id": 2831,
+      "slug": "kvvg-7h10-e-ng-a-ls-26n",
+      "section": 10,
+      "primaryCores": 7,
+      "visualKey": "kvvgeng-a-ls__7c__solid__round__7core-control-black__p-42c369b1522c96fe",
+      "visualizationType": "MULTICORE + LAYERED",
+      "productHash": "5f7cc3b7d8e92d9d3dab633e8969f22e76d55b312487b20f27205d3324474483",
+      "oldBinding": null,
+      "disposition": {
+        "protected": false,
+        "image": "/category-placeholders/control-cable.svg",
+        "oldGenerated": null
+      },
+      "reason": null,
+      "status": "GENERATE_MISSING"
+    }
+  ],
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "kvvgeng-a-ls",
+      "skus": [
+        "YU-0002768",
+        "YU-0002785",
+        "YU-0002805",
+        "YU-0002818",
+        "YU-0002823",
+        "YU-0002829",
+        "YU-0002831"
+      ]
+    },
+    "defectRules": [
+      {
+        "defectId": "DEF-KVVGE-DRAIN-001",
+        "version": null,
+        "rulesSha256": null,
+        "requirement": "На PNG не показан отдельный дренажный проводник экрана."
+      }
+    ],
+    "sha256": "ca449f57817d94ab700cd595d2247751516773d7871f6d1377cfa89e6627945e",
+    "reviewer": "Пользователь",
+    "note": "Пользователь утвердил PNG для каталога без изображения дренажного проводника.",
+    "status": "APPROVED",
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": false,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true,
+      "frameAndLeftMargin": true,
+      "visibleConstruction": true,
+      "individualStripping": true,
+      "silhouette-centered-vertically": true,
+      "core-group-balanced-around-sheath-axis": true,
+      "no-diagonal-staircase": true,
+      "all-metal-ends-complete-and-visible": true,
+      "comparable-axial-stripping": true,
+      "real-core-geometry-and-layer-roles": false
+    },
+    "observations": {
+      "sha256": "ca449f57817d94ab700cd595d2247751516773d7871f6d1377cfa89e6627945e",
+      "ends": [
+        {
+          "x": 242,
+          "y": 418,
+          "complete": true
+        },
+        {
+          "x": 361,
+          "y": 489,
+          "complete": true
+        },
+        {
+          "x": 163,
+          "y": 541,
+          "complete": true
+        },
+        {
+          "x": 303,
+          "y": 594,
+          "complete": true
+        },
+        {
+          "x": 424,
+          "y": 632,
+          "complete": true
+        },
+        {
+          "x": 185,
+          "y": 680,
+          "complete": true
+        },
+        {
+          "x": 306,
+          "y": 757,
+          "complete": true
+        }
+      ],
+      "insulatedCoreCount": 7,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "additionalConductorCount": 0,
+      "coreColors": [
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black"
+      ],
+      "layerRoles": [
+        "outer-jacket",
+        "screen",
+        "individual-insulation"
+      ]
+    },
+    "preserveExistingApproval": true,
+    "archiveOnly": false,
+    "acceptedCatalogChecks": [
+      "profile-mismatch-additionalConductorCount",
+      "layers",
+      "real-core-geometry-and-layer-roles"
+    ],
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": false,
+    "manualGallery": true,
+    "pixelReview": {
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        "profile-mismatch-additionalConductorCount"
+      ],
+      "missing": []
+    },
+    "reviewedRules": {
+      "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+      "ids": [
+        "frame.horizontal",
+        "frame.style",
+        "frame.background",
+        "frame.right-edge",
+        "core.count",
+        "core.geometry",
+        "core.stripping",
+        "layers.contract",
+        "layers.screen",
+        "geometry.sheath",
+        "multi.layout",
+        "multi.stripping",
+        "references.permissions",
+        "catalog.preserve",
+        "generation.claim",
+        "catalog.scope"
+      ],
+      "checks": [
+        "coreCount",
+        "material",
+        "colours",
+        "layers",
+        "direction",
+        "proportions",
+        "stripping",
+        "background",
+        "referenceMatch",
+        "metalEndCount",
+        "equalDiameters",
+        "relativeDiameters",
+        "coaxialStripping",
+        "geometryConsistency",
+        "noExtraCylinders",
+        "frameAndLeftMargin",
+        "visibleConstruction",
+        "individualStripping",
+        "silhouette-centered-vertically",
+        "core-group-balanced-around-sheath-axis",
+        "no-diagonal-staircase",
+        "all-metal-ends-complete-and-visible",
+        "comparable-axial-stripping",
+        "real-core-geometry-and-layer-roles"
+      ]
+    },
+    "visualKey": "kvvgeng-a-ls__7c__solid__round__7core-control-black__p-42c369b1522c96fe",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-18T03:42:26.731Z"
+  }
+}

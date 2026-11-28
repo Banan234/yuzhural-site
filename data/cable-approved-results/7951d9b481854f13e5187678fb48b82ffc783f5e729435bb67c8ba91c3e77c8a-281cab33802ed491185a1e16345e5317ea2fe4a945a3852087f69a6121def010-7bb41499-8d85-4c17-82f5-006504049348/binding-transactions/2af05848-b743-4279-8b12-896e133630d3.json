@@ -1,0 +1,113 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "281cab33802ed491185a1e16345e5317ea2fe4a945a3852087f69a6121def010",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/7951d9b481854f13e5187678fb48b82ffc783f5e729435bb67c8ba91c3e77c8a-281cab33802ed491185a1e16345e5317ea2fe4a945a3852087f69a6121def010-7bb41499-8d85-4c17-82f5-006504049348/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004671",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_c72e4665850046cae6c9a177ba83c61fe2f8996b2fa0cc00451e992936ccaf1d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4671,
+          "sourceName": "АПВ  25 белый с красной полосой",
+          "productName": "АПВ 1х25 белый с красной полосой",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 25,
+          "visualKey": "apv__1c__solid__round__colors-unknown__p-f93274b2e66bb60e",
+          "sha256": "281cab33802ed491185a1e16345e5317ea2fe4a945a3852087f69a6121def010",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "апв",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "aluminium",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white"
+              ],
+              "coreInsulationStripe": "red",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Алюминий",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"aluminium\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"white\"],\"stripe\":\"red\",\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "281cab33802ed491185a1e16345e5317ea2fe4a945a3852087f69a6121def010",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T18:22:51.767Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "2af05848-b743-4279-8b12-896e133630d3"
+  },
+  "galleryPlacement": true
+}

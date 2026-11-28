@@ -4,14 +4,14 @@
 import fs from 'fs/promises';
 import path from 'path';
 
-async function installAtomicDirectory(stagedPath, targetPath, transactionId) {
+async function installAtomicDirectory(stagedPath, targetPath, transactionId, releaseName) {
   const releaseRoot = path.join(
     path.dirname(targetPath),
     `.${path.basename(targetPath)}-releases`
   );
   const releasePath = path.join(
     releaseRoot,
-    `release-${Date.now()}-${transactionId}`
+    releaseName ?? `release-${Date.now()}-${transactionId}`
   );
   const temporaryLink = path.join(
     path.dirname(targetPath),
@@ -147,7 +147,8 @@ export async function commitArtifactBatch(artifacts = []) {
         const installed = await installAtomicDirectory(
           artifact.stagedPath,
           targetPath,
-          `${transactionId}-${index}`
+          `${transactionId}-${index}`,
+          artifact.releaseName
         );
         record.installed = true;
         record.releasePath = installed.releasePath;
@@ -159,11 +160,18 @@ export async function commitArtifactBatch(artifacts = []) {
         backupPath,
         hadOriginal: false,
         installed: false,
+        atomicFile: artifact.atomicFile === true,
       };
       records.push(record);
 
+      if (artifact.exclusive) {
+        await fs.link(artifact.stagedPath, targetPath);
+        record.installed = true;
+        continue;
+      }
       if (await exists(targetPath)) {
-        await fs.rename(targetPath, backupPath);
+        if (record.atomicFile) await fs.link(targetPath, backupPath);
+        else await fs.rename(targetPath, backupPath);
         record.hadOriginal = true;
       }
 
@@ -182,6 +190,11 @@ export async function commitArtifactBatch(artifacts = []) {
             record.previousLink,
             record.installed
           );
+          continue;
+        }
+        if (record.hadOriginal && record.atomicFile) {
+          if (record.installed) await fs.rename(record.backupPath, record.targetPath);
+          else await fs.unlink(record.backupPath);
           continue;
         }
         if (record.installed) {

@@ -1,0 +1,92 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "85ff37aa40a5d1f05a4e1d6b589f6f3c1af346821059c8b499f097fb3972c6c7",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/8bffbb427c9b316e9ba6354f2df4a56d25576b799b4850f262623c08250620e7-85ff37aa40a5d1f05a4e1d6b589f6f3c1af346821059c8b499f097fb3972c6c7-30bd6bfd-cdad-4bdd-8132-2ea88c624b43/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004073",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_464da5e0835939751f3fe62208358241dd55e67d8b4d97b9094319bada6f4d0e.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4073,
+          "sourceName": "КГ хл 4х 50",
+          "productName": "КГхл 4х50",
+          "primaryCores": 4,
+          "cores": 4,
+          "section": 50,
+          "visualKey": "kg-hl__4c__stranded__round__4core-brown-black-grey-yellow-green__p-6ba6bb2c85087917",
+          "sha256": "85ff37aa40a5d1f05a4e1d6b589f6f3c1af346821059c8b499f097fb3972c6c7",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0004073",
+            "source": "8ccc2fc4fdd12ecbea1ca3696b1120ff7a384a873e0e4d0272785362c78673ec",
+            "basis": "Владелец утвердил PNG по зелёной отметке на скриншоте."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kg-hl",
+              "productType": "flexible-cable",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "black",
+                "grey",
+                "yellow-green"
+              ],
+              "coreColorScheme": "4core-brown-black-grey-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE",
+              "technicalConstruction": {
+                "fireBarrier": false,
+                "screen": false,
+                "armor": false,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "absent"
+                },
+                "separator": "one thin nonmetallic PET film or nonwoven separator around the assembly",
+                "source": "https://kamkabel.ru/upload/iblock/e54/3jmohqdxy89f8pqelhibxzay952tlxh2.pdf",
+                "basis": "Documented family illustration of the rubber-jacket construction with separator and without separate filling; SKU source does not identify the manufacturer."
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":4,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"brown\",\"grey\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"separator\",\"documented-interface-only\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "85ff37aa40a5d1f05a4e1d6b589f6f3c1af346821059c8b499f097fb3972c6c7",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T17:51:42.403Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "b6405f6a-2928-4d26-bee7-9dfb39ecc6b2"
+  },
+  "galleryPlacement": true
+}

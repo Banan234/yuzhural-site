@@ -1,0 +1,124 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "9fa1be8952e01056dae0af96b2ba6f8a8830e0290ec77eb14aa114879b702606",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/3b5202f2ea72ec2699394784271399f976b2ae037f5b49951fb6405544fa6091-9fa1be8952e01056dae0af96b2ba6f8a8830e0290ec77eb14aa114879b702606-c6a55ef8-91c8-411a-9df4-35df88c9ada3/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007871",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_d078b50dce62170ad9b46d930a5200df91a9a22c223c55e36231366b66d569a9.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7871,
+          "sourceName": "греющий DHP-10 V2 20W с вилкой",
+          "productName": "Греющий кабель DHP-10 V2 20W с вилкой",
+          "primaryCores": null,
+          "cores": 1,
+          "section": null,
+          "visualKey": "greyuschiykabeldhp-10v220wsvilkoy__1c__solid__round__colors-unknown__p-cafb22d8edacd919",
+          "sha256": "9fa1be8952e01056dae0af96b2ba6f8a8830e0290ec77eb14aa114879b702606",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "греющийкабельdhp-10v220wсвилкой",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Количество жил": {
+                  "value": 1,
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ГРЕЮЩИЙКАБЕЛЬDHP-10V220WСВИЛКОЙ"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"greyuschiykabeldhp-10v220wsvilkoy\",\"scope\":\"ГРЕЮЩИЙКАБЕЛЬDHP-10V220WСВИЛКОЙ\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "9fa1be8952e01056dae0af96b2ba6f8a8830e0290ec77eb14aa114879b702606",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-26T16:36:05.857Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "3cedbb93-717a-4bcf-9df5-ce7f495c9856"
+  },
+  "galleryPlacement": true
+}

@@ -1,10 +1,8 @@
-import { vvgCutHold } from './cableVvgCutQuality.js';
-import { blocksFromLegacyReview, cableReferencePermission } from './cableReviewPolicy.js';
-import path from 'node:path';
-import { loadCableReviewDecisions } from './cableReviewDecisions.js';
+import { getCableApproval } from '../../shared/productImages.js';
+import { cablePermission } from './cableReviewPolicy.js';
 import { cableIllustrationHold } from './cableIllustrationDefects.js';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 
 export class ImageProviderError extends Error {
@@ -21,7 +19,7 @@ export function createImageProvider(
   config,
   { env = process.env, fetchImpl = fetch, sleep = delay } = {}
 ) {
-  if (!['openai', 'codex-sale'].includes(config.provider))
+  if (!['openai', 'codex-sale', 'plusvibe'].includes(config.provider))
     throw new Error(`Unsupported image provider: ${config.provider}`);
   if (config.provider === 'codex-sale' && config.apiKeyEnv !== 'IMAGE_API_KEY')
     throw new Error('codex.sale requires the separate IMAGE_API_KEY');
@@ -58,7 +56,7 @@ export function createImageProvider(
       const seen = new Set(reference ? [createHash('sha256').update(reference).digest('hex')] : []);
       const additionalReferences = [];
       for (const r of inputs) {
-        if (!r.permission || !['FAMILY_PRIMARY', 'GEOMETRY_MATCH'].includes(r.role))
+        if (!r.permission || !['FAMILY_PRIMARY', 'GEOMETRY_MATCH', 'LAYOUT_REFERENCE', 'FILLING_DETAIL', 'CONDUCTOR_FINISH', 'LAYER_DETAIL'].includes(r.role))
           throw Error('Supplemental reference permission required');
         const bytes = await readFile(r.path).catch(error=>{
           if (error.code==='ENOENT') throw Error('Файл референса отсутствует перед отправкой: '+r.role+' '+r.sha256,{cause:error});
@@ -71,20 +69,14 @@ export function createImageProvider(
           throw Error('Supplemental reference SHA-256 mismatch');
         if (seen.has(r.sha256)) throw Error('Duplicate image reference');
         seen.add(r.sha256);
-        if (cableIllustrationHold(r.sha256) || vvgCutHold(r.sha256))
+        if (cableIllustrationHold(r.sha256))
           throw Error('Supplemental reference is held in the defect registry');
         const [registry, approval] = await Promise.all([
           readFile(r.permission.registry).then(JSON.parse),
           readFile(r.permission.approval).then(JSON.parse),
         ]);
-        const reviewRoot = path.dirname(path.dirname(path.dirname(r.permission.registry)));
-        const decisions = await loadCableReviewDecisions(reviewRoot);
-        if (decisions.some(({ decision }) => decision.sha256 === r.sha256 &&
-            blocksFromLegacyReview(registry, decision)))
-          throw Error('Supplemental reference denied by durable review');
-        const record = r.permission.archiveOnly
-          ? registry.alternativesBySha256?.[r.sha256] : registry.byVisualKey?.[r.permission.visualKey];
-        if (!record || !cableReferencePermission(registry, record, approval))
+        const record = getCableApproval(registry, r.permission.visualKey, r.sha256);
+        if (!record || !cablePermission(registry, record, 'reference', approval))
           throw Error('Supplemental reference permission changed before upload');
         for (const entry of [record, approval])
           if (entry?.status !== 'APPROVED' ||
@@ -96,6 +88,43 @@ export function createImageProvider(
             profileHash !== r.permission.profileHash)
           throw Error('Supplemental reference profile changed before upload');
         additionalReferences.push({ bytes, role: r.role });
+      }
+      if (config.provider === 'plusvibe') {
+        const headers = { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
+        const call = async (url, options = {}) => {
+          const response = await fetchImpl(url, { headers, ...options,
+            redirect: 'error', signal: AbortSignal.timeout(config.timeoutMs) });
+          const json = await response.json();
+          if (!response.ok) throw new ImageProviderError(
+            'PlusVibe HTTP ' + response.status + ': ' + JSON.stringify(json), false, response.status);
+          return json;
+        };
+        await onAttempt(1);
+        const created = await call(new URL('/api/media/generate', base), {
+          method: 'POST',
+          body: JSON.stringify({ model: config.model, prompt: job.prompt, strict: true,
+            opts: { mode: reference ? 'image-to-image' : 'text-to-image', resolution: '2K', tier: 'flare',
+              aspect_ratio: '3:2',
+              ...(reference && { input_base64: [reference, ...additionalReferences.map(r => r.bytes)]
+                .map(bytes => 'data:image/png;base64,' + bytes.toString('base64')) }) } }),
+        });
+        if (!created.jobId) throw new ImageProviderError('PlusVibe response missing jobId');
+        await writeFile(config.providerJobFile, JSON.stringify(created, null, 2));
+        const deadline = Date.now() + config.timeoutMs;
+        while (Date.now() < deadline) {
+          await sleep(3000);
+          const result = await call(new URL('/api/media/jobs/' + encodeURIComponent(created.jobId), base));
+          await writeFile(config.providerJobFile, JSON.stringify({ ...created, result }, null, 2));
+          if (result.status === 'fail') throw new ImageProviderError('PlusVibe task failed: ' + result.failMsg);
+          if (result.status !== 'success') continue;
+          if (result.resultUrls?.length !== 1) throw new ImageProviderError('PlusVibe must return one image');
+          const response = await fetchImpl(result.resultUrls[0], { signal: AbortSignal.timeout(config.timeoutMs) });
+          if (!response.ok) throw new ImageProviderError('PlusVibe image download failed');
+          return { buffer: Buffer.from(await response.arrayBuffer()), provider: config.provider,
+            model: config.model, attempts: 1, httpStatus: 200, requestId: created.jobId,
+            usage: { priceRub: result.priceRub ?? created.priceRub }, revisedPrompt: null };
+        }
+        throw new ImageProviderError('PlusVibe task outcome unknown: ' + created.jobId);
       }
       for (let attempt = 1; attempt <= config.retries + 1; attempt += 1) {
         await onAttempt(attempt);

@@ -1,0 +1,219 @@
+{
+  "status": "APPROVED",
+  "visualKey": "vbbshv__7c__solid__round__colors-unknown__p-f6c83a021052cf2c",
+  "profile": {
+    "family": "вббшв",
+    "productType": "power-cable",
+    "cores": 7,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": true,
+    "armorType": "steel-tapes",
+    "shield": false,
+    "shieldType": null,
+    "coreColors": [
+      "brown",
+      "black",
+      "grey",
+      "blue",
+      "orange",
+      "brown",
+      "black"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": "ПВХ-пластикат",
+      "outerMaterial": "ПВХ-пластикат",
+      "screen": false,
+      "screenType": null,
+      "screenPlacement": null,
+      "armor": true,
+      "armorType": "steel-tapes",
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "visualizationType": "MULTICORE + LAYERED",
+    "schematicAssumptions": {
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    }
+  },
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c",
+  "draftKey": "6bbd8889df610719b3ed0fbfdecf087b31fa1c836553061cbd5df6ea75e62cf2",
+  "catalogSource": {
+    "version": "catalog-construction-1",
+    "sku": "YU-0000496",
+    "family": "ВББШВ",
+    "fields": {
+      "cores": 7,
+      "Материал жилы": "Медь",
+      "Материал изоляции": "ПВХ-пластикат",
+      "Материал оболочки": "ПВХ-пластикат",
+      "Бронированный": "Да",
+      "Тип брони": "Стальные ленты"
+    },
+    "renderingAssumptions": {
+      "Конструкция токопроводящей жилы": {
+        "value": "Однопроволочная",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "colorSources": {
+      "insulation": {
+        "value": [
+          "brown",
+          "black",
+          "grey",
+          "blue",
+          "orange",
+          "brown",
+          "black"
+        ],
+        "basis": "illustrative",
+        "status": "UNCONFIRMED"
+      },
+      "outerJacket": {
+        "value": "black",
+        "basis": "illustrative"
+      },
+      "conductor": {
+        "value": "copper",
+        "basis": "catalog-evidence"
+      }
+    },
+    "provenance": {
+      "cores": [
+        {
+          "value": 7,
+          "source": "product.cores"
+        }
+      ],
+      "Материал жилы": [
+        {
+          "value": "Медь",
+          "source": "specs.Материал жилы"
+        }
+      ],
+      "Материал изоляции": [
+        {
+          "value": "ПВХ-пластикат",
+          "source": "specs.Материал изоляции"
+        }
+      ],
+      "Наружная оболочка": [],
+      "Материал оболочки": [
+        {
+          "value": "ПВХ-пластикат",
+          "source": "specs.Материал оболочки"
+        }
+      ],
+      "Бронированный": [
+        {
+          "value": "Да",
+          "source": "specs.Бронированный"
+        },
+        {
+          "value": "Да",
+          "source": "designationDecoded.tokens[1]",
+          "statement": "Броня из стальных лент"
+        }
+      ],
+      "Тип брони": [
+        {
+          "value": "Стальные ленты",
+          "source": "specs.Тип брони"
+        },
+        {
+          "value": "Стальные ленты",
+          "source": "designationDecoded.tokens[1]",
+          "statement": "Броня из стальных лент"
+        }
+      ]
+    },
+    "recovered": {},
+    "derivations": {
+      "hasOuterJacket": "Материал оболочки"
+    },
+    "conductorExecution": "unknown",
+    "illustrationConductorConstruction": "solid"
+  },
+  "members": [
+    {
+      "sku": "YU-0000496",
+      "name": "ВБбШВнг(А)-LS 7х1",
+      "productHash": "c11941fca623ab1ff56c253d1967c97754b806d964086f345b27bf3ebb4bc5b1",
+      "oldBinding": null
+    }
+  ],
+  "sourceReview": {
+    "draft": "outputs/cable-generation-queue/v4-drafts/698",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "sha256": "c960259e344bd1f5adf84eb1bccbec5d38380cf5bf6fda72ae35703b3d39cb55"
+  },
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "вббшв",
+      "skus": [
+        "YU-0000496"
+      ]
+    },
+    "defectRules": [],
+    "sha256": "c960259e344bd1f5adf84eb1bccbec5d38380cf5bf6fda72ae35703b3d39cb55",
+    "reviewer": "Владелец каталога",
+    "note": "Owner approved the original PNG. The original generation standard is recorded in sourceReview.",
+    "status": "APPROVED",
+    "archiveOnly": false,
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": false,
+    "manualGallery": true,
+    "ownerVisualApproval": true,
+    "visualKey": "vbbshv__7c__solid__round__colors-unknown__p-f6c83a021052cf2c",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-21T19:25:11.231Z"
+  },
+  "automaticProductionBinding": false
+}

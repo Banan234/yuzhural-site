@@ -1,7 +1,6 @@
 import { catalogCableSpecs, writeCatalogImageFixture } from './fixtures/cableCatalogFixture.js';
 import os from 'node:os';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect, vi } from 'vitest';
@@ -76,7 +75,7 @@ describe('approved cable style protection', () => {
   it('blocks ambiguous/unsupported geometry and contradictory layer types before API', async () => {
     for (const extra of [
       { visualizationType: 'NEEDS_REVIEW' },
-      { geometry: 'flat', family: 'unknown-flat-family' },
+      { geometry: 'flat', family: 'unknown-flat-family', cores: 6, coreColors: Array(6).fill('black') },
       { hasOuterJacket: false },
       { cores: 7 },
       { conductorMaterial: null },
@@ -92,8 +91,9 @@ describe('approved cable style protection', () => {
       conductorMaterial: 'aluminium',
       conductorConstruction: 'stranded',
     });
-    expect(r.prompt).toContain('ALUMINIUM');
-    expect(r.prompt).toContain('STRANDED');
+    expect(r.prompt).toContain('"conductorMaterial":"aluminium"');
+    expect(r.prompt).toContain('"conductorConstruction":"stranded"');
+    expect(r.prompt).not.toContain('Ordinary VVG: copper conductors');
   });
   it('saves a pending draft and refuses a repeated paid request; mocked provider only', async () => {
     const sandbox = await fs.mkdtemp(path.join(os.tmpdir(), 'cable-claim-test-'));

@@ -1,0 +1,89 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "f1b22184d670e6c93127c46a423967384715d6a22008491edcdc6e6cdf20d34e",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/97d9062a6cefc4a213b548a9e5a3a565a9ffd2caa1b02ab1ceb8935edf642394-f1b22184d670e6c93127c46a423967384715d6a22008491edcdc6e6cdf20d34e-6ad50785-7a41-4ae7-b4cd-84b7f23bb805/image.png",
+    "changes": [
+      {
+        "sku": "YU-0006895",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_3876e518ba9224178997a64fd6dcc7210f76d17481a525af6022b098f797b9cf.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 6895,
+          "sourceName": "ПВАМ 0.5 оранж",
+          "productName": "ПВАМ 1х0.5 оранжевый",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 0.5,
+          "visualKey": "pugv__1c__stranded__round__1core-orange__p-5e4f8f08ad0d60ab",
+          "sha256": "f1b22184d670e6c93127c46a423967384715d6a22008491edcdc6e6cdf20d34e",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "pugv",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "orange"
+              ],
+              "coreColorScheme": "1core-orange",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "f1b22184d670e6c93127c46a423967384715d6a22008491edcdc6e6cdf20d34e",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-19T15:11:28.180Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "2dc8faff-fd14-4100-939c-95a73affa954"
+  },
+  "galleryPlacement": true
+}

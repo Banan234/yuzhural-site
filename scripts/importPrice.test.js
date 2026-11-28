@@ -168,6 +168,15 @@ describe('resolveProductDisposition', () => {
     });
   });
 
+  it('отличает обозначение оптического кабеля от слова «оконечная»', () => {
+    expect(
+      resolveProductDisposition({ name: 'ОКБС нг 0.7', unit: 'м' })
+    ).toMatchObject({ status: 'publish', reason: 'cable_name_evidence' });
+    expect(
+      resolveProductDisposition({ name: 'Оконечная', unit: 'м' })
+    ).toMatchObject({ status: 'review' });
+  });
+
   it('не принимает материал ПВХ за кабельную марку ПВ', () => {
     expect(
       resolveProductDisposition({ name: 'ПВХ 3м', unit: 'м' })
@@ -380,12 +389,18 @@ describe('buildRegistryKeyMigrations', () => {
 
 describe('source parsing boundaries', () => {
   it.each([
+    'Вставка роз.ТВ оконечн.1м бел.ANAM',
+    'Вставка розетки телевизионной оконечной',
+    'Роз.ТВ оконечная',
+    'Гофра d=25мм ПНД черн',
+    'Гофротруба с зондом 20 мм',
+    'Разъём RJ-45 для кабеля UTP',
     'Зажим анкерный РА 25 2х16-4х25',
     'Клемма 3х(1,5-2,5)х1 пол.DKC В273/3',
     'Щит ЩУ 1/1-1 IP54 (310х300х150)мет',
   ])('исключает некабельную строку до разбора характеристик: %s', (name) => {
     const record = createProductRecord(
-      { name, unit: 'шт', price: 10, stock: 1 },
+      { name, unit: 'м', price: 10, stock: 1 },
       'Без категории'
     );
     expect(record).toEqual({ type: 'excluded' });

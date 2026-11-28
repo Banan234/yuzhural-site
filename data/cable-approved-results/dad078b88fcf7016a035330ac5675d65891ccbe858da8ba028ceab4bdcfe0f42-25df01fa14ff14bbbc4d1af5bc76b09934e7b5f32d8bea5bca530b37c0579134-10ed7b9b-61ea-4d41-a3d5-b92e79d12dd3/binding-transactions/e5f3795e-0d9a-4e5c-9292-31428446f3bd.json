@@ -1,0 +1,90 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "25df01fa14ff14bbbc4d1af5bc76b09934e7b5f32d8bea5bca530b37c0579134",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/dad078b88fcf7016a035330ac5675d65891ccbe858da8ba028ceab4bdcfe0f42-25df01fa14ff14bbbc4d1af5bc76b09934e7b5f32d8bea5bca530b37c0579134-10ed7b9b-61ea-4d41-a3d5-b92e79d12dd3/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002533",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_f4239723348675f09a026f447dd99adbb7c44d7dc966b38d7f278f943777e54c.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2533,
+          "sourceName": "КВБВ  5х1 нг(А)LS",
+          "productName": "КВБВнг(А)-LS 5х1",
+          "primaryCores": 5,
+          "cores": 5,
+          "section": 1,
+          "visualKey": "kvbv__5c__solid__round__colors-unknown__p-6c122a5b2d338311",
+          "sha256": "25df01fa14ff14bbbc4d1af5bc76b09934e7b5f32d8bea5bca530b37c0579134",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "квбв",
+              "productType": "cable",
+              "cores": 5,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "steel-tapes",
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": true,
+                "armorType": "steel-tapes",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": null,
+                "innerSheathPresent": true,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": "Thin non-metallic PET tape immediately around the insulated core assembly",
+                "fireBarrierStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":5,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"green\",\"orange\",\"red\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-tapes\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"inner-sheath\",\"overall-under-screen-if-present\",null,null],[\"separator\",\"documented-interface-only\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "25df01fa14ff14bbbc4d1af5bc76b09934e7b5f32d8bea5bca530b37c0579134",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T15:17:28.708Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "e5f3795e-0d9a-4e5c-9292-31428446f3bd"
+  },
+  "galleryPlacement": true
+}

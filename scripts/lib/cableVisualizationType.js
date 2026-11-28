@@ -1,3 +1,4 @@
+import { visibleCableScreenType, visibleCableSpecialElements } from './cableTechnicalProfile.js';
 import defaultRules from '../../data/cableVisualizationRules.json' with { type: 'json' };
 
 export const VISUALIZATION_TYPES = [
@@ -42,7 +43,7 @@ export function classifyCableVisualization(row, { rules = defaultRules } = {}) {
       'unknown_armor_type',
       'Нет подтверждённого вида брони для ступенчатого разреза'
     );
-  if (p.shield && !policy.shieldTypes.includes(p.shieldType))
+  if (p.shield && !policy.shieldTypes.includes(visibleCableScreenType(p.shieldType)))
     add(
       'unknown_shield_type',
       'Нет подтверждённого расположения и вида экрана'
@@ -66,18 +67,13 @@ export function classifyCableVisualization(row, { rules = defaultRules } = {}) {
       'mixed_core_layout_review',
       'Нужна подтверждённая схема разноразмерных жил, включая цвет уменьшенной жилы'
     );
-  const special = p.specialElements || [];
+  const special = visibleCableSpecialElements(p);
   for (const element of special)
     if (!policy.knownSpecialElements.includes(element))
       add(
         'unknown_special_element',
         `Нужна схема специального элемента: ${element}`
       );
-  if (special.includes('drain-wire') && !p.shield)
-    add(
-      'drain_without_screen',
-      'Контактный проводник указан без подтверждённого экрана'
-    );
   if (p.geometry === 'twisted-bundle') {
     if (
       p.productType !== 'sip' ||

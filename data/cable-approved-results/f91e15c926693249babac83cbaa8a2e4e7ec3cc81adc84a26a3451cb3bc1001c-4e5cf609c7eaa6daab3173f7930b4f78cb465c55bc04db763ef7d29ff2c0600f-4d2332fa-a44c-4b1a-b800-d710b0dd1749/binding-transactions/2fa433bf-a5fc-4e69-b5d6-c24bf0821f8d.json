@@ -1,0 +1,95 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "4e5cf609c7eaa6daab3173f7930b4f78cb465c55bc04db763ef7d29ff2c0600f",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/f91e15c926693249babac83cbaa8a2e4e7ec3cc81adc84a26a3451cb3bc1001c-4e5cf609c7eaa6daab3173f7930b4f78cb465c55bc04db763ef7d29ff2c0600f-4d2332fa-a44c-4b1a-b800-d710b0dd1749/image.png",
+    "changes": [
+      {
+        "sku": "YU-0006956",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_9384bbf1a025895a6b04111a0c9165656877f12b48376b1043ecf06b8f1a7dff.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 6956,
+          "sourceName": "МКЭШ 3х0.5",
+          "productName": "МКЭШ 3х0.5",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 0.5,
+          "visualKey": "mkesh__3c__stranded__round__colors-unknown__p-7281ad3dd25a7ee5",
+          "sha256": "4e5cf609c7eaa6daab3173f7930b4f78cb465c55bc04db763ef7d29ff2c0600f",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0006956",
+            "source": "cbfe7adf3b981c850ab1d9a0dea784b681c15d088b5f9ee905a4526d7e3d4124",
+            "basis": "Владелец утвердил точный PNG по зелёной отметке в таблице «Генерация 11»."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мкэш",
+              "productType": "cable",
+              "cores": 3,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "conductorFinish": "tinned",
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":3,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":\"tinned\",\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"orange\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "4e5cf609c7eaa6daab3173f7930b4f78cb465c55bc04db763ef7d29ff2c0600f",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T14:29:34.099Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "2fa433bf-a5fc-4e69-b5d6-c24bf0821f8d"
+  },
+  "galleryPlacement": true
+}

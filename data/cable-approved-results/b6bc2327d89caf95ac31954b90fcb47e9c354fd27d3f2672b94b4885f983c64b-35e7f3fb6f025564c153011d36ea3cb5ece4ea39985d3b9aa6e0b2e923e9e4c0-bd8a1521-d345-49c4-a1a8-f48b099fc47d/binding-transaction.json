@@ -1,0 +1,110 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "35e7f3fb6f025564c153011d36ea3cb5ece4ea39985d3b9aa6e0b2e923e9e4c0",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/b6bc2327d89caf95ac31954b90fcb47e9c354fd27d3f2672b94b4885f983c64b-35e7f3fb6f025564c153011d36ea3cb5ece4ea39985d3b9aa6e0b2e923e9e4c0-bd8a1521-d345-49c4-a1a8-f48b099fc47d/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001039",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_ea4018c0e46c573c6610b204e9744026aee0f790f3a3f01d163dac820433345d.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1039,
+          "sourceName": "ВВГ 4х 25 з нг",
+          "productName": "ВВГзнг 4х25",
+          "primaryCores": 4,
+          "cores": 4,
+          "section": 25,
+          "visualKey": "vvgng__4c__solid__round__4core-brown-black-grey-yellow-green__p-8d10be205690f0ef",
+          "sha256": "35e7f3fb6f025564c153011d36ea3cb5ece4ea39985d3b9aa6e0b2e923e9e4c0",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "vvgng",
+              "productType": "power-cable",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "black",
+                "grey",
+                "yellow-green"
+              ],
+              "coreColorScheme": "4core-brown-black-grey-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE",
+              "technicalConstruction": {
+                "fireBarrier": false,
+                "screen": false,
+                "armor": false,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "present",
+                  "material": "PVC plastic compound",
+                  "placement": "only the spaces between insulated cores at the outer jacket mouth; flush with the jacket cut, never a separate sleeve"
+                },
+                "maxSection": 35,
+                "source": "https://podolskkabel.ru/res/content/docs/f2065_download_0_file.pdf",
+                "basis": "Illustration of the explicitly marked filled VVG execution, with PVC filling between cores. Scope limited to round, solid typage; no claim of manufacturer or lot identity."
+              }
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "35e7f3fb6f025564c153011d36ea3cb5ece4ea39985d3b9aa6e0b2e923e9e4c0",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": false,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true,
+              "flushFilling": false,
+              "compactPack": true
+            },
+            "acceptedCatalogChecks": [
+              "background",
+              "flushFilling"
+            ],
+            "reviewedAt": "2026-11-15T19:09:02.641Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false
+  },
+  "galleryPlacement": true
+}

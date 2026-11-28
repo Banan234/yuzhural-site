@@ -1,0 +1,90 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "edf885da8858a3ca516068c4f075ebc0ceab212f961e909960161fb9b735ecf3",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/b093982bcfcc2b12e23947d17664364ef734503bd3b985a205d5fd23b30315f6-edf885da8858a3ca516068c4f075ebc0ceab212f961e909960161fb9b735ecf3-af3e6839-ab7e-4844-9a0e-0c7c0b685e73/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007420",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_c13f53fda859590f15524463ab03a69755bf3f69e1dfdda1fb2f5e31699adc6c.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7420,
+          "sourceName": "КВБбШв 14х1.5 нг(А)LS хл",
+          "productName": "КВБбШвнг(А)-LS-ХЛ 14х1.5",
+          "primaryCores": 14,
+          "cores": 14,
+          "section": 1.5,
+          "visualKey": "kvbbshvng-a-ls-hl__14c__solid__round__14core-control-black__p-c29e8a216cac2e44",
+          "sha256": "edf885da8858a3ca516068c4f075ebc0ceab212f961e909960161fb9b735ecf3",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0007420",
+            "source": "68506f5e4d671c78864526ec4fa14e3934b437f356c08ad96ae22b072a6382b9",
+            "basis": "Владелец утвердил PNG по зелёной отметке на скриншоте."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kvbbshvng-a-ls-hl",
+              "productType": "control-cable",
+              "cores": 14,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": true,
+              "armorType": "steel-tapes",
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "coreColorScheme": "14core-control-black",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":14,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-tapes\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "edf885da8858a3ca516068c4f075ebc0ceab212f961e909960161fb9b735ecf3",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T17:51:41.085Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "2702733b-d849-4dcf-a26d-fd7e60fc283d"
+  },
+  "galleryPlacement": true
+}

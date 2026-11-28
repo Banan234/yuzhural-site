@@ -1,0 +1,673 @@
+{
+  "ruleTrace": {
+    "version": "cable-illustration-rules-2",
+    "sha256": "f888087187445d9aafe0f8872c876eeae6e1952dde013e883ba1c09ad780c3ff",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "geometry.sheath",
+      "multi.layout",
+      "multi.stripping",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ]
+  },
+  "manualChecksRequired": [
+    "coreCount",
+    "material",
+    "colours",
+    "layers",
+    "direction",
+    "proportions",
+    "stripping",
+    "background",
+    "referenceMatch",
+    "metalEndCount",
+    "equalDiameters",
+    "relativeDiameters",
+    "coaxialStripping",
+    "geometryConsistency",
+    "noExtraCylinders",
+    "frameAndLeftMargin",
+    "visibleConstruction",
+    "individualStripping",
+    "silhouette-centered-vertically",
+    "core-group-balanced-around-sheath-axis",
+    "no-diagonal-staircase",
+    "all-metal-ends-complete-and-visible",
+    "comparable-axial-stripping",
+    "real-core-geometry-and-layer-roles"
+  ],
+  "standardVersion": "approved-cable-style-1.1.0",
+  "standardSha256": "9efe6f176dd789859814e89c2e41571c3d8c18268fabb662ab5e1893e95dfa60",
+  "reference": {
+    "path": "assets/cable-style-reference/multicore.png",
+    "source": "outputs/visual-reference-v2.3/multicore-dense.png",
+    "sha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+  },
+  "endpoint": "images/edits",
+  "model": "gpt-image-2.5-flare",
+  "prompt": "TRANSPARENT CUTOUT: render the cable as an isolated opaque object in an empty RGBA canvas. Every pixel outside the physical cable silhouette must have alpha 0, including the top, bottom and left margins and the space between exposed cores. Intermediate alpha is confined to a narrow antialiased object edge. Lighting, reflections and highlights exist only on the actual cable surfaces. Do not render a floor, backdrop, gradient, vignette, fog, bloom, glow, light spill, cast shadow or ambient shadow outside the object. Discard any background or atmospheric effects visible in reference images; transfer surface lighting only. SCHEMATIC ILLUSTRATION. The unconfirmedRenderingAssumptions in the contract are rendering conventions only. Use them for the illustration and do not claim them as product specifications. Do not research or add external information. Do not expose any other undocumented layer. TECHNICAL_CONTRACT (immutable anatomy). PROTECTED STYLE INPUT 1 ONLY: the first PNG supplies camera, scale, outer framing, lighting and render quality. Do not transfer its internal geometry. Rebuild the target core assembly from the construction contract. If a compatible geometry input is explicitly identified below, use it for the spatial arrangement only. Do not mechanically add or remove a reference wire. Technical contract overrides reference anatomy and colours. TARGET COLOURS ARE MANDATORY: each core insulation colour by index is [{\"id\":1,\"colour\":\"white\"},{\"id\":2,\"colour\":\"blue\"},{\"id\":3,\"colour\":\"orange\"}]. Outer sheath colour: black. Bare conductor metal: warm reddish copper, never silver or aluminium. Reference colours never override these target colours. Do not turn a coloured core palette into uniform grey insulation. EXACTLY 3 insulated cores and EXACTLY 3 corresponding exposed core ends.   One-to-one numbered core/end mapping; every end must be individually visible and centered in its own insulation. No extra core, hidden stub, duplicate end, cap or dummy cylinder.  ABSOLUTELY NO ARMOR: no overlapping steel tapes, no steel wires, even if visible in reference. NO SCREEN. Fire barrier construction is unresolved; keep the interface covered and do not expose or invent a barrier layer. Never depict internal screen drain or contact wires. Do not add a loose metallic wire beside the screen. Preserve the screen itself, all main conductors, armor and any specified independent structural elements. Expose the documented layers in their listed order, with a distinct axial exposure for every documented internal layer. Keep each step visible before the next cut toward the bare ends. A screen is one thin flexible layer per declared scope, with no overlapping armor-like flaps. Visible layers are an exhaustive allowlist with no extra steps: outer-jacket, individual-insulation. Do not draw a visible separator. Unknown entries are metadata only; do not expose an unknown interface as a separate layer. The inner sheath, interstitial filling and outer sheath are independent. Do not draw a separate inner sheath, backing sleeve, or extra polymer envelope. Interstitial filling is undocumented. Do not depict filling or assert empty cavities. Keep core outlines readable and leave the undocumented interface visually unexposed. If it must be shown, obtain manufacturer documentation before generation. Show the documented outer sheath as the exterior envelope. If its material is unknown, use an illustrative polymer surface; preserve the outer sheath colour specified by the contract.  Preserve overall reference envelope and scale while rebuilding internal geometry. Construction contract: {\"version\":\"construction-contract-4\",\"outerSheathGeometry\":\"ROUND\",\"family\":\"мгшв\",\"unconfirmedRenderingAssumptions\":{\"Материал жилы\":{\"value\":\"Медь\",\"status\":\"UNCONFIRMED\",\"basis\":\"schematic-default\"},\"Форма кабеля\":{\"value\":\"Круглый\",\"status\":\"UNCONFIRMED\",\"basis\":\"schematic-default\"},\"Наружная оболочка\":{\"value\":\"Да\",\"status\":\"UNCONFIRMED\",\"basis\":\"schematic-default\"},\"Экранированный\":{\"value\":\"Нет\",\"status\":\"UNCONFIRMED\",\"basis\":\"schematic-default\"},\"Бронированный\":{\"value\":\"Нет\",\"status\":\"UNCONFIRMED\",\"basis\":\"schematic-default\"},\"Внутренняя оболочка\":{\"value\":\"Нет\",\"status\":\"UNCONFIRMED\",\"basis\":\"schematic-default\"}},\"insulatedCoreCount\":3,\"coreMetalEndCount\":3,\"conductorMaterial\":\"copper\",\"conductorConstruction\":\"solid\",\"conductorShape\":\"circular\",\"armor\":{\"present\":false,\"type\":null},\"screen\":{\"present\":false,\"type\":null},\"screenVisualStandard\":null,\"screenType\":null,\"screenFunction\":null,\"armorFunction\":null,\"screenRendering\":null,\"armorType\":null,\"fireBarrierMaterial\":null,\"fireBarrierPlacement\":null,\"layerOrder\":\"outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope\",\"constructionSource\":\"catalog-construction-1\",\"constructionEvidence\":null,\"constructionBasis\":null,\"fireBarrier\":false,\"fireBarrierStatus\":\"unknown\",\"separatorStatus\":\"unknown\",\"layers\":[{\"role\":\"outer-jacket\",\"scope\":\"overall\",\"appearance\":\"black\",\"material\":null},{\"role\":\"individual-insulation\",\"scope\":\"each-core\",\"material\":\"Комбинированная волокнистая и ПВХ изоляция\"}],\"layerRoleCount\":2,\"layerCountScope\":\"role count; each-core roles repeat on every core; not a count of manufacturing tape wraps\",\"cores\":[{\"id\":1,\"color\":\"white\",\"metalEndId\":1,\"metalEndCount\":1,\"relativeDiameter\":1},{\"id\":2,\"color\":\"blue\",\"metalEndId\":2,\"metalEndCount\":1,\"relativeDiameter\":1},{\"id\":3,\"color\":\"orange\",\"metalEndId\":3,\"metalEndCount\":1,\"relativeDiameter\":1}],\"innerSheath\":{\"status\":\"absent\",\"material\":null},\"separator\":null,\"interstitialFilling\":{\"status\":\"unknown\"},\"outerSheath\":{\"status\":\"present\",\"appearance\":\"black\"},\"verification\":{\"status\":\"NEEDS_REVIEW\",\"pixelVerification\":\"NOT_AUTOMATED\",\"insulatedCoreCount\":null,\"coreMetalEndCount\":null,\"additionalConductorCount\":null,\"layerRoles\":null}}. Before rendering verify a bijection of all insulated cores and their metal ends; after rendering the result still requires independent pixel/manual verification. VISUAL_COMPOSITION_CONTRACT {\"version\":\"cable-illustration-rules-2\",\"rulesSha256\":\"f888087187445d9aafe0f8872c876eeae6e1952dde013e883ba1c09ad780c3ff\",\"framing\":\"horizontal with protected slight tilt, all tips intact, roughly 80–90% width where practical, intact cable continuing right\",\"layout\":\"preserve target cross-section and core arrangement; keep the visible ends compact\",\"cutPlane\":\"match documented interfaces; interstitial fill must stay within the jacket cut plane\",\"insulationExposure\":{\"version\":\"common-sheath-stripping-composition-1.0.0\",\"mode\":\"conditional-composition-preference\",\"insulatedCoreExposedLengthRatio\":{\"min\":1.2,\"max\":1.3},\"bareMetalLengthRatio\":1,\"overallScaleRatio\":1,\"baseline\":\"current selected APPROVED reference; one extension only, never compound with multicore-stripping-1.0.0\",\"applicability\":\"Confirmed common outer sheath and at least two individually insulated cores; only where the cable construction and composition permit. Do not infer a common sheath from core count.\",\"exceptions\":\"Do not apply to sheathless wires, twisted sheathless bundles or single-core constructions mechanically. If constructionAllowsExtendedStripping is false, retain safe stripping geometry; never sacrifice documented layer visibility or invent bends.\",\"preserve\":[\"bare-metal-length\",\"core-count\",\"core-diameters\",\"colors\",\"jacket-thickness\",\"overall-scale\",\"camera\",\"tilt\",\"direction\",\"composition\",\"documented-layer-visibility\"],\"approvedResults\":\"Future requests only. Existing APPROVED pixels, statuses and bindings remain unchanged; this preference never triggers regeneration.\",\"status\":\"CONDITIONAL_PREFERENCE_NOT_PIXEL_VERIFIED\",\"pixelVerification\":\"MANUAL_REQUIRED\"},\"multicoreComposition\":{\"version\":\"multicore-composition-1.0.0\",\"frame\":\"Vertically balance the entire visible silhouette around the canvas midline, with clear space above and below. Keep the protected style's slight diagonal and intact outer sheath extending beyond the right edge. Aim for 80–90% occupied width where this preserves the compact bundle and every complete exposed tip.\",\"bundle\":\"Keep the exposed core group centered on the projected sheath axis. Preserve the real cross-sectional arrangement in depth. Avoid a descending diagonal staircase, planar fan or single-file row.\",\"stripping\":\"Assess stripping lengths along each local core axis. Keep comparable bare-metal exposure for peers in the same construction. Preserve distinct documented stripping steps and per-core coaxiality. Do not bend, independently stretch or move cores to make room.\",\"review\":[\"silhouette-centered-vertically\",\"core-group-balanced-around-sheath-axis\",\"no-diagonal-staircase\",\"all-metal-ends-complete-and-visible\",\"comparable-axial-stripping\",\"real-core-geometry-and-layer-roles\"]},\"prohibitedChanges\":[\"core count\",\"core geometry\",\"materials\",\"layer inventory\",\"layer order\"]} Use the target construction and composition contracts for target layout; images define style and only their permitted reference features.  LAYER CONTACT RULE layer-contact-1.0.0: Preserve actual documented layer interfaces. Do not assume adjacent contact or invent an air gap for unspecified constructions. Do not remove or compress documented fillers, separators, screens, armour, fire barriers, spacers, tubes or intentional voids. Unknown adjacency is not evidence of direct contact. Do not infer direct contact from core count alone. Manual pixel inspection required. HTTP success and PNG alpha do not verify layer contact. Unverifiable geometry remains NEEDS_REVIEW. MULTICORE GEOMETRY multicore-composition-1.0.0: Vertically balance the entire visible silhouette around the canvas midline, with clear space above and below. Keep the protected style's slight diagonal and intact outer sheath extending beyond the right edge. Aim for 80–90% occupied width where this preserves the compact bundle and every complete exposed tip. Keep the exposed core group centered on the projected sheath axis. Preserve the real cross-sectional arrangement in depth. Avoid a descending diagonal staircase, planar fan or single-file row. Assess stripping lengths along each local core axis. Keep comparable bare-metal exposure for peers in the same construction. Preserve distinct documented stripping steps and per-core coaxiality. Do not bend, independently stretch or move cores to make room. Verify manually: silhouette-centered-vertically, core-group-balanced-around-sheath-axis, no-diagonal-staircase, all-metal-ends-complete-and-visible, comparable-axial-stripping, real-core-geometry-and-layer-roles. INPUT 2 (GEOMETRY_MATCH): use only positions of the insulated cores only. Do not transfer colours, metal, stripping lengths, materials, screens, armor, fillers and other layers, style. The target contract governs all core counts, colours, conductor properties and layers. Input 1 controls the protected camera and scale. No reference transfers its background, glow, shadow, haze or surrounding light spill. CORE ARRANGEMENT: Arrange the exact target core count as one compact bundle about the cable axis, matching any group sizes in the contract. Each tip remains separately visible. Use the geometry image for positions only. The cable is predominantly horizontal with the protected slight diagonal. Leave the smallest practical clear left margin with every end fully in frame. Measure framing by the visible cable silhouette from the leftmost tip to the right canvas edge. Aim for 80–90% of canvas width, preferably around 88%, when compatible with the protected scale and construction. For cables with proportions comparable to a round three-core NYM, aim for 60–70% of canvas height, including the slight diagonal. Keep transparent space above and below. Preserve all exposed ends and real layers, and let the intact body continue beyond the right edge. Use these as framing targets without stretching the silhouette or changing its construction. Keep every applicable stripping step separately legible. Show adequate exposed metal and strip each insulated conductor individually without a planar fan. Use the attached USER-APPROVED MULTICORE reference as the mandatory visual standard, version approved-cable-style-1.1.0. This reference defines style, scale, composition, tilt, camera, surface rendering quality, lighting on cable surfaces only, detail, left margin, proportions and exposed metal/insulation lengths, except the applicable insulated-core exposure amendment below. Preserve these parameters; no artistic experiments. Keep the documented arrangement compact; do not fan out the exposed ends. Intact body on RIGHT continues beyond right canvas edge; stripped end and bare conductor extensions on LEFT fully visible. Match reference bare-metal length with clear insulation boundary; no ferrules/lugs. True transparent PNG, no dark halos, haze, baked shadows, background residue, text or logos. Nominal section does not change overall reference scale. MANDATORY CORE GEOMETRY: 3 insulated cores and 3 separate exposed metallic ends. All metal conductors must be copies of the SAME-diameter geometry, with only natural perspective differences. Insulated core outer diameters must also match if insulation construction and wall thickness are the same. Relative metal diameter groups (count and normalized diameter): [{\"count\":3,\"relativeDiameter\":1}]. Every bare end exits the CENTRE of its corresponding insulation, with a sharp stripping boundary and constant diameter. Circular solid ends must be true cylinders, no swelling, narrowing, distortion, caps or sleeves. Keep stranded construction where specified. Material: copper. No extra stumps/cylinders. Correct all cores as a consistent geometric set, never patch one defective core in isolation. Preserve reference global scale regardless of nominal section, composition, camera, tilt, stripping lengths, transparency and lighting. Insulation rule: Equal outer diameters when insulation construction and wall thickness are equal. Mandatory constraints: [\"no decorative experiments\",\"no text logos or watermark\",\"transparent PNG; no halo baked shadow or residual background\",\"no invented or missing cores/layers\",\"actual flat/twisted/non-round constructions require separate approved reference; never force round\"]. FUTURE COMMON-SHEATH COMPOSITION PREFERENCE common-sheath-stripping-composition-1.0.0: where technically and visually appropriate, expose approximately 20-30% more INDIVIDUALLY INSULATED core length between the common jacket cut and metal ends than in the CURRENT selected APPROVED reference (INPUT 1). This is a conditional preference, not a mechanical transformation for every construction. Remove more common sheath, not more individual insulation. Keep bare metal length unchanged; no proportional metal extension. Keep global scale, pose, tilt, direction and tidy composition. No crowded cores, intersections, extra bends or stretched geometry. Preserve every documented layer and its readable step length. If this cannot be achieved naturally, retain safe construction and flag manual review rather than forcing extension. This is ONE 1.2-1.3 adjustment, replacing the older 1.2-1.25 multicore composition target for this request, NEVER multiplying the two. Do not modify or regenerate existing APPROVED. Rule: {\"version\":\"common-sheath-stripping-composition-1.0.0\",\"mode\":\"conditional-composition-preference\",\"insulatedCoreExposedLengthRatio\":{\"min\":1.2,\"max\":1.3},\"bareMetalLengthRatio\":1,\"overallScaleRatio\":1,\"baseline\":\"current selected APPROVED reference; one extension only, never compound with multicore-stripping-1.0.0\",\"applicability\":\"Confirmed common outer sheath and at least two individually insulated cores; only where the cable construction and composition permit. Do not infer a common sheath from core count.\",\"exceptions\":\"Do not apply to sheathless wires, twisted sheathless bundles or single-core constructions mechanically. If constructionAllowsExtendedStripping is false, retain safe stripping geometry; never sacrifice documented layer visibility or invent bends.\",\"preserve\":[\"bare-metal-length\",\"core-count\",\"core-diameters\",\"colors\",\"jacket-thickness\",\"overall-scale\",\"camera\",\"tilt\",\"direction\",\"composition\",\"documented-layer-visibility\"],\"approvedResults\":\"Future requests only. Existing APPROVED pixels, statuses and bindings remain unchanged; this preference never triggers regeneration.\",\"status\":\"CONDITIONAL_PREFERENCE_NOT_PIXEL_VERIFIED\",\"pixelVerification\":\"MANUAL_REQUIRED\"}.  OUTER_SHEATH_GEOMETRY=ROUND. Geometry is determined by the technical profile, NEVER by the number of cores or the word flat in a title. Use a ROUND common outer sheath, even with only TWO cores; do not copy the flat SHVVP geometry.  TRANSPARENT CUTOUT: render the cable as an isolated opaque object in an empty RGBA canvas. Every pixel outside the physical cable silhouette must have alpha 0, including the top, bottom and left margins and the space between exposed cores. Intermediate alpha is confined to a narrow antialiased object edge. Lighting, reflections and highlights exist only on the actual cable surfaces. Do not render a floor, backdrop, gradient, vignette, fog, bloom, glow, light spill, cast shadow or ambient shadow outside the object. Discard any background or atmospheric effects visible in reference images; transfer surface lighting only.",
+  "profile": {
+    "family": "мгшв",
+    "productType": "cable",
+    "cores": 3,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "coreColors": [
+      "white",
+      "blue",
+      "orange"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": "Комбинированная волокнистая и ПВХ изоляция",
+      "outerMaterial": null,
+      "screen": false,
+      "screenType": null,
+      "screenPlacement": null,
+      "armor": false,
+      "armorType": null,
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "visualizationType": "MULTICORE",
+    "schematicAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    }
+  },
+  "geometryRequirements": {
+    "status": "REQUIREMENTS_DEFINED_NOT_PIXEL_VERIFIED",
+    "mode": "UNIFORM",
+    "expectedInsulatedCoreCount": 3,
+    "expectedMetalEndCount": 3,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "metalDiameterGroups": [
+      {
+        "count": 3,
+        "relativeDiameter": 1
+      }
+    ],
+    "ratioFormula": "all relative diameters = 1",
+    "insulationOuterDiameterRule": "Equal outer diameters when insulation construction and wall thickness are equal",
+    "globalScale": "UNCHANGED_REFERENCE_SCALE",
+    "metalEndRule": "Own centred bare conductor extension per core; constant cylindrical diameter for circular solid conductor; stranded remains stranded",
+    "geometryScope": "Conductor geometry only; preserve approved composition, tilt, stripping length, material and lighting",
+    "pixelVerification": "NOT_AUTOMATED",
+    "automaticApproval": false,
+    "mandatoryReviewChecks": [
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders"
+    ]
+  },
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "мгшв",
+    "unconfirmedRenderingAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "insulatedCoreCount": 3,
+    "coreMetalEndCount": 3,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": false,
+      "type": null
+    },
+    "screenVisualStandard": null,
+    "screenType": null,
+    "screenFunction": null,
+    "armorFunction": null,
+    "screenRendering": null,
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": "catalog-construction-1",
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "fireBarrierStatus": "unknown",
+    "separatorStatus": "unknown",
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black",
+        "material": null
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core",
+        "material": "Комбинированная волокнистая и ПВХ изоляция"
+      }
+    ],
+    "layerRoleCount": 2,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "cores": [
+      {
+        "id": 1,
+        "color": "white",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "blue",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 3,
+        "color": "orange",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "absent",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "visualCompositionContract": {
+    "version": "cable-illustration-rules-2",
+    "rulesSha256": "f888087187445d9aafe0f8872c876eeae6e1952dde013e883ba1c09ad780c3ff",
+    "framing": "horizontal with protected slight tilt, all tips intact, roughly 80–90% width where practical, intact cable continuing right",
+    "layout": "preserve target cross-section and core arrangement; keep the visible ends compact",
+    "cutPlane": "match documented interfaces; interstitial fill must stay within the jacket cut plane",
+    "insulationExposure": {
+      "version": "common-sheath-stripping-composition-1.0.0",
+      "mode": "conditional-composition-preference",
+      "insulatedCoreExposedLengthRatio": {
+        "min": 1.2,
+        "max": 1.3
+      },
+      "bareMetalLengthRatio": 1,
+      "overallScaleRatio": 1,
+      "baseline": "current selected APPROVED reference; one extension only, never compound with multicore-stripping-1.0.0",
+      "applicability": "Confirmed common outer sheath and at least two individually insulated cores; only where the cable construction and composition permit. Do not infer a common sheath from core count.",
+      "exceptions": "Do not apply to sheathless wires, twisted sheathless bundles or single-core constructions mechanically. If constructionAllowsExtendedStripping is false, retain safe stripping geometry; never sacrifice documented layer visibility or invent bends.",
+      "preserve": [
+        "bare-metal-length",
+        "core-count",
+        "core-diameters",
+        "colors",
+        "jacket-thickness",
+        "overall-scale",
+        "camera",
+        "tilt",
+        "direction",
+        "composition",
+        "documented-layer-visibility"
+      ],
+      "approvedResults": "Future requests only. Existing APPROVED pixels, statuses and bindings remain unchanged; this preference never triggers regeneration.",
+      "status": "CONDITIONAL_PREFERENCE_NOT_PIXEL_VERIFIED",
+      "pixelVerification": "MANUAL_REQUIRED"
+    },
+    "multicoreComposition": {
+      "version": "multicore-composition-1.0.0",
+      "frame": "Vertically balance the entire visible silhouette around the canvas midline, with clear space above and below. Keep the protected style's slight diagonal and intact outer sheath extending beyond the right edge. Aim for 80–90% occupied width where this preserves the compact bundle and every complete exposed tip.",
+      "bundle": "Keep the exposed core group centered on the projected sheath axis. Preserve the real cross-sectional arrangement in depth. Avoid a descending diagonal staircase, planar fan or single-file row.",
+      "stripping": "Assess stripping lengths along each local core axis. Keep comparable bare-metal exposure for peers in the same construction. Preserve distinct documented stripping steps and per-core coaxiality. Do not bend, independently stretch or move cores to make room.",
+      "review": [
+        "silhouette-centered-vertically",
+        "core-group-balanced-around-sheath-axis",
+        "no-diagonal-staircase",
+        "all-metal-ends-complete-and-visible",
+        "comparable-axial-stripping",
+        "real-core-geometry-and-layer-roles"
+      ]
+    },
+    "prohibitedChanges": [
+      "core count",
+      "core geometry",
+      "materials",
+      "layer inventory",
+      "layer order"
+    ]
+  },
+  "referenceSelection": {
+    "librarySize": 278,
+    "compatible": 1,
+    "ranking": [
+      {
+        "visualKey": "avbshv__3c__solid__round__3core-brown-blue-yellow-green__p-76e575effe307d42",
+        "role": "GEOMETRY_MATCH"
+      }
+    ],
+    "choices": {
+      "primary": [],
+      "geometry": [
+        "cd8cff8cfe708818482f1da7cec80e7066577dcd9d9ac14cb5614bb52cfddba4",
+        "73c3cba107b5cd3e1015fcc927d726abff0ab890d3ce56e6a07fa6c43947000e",
+        "38245a3dc99279a67b79d5bf50d96d01f406a952f7f2a6170e088b116b2e0725",
+        "20acc0f6a44f011f90cf586bbf886e78efbe1e83a196d0d440d159e7ad120275",
+        "a8bf7b977463d5a72f2733c2733d7ff59fc78dad5dd556adb15eda2669b34572",
+        "ac93595ef6ec5ce29cb896c1a4c5cdbb230d5ef481b5a2ac4debaf6c409254ef",
+        "8dfee563247826bafb82d0196f6af6110bc8ccd6ef7af703649981d92957f004",
+        "655e5d4a739639ae99661080ceadeea4fee7872effc71daef3325cd42c4af8b4",
+        "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+        "195142774deb9d5b034b2edf50257b93f6089c4995f61854d30deb1dff64db63",
+        "860a350e0510de632436da8f7fa646ba4a72f6674bcf717edd20312ad1608161",
+        "03431edd73270e9effd6ea8204e1297375a1b460c3747ee1b225334e41d1c6e0",
+        "d0a4172a01c6668115fa6fcdda2165377eb41d89152f12946cef405f4b211ed3"
+      ]
+    },
+    "groupChoices": {
+      "primary": [],
+      "geometry": [
+        "cd8cff8cfe708818482f1da7cec80e7066577dcd9d9ac14cb5614bb52cfddba4",
+        "73c3cba107b5cd3e1015fcc927d726abff0ab890d3ce56e6a07fa6c43947000e",
+        "38245a3dc99279a67b79d5bf50d96d01f406a952f7f2a6170e088b116b2e0725",
+        "20acc0f6a44f011f90cf586bbf886e78efbe1e83a196d0d440d159e7ad120275",
+        "a8bf7b977463d5a72f2733c2733d7ff59fc78dad5dd556adb15eda2669b34572",
+        "ac93595ef6ec5ce29cb896c1a4c5cdbb230d5ef481b5a2ac4debaf6c409254ef",
+        "8dfee563247826bafb82d0196f6af6110bc8ccd6ef7af703649981d92957f004",
+        "655e5d4a739639ae99661080ceadeea4fee7872effc71daef3325cd42c4af8b4",
+        "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+        "195142774deb9d5b034b2edf50257b93f6089c4995f61854d30deb1dff64db63",
+        "860a350e0510de632436da8f7fa646ba4a72f6674bcf717edd20312ad1608161",
+        "03431edd73270e9effd6ea8204e1297375a1b460c3747ee1b225334e41d1c6e0",
+        "d0a4172a01c6668115fa6fcdda2165377eb41d89152f12946cef405f4b211ed3"
+      ]
+    }
+  },
+  "coreArrangement": {
+    "id": "target-layout",
+    "instruction": "Arrange the exact target core count as one compact bundle about the cable axis, matching any group sizes in the contract. Each tip remains separately visible.",
+    "mode": "GEOMETRIC_REFERENCE"
+  },
+  "multicoreStripping": {
+    "version": "multicore-stripping-1.0.0",
+    "appliesTo": [
+      "MULTICORE",
+      "MULTICORE + LAYERED"
+    ],
+    "insulatedCoreExposedLengthRatio": {
+      "min": 1.2,
+      "max": 1.25
+    },
+    "bareMetalLengthRatio": 1,
+    "overallScaleRatio": 1,
+    "preserve": [
+      "core-count",
+      "core-diameters",
+      "core-colors",
+      "jacket-thickness",
+      "bare-metal-length",
+      "camera",
+      "tilt",
+      "direction",
+      "composition",
+      "layer-visibility"
+    ],
+    "constructionSafety": "Extend only the exposed insulated-core section. For layered cables preserve the existing length and visibility of every armor, screen, barrier and inner-sheath step; do not trade layer visibility for core length. If extension cannot be made without a construction conflict, require manual review.",
+    "approvedResults": "Prospective rule only: preserve all previously approved PNGs, statuses and bindings; never regenerate an APPROVED visualKey because of this amendment.",
+    "status": "REQUIREMENTS_DEFINED_NOT_PIXEL_VERIFIED",
+    "pixelVerification": "MANUAL_REQUIRED"
+  },
+  "multicoreComposition": {
+    "version": "multicore-composition-1.0.0",
+    "frame": "Vertically balance the entire visible silhouette around the canvas midline, with clear space above and below. Keep the protected style's slight diagonal and intact outer sheath extending beyond the right edge. Aim for 80–90% occupied width where this preserves the compact bundle and every complete exposed tip.",
+    "bundle": "Keep the exposed core group centered on the projected sheath axis. Preserve the real cross-sectional arrangement in depth. Avoid a descending diagonal staircase, planar fan or single-file row.",
+    "stripping": "Assess stripping lengths along each local core axis. Keep comparable bare-metal exposure for peers in the same construction. Preserve distinct documented stripping steps and per-core coaxiality. Do not bend, independently stretch or move cores to make room.",
+    "review": [
+      "silhouette-centered-vertically",
+      "core-group-balanced-around-sheath-axis",
+      "no-diagonal-staircase",
+      "all-metal-ends-complete-and-visible",
+      "comparable-axial-stripping",
+      "real-core-geometry-and-layer-roles"
+    ]
+  },
+  "strippingComposition": {
+    "version": "common-sheath-stripping-composition-1.0.0",
+    "mode": "conditional-composition-preference",
+    "insulatedCoreExposedLengthRatio": {
+      "min": 1.2,
+      "max": 1.3
+    },
+    "bareMetalLengthRatio": 1,
+    "overallScaleRatio": 1,
+    "baseline": "current selected APPROVED reference; one extension only, never compound with multicore-stripping-1.0.0",
+    "applicability": "Confirmed common outer sheath and at least two individually insulated cores; only where the cable construction and composition permit. Do not infer a common sheath from core count.",
+    "exceptions": "Do not apply to sheathless wires, twisted sheathless bundles or single-core constructions mechanically. If constructionAllowsExtendedStripping is false, retain safe stripping geometry; never sacrifice documented layer visibility or invent bends.",
+    "preserve": [
+      "bare-metal-length",
+      "core-count",
+      "core-diameters",
+      "colors",
+      "jacket-thickness",
+      "overall-scale",
+      "camera",
+      "tilt",
+      "direction",
+      "composition",
+      "documented-layer-visibility"
+    ],
+    "approvedResults": "Future requests only. Existing APPROVED pixels, statuses and bindings remain unchanged; this preference never triggers regeneration.",
+    "status": "CONDITIONAL_PREFERENCE_NOT_PIXEL_VERIFIED",
+    "pixelVerification": "MANUAL_REQUIRED"
+  },
+  "layerContact": {
+    "version": "layer-contact-1.0.0",
+    "scope": "Prospective rendering and manual QA only; never change approved PNGs or visualKey",
+    "confirmedSingleCoreFamilies": [
+      "kgvvng-a-ls",
+      "vvgng-a-ls"
+    ],
+    "basis": "User-confirmed rendering requirement for the existing single-core technical profiles: common jacket tightly encloses the individually insulated core.",
+    "directContact": "For a confirmed directly adjacent jacket/insulation interface, show continuous tight contact, no visible air annulus and no free hollow tube. Preserve the distinct cut edges, order and realistic thickness of actual layers.",
+    "exceptions": "Do not remove or compress documented fillers, separators, screens, armour, fire barriers, spacers, tubes or intentional voids. Unknown adjacency is not evidence of direct contact. Do not infer direct contact from core count alone.",
+    "verification": "Manual pixel inspection required. HTTP success and PNG alpha do not verify layer contact. Unverifiable geometry remains NEEDS_REVIEW.",
+    "mode": "PRESERVE_DOCUMENTED_INTERFACES_NO_ASSUMPTION",
+    "status": "MANUAL_REVIEW_REQUIRED"
+  },
+  "geometryPilot": null,
+  "cutQuality": null,
+  "cutRevision": null,
+  "geometryReference": null,
+  "outerSheathGeometry": "ROUND",
+  "approvedStyleReference": {
+    "path": "/Users/Shared/yuzhural-site/data/cable-approved-results/a901b4e6472956bf0ab9f02717ee9173bf01050ecd2218cafa2e2787964b83e7-cd8cff8cfe708818482f1da7cec80e7066577dcd9d9ac14cb5614bb52cfddba4-a5981b89-e83b-4bc7-a258-8a47421fb1ff/image.png",
+    "sha256": "cd8cff8cfe708818482f1da7cec80e7066577dcd9d9ac14cb5614bb52cfddba4",
+    "visualKey": "avbshv__3c__solid__round__3core-brown-blue-yellow-green__p-76e575effe307d42",
+    "profile": {
+      "family": "avbshv",
+      "productType": "power-cable",
+      "cores": 3,
+      "conductorMaterial": "aluminium",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "geometry": "round",
+      "hasOuterJacket": true,
+      "outerJacket": "black",
+      "armor": true,
+      "armorType": "steel-tapes",
+      "shield": false,
+      "shieldType": null,
+      "specialElements": [],
+      "coreColors": [
+        "brown",
+        "blue",
+        "yellow-green"
+      ],
+      "coreColorScheme": "3core-brown-blue-yellow-green",
+      "pairedGroupSize": null,
+      "sectionKey": null,
+      "unresolvedModifiers": [],
+      "unresolvedFamilySuffix": null,
+      "visualizationType": "LAYERED",
+      "technicalConstruction": {
+        "fireBarrier": false,
+        "screen": false,
+        "armor": true,
+        "innerSheath": "PVC",
+        "source": "https://www.uncomtech.ru/marks/download/V10N",
+        "basis": "Внутренняя ПВХ-оболочка под стальной ленточной бронёй подтверждена документацией на АВБШв и пользователем для этой иллюстрации. Правило ограничено указанными SKU и не определяет изготовителя партии."
+      }
+    },
+    "familyAnchor": false,
+    "reviewedCoreLayout": null,
+    "archiveOnly": false,
+    "approvalStatus": "APPROVED",
+    "permission": "PRIMARY",
+    "preferredRole": "FAMILY_PRIMARY",
+    "preferenceAt": "2026-11-22T04:19:29.974Z",
+    "role": "GEOMETRY_MATCH",
+    "allowedUse": "positions of the insulated cores only",
+    "evidence": {
+      "technicalFamily": "avbshv",
+      "approvalStatus": "APPROVED",
+      "prohibitedTransfer": [
+        "colours",
+        "metal",
+        "stripping lengths",
+        "materials",
+        "screens",
+        "armor",
+        "fillers and other layers",
+        "style"
+      ]
+    }
+  },
+  "referenceStatus": "GEOMETRY_MATCH",
+  "referenceInputs": [
+    {
+      "position": 1,
+      "role": "protected-style",
+      "sha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2",
+      "evidence": {
+        "approvalStatus": "PROTECTED_STYLE",
+        "technicalFamily": null,
+        "prohibitedTransfer": [
+          "all construction anatomy"
+        ]
+      }
+    },
+    {
+      "position": 2,
+      "role": "GEOMETRY_MATCH",
+      "sha256": "cd8cff8cfe708818482f1da7cec80e7066577dcd9d9ac14cb5614bb52cfddba4",
+      "visualKey": "avbshv__3c__solid__round__3core-brown-blue-yellow-green__p-76e575effe307d42",
+      "allowedUse": "positions of the insulated cores only",
+      "evidence": {
+        "technicalFamily": "avbshv",
+        "approvalStatus": "APPROVED",
+        "prohibitedTransfer": [
+          "colours",
+          "metal",
+          "stripping lengths",
+          "materials",
+          "screens",
+          "armor",
+          "fillers and other layers",
+          "style"
+        ]
+      }
+    }
+  ],
+  "qualityStatus": "NEEDS_REVIEW",
+  "automaticProductionBinding": false,
+  "catalogSource": {
+    "version": "catalog-construction-1",
+    "sku": "YU-0005295",
+    "family": "МГШВ",
+    "fields": {
+      "cores": 3,
+      "Материал изоляции": "Комбинированная волокнистая и ПВХ изоляция"
+    },
+    "renderingAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Конструкция токопроводящей жилы": {
+        "value": "Однопроволочная",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "colorSources": {
+      "insulation": {
+        "value": [
+          "white",
+          "blue",
+          "orange"
+        ],
+        "basis": "illustrative",
+        "status": "UNCONFIRMED"
+      },
+      "outerJacket": {
+        "value": "black",
+        "basis": "illustrative"
+      },
+      "conductor": {
+        "value": "copper",
+        "basis": "schematic-default"
+      }
+    },
+    "provenance": {
+      "cores": [
+        {
+          "value": 3,
+          "source": "product.cores"
+        }
+      ],
+      "Материал изоляции": [
+        {
+          "value": "Комбинированная волокнистая и ПВХ изоляция",
+          "source": "specs.Материал изоляции"
+        }
+      ]
+    },
+    "recovered": {},
+    "derivations": {
+      "hasOuterJacket": "Материал оболочки"
+    },
+    "conductorExecution": "unknown",
+    "illustrationConductorConstruction": "solid"
+  },
+  "visualKey": "mgshv__3c__solid__round__colors-unknown__p-920de4b89f54e6fb",
+  "status": "requesting"
+}

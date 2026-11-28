@@ -1,0 +1,94 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "ede08966aae5afd248cd846803d18c561bd25eb23b05b9a599f65df29d0d1cbc",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/f8b3f10badbb2242948c3cfe3df02ad58bb08e31eb3340c6c6cc0290d520227b-ede08966aae5afd248cd846803d18c561bd25eb23b05b9a599f65df29d0d1cbc-d606ba44-5c22-4a70-af95-fc98c8faefd1/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004001",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_53002162f4d8336c1a3f480498e82255e4b535ca5da89c78cd2d346639e24ce3.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4001,
+          "sourceName": "КГПэП 10х1.5 нг(А)HF",
+          "productName": "КГПэПнг(А)-HF 10х1.5",
+          "primaryCores": 10,
+          "cores": 10,
+          "section": 1.5,
+          "visualKey": "kgpep__10c__stranded__round__colors-unknown__p-77e2e9fdf5904eaa",
+          "sha256": "ede08966aae5afd248cd846803d18c561bd25eb23b05b9a599f65df29d0d1cbc",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "кгпэп",
+              "productType": "cable",
+              "cores": 10,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Безгалогенная полимерная композиция",
+                "outerMaterial": "Безгалогенная полимерная композиция",
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": "Thin non-metallic PET tape immediately around the insulated core assembly",
+                "fireBarrierStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":10,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"blue\",\"brown\",\"green\",\"green\",\"orange\",\"orange\",\"red\",\"white\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"separator\",\"documented-interface-only\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "ede08966aae5afd248cd846803d18c561bd25eb23b05b9a599f65df29d0d1cbc",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T09:55:42.907Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "80806f4f-ebfd-4b38-8510-16f8b23a59dd"
+  },
+  "galleryPlacement": true
+}

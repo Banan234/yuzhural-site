@@ -1,0 +1,73 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "20acc0f6a44f011f90cf586bbf886e78efbe1e83a196d0d440d159e7ad120275",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/697cbd91392075a4e419dfe03889dcc0a9754965d40982ef15ab0e3c99a2b059-20acc0f6a44f011f90cf586bbf886e78efbe1e83a196d0d440d159e7ad120275-51d8a51f-4515-4188-bc87-0a48b4b6abab/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002492",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_0bdeab52197d9606b51325e4397b4f8d228cb14a78bf1af0d74426f955b9c1d4.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2492,
+          "sourceName": "КВБбШв  3х 1.5 нг",
+          "productName": "КВБбШвнг 3х1.5",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 1.5,
+          "visualKey": "kvbbshvng__3c__solid__round__3core-black-blue-yellow-green__p-0d39ab73b6a24fb5",
+          "sha256": "20acc0f6a44f011f90cf586bbf886e78efbe1e83a196d0d440d159e7ad120275",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kvbbshvng",
+              "productType": "control-cable",
+              "cores": 3,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": true,
+              "armorType": "steel-tapes",
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "blue",
+                "yellow-green"
+              ],
+              "coreColorScheme": "3core-black-blue-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":3,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"blue\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-tapes\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "20acc0f6a44f011f90cf586bbf886e78efbe1e83a196d0d440d159e7ad120275",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-22T04:14:16.880Z"
+          },
+          "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "202fe790-8777-42f7-a46b-d05645f28736"
+  },
+  "galleryPlacement": true
+}

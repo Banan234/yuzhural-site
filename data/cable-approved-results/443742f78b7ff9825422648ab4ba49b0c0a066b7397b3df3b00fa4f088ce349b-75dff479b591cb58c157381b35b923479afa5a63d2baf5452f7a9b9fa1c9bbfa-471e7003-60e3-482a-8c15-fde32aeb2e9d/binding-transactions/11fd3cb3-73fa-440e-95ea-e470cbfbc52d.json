@@ -1,0 +1,95 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "75dff479b591cb58c157381b35b923479afa5a63d2baf5452f7a9b9fa1c9bbfa",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/443742f78b7ff9825422648ab4ba49b0c0a066b7397b3df3b00fa4f088ce349b-75dff479b591cb58c157381b35b923479afa5a63d2baf5452f7a9b9fa1c9bbfa-471e7003-60e3-482a-8c15-fde32aeb2e9d/image.png",
+    "changes": [
+      {
+        "sku": "YU-0007437",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_78a02e39ebe1de79d298ab13328f050c224e9a98642dc3270f57a9df5d2f8f5f.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 7437,
+          "sourceName": "КВКБШВ 19х1.5 нг(А)LS хл",
+          "productName": "КВКБШВнг(А)-LS-ХЛ 19х1.5",
+          "primaryCores": 19,
+          "cores": 19,
+          "section": 1.5,
+          "visualKey": "kvkbshvng-a-ls-hl__19c__solid__round__19core-control-black__p-0fc91e167f0d5bc9",
+          "sha256": "75dff479b591cb58c157381b35b923479afa5a63d2baf5452f7a9b9fa1c9bbfa",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0007437",
+            "source": "932bfbe90bacaf5bf5bd6064efa1b16e970ceede487c36dc1ab5771ec64120b7",
+            "basis": "Владелец утвердил PNG по зелёной отметке."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kvkbshvng-a-ls-hl",
+              "productType": "control-cable",
+              "cores": 19,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": true,
+              "armorType": "steel-wires",
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "coreColorScheme": "19core-control-black",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":19,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-wires\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "75dff479b591cb58c157381b35b923479afa5a63d2baf5452f7a9b9fa1c9bbfa",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T20:07:30.416Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "11fd3cb3-73fa-440e-95ea-e470cbfbc52d"
+  },
+  "galleryPlacement": true
+}

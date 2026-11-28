@@ -1,0 +1,140 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "f6894f4609ae3ae3d21402a8813825650dacd799426daa020b92b38a94c3887d",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/f2e88ad86beea0d3e8e4f69651f93308c0df50681a862d18469f6774416bddee-f6894f4609ae3ae3d21402a8813825650dacd799426daa020b92b38a94c3887d-27082755-35f4-408a-a38f-694611262550/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004731",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_40fe46e0012e8332907189ca5c28ad7989341cc2ce68f16d48c1bd7b7dde0bf0.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 4731,
+          "sourceName": "СИП-2 3х 70+1х95 0.6/1",
+          "productName": "СИП-2 3х70+1х95 0.6/1",
+          "primaryCores": 3,
+          "cores": 4,
+          "section": 70,
+          "visualKey": "sip-2__4c__solid__round__colors-unknown__p-6b3b6a147b94cc04",
+          "sha256": "f6894f4609ae3ae3d21402a8813825650dacd799426daa020b92b38a94c3887d",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0004731",
+            "source": "f4d534e792aee23280a111cc77b460369ad1fd277a16d9d1114ef8140e0732f4",
+            "basis": "Владелец утвердил точный PNG по зелёной отметке в таблице «Генерация 11»."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "сип-2",
+              "productType": "cable",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "grey"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "coreLayout": {
+                "sectionGroups": [
+                  {
+                    "count": 3,
+                    "section": 0.7368421052631579
+                  },
+                  {
+                    "count": 1,
+                    "section": 1
+                  }
+                ],
+                "qualitative": true
+              },
+              "visualizationType": "MULTICORE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":4,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"sip-2\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"grey\",\"orange\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":[{\"count\":3,\"shape\":\"circular\",\"strands\":\"solid\",\"diameter\":\"reduced\"},{\"count\":1,\"shape\":\"circular\",\"strands\":\"solid\",\"diameter\":\"equal\"}],\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "f6894f4609ae3ae3d21402a8813825650dacd799426daa020b92b38a94c3887d",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T15:59:57.787Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "5511244f-271a-4f17-82d2-58bcdc534155"
+  },
+  "galleryPlacement": true
+}

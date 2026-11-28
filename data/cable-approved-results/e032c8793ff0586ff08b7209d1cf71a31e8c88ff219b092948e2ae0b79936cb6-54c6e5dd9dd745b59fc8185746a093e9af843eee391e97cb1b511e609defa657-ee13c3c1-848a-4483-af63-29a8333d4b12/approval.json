@@ -1,0 +1,77 @@
+{
+  "reviewSchemaVersion": "cable-review-2",
+  "scope": {
+    "family": "pv1",
+    "skus": [
+      "YU-0004838"
+    ]
+  },
+  "defectRules": [],
+  "status": "APPROVED",
+  "sha256": "54c6e5dd9dd745b59fc8185746a093e9af843eee391e97cb1b511e609defa657",
+  "reviewer": "Пользователь",
+  "APPROVED_FOR_CATALOG": true,
+  "APPROVED_AS_REFERENCE": false,
+  "checks": {
+    "coreCount": true,
+    "material": true,
+    "colours": true,
+    "layers": true,
+    "direction": true,
+    "proportions": true,
+    "stripping": true,
+    "background": true,
+    "referenceMatch": true,
+    "metalEndCount": true,
+    "equalDiameters": true,
+    "relativeDiameters": true,
+    "coaxialStripping": true,
+    "geometryConsistency": true,
+    "noExtraCylinders": true,
+    "frameAndLeftMargin": true,
+    "visibleConstruction": true,
+    "individualStripping": true
+  },
+  "note": "Пользователь утвердил коричневый ПВ1 для каталога. Проверены одна однопроволочная медная жила, изоляция и прозрачный фон.",
+  "reviewedRules": {
+    "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "geometry.sheath",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ],
+    "checks": [
+      "coreCount",
+      "material",
+      "colours",
+      "layers",
+      "direction",
+      "proportions",
+      "stripping",
+      "background",
+      "referenceMatch",
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders",
+      "frameAndLeftMargin",
+      "visibleConstruction",
+      "individualStripping"
+    ]
+  },
+  "visualKey": "pv1__1c__solid__round__1core-brown__p-7d91f16913dae0e8",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "reviewedAt": "2026-11-19T13:07:00.241Z"
+}

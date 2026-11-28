@@ -1,0 +1,149 @@
+{
+  "status": "APPROVED",
+  "visualKey": "kvkbshv__7c__solid__round__7core-control-black__p-95f4fe30800ba897",
+  "profile": {
+    "family": "kvkbshv",
+    "productType": "control-cable",
+    "cores": 7,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": true,
+    "armorType": "steel-wires",
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [],
+    "coreColors": [
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black"
+    ],
+    "coreColorScheme": "7core-control-black",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "MULTICORE + LAYERED"
+  },
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c",
+  "draftKey": "9abeb6116398a25eb3bfae0fcac1ac15939e7722389a8bd2a5bf956a7125c361",
+  "catalogSource": {
+    "version": "catalog-construction-1",
+    "sku": "YU-0006848",
+    "family": "КВКБШВ",
+    "fields": {
+      "cores": 7,
+      "Материал жилы": "Медь",
+      "Материал изоляции": "ПВХ-пластикат",
+      "Материал оболочки": "ПВХ-пластикат",
+      "Бронированный": "Да",
+      "Тип брони": "Стальные проволоки"
+    },
+    "colorSources": {
+      "insulation": {
+        "value": [
+          "black",
+          "black",
+          "black",
+          "black",
+          "black",
+          "black",
+          "black"
+        ],
+        "basis": "family-catalogue-palette",
+        "status": "TYPICAL"
+      },
+      "outerJacket": {
+        "value": "black",
+        "basis": "illustrative"
+      },
+      "conductor": {
+        "value": "copper",
+        "basis": "catalog-evidence"
+      }
+    },
+    "provenance": {
+      "cores": [
+        {
+          "value": 7,
+          "source": "product.cores"
+        }
+      ],
+      "Материал жилы": [
+        {
+          "value": "Медь",
+          "source": "specs.Материал жилы"
+        }
+      ],
+      "Материал изоляции": [
+        {
+          "value": "ПВХ-пластикат",
+          "source": "specs.Материал изоляции"
+        }
+      ],
+      "Наружная оболочка": [],
+      "Материал оболочки": [
+        {
+          "value": "ПВХ-пластикат",
+          "source": "specs.Материал оболочки"
+        }
+      ],
+      "Бронированный": [
+        {
+          "value": "Да",
+          "source": "specs.Бронированный"
+        },
+        {
+          "value": "Да",
+          "source": "designationDecoded.tokens[2]",
+          "statement": "Броня из стальных оцинкованных проволок"
+        }
+      ],
+      "Тип брони": [
+        {
+          "value": "Стальные проволоки",
+          "source": "specs.Тип брони"
+        },
+        {
+          "value": "Стальные оцинкованные проволоки",
+          "source": "designationDecoded.tokens[2]",
+          "statement": "Броня из стальных оцинкованных проволок"
+        }
+      ]
+    },
+    "recovered": {},
+    "derivations": {
+      "hasOuterJacket": "Материал оболочки"
+    },
+    "renderingBasis": "kvkbshv",
+    "unspecifiedCardFields": [
+      "catalog-missing-or-ambiguous: Конструкция токопроводящей жилы",
+      "catalog-missing-or-ambiguous: Форма кабеля",
+      "catalog-missing-or-ambiguous: Экранированный",
+      "catalog-missing-or-ambiguous: Внутренняя оболочка"
+    ],
+    "conductorExecution": "unknown",
+    "illustrationConductorConstruction": "solid"
+  },
+  "members": [
+    {
+      "sku": "YU-0006848",
+      "name": "КВКБШВ 7х1",
+      "productHash": "529a76deb480662c31a95a7ca3938c642cac3a1425110997d886624ef43e48b4",
+      "oldBinding": null
+    }
+  ],
+  "sourceReview": {
+    "draft": "outputs/cable-style-batch-drafts/4af555e6e5b97cdd90ea89bf6035399172b3f3b36524649963d2e1581b246c76",
+    "standardVersion": "approved-cable-style-1.0.0",
+    "sha256": "87c7e67ed0c7054a91edab91d654c4c9173d5804bf9945c20e8d2b45135a9570"
+  }
+}

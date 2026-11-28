@@ -1,0 +1,72 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "a8bf7b977463d5a72f2733c2733d7ff59fc78dad5dd556adb15eda2669b34572",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/df051fd894e0e2da355c140501e2dc35ccc34398cb57cfe7d631bdeaa27d0103-a8bf7b977463d5a72f2733c2733d7ff59fc78dad5dd556adb15eda2669b34572-e9235342-106f-492d-a990-3c55d4f2d555/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002701",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_8cdbfb1f682ec301e26f7cd0452cc83ca2202cbf34d1f18ed958825b1c8a2392.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2701,
+          "sourceName": "КВВГ  3х 1 нг(А)",
+          "productName": "КВВГнг(А) 3х1",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 1,
+          "visualKey": "kvvgng-a__3c__solid__round__3core-black-blue-yellow-green__p-62d3804e426c0292",
+          "sha256": "a8bf7b977463d5a72f2733c2733d7ff59fc78dad5dd556adb15eda2669b34572",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kvvgng-a",
+              "productType": "control-cable",
+              "cores": 3,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "blue",
+                "yellow-green"
+              ],
+              "coreColorScheme": "3core-black-blue-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a8bf7b977463d5a72f2733c2733d7ff59fc78dad5dd556adb15eda2669b34572",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T11:17:00.250Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "f834a857-55e5-4cbe-8f85-c35f0424853d"
+  },
+  "galleryPlacement": true
+}

@@ -1,0 +1,76 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "40191c1a48de09a8822d1b08833333880a6924dd8be33b1474cda341c331cd8d",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/a36d57d6d29fac7d643740c7a2cae5af118da06204680f48d03ef1a06d3d92a4-40191c1a48de09a8822d1b08833333880a6924dd8be33b1474cda341c331cd8d-d8e6db77-a96a-4824-84e3-009c80f33e1d/image.png",
+    "changes": [
+      {
+        "sku": "YU-0000097",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_1f5d6b03b83305054e5057b27a64e8a826c4c113a3be12f2ae833671041bb82f.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 97,
+          "sourceName": "NYМ 7х1,5-J",
+          "productName": "NYМ 7х1,5-J",
+          "primaryCores": 7,
+          "cores": 7,
+          "section": 1.5,
+          "visualKey": "nym__7c__solid__round__7core-power-palette-bdb1c430__p-6abf13254dd64d52",
+          "sha256": "40191c1a48de09a8822d1b08833333880a6924dd8be33b1474cda341c331cd8d",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "nym",
+              "productType": "power-cable",
+              "cores": 7,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "grey",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "yellow-green"
+              ],
+              "coreColorScheme": "7core-power-palette-bdb1c430",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "40191c1a48de09a8822d1b08833333880a6924dd8be33b1474cda341c331cd8d",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T13:23:55.638Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "f3856eea-5a50-41d3-b57c-4ca186fe96eb"
+  },
+  "galleryPlacement": true
+}

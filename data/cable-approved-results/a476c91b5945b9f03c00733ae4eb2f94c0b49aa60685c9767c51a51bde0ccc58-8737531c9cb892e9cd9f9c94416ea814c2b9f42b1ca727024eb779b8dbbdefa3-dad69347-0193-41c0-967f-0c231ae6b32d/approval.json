@@ -1,0 +1,177 @@
+{
+  "reviewSchemaVersion": "cable-review-2",
+  "scope": {
+    "family": "kvvge",
+    "skus": [
+      "YU-0002836",
+      "YU-0002846",
+      "YU-0002847",
+      "YU-0002849",
+      "YU-0002851",
+      "YU-0002853",
+      "YU-0002863",
+      "YU-0002864",
+      "YU-0002865",
+      "YU-0002867",
+      "YU-0002869",
+      "YU-0002874",
+      "YU-0002876",
+      "YU-0002878",
+      "YU-0002882",
+      "YU-0002883",
+      "YU-0002884",
+      "YU-0007479",
+      "YU-0007480",
+      "YU-0007482",
+      "YU-0007484",
+      "YU-0007485"
+    ]
+  },
+  "defectRules": [],
+  "status": "APPROVED",
+  "sha256": "8737531c9cb892e9cd9f9c94416ea814c2b9f42b1ca727024eb779b8dbbdefa3",
+  "reviewer": "Пользователь",
+  "APPROVED_FOR_CATALOG": true,
+  "APPROVED_AS_REFERENCE": true,
+  "checks": {
+    "coreCount": true,
+    "material": true,
+    "colours": true,
+    "layers": true,
+    "direction": true,
+    "proportions": true,
+    "stripping": true,
+    "background": true,
+    "referenceMatch": true,
+    "metalEndCount": true,
+    "equalDiameters": true,
+    "relativeDiameters": true,
+    "coaxialStripping": true,
+    "geometryConsistency": true,
+    "noExtraCylinders": true,
+    "frameAndLeftMargin": true,
+    "visibleConstruction": true,
+    "individualStripping": true
+  },
+  "note": "Пользователь утвердил второй вариант без выступающего дренажа для каталога и референсов. Сохранены десять однопроволочных медных жил и серебристый экран. Дренаж скрыт на иллюстрации по явному требованию пользователя, технический профиль сохраняет его наличие.",
+  "observations": {
+    "sha256": "8737531c9cb892e9cd9f9c94416ea814c2b9f42b1ca727024eb779b8dbbdefa3",
+    "ends": [
+      {
+        "x": 126,
+        "y": 421,
+        "complete": true
+      },
+      {
+        "x": 249,
+        "y": 434,
+        "complete": true
+      },
+      {
+        "x": 342,
+        "y": 479,
+        "complete": true
+      },
+      {
+        "x": 90,
+        "y": 542,
+        "complete": true
+      },
+      {
+        "x": 203,
+        "y": 565,
+        "complete": true
+      },
+      {
+        "x": 342,
+        "y": 613,
+        "complete": true
+      },
+      {
+        "x": 89,
+        "y": 679,
+        "complete": true
+      },
+      {
+        "x": 206,
+        "y": 723,
+        "complete": true
+      },
+      {
+        "x": 344,
+        "y": 749,
+        "complete": true
+      },
+      {
+        "x": 191,
+        "y": 844,
+        "complete": true
+      }
+    ],
+    "insulatedCoreCount": 10,
+    "additionalConductorCount": 0,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "coreColors": [
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black"
+    ],
+    "layerRoles": [
+      "individual-insulation",
+      "screen",
+      "outer-jacket"
+    ],
+    "screenDrainDepiction": "hidden"
+  },
+  "reviewedRules": {
+    "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "layers.screen",
+      "geometry.sheath",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ],
+    "checks": [
+      "coreCount",
+      "material",
+      "colours",
+      "layers",
+      "direction",
+      "proportions",
+      "stripping",
+      "background",
+      "referenceMatch",
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders",
+      "frameAndLeftMargin",
+      "visibleConstruction",
+      "individualStripping"
+    ]
+  },
+  "visualKey": "kvvge__10c__solid__round__10core-control-black__p-332fb62e2c7308ca",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "reviewedAt": "2026-11-17T19:34:54.386Z"
+}

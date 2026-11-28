@@ -1,0 +1,128 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "d8a562625c61a8849a713191e849425eeb3794f70b6951e00ca41f00cc2ee252",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/d888b37f060ed5dbaf2277c26f406d7308c82ee41ecba0eb62399e4ebca6d5b3-d8a562625c61a8849a713191e849425eeb3794f70b6951e00ca41f00cc2ee252-c17d5654-a488-49cc-9fe9-c89c6928ed1f/image.png",
+    "changes": [
+      {
+        "sku": "YU-0000418",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_b0ac5016127d73c9d71ee756d2b8a448fe806825fdb003b08f5eb2b5b2e19303.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 418,
+          "sourceName": "HoldCab PVC Lv SLs(A) 10х2,5",
+          "productName": "HoldCab PVC Lv SLs(A) 10х2,5",
+          "primaryCores": 10,
+          "cores": 10,
+          "section": 2.5,
+          "visualKey": "pvclvsls-a__10c__solid__round__colors-unknown__p-45fdbccf3917ef85",
+          "sha256": "d8a562625c61a8849a713191e849425eeb3794f70b6951e00ca41f00cc2ee252",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "display": {
+            "sku": "YU-0000418",
+            "source": "464cc59268e9c2448b3e9582427e315e497be19d9276996b01575d15392b07ac",
+            "basis": "Владелец утвердил повторную попытку HoldCab в чате."
+          },
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "pvclvsls(a)",
+              "productType": "power-cable",
+              "cores": 10,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "brown",
+                "black",
+                "grey",
+                "blue",
+                "orange",
+                "brown",
+                "black",
+                "grey",
+                "blue",
+                "orange"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":10,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"blue\",\"blue\",\"brown\",\"brown\",\"grey\",\"grey\",\"orange\",\"orange\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "d8a562625c61a8849a713191e849425eeb3794f70b6951e00ca41f00cc2ee252",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T20:22:46.968Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "353176e5-ac7d-45da-87a9-6765f4db1881"
+  },
+  "galleryPlacement": true
+}

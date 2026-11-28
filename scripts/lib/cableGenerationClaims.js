@@ -1,16 +1,25 @@
+import { cableSectionVariantKey, readHistoricalCableConductorProfile } from './cableCatalogProfile.js';
 import { cableExecutionFamilyName, cableFamilyScope } from './cableVisualClassification.js';
-import { cableSharedVisualKey, cableVisibleConstructionKey } from './cableReferenceCompatibility.js';
-import { loadCableReviewDecisions } from './cableReviewDecisions.js';
+import { cableReusableConstructionKey, cableSharedVisualKey, cableVisibleConstructionKey } from './cableReferenceCompatibility.js';
+import { loadCableReviewDecisions } from './cableReviewPolicy.js';
 import { cableIllustrationHold } from './cableIllustrationDefects.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { validateCableImagePng } from './cableImagePng.js';
+import { galleryPngLocations, galleryPngSha } from './cableGalleryFiles.js';
 import { getVvgIllustrationSignature } from './cableVvgIllustration.js';
+
+function paymentReviewError(message) {
+  return Object.assign(new Error(message), { queueStatus: 'PAID_ATTEMPT_PENDING' });
+}
 
 const claimsDirectory = root => path.join(root, 'data/product-image-metadata/generation-claims');
 const historyFile = root => path.join(root, 'data/product-image-metadata/historical-generation-claims.json');
 const indexedDrafts = new WeakMap();
+const paidAliases = new WeakMap();
+const claimProfiles = new WeakMap();
+const profileFingerprint = profile => createHash('sha256').update(JSON.stringify(profile)).digest('hex');
 const read = async file => JSON.parse(await fs.readFile(file, 'utf8'));
 const optional = async file => read(file).catch(error => {
   if (error.code === 'ENOENT') return null;
@@ -27,14 +36,72 @@ export function cableGenerationClaimKey(profile, revision = null) {
   return createHash('sha256').update(JSON.stringify(revision ? [equivalent ?? canonical(profile), revision] : equivalent ?? canonical(profile))).digest('hex');
 }
 
-export function cableGenerationReservationKey(profile, revision) {
-  const shared = !revision && cableSharedVisualKey(profile);
-  return shared ? createHash('sha256').update(JSON.stringify(['shared',shared])).digest('hex')
-    : cableGenerationClaimKey(profile, revision);
+function previousReservationKey(profile) {
+  const shared = cableSharedVisualKey(profile);
+  return shared && createHash('sha256').update(JSON.stringify(['shared', shared])).digest('hex');
 }
 
-export function findCableGenerationClaim(claims, profile, revision, key = cableGenerationReservationKey(profile, revision)) {
-  return claims.get(key) ?? claims.get(cableGenerationClaimKey(profile, revision));
+export function cableGenerationReservationKey(profile, revision, options) {
+  const key = cableReusableConstructionKey(profile, options);
+  if (!key) return cableGenerationClaimKey(profile, revision);
+  return createHash('sha256').update(JSON.stringify(revision
+    ? ['construction', key, revision] : ['construction', key])).digest('hex');
+}
+
+function authorizedRetryKey(reservationKey, previousKey) {
+  return createHash('sha256').update(JSON.stringify([reservationKey, previousKey, 'owner-authorized-retry'])).digest('hex');
+}
+
+export function findCableGenerationClaim(claims, profile, revision, sku) {
+  const variants = [{}, { historicalMarkingColors: true },
+    { historicalDiameterBuckets: true, historicalMarkingColors: true }];
+  const reservationFor = (revision, matches = Boolean) => {
+    for (const options of variants) {
+      const claim = claims.get(cableGenerationReservationKey(profile, revision, options));
+      if (matches(claim)) return claim;
+    }
+  };
+  const latestAttempt = (claim, cutRevision) => {
+    const key = cableGenerationReservationKey(profile, cutRevision);
+    while (claim && claims.has(authorizedRetryKey(key, claim.key)))
+      claim = claims.get(authorizedRetryKey(key, claim.key));
+    return claim;
+  };
+  const reservation = latestAttempt(reservationFor(revision), revision);
+  // An owner-authorized replacement batch has its own reservation. Keep the original claim intact.
+  if (reservation || revision?.version === 'missing-image-replacement-1') return reservation;
+  const index = paidAliases.get(claims);
+  const unresolved = claim => claim?.status === 'REQUEST_OUTCOME_UNKNOWN' && !claim.confirmedResponse;
+  const base = revision && latestAttempt(reservationFor(null), null);
+  if (index === undefined)
+    return unresolved(base) ? { ...base, historical: true } : undefined;
+  const aliases = aliasesFor(index, sku, profile);
+  const direct = keys => keys.map(key => claims.get(key)).filter(Boolean);
+  if (!revision) {
+    const previous = direct(aliases.direct)[0];
+    if (previous) return previous;
+  } else {
+    if (revision.version !== 'gallery-correction-1' ||
+        (!index.revisionSources.includes(revision.sourceSha256) &&
+          !aliases.checkedCorrectionSources?.includes(revision.sourceSha256)))
+      throw paymentReviewError('NEEDS_TECHNICAL_REVIEW: reconcile the paid attempts for this correction');
+    const previous = claims.get(aliases.corrections?.[revision.sourceSha256]);
+    if (previous) return previous;
+    const unknown = [base, ...direct(aliases.direct).map(claim => latestAttempt(claim, null))]
+      .find(unresolved);
+    if (unknown) return { ...unknown, historical: true };
+  }
+  const overlap = direct(aliases.overlaps).map(claim => latestAttempt(claim, null))
+    .find(claim => !revision || unresolved(claim));
+  return overlap ? { ...overlap, historical: true } : undefined;
+}
+
+export function findHistoricalCableConductorClaim(claims, catalog) {
+  if (!catalog.source.sectionVariantEvidence &&
+      !(catalog.source.conductorExecution === 'conditional' && cableSectionVariantKey(catalog.product))) return;
+  const old = readHistoricalCableConductorProfile(catalog.product).profile;
+  const claim = old && (claims.get(cableGenerationReservationKey(old)) || claims.get(cableGenerationClaimKey(old)));
+  if (claim) return { ...claim, historical: true };
 }
 
 async function* requestFiles(directory) {
@@ -64,7 +131,7 @@ async function readClaims(root, onlyKey, legacyOnly) {
       ? cableIllustrationHold(decision.sha256) || decision.disposition === 'NEEDS_CORRECTION'
         ? 'HELD_DEFECT' : 'PENDING_REVIEW'
       : decision.status;
-    const record = { key: claimKey, draftDir: decisionDir, status, authoritative: true };
+    const record = { key: claimKey, draftDir: decisionDir, status, authoritative: true, resultSha256: decision.sha256 };
     if (originalDraft) decisionsByDraft.set(path.resolve(root, originalDraft), record);
     if (!onlyKey || claimKey === onlyKey) records.set(claimKey, record);
   }
@@ -128,7 +195,11 @@ async function readClaims(root, onlyKey, legacyOnly) {
       // The global reservation remains authoritative when it exists.
       const previous = records.get(key);
       if (!previous || status === 'PENDING_REVIEW') {
-        const claim = { key, draftDir, status, authoritative: !legacy };
+        const confirmedResponse = review?.httpStatus === 200 &&
+          /^[a-f0-9]{64}$/u.test(review?.validation?.sha256 ?? '');
+        const claim = { key, draftDir, status, authoritative: !legacy,
+          ...(Number.isInteger(review?.httpStatus) && { httpStatus: review.httpStatus }),
+          ...(confirmedResponse && { confirmedResponse }) };
         if (request.draft) indexedDrafts.set(claim, request.draft);
         records.set(key, claim);
       }
@@ -139,12 +210,81 @@ async function readClaims(root, onlyKey, legacyOnly) {
     if (!/^[a-f0-9]{64}$/u.test(key) || !draftDir.startsWith(path.resolve(root, 'outputs') + path.sep) ||
         !['FAILED', 'REQUEST_OUTCOME_UNKNOWN', 'REJECTED', 'HELD_DEFECT', 'PENDING_REVIEW'].includes(status))
       throw Error('Invalid entry in historical cable claims index');
-    if ((onlyKey && key !== onlyKey) || records.has(key)) continue;
-    const claim = { key, draftDir, status, authoritative: false };
+    if (onlyKey && key !== onlyKey) continue;
+    if (records.has(key)) {
+      if (draft) indexedDrafts.set(records.get(key), draft);
+      continue;
+    }
+    const review = status === 'REQUEST_OUTCOME_UNKNOWN' && await optional(path.join(draftDir, 'review.json'));
+    const confirmedResponse = review?.httpStatus === 200 &&
+      /^[a-f0-9]{64}$/u.test(review?.validation?.sha256 ?? '');
+    const claim = { key, draftDir, status, authoritative: false, ...(confirmedResponse && { confirmedResponse }) };
     indexedDrafts.set(claim, draft);
     records.set(key, claim);
   }
+  if (history?.aliases?.revisionSources) paidAliases.set(records, history.aliases);
+  else if (history?.claims.length || history?.aliases) paidAliases.set(records, null);
   return records;
+}
+
+// Resolve missing results only for an attempt that actually blocks this request.
+export async function describeCableGenerationClaim(root, claim) {
+  const requestedRoot = root;
+  root = await fs.realpath(root);
+  const { draftDir, key, status } = claim;
+  if (!draftDir || !['PENDING_REVIEW', 'HELD_DEFECT', 'REJECTED', 'REQUEST_OUTCOME_UNKNOWN', 'FAILED'].includes(status))
+    return {};
+  const relative = path.relative(root, await fs.realpath(draftDir).catch(error => {
+    if (error.code === 'ENOENT') return path.join(root, path.relative(requestedRoot, draftDir));
+    throw error;
+  }));
+  if (relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) return {};
+  const [review, group, approval, request] = await Promise.all(
+    ['review.json', 'group.json', 'approval.json', 'request.json'].map(name =>
+      optional(path.join(draftDir, name)).catch(() => null))
+  );
+  const known = new Set([claim.resultSha256, review?.validation?.sha256, group?.validation?.sha256, approval?.sha256]
+    .filter(sha => /^[a-f0-9]{64}$/u.test(sha ?? '')));
+  const evidence = Number.isInteger(review?.httpStatus)
+    ? 'HTTP ' + review.httpStatus
+    : request?.status === 'requesting' || status === 'REQUEST_OUTCOME_UNKNOWN'
+      ? 'исход отправки не подтверждён'
+      : 'сведения об оплате неполные';
+  const original = path.join(relative, 'image.png');
+  const cache = new Map();
+  const originalSha = await galleryPngSha(root, original, cache).catch(() => null);
+  if (originalSha && (!known.size || (known.size === 1 && known.has(originalSha)))) return {};
+  const copies = new Set();
+  if (known.size === 1) {
+    const [sha] = known;
+    for await (const {file, error} of galleryPngLocations(root, [], new Set())) {
+      if (!error && await galleryPngSha(root, file, cache).catch(() => null) === sha) copies.add(file);
+    }
+    for await (const file of fs.glob(['outputs/**/*.[pP][nN][gG]', 'output/**/*.[pP][nN][gG]',
+      'work/**/*.[pP][nN][gG]'], { cwd: root, exclude: ['**/node_modules/**', '**/.git/**'] })) {
+      if (!copies.has(file) && await galleryPngSha(root, file, cache).catch(() => null) === sha)
+        copies.add(file);
+    }
+    const backups = path.join(root, 'data/backups');
+    const names = await fs.readdir(backups).catch(() => []);
+    for (const name of names) {
+      const manifest = await optional(path.join(backups, name, 'manifest.json')).catch(() => null);
+      for (const entry of manifest?.files ?? []) {
+        if (entry.sha256 !== sha || !entry.path.endsWith('.png')) continue;
+        const file = path.join('data/backups', name, entry.path);
+        if (!file.startsWith(path.join('data/backups', name) + path.sep) ||
+            path.isAbsolute(entry.path) || path.normalize(entry.path) !== entry.path) continue;
+        if (await galleryPngSha(root, file, cache).catch(() => null) === sha) copies.add(file);
+      }
+    }
+  }
+  const recoveryCopies = [...copies].sort();
+  const action = recoveryCopies.length
+    ? 'Восстановите исходный PNG из проверенной копии и откройте его на проверку.'
+    : known.size > 1 ? 'Сверьте противоречивые SHA в метаданных попытки.'
+    : 'Сверьте платёж или идентификатор запроса у провайдера и восстановите исходный результат.';
+  return { recoveryCopies, reason: 'Попытка ' + key + ' (' + evidence + '). PNG отсутствует или повреждён: ' +
+    original + '. ' + action + (recoveryCopies.length ? ' Копии: ' + recoveryCopies.join(', ') : '') };
 }
 
 async function readClaimDraft(claim) {
@@ -179,18 +319,30 @@ export async function indexHistoricalCableClaims(root, { apply = false } = {}) {
   return claims;
 }
 
-export async function reserveCableGeneration({ root, profile, sku, outputDir, visualKey, revision }) {
-  const key = cableGenerationReservationKey(profile, revision);
-  const originalKey = cableGenerationClaimKey(profile, revision);
-  const records = await readCableGenerationClaims(root, key === originalKey ? key : undefined);
-  const existing = findCableGenerationClaim(records, profile, revision, key);
-  if (existing) return existing;
+export function canRetryCableClaim(claim, authorizedKey, revision) {
+  return Boolean(authorizedKey && claim?.key === authorizedKey && !claim.confirmedResponse &&
+    (revision || claim.authoritative && !claim.historical) &&
+    (claim.status === 'REQUEST_OUTCOME_UNKNOWN' ||
+      claim.status === 'FAILED' && (claim.httpStatus === 403 || !revision && claim.httpStatus === 400)));
+}
+
+export async function reserveCableGeneration({ root, profile, sku, outputDir, visualKey, revision, approvalProfiles, retryUnknownClaim }) {
+  const originalKey = cableGenerationReservationKey(profile, revision);
+  const records = await readCableGenerationClaims(root);
+  await refreshCablePaymentAliases(records, sku, profile, visualKey, revision, approvalProfiles);
+  const existing = findCableGenerationClaim(records, profile, revision, sku);
+  const retry = canRetryCableClaim(existing, retryUnknownClaim, revision);
+  if (existing && !retry) return existing;
+  if (retryUnknownClaim && !retry) throw Error('Предыдущая попытка изменилась. Повтор отменён.');
+  const key = retry ? authorizedRetryKey(originalKey, retryUnknownClaim) : originalKey;
+  if (records.has(key)) return records.get(key);
   const dir = claimsDirectory(root);
   await fs.mkdir(dir, { recursive: true });
   const target = path.join(dir, key + '.json');
   const temp = path.join(dir, randomUUID() + '.pending');
   await fs.writeFile(temp, JSON.stringify({
     key, visualKey, outputDir: path.relative(root, outputDir), reservedAt: new Date().toISOString(),
+    ...(retry && { retryOf: retryUnknownClaim }),
     draft: { profile, ...(sku && { catalogSource: { sku } }) },
   }), { flag: 'wx' });
   try {
@@ -206,7 +358,7 @@ export async function reserveCableGeneration({ root, profile, sku, outputDir, vi
 }
 
 /** Historical anatomy can hold a new request, but cannot supply data or grant reuse. */
-export function historicalCableOverlap(draft, sku, profile, sameSharedConstruction) {
+function historicalCableOverlap(draft, sku, profile, sameSharedConstruction) {
   if (profile.schematicAssumptions && (draft?.members?.some(member => member.sku === sku) ||
       draft?.catalogSource?.sku === sku)) return true;
   const old = draft?.profile;
@@ -242,22 +394,103 @@ export function historicalCableOverlap(draft, sku, profile, sameSharedConstructi
       (old.technicalConstruction?.interstitialFilling?.status === 'present');
 }
 
-const historicalDrafts = new WeakMap();
+function aliasesFor(index, sku, profile) {
+  if (!index) throw paymentReviewError('NEEDS_TECHNICAL_REVIEW: rebuild paid aliases before preparing generation');
+  const fingerprint = profileFingerprint(profile);
+  const exact = index.bySku[sku];
+  if (exact?.fingerprint === fingerprint) return exact;
+  // Unknown or changed evidence must be reconciled by rebuilding the index.
+  throw paymentReviewError('NEEDS_TECHNICAL_REVIEW: rebuild paid aliases for changed or new SKU: ' + sku);
+}
 
-export async function findHistoricalCatalogClaim(sku, profile, claims) {
-  if (!historicalDrafts.has(claims)) {
-    historicalDrafts.set(claims, Promise.all([...claims.values()].map(async claim => {
+function paymentClaimProfiles(claims) {
+  if (!claimProfiles.has(claims))
+    claimProfiles.set(claims, Promise.all([...claims.values()].map(async claim => {
       const draft = await readClaimDraft(claim);
-      return { claim, draft, shared: cableSharedVisualKey(draft?.profile) };
+      return { claim, draft, key: cableReusableConstructionKey(draft?.profile), shared: cableSharedVisualKey(draft?.profile) };
     })));
+  return claimProfiles.get(claims);
+}
+
+export async function indexCableClaimsBySku(claims) {
+  const bySku = new Map();
+  for (const { claim, draft } of await paymentClaimProfiles(claims)) {
+    for (const sku of new Set([draft?.catalogSource?.sku, ...((draft?.members ?? []).map(member => member.sku))])) {
+      if (!sku) continue;
+      if (!bySku.has(sku)) bySku.set(sku, []);
+      bySku.get(sku).push(claim);
+    }
   }
-  const records = await historicalDrafts.get(claims);
-  const current = cableGenerationClaimKey(profile);
+  return bySku;
+}
+
+function paymentAliases(claims, records, approvalProfiles, revisionSources, sku, profile) {
+  const key = cableReusableConstructionKey(profile);
   const shared = cableSharedVisualKey(profile);
-  const reserved = shared && cableGenerationReservationKey(profile);
-  for (const record of records) {
-    if (record.claim.key === current || record.claim.key === reserved) continue;
-    if (historicalCableOverlap(record.draft, sku, profile, Boolean(shared && shared === record.shared))) return record.claim;
+  const direct = [cableGenerationClaimKey(profile), previousReservationKey(profile)].filter(id => claims.has(id));
+  const overlaps = records.filter(record =>
+    (key && key === record.key) ||
+    historicalCableOverlap(record.draft, sku, profile, Boolean(shared && shared === record.shared))
+  ).map(({ claim }) => claim.key);
+  const approvalHold = approvalProfiles.some(({ group, error }) => {
+    if (error) throw error;
+    return historicalCableOverlap(group, sku, profile);
+  });
+  const corrections = Object.fromEntries(revisionSources.flatMap(sourceSha256 => {
+    const alias = cableGenerationClaimKey(profile, { version: 'gallery-correction-1', sourceSha256 });
+    return claims.has(alias) ? [[sourceSha256, alias]] : [];
+  }));
+  return { fingerprint: profileFingerprint(profile), illustrationKey: key, direct, overlaps, approvalHold,
+    ...(Object.keys(corrections).length && { corrections }) };
+}
+
+export async function refreshCablePaymentAliases(claims, sku, profile, visualKey, revision, approvalProfiles) {
+  const index = paidAliases.get(claims);
+  const key = cableReusableConstructionKey(profile);
+  if (!index || !approvalProfiles || !key || revision?.version === 'missing-image-replacement-1') return;
+  const previous = index.bySku[sku];
+  const fingerprint = profileFingerprint(profile);
+  const checked = previous?.fingerprint === fingerprint ? previous.checkedCorrectionSources ?? [] : [];
+  if (previous?.fingerprint === fingerprint && previous.illustrationKey === key &&
+      (!profile.shield || previous.drainIndependent) &&
+      (!revision || index.revisionSources.includes(revision.sourceSha256) || checked.includes(revision.sourceSha256))) return;
+  const records = await paymentClaimProfiles(claims);
+  if (records.some(({draft}) => !draft?.profile))
+    throw paymentReviewError('NEEDS_TECHNICAL_REVIEW: incomplete paid attempt provenance; reconcile the payment index for ' + sku);
+  const scopedApprovals = approvalProfiles.filter(({entry, error}) => !error ||
+    entry.visualKey === visualKey || entry.constructionKey === key || entry.profileHash === fingerprint);
+  const checkedCorrectionSources = revision ? [...new Set([...checked, revision.sourceSha256])] : checked;
+  const revisions = [...new Set([...index.revisionSources, ...checkedCorrectionSources])];
+  const exact = paymentAliases(claims, records, scopedApprovals, revisions, sku, profile);
+  paidAliases.set(claims, { ...index, bySku: { ...index.bySku,
+    [sku]: { ...exact, checkedCorrectionSources, drainIndependent: true, illustrationKey: key },
+  } });
+}
+
+export async function migrateCablePaymentAliases(root, products, readProfile, approvalProfiles = [], {
+  registry: sourceRegistry, destination = historyFile(root),
+} = {}) {
+  const claims = await readCableGenerationClaims(root);
+  const records = await paymentClaimProfiles(claims);
+  const registry = sourceRegistry ?? await read(path.join(root, 'data/cable-approved-results/registry.json'))
+    .catch(error => { if (error.code === 'ENOENT') return {}; throw error; });
+  const revisionSources = Object.keys(registry.reviewBySha256 ?? {});
+  const bySku = Object.create(null);
+  for (const { sku, ...fields } of products) {
+    const { profile, issues } = readProfile({ ...fields, sku });
+    if (!profile || issues.length) continue;
+    bySku[sku] = paymentAliases(claims, records, approvalProfiles, revisionSources, sku, profile);
   }
-  return null;
+  const file = historyFile(root);
+  const history = await read(file);
+  const temp = destination + '.' + randomUUID() + '.tmp';
+  await fs.writeFile(temp, JSON.stringify({ ...history, aliases: { bySku, revisionSources } }, null, 2) + '\n', { flag: 'wx' });
+  await fs.rename(temp, destination);
+  return { attempts: claims.size, unknown: [...claims.values()].filter(row => row.status === 'REQUEST_OUTCOME_UNKNOWN').length,
+    indexedSkus: Object.keys(bySku).length };
+}
+
+export function indexedHistoricalApprovalHold(claims, sku, profile) {
+  const index = paidAliases.get(claims);
+  return index !== undefined && aliasesFor(index, sku, profile).approvalHold;
 }

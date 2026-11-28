@@ -1,0 +1,248 @@
+{
+  "status": "APPROVED",
+  "visualKey": "kupr__27c__solid__round__colors-unknown__p-118f7e656968d6cf",
+  "profile": {
+    "family": "купр",
+    "productType": "cable",
+    "cores": 27,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "coreColors": [
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": "Полиэтилен",
+      "outerMaterial": "Резина",
+      "screen": false,
+      "screenType": null,
+      "screenPlacement": null,
+      "armor": false,
+      "armorType": null,
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "visualizationType": "MULTICORE",
+    "schematicAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    }
+  },
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2",
+  "draftKey": "0cecc3ea90bbcd1b86d9d1835b733172fdd142bca2dc98428edb5e4991e105a0",
+  "catalogSource": {
+    "version": "catalog-construction-1",
+    "sku": "YU-0004495",
+    "family": "КУПР",
+    "fields": {
+      "cores": 27,
+      "Материал изоляции": "Полиэтилен",
+      "Материал оболочки": "Резина"
+    },
+    "renderingAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Конструкция токопроводящей жилы": {
+        "value": "Однопроволочная",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "colorSources": {
+      "insulation": {
+        "value": [
+          "white",
+          "blue",
+          "orange",
+          "green",
+          "red",
+          "brown",
+          "white",
+          "blue",
+          "orange",
+          "green",
+          "red",
+          "brown",
+          "white",
+          "blue",
+          "orange",
+          "green",
+          "red",
+          "brown",
+          "white",
+          "blue",
+          "orange",
+          "green",
+          "red",
+          "brown",
+          "white",
+          "blue",
+          "orange"
+        ],
+        "basis": "illustrative",
+        "status": "UNCONFIRMED"
+      },
+      "outerJacket": {
+        "value": "black",
+        "basis": "illustrative"
+      },
+      "conductor": {
+        "value": "copper",
+        "basis": "schematic-default"
+      }
+    },
+    "provenance": {
+      "cores": [
+        {
+          "value": 27,
+          "source": "product.cores"
+        }
+      ],
+      "Материал изоляции": [
+        {
+          "value": "Полиэтилен",
+          "source": "specs.Материал изоляции"
+        }
+      ],
+      "Наружная оболочка": [],
+      "Материал оболочки": [
+        {
+          "value": "Резина",
+          "source": "specs.Материал оболочки"
+        }
+      ]
+    },
+    "recovered": {},
+    "derivations": {
+      "hasOuterJacket": "Материал оболочки"
+    },
+    "conductorExecution": "unknown",
+    "illustrationConductorConstruction": "solid"
+  },
+  "members": [
+    {
+      "sku": "YU-0004495",
+      "name": "КУПР 27х0.5",
+      "productHash": "e29bdfa5e92808e42a99f347dd365bee79803bd8d286efaae9cb9a5a87da5daa",
+      "oldBinding": null
+    }
+  ],
+  "sourceReview": {
+    "draft": "outputs/cable-generation-queue/v4-drafts/304",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "sha256": "224173c12ea52592a2d22cdf8194d715e1983623249d7d928eaf1138a0c46165"
+  },
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "купр",
+      "skus": [
+        "YU-0004495"
+      ]
+    },
+    "defectRules": [],
+    "sha256": "224173c12ea52592a2d22cdf8194d715e1983623249d7d928eaf1138a0c46165",
+    "reviewer": "Владелец каталога",
+    "note": "Owner approved the original PNG. The original generation standard is recorded in sourceReview.",
+    "status": "APPROVED",
+    "archiveOnly": false,
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": false,
+    "manualGallery": true,
+    "ownerVisualApproval": true,
+    "visualKey": "kupr__27c__solid__round__colors-unknown__p-118f7e656968d6cf",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-21T19:30:15.218Z"
+  },
+  "automaticProductionBinding": false
+}

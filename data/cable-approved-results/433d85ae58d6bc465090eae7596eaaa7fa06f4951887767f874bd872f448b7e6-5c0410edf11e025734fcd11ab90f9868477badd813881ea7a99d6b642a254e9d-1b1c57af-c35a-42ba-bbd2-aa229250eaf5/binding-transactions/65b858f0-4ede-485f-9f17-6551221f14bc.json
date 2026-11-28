@@ -1,0 +1,119 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "5c0410edf11e025734fcd11ab90f9868477badd813881ea7a99d6b642a254e9d",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/433d85ae58d6bc465090eae7596eaaa7fa06f4951887767f874bd872f448b7e6-5c0410edf11e025734fcd11ab90f9868477badd813881ea7a99d6b642a254e9d-1b1c57af-c35a-42ba-bbd2-aa229250eaf5/image.png",
+    "changes": [
+      {
+        "sku": "YU-0000630",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_b7bf93784684ca25ac865e1540985a184ca392a903e4edd1bba1da44fd06f1d2.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 630,
+          "sourceName": "ВБШВ 3х 25+1х16 нг(А)LS",
+          "productName": "ВБШВнг(А)-LS 3х25+1х16",
+          "primaryCores": 3,
+          "cores": 4,
+          "section": 25,
+          "visualKey": "vbshv__4c__solid__round__colors-unknown__p-561dc779314231e6",
+          "sha256": "5c0410edf11e025734fcd11ab90f9868477badd813881ea7a99d6b642a254e9d",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "вбшв",
+              "productType": "power-cable",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "steel-tapes",
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "brown",
+                "black",
+                "grey",
+                "grey"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат пониженной пожарной опасности",
+                "outerMaterial": "ПВХ-пластикат пониженной пожарной опасности",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": true,
+                "armorType": "steel-tapes",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "coreLayout": {
+                "sectionGroups": [
+                  {
+                    "count": 3,
+                    "section": 1
+                  },
+                  {
+                    "count": 1,
+                    "section": 0.64
+                  }
+                ],
+                "qualitative": true
+              },
+              "visualizationType": "MULTICORE + LAYERED",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":4,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"brown\",\"grey\",\"grey\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":[{\"count\":3,\"shape\":\"circular\",\"strands\":\"solid\",\"diameter\":\"equal\"},{\"count\":1,\"shape\":\"circular\",\"strands\":\"solid\",\"diameter\":\"reduced\"}],\"fire\":false,\"armor\":\"steel-tapes\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "5c0410edf11e025734fcd11ab90f9868477badd813881ea7a99d6b642a254e9d",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-23T11:13:41.553Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "65b858f0-4ede-485f-9f17-6551221f14bc"
+  },
+  "galleryPlacement": true
+}

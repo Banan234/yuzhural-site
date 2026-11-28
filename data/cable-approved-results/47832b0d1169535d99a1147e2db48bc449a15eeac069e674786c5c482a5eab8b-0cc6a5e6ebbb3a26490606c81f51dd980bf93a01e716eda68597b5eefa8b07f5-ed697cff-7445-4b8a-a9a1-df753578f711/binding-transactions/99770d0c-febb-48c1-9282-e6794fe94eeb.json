@@ -1,0 +1,90 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "0cc6a5e6ebbb3a26490606c81f51dd980bf93a01e716eda68597b5eefa8b07f5",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/47832b0d1169535d99a1147e2db48bc449a15eeac069e674786c5c482a5eab8b-0cc6a5e6ebbb3a26490606c81f51dd980bf93a01e716eda68597b5eefa8b07f5-ed697cff-7445-4b8a-a9a1-df753578f711/image.png",
+    "changes": [
+      {
+        "sku": "YU-0005153",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_dc4af70132970c61f94f4b866cfb321ca01998505c98fda078fcc81a15f00223.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 5153,
+          "sourceName": "ПУГВ  35 черн(импорт)",
+          "productName": "ПУГВ 1х35 чёрный(импорт)",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 35,
+          "visualKey": "h05v-k__1c__stranded__round__1core-black__p-b02acd9450eb9820",
+          "sha256": "0cc6a5e6ebbb3a26490606c81f51dd980bf93a01e716eda68597b5eefa8b07f5",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "h05v-k",
+              "productType": "installation-wire",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "outerJacket": "none",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black"
+              ],
+              "coreColorScheme": "1core-black",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "0cc6a5e6ebbb3a26490606c81f51dd980bf93a01e716eda68597b5eefa8b07f5",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-16T16:22:36.057Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "99770d0c-febb-48c1-9282-e6794fe94eeb"
+  },
+  "galleryPlacement": true
+}

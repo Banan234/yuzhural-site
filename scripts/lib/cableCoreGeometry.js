@@ -34,7 +34,7 @@ export const CABLE_STYLE_REVIEW_LABELS = [
   'Разные сечения: относительные диаметры проверены; либо подтверждено, что все сечения равны',
   'Металл выходит из центра изоляции; постоянное цилиндрическое сечение для круглой однопроволочной жилы',
   'Геометрия всех жил согласована с учётом перспективы',
-  'Нет лишних цилиндров, утолщений, сужений и деформаций',
+  'Нет дренажной проволоки у экрана, лишних цилиндров, утолщений, сужений и деформаций',
 ];
 
 // Prospective checks. Historical APPROVED records retain their original checklist.
@@ -89,10 +89,11 @@ export function deriveCableCoreGeometry(profile, input = {}) {
       (c) => c === constructions[0] && ['solid', 'stranded'].includes(c)
     );
   const qualitative = !uniform && profile.coreLayout?.qualitative === true;
-  if (!comparable && !qualitative && !(uniform && shape === 'sector' && profile.schematicAssumptions))
+  if (!comparable && !qualitative && !(uniform && shape === 'sector'))
     return fail(
       'Round conductors of the same known construction required; no invented diameter formula for sector/mixed construction'
     );
+  const sector = shape === 'sector';
   const maximum = uniform ? null : Math.max(...specified);
   return {
     status: 'REQUIREMENTS_DEFINED_NOT_PIXEL_VERIFIED',
@@ -105,19 +106,23 @@ export function deriveCableCoreGeometry(profile, input = {}) {
     // Only relative ratios enter the geometry contract. Absolute sizes stay in SKU metadata.
     metalDiameterGroups: groups.map((g) => ({
       count: g.count,
-      ...(qualitative ? { relativeSection: g.section / maximum, shape: g.conductorShape ?? shape }
+      ...(sector && uniform ? { shape }
+        : qualitative ? { relativeSection: g.section / maximum, shape: g.conductorShape ?? shape }
         : { relativeDiameter: uniform ? 1 : Math.sqrt(g.section / maximum) }),
     })),
     ...(qualitative && { qualitative: true }),
-    ratioFormula: qualitative ? null : uniform
+    ratioFormula: sector || qualitative ? null : uniform
       ? 'all relative diameters = 1'
       : 'd2/d1 = sqrt(S2/S1)',
-    insulationOuterDiameterRule: uniform
+    insulationOuterDiameterRule: sector
+      ? 'Match the sector contour and wall thickness across equal insulated conductors'
+      : uniform
       ? 'Equal outer diameters when insulation construction and wall thickness are equal'
       : 'Do not infer insulation outer diameter from metal area alone; verify documented construction and wall thickness',
     globalScale: 'UNCHANGED_REFERENCE_SCALE',
-    metalEndRule:
-      'Own centred bare conductor extension per core; constant cylindrical diameter for circular solid conductor; stranded remains stranded',
+    metalEndRule: sector
+      ? 'Each exposed conductor has its own centred sector-shaped end face with a consistent section'
+      : 'Own centred bare conductor extension per core; constant cylindrical diameter for circular solid conductor; stranded remains stranded',
     geometryScope:
       'Conductor geometry only; preserve approved composition, tilt, stripping length, material and lighting',
     pixelVerification: 'NOT_AUTOMATED',
@@ -127,5 +132,8 @@ export function deriveCableCoreGeometry(profile, input = {}) {
 }
 
 export function coreGeometryPrompt(requirements) {
+  if (requirements.conductorShape === 'sector') {
+    return `MANDATORY CORE GEOMETRY: show ${requirements.expectedMetalEndCount} separate ${requirements.conductorMaterial} conductor ends. Each end face must visibly have a wedge-shaped cross-section, with two distinct sides and an outer arc. The individual insulation follows the same sector contour at each stripping boundary. Keep equal-section sectors congruent and arrange the sectors around a common axis, with the wedge tips oriented inward. Preserve the reference scale, camera, tilt, stripping lengths, transparency and lighting. Keep every bare end centred in its own insulation and fully visible.`;
+  }
   return `MANDATORY CORE GEOMETRY: ${requirements.expectedInsulatedCoreCount} insulated cores and ${requirements.expectedMetalEndCount} separate exposed metallic ends. ${requirements.qualitative ? 'Keep the known groups of larger and smaller conductors and preserve their known shapes. Use relative section only to order sizes; no diameter formula is specified.' : requirements.mode === 'UNIFORM' ? 'All metal conductors must be copies of the SAME-diameter geometry, with only natural perspective differences. Insulated core outer diameters must also match if insulation construction and wall thickness are the same.' : 'Mixed-size round conductors of identical construction: relative metal DIAMETERS, not radii/areas, obey sqrt(section ratio).'} Relative metal diameter groups (count and normalized diameter): ${JSON.stringify(requirements.metalDiameterGroups)}. Every bare end exits the CENTRE of its corresponding insulation, with a sharp stripping boundary and constant diameter. Circular solid ends must be true cylinders, no swelling, narrowing, distortion, caps or sleeves. Keep stranded construction where specified. Material: ${requirements.conductorMaterial}. No extra stumps/cylinders. Correct all cores as a consistent geometric set, never patch one defective core in isolation. Preserve reference global scale regardless of nominal section, composition, camera, tilt, stripping lengths, transparency and lighting. Insulation rule: ${requirements.insulationOuterDiameterRule}.`;
 }

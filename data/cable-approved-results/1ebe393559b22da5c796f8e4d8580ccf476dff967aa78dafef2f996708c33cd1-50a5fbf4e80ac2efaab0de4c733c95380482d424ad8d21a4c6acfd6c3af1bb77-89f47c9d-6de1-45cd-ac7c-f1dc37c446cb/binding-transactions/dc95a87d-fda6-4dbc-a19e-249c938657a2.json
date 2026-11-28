@@ -1,0 +1,120 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "50a5fbf4e80ac2efaab0de4c733c95380482d424ad8d21a4c6acfd6c3af1bb77",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/1ebe393559b22da5c796f8e4d8580ccf476dff967aa78dafef2f996708c33cd1-50a5fbf4e80ac2efaab0de4c733c95380482d424ad8d21a4c6acfd6c3af1bb77-89f47c9d-6de1-45cd-ac7c-f1dc37c446cb/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002451",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_ff68c36a3f65988c022b57d5366857e5d43023821dfc0bd6d13ad471cb196d33.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2451,
+          "sourceName": "КПВЛ 6х1 Лифтовой",
+          "productName": "КПВЛ 6х1 Лифтовой",
+          "primaryCores": 6,
+          "cores": 6,
+          "section": 1,
+          "visualKey": "kpvl__6c__solid__round__colors-unknown__p-b87b91fc31961290",
+          "sha256": "50a5fbf4e80ac2efaab0de4c733c95380482d424ad8d21a4c6acfd6c3af1bb77",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "кпвл",
+              "productType": "cable",
+              "cores": 6,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Полиэтилен",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "КПВЛ"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":6,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"scope\":\"КПВЛ\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"blue\",\"brown\",\"green\",\"orange\",\"red\",\"white\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "50a5fbf4e80ac2efaab0de4c733c95380482d424ad8d21a4c6acfd6c3af1bb77",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T07:49:31.224Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "dc95a87d-fda6-4dbc-a19e-249c938657a2"
+  },
+  "galleryPlacement": true
+}

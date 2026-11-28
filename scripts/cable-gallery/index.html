@@ -32,6 +32,8 @@ textarea{width:100%}
 .toolbar input[type=search]{width:min(100%,320px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
 .grid article{min-width:0;margin:0}.meta{margin:8px 0}
+.visual-group{grid-column:1/-1;padding:12px;border:1px solid var(--border);border-radius:10px}
+.visual-group>p{font-weight:600}
 .picture{background:white;border:1px solid var(--border);overflow:auto}
 .thumb{width:100%;display:block;padding:0;background:none;border:0;text-align:left}
 .thumb img{width:100%;height:clamp(145px,18vw,235px);object-fit:contain;display:block}
@@ -72,6 +74,7 @@ footer{padding:16px 0}.file-input{max-width:min(100%,290px)}
 <div class="row">
 <label>Визуальная группа <select id="work-group" disabled></select></label>
 <button id="generate" class="primary" disabled>Создать PNG</button>
+<a href="/api/queue" download="cable-queue.json">Скачать статусы всех SKU (JSON)</a>
 </div>
 <output id="generation-message" aria-live="polite"></output>
 <details id="work-products" hidden><summary>Товары группы без PNG</summary><ul></ul></details>
@@ -83,9 +86,10 @@ footer{padding:16px 0}.file-input{max-width:min(100%,290px)}
 <label>Каталог <select id="status"></select></label>
 <label>Референс <select id="reference"></select></label>
 <label>Семейство <select id="family"></select></label>
+<label>Количество жил <select id="cores"><option value="">Все</option></select></label>
 <label>Происхождение <select id="origin"></select></label>
 <label>Привязки <select id="bindings"><option value="">Все</option><option value="yes">Действующие</option><option value="no">Без привязок</option></select></label>
-<label>Показать <select id="view"><option value="">Все</option><option value="unknown">Неизвестная совместимость</option><option value="conflict">Конфликты</option><option value="duplicates">Дубликаты</option><option value="archive">Архив без привязок</option></select></label>
+<label>Показать <select id="view"><option value="">Все</option><option value="regenerate">Нужно перегенерировать</option><option value="unknown">Неизвестная совместимость</option><option value="conflict">Конфликты</option><option value="duplicates">Дубликаты</option><option value="archive">Архив без привязок</option></select></label>
 <label>Фон <select id="background"><option value="">Белый</option><option value="dark">Тёмный</option><option value="checker">Шахматный</option></select></label>
 </div>
 <div class="toolbar"><button id="select-page">Выбрать на странице</button><button id="clear">Снять выбор</button>

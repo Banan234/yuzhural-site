@@ -4,6 +4,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import { createHash } from 'node:crypto';
+import { resolveCatalogSnapshot } from './scripts/lib/catalogSnapshot.js';
+import { getGeneratedProductImage } from './shared/productImages.js';
 import { CONTROL_CATEGORY_ALIASES } from './shared/controlCableClassification.js';
 
 // Dev-зеркало для public/redirects.nginx.conf: читает redirects.json и
@@ -153,12 +156,43 @@ function prioritizeStylesheets() {
   };
 }
 
+function verifyPublishedCableImages() {
+  return {
+    name: 'verify-published-cable-images',
+    apply: 'build',
+    async writeBundle({ dir }) {
+      const { root, build } = this.environment.config;
+      if (build.ssr || !dir) return;
+      const { productsPath } = await resolveCatalogSnapshot(root);
+      const products = JSON.parse(await fs.promises.readFile(productsPath, 'utf8'));
+      const { bySku } = JSON.parse(await fs.promises.readFile(path.join(root, 'shared/generatedProductImages.json'), 'utf8'));
+      const images = new Map();
+      for (const product of products) {
+        const image = getGeneratedProductImage(product);
+        if (!image) continue;
+        const sha = bySku[product.sku].sha256;
+        if (images.has(image) && images.get(image) !== sha)
+          throw Error('Conflicting published cable PNG identities: ' + image);
+        images.set(image, sha);
+      }
+      for (const [image, sha] of images) {
+        const bytes = await fs.promises.readFile(path.join(dir, image)).catch(error => {
+          throw Error('Published cable PNG is missing from the build: ' + image, { cause: error });
+        });
+        if (createHash('sha256').update(bytes).digest('hex') !== sha)
+          throw Error('Published cable PNG SHA mismatch in the build: ' + image);
+      }
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     react(),
     runtimePriceDownload(),
     productRedirects(),
     prioritizeStylesheets(),
+    verifyPublishedCableImages(),
   ],
   build: {
     manifest: true,

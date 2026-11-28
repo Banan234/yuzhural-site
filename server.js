@@ -60,7 +60,6 @@ import {
   CANONICAL_CATEGORY_ORDER,
   DEFAULT_PRODUCTS_LIMIT,
   MAX_PRODUCTS_LIMIT,
-  applyCatalogFiltersAndSort,
   buildProductSuggestions,
   getCatalogSearchCorrections,
   createCatalogQueryStore,
@@ -68,6 +67,7 @@ import {
   parseLimit,
   parsePage,
 } from './lib/catalogQuery.js';
+import { applyCatalogFiltersAndSort } from './shared/catalogQuery.js';
 
 dotenv.config();
 

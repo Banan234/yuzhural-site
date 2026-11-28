@@ -1,0 +1,103 @@
+{
+  "status": "APPROVED",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "profile": {
+    "family": "мкэкшв",
+    "productType": "cable",
+    "cores": 10,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "stranded",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": true,
+    "armorType": "steel-wires",
+    "shield": true,
+    "shieldType": null,
+    "coreColors": [
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": "ПВХ-пластикат",
+      "outerMaterial": "ПВХ-пластикат",
+      "screen": true,
+      "screenType": null,
+      "screenPlacement": "under-outer-jacket",
+      "armor": true,
+      "armorType": "steel-wires",
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": null,
+      "innerSheathPresent": true,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "schematicAssumptions": {
+      "Расположение экрана": {
+        "value": "Под наружной оболочкой",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "pairedGroupSize": 2,
+    "visualizationType": "MULTICORE + LAYERED"
+  },
+  "visualKey": "mkekshv__10c__stranded__round__colors-unknown__p-f4b5525656a61afd",
+  "members": [
+    {
+      "sku": "YU-0001675",
+      "name": "МКЭКШВнг(А)-LS 5х2х1.5",
+      "oldBinding": null
+    }
+  ],
+  "validation": {
+    "sha256": "ada12c2533207bac5f99b9d0c284733ff732d2c318326527751bac0c096db997"
+  },
+  "reusedFrom": {
+    "draftDir": "outputs/cable-sku-drafts/51d61969-3c7c-478b-97f3-b42f1386feb0",
+    "visualKey": "mkekshv__10c__stranded__round__colors-unknown__p-f4b5525656a61afd",
+    "sha256": "ada12c2533207bac5f99b9d0c284733ff732d2c318326527751bac0c096db997",
+    "constructionKey": "{\"version\":\"catalog-illustration-1\",\"cores\":10,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-wires\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"inner-sheath\",\"overall-under-screen-if-present\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+  },
+  "draftKey": "695b12465d259b5edcfd0ca44d08b697ed2a219cb350b600a097ac9278b36a23",
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "мкэкшв",
+      "skus": [
+        "YU-0001675"
+      ]
+    },
+    "defectRules": [],
+    "sha256": "ada12c2533207bac5f99b9d0c284733ff732d2c318326527751bac0c096db997",
+    "reviewer": "Владелец каталога",
+    "note": "Владелец утвердил точный PNG по зелёной отметке в таблице «Генерация 11».",
+    "status": "APPROVED",
+    "archiveOnly": false,
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": false,
+    "manualGallery": true,
+    "ownerVisualApproval": true,
+    "visualKey": "mkekshv__10c__stranded__round__colors-unknown__p-f4b5525656a61afd",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-27T16:06:34.047Z"
+  },
+  "automaticProductionBinding": false
+}

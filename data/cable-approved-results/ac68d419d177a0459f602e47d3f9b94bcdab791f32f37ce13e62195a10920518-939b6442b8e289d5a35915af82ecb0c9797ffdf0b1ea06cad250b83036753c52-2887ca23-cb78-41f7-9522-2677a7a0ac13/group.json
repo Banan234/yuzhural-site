@@ -1,0 +1,605 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c",
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "kvvgeng-a-ls",
+    "insulatedCoreCount": 14,
+    "coreMetalEndCount": 14,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": true,
+      "type": "overall-foil-with-drain"
+    },
+    "screenVisualStandard": {
+      "version": "universal-screen-1.0.0",
+      "mode": "symbolic-catalog-illustration",
+      "appliesTo": "every profile with confirmed screen presence",
+      "materialClaim": false,
+      "visualType": "silver-mesh-foil",
+      "color": "silver-metallic",
+      "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+      "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+      "technicalDisclaimer": "User-approved symbolic visual convention; neither actual screen material nor actual manufacturer construction is asserted. Retain confirmed technical data separately; never recolor the core conductors to match this symbolic screen."
+    },
+    "screenType": "overall-foil-with-drain",
+    "screenFunction": "electromagnetic-screening",
+    "armorFunction": null,
+    "screenRendering": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": null,
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black"
+      },
+      {
+        "role": "screen",
+        "scope": "overall",
+        "type": "overall-foil-with-drain",
+        "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+        "visualType": "silver-mesh-foil",
+        "materialClaim": false,
+        "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+        "function": "electromagnetic-screening"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 3,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "additionalConductors": [
+      {
+        "role": "screen-drain",
+        "count": 1,
+        "insulated": false
+      }
+    ],
+    "cores": [
+      {
+        "id": 1,
+        "color": "black",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "black",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 3,
+        "color": "black",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 4,
+        "color": "black",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 5,
+        "color": "black",
+        "metalEndId": 5,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 6,
+        "color": "black",
+        "metalEndId": 6,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 7,
+        "color": "black",
+        "metalEndId": 7,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 8,
+        "color": "black",
+        "metalEndId": 8,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 9,
+        "color": "black",
+        "metalEndId": 9,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 10,
+        "color": "black",
+        "metalEndId": 10,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 11,
+        "color": "black",
+        "metalEndId": 11,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 12,
+        "color": "black",
+        "metalEndId": 12,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 13,
+        "color": "black",
+        "metalEndId": 13,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 14,
+        "color": "black",
+        "metalEndId": 14,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "unknown",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "profile": {
+    "family": "kvvgeng-a-ls",
+    "productType": "control-cable",
+    "cores": 14,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": true,
+    "shieldType": "overall-foil-with-drain",
+    "specialElements": [
+      "drain-wire"
+    ],
+    "coreColors": [
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black",
+      "black"
+    ],
+    "coreColorScheme": "14core-control-black",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "MULTICORE + LAYERED"
+  },
+  "visualKey": "kvvgeng-a-ls__14c__solid__round__14core-control-black__p-c0f2377690a8c5f3",
+  "members": [
+    {
+      "sku": "YU-0002887",
+      "name": "КВВГэнг(А)-LS 14х0,75",
+      "productHash": "78f96cfb3b30ecc93fb7fdc8c927f45085a462cf712d48c93c8426e87d082c10",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002895",
+      "name": "КВВГэ 14х1",
+      "productHash": "71240999efeb264ba4a3e31da7128a2f223892c6ae82638859b36074a88c144b",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002964",
+      "name": "КВВГэнг(А) 14х1",
+      "productHash": "2c4d1ce302336e19548c5731203a4812c4a7e462752431948211e56f2dc8146b",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002966",
+      "name": "КВВГэнг(А)-LS 14х1",
+      "productHash": "367db0da13310daf732024dc5f5dd023679ba47fbd1de28712be4dd913f4de25",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002968",
+      "name": "КВВГэнг(А)-ХЛ 14х1",
+      "productHash": "a6f47c6286aec2324feb13d13c7a618bbd01213142f1c5d2271b3b3e8c35f577",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002976",
+      "name": "КВВГэ 14х1.5",
+      "productHash": "0388f52adc56325afe564ba1e0672f138ca1b2d4c65497f392cd9df02dca97c2",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002977",
+      "name": "КВВГэнг 14х1.5",
+      "productHash": "1d4fecb06ae4a2094d2ec4852c77fa6160f0b78a66b311308d862a6924e2232c",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002981",
+      "name": "КВВГэнг(А)-LS 14х1.5",
+      "productHash": "4471700c26a3b83f65053526046110ff4ad95356aadde2271079500b200048cf",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002982",
+      "name": "КВВГэнг(А)-ХЛ 14х1.5",
+      "productHash": "0c4f5862ad69fb3f82678a00f391420a4d222f5a49af33a6bc4c6d031d768988",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002988",
+      "name": "КВВГэ 14х2.5",
+      "productHash": "d1ec339bb70087c3e5e7703093ee2584680512a2da416a04e098224605d89bc8",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002989",
+      "name": "КВВГэнг 14х2.5",
+      "productHash": "366b3f8a465413e59e9f96468c09a39b252c1e0a2e0c59c508e3f3b6d45c5adf",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002992",
+      "name": "КВВГэнг(А)-LS 14х2.5",
+      "productHash": "7669733239aa79d2f10b20850a8cebb5a226b4f1876984311382df72d687d0ec",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002995",
+      "name": "КВВГэнг(А)-LS 14х4",
+      "productHash": "44c8246364728e55b43856694f8f004fd6b6c8ac0698baeb8eef73badae785f3",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007488",
+      "name": "КВВГэнг-LS 14х1",
+      "productHash": "429c46478a1f94fbb80d363bf570db209dcea07034165833e5f69a0f52053777",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007489",
+      "name": "КВВГэнг(А)-LS-ХЛ 14х1",
+      "productHash": "bd3b4ba03d7a2132599491344b0430235033bb3cc86a2db878c01f7369a5177f",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007491",
+      "name": "КВВГэнг-LS 14х1.5",
+      "productHash": "571b363834e709acd341aab3ec49fe222315901d9d7332c396458cfa1cfec10e",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007493",
+      "name": "КВВГэнг-LS 14х2.5",
+      "productHash": "c7e7aa05c0b6c916d9b5aeb3ebe38d5d3345bbe1bf6982bc750651eed0ac3f88",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007494",
+      "name": "КВВГэнг(А)-LS-ХЛ 14х2.5",
+      "productHash": "d5d181a9c950ba5c92c4c588a462857dfd188e0d57f28836a54874a3854a48dc",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007495",
+      "name": "КВВГэнг-LS 14х4",
+      "productHash": "ea1d8a2200bcad09b997879cd2cb11fe4e555e686ce3819fb83d598f35ac0b98",
+      "oldBinding": null
+    }
+  ],
+  "visibleConstructionGroup": true,
+  "validation": {
+    "width": 1755,
+    "height": 896,
+    "has_alpha_channel": true,
+    "touches_right_edge": true,
+    "right_edge_foreground_ratio": 0.6841517857142857,
+    "compositionCheck": {
+      "rightEdge": {
+        "status": "EDGE_EVIDENCE_PRESENT",
+        "supportedPixels": 612,
+        "longestSupportedRun": 612,
+        "minimumRun": 18,
+        "semanticVerification": "MANUAL_REQUIRED: edge pixels must belong to intact sheath/body",
+        "automaticRegeneration": false,
+        "required": true
+      },
+      "leftTips": {
+        "status": "LEFT_MARGIN_PRESENT",
+        "semanticVerification": "MANUAL_REQUIRED: all metal tips fully visible"
+      },
+      "framing": {
+        "horizontalCanvas": true,
+        "occupiedWidthRatio": 0.901994301994302,
+        "leftMarginRatio": 0.098005698005698,
+        "topMarginRatio": 0.0234375,
+        "bottomMarginRatio": 0.0703125,
+        "semanticVerification": "MANUAL_REQUIRED: alpha bounds can include residual background"
+      },
+      "automaticRegeneration": false
+    },
+    "has_transparency": true,
+    "transparent_ratio": 0.43985360704110704,
+    "non_opaque_ratio": 0.9999523046398047,
+    "foreground_ratio": 0.559468482905983,
+    "bounds": {
+      "minX": 172,
+      "minY": 21,
+      "maxX": 1754,
+      "maxY": 832
+    },
+    "warnings": [],
+    "sha256": "939b6442b8e289d5a35915af82ecb0c9797ffdf0b1ea06cad250b83036753c52",
+    "bytes": 1373478
+  },
+  "draftKey": "08156196e055e61ee461cedddbdd6665263f063416b70682c72ad25e45a9351a",
+  "status": "APPROVED",
+  "automaticProductionBinding": false,
+  "sourceEdit": {
+    "method": "codex-built-in-imagegen",
+    "sha256": "5f644ea64e9ed37a0ae12076d55ae08fde45fc2d69c41b3f8151e9747acd57d8",
+    "geometrySourceSha256": "1b59baa540d0d0278e7eee014f1d08713972037738d3471c73a78ef9ac7e48f6",
+    "paidRequests": 0
+  },
+  "multicoreComposition": null,
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "kvvgeng-a-ls",
+      "skus": [
+        "YU-0002887",
+        "YU-0002895",
+        "YU-0002964",
+        "YU-0002966",
+        "YU-0002968",
+        "YU-0002976",
+        "YU-0002977",
+        "YU-0002981",
+        "YU-0002982",
+        "YU-0002988",
+        "YU-0002989",
+        "YU-0002992",
+        "YU-0002995",
+        "YU-0007488",
+        "YU-0007489",
+        "YU-0007491",
+        "YU-0007493",
+        "YU-0007494",
+        "YU-0007495"
+      ]
+    },
+    "defectRules": [],
+    "status": "APPROVED",
+    "sha256": "939b6442b8e289d5a35915af82ecb0c9797ffdf0b1ea06cad250b83036753c52",
+    "reviewer": "Пользователь",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": true,
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true,
+      "frameAndLeftMargin": true,
+      "visibleConstruction": true,
+      "individualStripping": true
+    },
+    "note": "Пользователь утвердил замену предыдущего изображения вариантом с удлинённым серебристым экраном для каталога и референсов. Сохранена геометрия 14 однопроволочных медных жил. Дренаж не выделен видимым проводником, его наличие сохраняется в техническом профиле.",
+    "observations": {
+      "sha256": "939b6442b8e289d5a35915af82ecb0c9797ffdf0b1ea06cad250b83036753c52",
+      "ends": [
+        {
+          "x": 289,
+          "y": 400,
+          "complete": true
+        },
+        {
+          "x": 362,
+          "y": 442,
+          "complete": true
+        },
+        {
+          "x": 207,
+          "y": 479,
+          "complete": true
+        },
+        {
+          "x": 278,
+          "y": 518,
+          "complete": true
+        },
+        {
+          "x": 425,
+          "y": 524,
+          "complete": true
+        },
+        {
+          "x": 190,
+          "y": 581,
+          "complete": true
+        },
+        {
+          "x": 342,
+          "y": 582,
+          "complete": true
+        },
+        {
+          "x": 260,
+          "y": 632,
+          "complete": true
+        },
+        {
+          "x": 429,
+          "y": 626,
+          "complete": true
+        },
+        {
+          "x": 207,
+          "y": 686,
+          "complete": true
+        },
+        {
+          "x": 360,
+          "y": 685,
+          "complete": true
+        },
+        {
+          "x": 274,
+          "y": 750,
+          "complete": true
+        },
+        {
+          "x": 427,
+          "y": 738,
+          "complete": true
+        },
+        {
+          "x": 345,
+          "y": 792,
+          "complete": true
+        }
+      ],
+      "insulatedCoreCount": 14,
+      "additionalConductorCount": 0,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "coreColors": [
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black",
+        "black"
+      ],
+      "layerRoles": [
+        "individual-insulation",
+        "screen",
+        "outer-jacket"
+      ],
+      "screenDrainDepiction": "hidden"
+    },
+    "reviewedRules": {
+      "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+      "ids": [
+        "frame.horizontal",
+        "frame.style",
+        "frame.background",
+        "frame.right-edge",
+        "core.count",
+        "core.geometry",
+        "core.stripping",
+        "layers.contract",
+        "layers.screen",
+        "geometry.sheath",
+        "references.permissions",
+        "catalog.preserve",
+        "generation.claim",
+        "catalog.scope"
+      ],
+      "checks": [
+        "coreCount",
+        "material",
+        "colours",
+        "layers",
+        "direction",
+        "proportions",
+        "stripping",
+        "background",
+        "referenceMatch",
+        "metalEndCount",
+        "equalDiameters",
+        "relativeDiameters",
+        "coaxialStripping",
+        "geometryConsistency",
+        "noExtraCylinders",
+        "frameAndLeftMargin",
+        "visibleConstruction",
+        "individualStripping"
+      ]
+    },
+    "visualKey": "kvvgeng-a-ls__14c__solid__round__14core-control-black__p-c0f2377690a8c5f3",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-18T03:39:40.940Z"
+  }
+}

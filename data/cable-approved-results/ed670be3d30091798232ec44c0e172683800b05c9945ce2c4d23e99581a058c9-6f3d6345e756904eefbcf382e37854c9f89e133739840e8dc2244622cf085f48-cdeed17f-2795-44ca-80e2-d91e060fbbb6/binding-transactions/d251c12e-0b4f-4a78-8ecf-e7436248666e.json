@@ -1,0 +1,92 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "6f3d6345e756904eefbcf382e37854c9f89e133739840e8dc2244622cf085f48",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/ed670be3d30091798232ec44c0e172683800b05c9945ce2c4d23e99581a058c9-6f3d6345e756904eefbcf382e37854c9f89e133739840e8dc2244622cf085f48-cdeed17f-2795-44ca-80e2-d91e060fbbb6/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001682",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_3c859c9d55ff6626739144bd6e9fa0297fca283021acf7d1ffff36ccef61642a.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1682,
+          "sourceName": "МКШВ 3х2х1 нг(А)LS",
+          "productName": "МКШВнг(А)-LS 3х2х1",
+          "primaryCores": 3,
+          "cores": 6,
+          "section": 1,
+          "visualKey": "mkshv__6c__stranded__round__colors-unknown__p-33851479e7ed5840",
+          "sha256": "6f3d6345e756904eefbcf382e37854c9f89e133739840e8dc2244622cf085f48",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мкшв",
+              "productType": "cable",
+              "cores": 6,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "pairedGroupSize": 2,
+              "visualizationType": "MULTICORE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":6,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "6f3d6345e756904eefbcf382e37854c9f89e133739840e8dc2244622cf085f48",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T09:55:43.066Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "d251c12e-0b4f-4a78-8ecf-e7436248666e"
+  },
+  "galleryPlacement": true
+}

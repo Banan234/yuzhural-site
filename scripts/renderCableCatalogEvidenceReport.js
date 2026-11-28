@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { digest } from './lib/cableStyleBatch.js';
-import { loadCableReviewDecisions } from './lib/cableReviewDecisions.js';
+import { loadCableReviewDecisions } from './lib/cableReviewPolicy.js';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const out='outputs/cable-catalog-evidence-2026-11-15';
@@ -81,7 +81,7 @@ const html=`<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta nam
 ${list(counts(restored,row=>Object.keys(row.catalogSource.recovered)))}<h3>Оставшиеся причины</h3>${list(counts(familyPilot.map(row=>row.after),row=>row.reasons),15)}</section>
 <section><h2>20 примеров до и после</h2>${table(examples)}</section>
 <section><h2>Все 162 позиции</h2><label>SKU, имя, поле или ключ <input id="search" type="search"></label><div id="pilot">${table(familyPilot)}</div></section>
-<section><h2>Весь каталог</h2><p>Без подтверждённого профиля для свободных позиций было ${oldGallery.stats.unresolvedSku}, стало ${gallery.stats.unresolvedSku}. Проверенных новых назначений из архива ${gallery.stats.reuseSku}. Уникальных профилей в очереди генерации ${gallery.stats.missingProfiles}, READY ${gallery.stats.readyProfiles}. Покрыто ${gallery.stats.coveredSku} SKU.</p>
+<section><h2>Весь каталог</h2><p>Без подтверждённого профиля для свободных позиций было ${oldGallery.stats.unresolvedSku}, стало ${gallery.stats.unresolvedSku}. Проверенных новых назначений из архива ${gallery.stats.reuseSku}. Уникальных профилей в очереди генерации ${gallery.stats.readyProfiles}. Покрыто ${gallery.stats.coveredSku} SKU.</p>
 <p>Данные из других полей карточки добавлены для ${recovered(visible).length} видимых SKU. Уникальные визуальные ключи, доказанные из текущих карточек, ${new Set(visible.map(row=>row.confirmedVisualKey).filter(Boolean)).size}. Диагностические группы не являются визуальными профилями.</p>
 <h3>Массовые причины</h3>${list(counts(scoped,row=>row.reasons),15)}
 <details><summary>Распределение по семействам · ${families.size}</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Семейство</th><th>Покрыто</th><th>Проверка</th><th>Готово</th><th>Подтверждённые ключи</th></tr></thead><tbody>${[...families].sort((a,b)=>a[0].localeCompare(b[0])).map(([key,f])=>`<tr><th>${esc(key)}</th><td>${f.covered}</td><td>${f.blocked}</td><td>${f.ready}</td><td>${f.keys.size}</td></tr>`).join('')}</tbody></table></div></details></section>

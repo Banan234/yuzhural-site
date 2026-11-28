@@ -27,7 +27,7 @@ async function api(url, body) {
 }
 const get = sha => data.items.find(item => item.sha256 === sha);
 const pending = item => item.status === 'PENDING';
-const approved = item => Boolean(item.visualApproval) || ['APPROVED','WITH_NOTES'].includes(item.catalogStatus);
+const approved = item => ['APPROVED','WITH_NOTES'].includes(item.catalogStatus);
 const detail = sha => api('/api/item/' + sha);
 const message = value => { byId(dialog.open ? 'dialog-status' : 'status').textContent = value; };
 const errorMessage = error => message(error.message);
@@ -233,7 +233,10 @@ async function approve(shas, section, button) {
   message('Сохраняю…');
   try {
     const items = await Promise.all(shas.map(detail));
-    const body = { reviewer:reviewerName(), resolve:true, rows:items.map(rowFor) };
+    const preview = await api('/api/placement',{rows:items.map(rowFor)});
+    const count = preview.rows.reduce((sum,row)=>sum+row.skus.length,0);
+    if (!confirm('Утвердить для каталога и назначить ' + count + ' свободным SKU?')) return;
+    const body = { reviewer:reviewerName(), resolve:true, preview, rows:items.map(rowFor) };
     const result = await api('/api/approve-and-place',body);
     remember(result,items,body,result.placements ?? []);
     install(result);
@@ -254,8 +257,7 @@ async function approve(shas, section, button) {
     if (dialog.open) dialog.close();
     picks.clear();
     render();
-    message('Утверждено · привязано к '+result.placed+' SKU'+
-      (result.visualOnly?.length ? '\nБез автоматической привязки: '+[...new Set(result.visualOnly)].join(' ') : ''));
+    message('Утверждено для каталога · привязано к '+result.placed+' SKU');
   } catch (error) { errorMessage(error); }
   finally {
     busy = false;

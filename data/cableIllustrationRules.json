@@ -4,7 +4,7 @@
     {
       "id": "frame.horizontal",
       "scope": "all",
-      "description": "Горизонтальная композиция, небольшой наклон, минимум пустого поля слева, целые концы, ориентир 80–90%.",
+      "description": "Силуэт занимает 80–90% ширины холста, целевой ориентир около 88%. Для кабелей с пропорциями как у NYM на образце ориентир по высоте 60–70%.",
       "required": true,
       "source": "CABLE_IMAGE_STYLE.md:24",
       "code": "scripts/lib/cableImageStyle.js:264",
@@ -12,7 +12,7 @@
       "marker": "smallest practical clear left margin",
       "verification": "Альфа-поля и осмотр кадра",
       "violation": "NEEDS_REVIEW",
-      "prompt": "The cable is predominantly horizontal with the protected slight diagonal. Leave the smallest practical clear left margin with every end fully in frame. Aim for 80–90% silhouette width when this preserves every tip, the protected scale and right-edge continuation. Avoid excessive blank margins."
+      "prompt": "The cable is predominantly horizontal with the protected slight diagonal. Leave the smallest practical clear left margin with every end fully in frame. Measure framing by the visible cable silhouette from the leftmost tip to the right canvas edge. Aim for 80–90% of canvas width, preferably around 88%, when compatible with the protected scale and construction. For cables with proportions comparable to a round three-core NYM, aim for 60–70% of canvas height, including the slight diagonal. Keep transparent space above and below. Preserve all exposed ends and real layers, and let the intact body continue beyond the right edge. Use these as framing targets without stretching the silhouette or changing its construction."
     },
     {
       "id": "frame.style",

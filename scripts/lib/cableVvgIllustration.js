@@ -1,5 +1,4 @@
-import { buildCableTechnicalProfile } from './cableTechnicalProfile.js';
-import { deriveLayerContactRule } from './cableLayerContact.js';
+import { buildCableTechnicalProfile, deriveLayerContactRule, visibleCableSpecialElements } from './cableTechnicalProfile.js';
 
 import constructionRules from '../../data/cableTechnicalConstructionRules.json' with { type: 'json' };
 
@@ -17,7 +16,7 @@ export function getVvgIllustrationSignature(profile) {
     return JSON.stringify([
       technical.outerSheathGeometry, profile.cores, profile.conductorConstruction,
       profile.conductorShape, profile.visualizationType, profile.coreColors,
-      profile.specialElements, technical.additionalConductors, technical.layers,
+      visibleCableSpecialElements(profile), [], technical.layers,
       contact.mode,
     ]);
   } catch {

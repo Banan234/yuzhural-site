@@ -1,0 +1,350 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "kgvvng-a-ls",
+    "insulatedCoreCount": 4,
+    "coreMetalEndCount": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "stranded",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": false,
+      "type": null
+    },
+    "screenVisualStandard": null,
+    "screenType": null,
+    "screenFunction": null,
+    "armorFunction": null,
+    "screenRendering": null,
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": null,
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 2,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "additionalConductors": [],
+    "cores": [
+      {
+        "id": 1,
+        "color": "brown",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "black",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 3,
+        "color": "grey",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 4,
+        "color": "yellow-green",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "unknown",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "profile": {
+    "family": "kgvvng-a-ls",
+    "productType": "flexible-cable",
+    "cores": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "stranded",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [],
+    "coreColors": [
+      "brown",
+      "black",
+      "grey",
+      "yellow-green"
+    ],
+    "coreColorScheme": "4core-brown-black-grey-yellow-green",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "SIMPLE"
+  },
+  "visualKey": "kgvvng-a-ls__4c__stranded__round__4core-brown-black-grey-yellow-green__p-5f2d8b4accf05e10",
+  "members": [
+    {
+      "sku": "YU-0003036",
+      "name": "КГВВнг(А)-LS 4х0.75",
+      "productHash": "2ffc93e96562833791addc883c8fd269490fe8a12be47d01b13715208da90896",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0003039",
+      "name": "КГВВнг(А)-LS 4х1.5",
+      "productHash": "3f4a443960fe57a37d4cd050980d95019c57f5ad013f2d86dbbeedea633aa127",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0003041",
+      "name": "КГВВнг(А)-LS 4х10",
+      "productHash": "4f8f00659c5bcc657d898b8abdafe426cc13a65377f1aacbe25ed7e73a31372c",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0003042",
+      "name": "КГВВнг(А)-LS 4х16",
+      "productHash": "cc4e6a86021a5b0f9586627bb9b7e7c030b59125a61b0cdd860633ccaad1d21a",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0003043",
+      "name": "КГВВнг(А)-LS 4х25",
+      "productHash": "c4831a34a6f08c8e9f75bbffc12dbc027ab78c6e799cb6834aaa9098a17d1bfd",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007094",
+      "name": "КГВВнг(А)-LS 4х6",
+      "productHash": "00ea501ce3b5aa2274fd188773176eb145ba58975686639e811f07c0a62b2e72",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007149",
+      "name": "КГВВнг(А)-LS 4х4",
+      "productHash": "9d4194920743ca0d134b716fd82b4e32a44ee2eff4762aa1213a43c7abaec96f",
+      "oldBinding": null
+    }
+  ],
+  "validation": {
+    "width": 1774,
+    "height": 887,
+    "has_alpha_channel": true,
+    "touches_right_edge": true,
+    "right_edge_foreground_ratio": 0.5388951521984217,
+    "compositionCheck": {
+      "rightEdge": {
+        "status": "EDGE_EVIDENCE_PRESENT",
+        "supportedPixels": 478,
+        "longestSupportedRun": 478,
+        "minimumRun": 18,
+        "semanticVerification": "MANUAL_REQUIRED: edge pixels must belong to intact sheath/body",
+        "automaticRegeneration": false,
+        "required": true
+      },
+      "leftTips": {
+        "status": "LEFT_MARGIN_PRESENT",
+        "semanticVerification": "MANUAL_REQUIRED: all metal tips fully visible"
+      },
+      "framing": {
+        "horizontalCanvas": true,
+        "occupiedWidthRatio": 0.8686583990980834,
+        "leftMarginRatio": 0.13134160090191657,
+        "topMarginRatio": 0.06313416009019165,
+        "bottomMarginRatio": 0.161217587373168,
+        "semanticVerification": "MANUAL_REQUIRED: alpha bounds can include residual background"
+      },
+      "automaticRegeneration": false
+    },
+    "has_transparency": true,
+    "transparent_ratio": 0.557053595146733,
+    "non_opaque_ratio": 0.9995513295516218,
+    "foreground_ratio": 0.4423115298137064,
+    "bounds": {
+      "minX": 233,
+      "minY": 56,
+      "maxX": 1773,
+      "maxY": 743
+    },
+    "warnings": [],
+    "sha256": "0e39f87630d5f1a5c7ec5efbeb90a5b0322e2fe04c5292f8efcf603f1c2f086a",
+    "bytes": 1207539
+  },
+  "draftKey": "e179574b8c8481209cdcc9901fa8368186d600064202839b5cf77fd9c443565f",
+  "status": "APPROVED",
+  "automaticProductionBinding": false,
+  "sourceEdit": {
+    "method": "local-raster-composite",
+    "sha256": "9952200d9bfbd1440c2509ee3b56b73242bbbb7c92397f1297815aa420072e1e",
+    "geometrySourceSha256": "d5457273866d1c6fc95a188a2b8e9af0db717b9d7a262a63191da74953a22b7b",
+    "paidRequests": 0
+  },
+  "multicoreComposition": null,
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "kgvvng-a-ls",
+      "skus": [
+        "YU-0003036",
+        "YU-0003039",
+        "YU-0003041",
+        "YU-0003042",
+        "YU-0003043",
+        "YU-0007094",
+        "YU-0007149"
+      ]
+    },
+    "defectRules": [],
+    "status": "APPROVED",
+    "sha256": "0e39f87630d5f1a5c7ec5efbeb90a5b0322e2fe04c5292f8efcf603f1c2f086a",
+    "reviewer": "Пользователь",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": true,
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true,
+      "frameAndLeftMargin": true,
+      "visibleConstruction": true,
+      "individualStripping": true
+    },
+    "note": "Пользователь утвердил точный PNG для каталога и использования как референса. Укладка 2×2, многопроволочные медные концы.",
+    "observations": {
+      "sha256": "0e39f87630d5f1a5c7ec5efbeb90a5b0322e2fe04c5292f8efcf603f1c2f086a",
+      "ends": [
+        {
+          "x": 289,
+          "y": 452,
+          "complete": true
+        },
+        {
+          "x": 606,
+          "y": 465,
+          "complete": true
+        },
+        {
+          "x": 271,
+          "y": 649,
+          "complete": true
+        },
+        {
+          "x": 571,
+          "y": 656,
+          "complete": true
+        }
+      ],
+      "insulatedCoreCount": 4,
+      "additionalConductorCount": 0,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "stranded",
+      "conductorShape": "circular",
+      "coreColors": [
+        "brown",
+        "black",
+        "grey",
+        "yellow-green"
+      ],
+      "layerRoles": [
+        "individual-insulation",
+        "outer-jacket"
+      ]
+    },
+    "reviewedRules": {
+      "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+      "ids": [
+        "frame.horizontal",
+        "frame.style",
+        "frame.background",
+        "frame.right-edge",
+        "core.count",
+        "core.geometry",
+        "core.stripping",
+        "layers.contract",
+        "geometry.sheath",
+        "multi.stripping",
+        "references.permissions",
+        "catalog.preserve",
+        "generation.claim",
+        "catalog.scope"
+      ],
+      "checks": [
+        "coreCount",
+        "material",
+        "colours",
+        "layers",
+        "direction",
+        "proportions",
+        "stripping",
+        "background",
+        "referenceMatch",
+        "metalEndCount",
+        "equalDiameters",
+        "relativeDiameters",
+        "coaxialStripping",
+        "geometryConsistency",
+        "noExtraCylinders",
+        "frameAndLeftMargin",
+        "visibleConstruction",
+        "individualStripping"
+      ]
+    },
+    "visualKey": "kgvvng-a-ls__4c__stranded__round__4core-brown-black-grey-yellow-green__p-5f2d8b4accf05e10",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-17T08:54:48.373Z"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "3727a03c6363801c04dc583273c2bae3863248e5dcd8ac645cc5d248368b6807",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/e0ff52a72583ae3822e738f6a46c9c60746d2cce94f896e19d5d4448b8214197-3727a03c6363801c04dc583273c2bae3863248e5dcd8ac645cc5d248368b6807-c2ec5caf-d863-44b4-8781-b8281eea4f16/image.png",
+    "changes": [
+      {
+        "sku": "YU-0005611",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_d827a10dc74c40331d95c8c9972935d525ebad7d930ae43254ab385acf1c14c3.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 5611,
+          "sourceName": "ПТГВ-М 1х0,75+1х1",
+          "productName": "ПТГВ-М 1х0,75+1х1",
+          "primaryCores": 1,
+          "cores": 2,
+          "section": 0.75,
+          "visualKey": "ptgv-m__2c__solid__round__colors-unknown__p-12a5c67d5998611d",
+          "sha256": "3727a03c6363801c04dc583273c2bae3863248e5dcd8ac645cc5d248368b6807",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "птгв-м",
+              "productType": "cable",
+              "cores": 2,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "grey"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "coreLayout": {
+                "sectionGroups": [
+                  {
+                    "count": 1,
+                    "section": 0.75
+                  },
+                  {
+                    "count": 1,
+                    "section": 1
+                  }
+                ],
+                "qualitative": true
+              },
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Наружная оболочка": {
+                  "value": "Да",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "illustrationScope": "ПТГВ-М"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":2,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"scope\":\"ПТГВ-М\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"grey\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":[{\"count\":1,\"shape\":\"circular\",\"strands\":\"solid\",\"diameter\":\"reduced\"},{\"count\":1,\"shape\":\"circular\",\"strands\":\"solid\",\"diameter\":\"equal\"}],\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "3727a03c6363801c04dc583273c2bae3863248e5dcd8ac645cc5d248368b6807",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T07:49:28.549Z"
+          },
+          "referenceSha256": "3688eeb28e629b9e4312fec88f8fdb747b57638c0201ce8d32b7929f8506bec2"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "abd70832-7130-4f74-8b26-82ba9436e4b2"
+  },
+  "galleryPlacement": true
+}

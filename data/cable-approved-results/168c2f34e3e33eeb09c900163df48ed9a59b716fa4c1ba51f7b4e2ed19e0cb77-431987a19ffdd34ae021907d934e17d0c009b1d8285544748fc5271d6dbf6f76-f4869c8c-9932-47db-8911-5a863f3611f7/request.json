@@ -1,0 +1,611 @@
+{
+  "ruleTrace": {
+    "version": "cable-illustration-rules-2",
+    "sha256": "f888087187445d9aafe0f8872c876eeae6e1952dde013e883ba1c09ad780c3ff",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "geometry.sheath",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ]
+  },
+  "manualChecksRequired": [
+    "coreCount",
+    "material",
+    "colours",
+    "layers",
+    "direction",
+    "proportions",
+    "stripping",
+    "background",
+    "referenceMatch",
+    "metalEndCount",
+    "equalDiameters",
+    "relativeDiameters",
+    "coaxialStripping",
+    "geometryConsistency",
+    "noExtraCylinders",
+    "frameAndLeftMargin",
+    "visibleConstruction",
+    "individualStripping"
+  ],
+  "standardVersion": "approved-cable-style-1.1.0",
+  "standardSha256": "9efe6f176dd789859814e89c2e41571c3d8c18268fabb662ab5e1893e95dfa60",
+  "reference": {
+    "path": "assets/cable-style-reference/simple.png",
+    "source": "outputs/visual-reference-v2.1/simple-round.png",
+    "sha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+  },
+  "endpoint": "images/edits",
+  "model": "gpt-image-2.5-flare",
+  "prompt": "TRANSPARENT CUTOUT: render the cable as an isolated opaque object in an empty RGBA canvas. Every pixel outside the physical cable silhouette must have alpha 0, including the top, bottom and left margins and the space between exposed cores. Intermediate alpha is confined to a narrow antialiased object edge. Lighting, reflections and highlights exist only on the actual cable surfaces. Do not render a floor, backdrop, gradient, vignette, fog, bloom, glow, light spill, cast shadow or ambient shadow outside the object. Discard any background or atmospheric effects visible in reference images; transfer surface lighting only. Protected input 1 is the mandatory visual standard for camera, scale and rendering quality only. True transparent PNG. Intact body on RIGHT continues beyond right canvas edge. Keep the smallest practical clear left margin and every applicable stripping step separately legible. One-to-one numbered core/end mapping applies to the exposed bus conductors or heating element described below. MANDATORY CORE GEOMETRY: preserve the documented heating element arrangement and cross-section. OUTER_SHEATH_GEOMETRY=FLAT. Visible layers are an exhaustive allowlist: Cutaway of the flat blue heating segment only. Two parallel copper bus conductors embedded side by side in one dark self-regulating conductive-polymer matrix. Expose electrical insulation, then the thin aluminium foil and protective braid as one screening assembly, then the blue TPE outer sheath. No mains plug, cold lead or armour in the cutaway. Heating assembly: {\"kind\":\"self-regulating\",\"busConductors\":2,\"geometry\":\"flat\",\"matrix\":\"conductive polymer\",\"screen\":\"aluminium foil and protective braid\",\"outerSheath\":\"blue TPE\"} The cable is predominantly horizontal with the protected slight diagonal. Leave the smallest practical clear left margin with every end fully in frame. Measure framing by the visible cable silhouette from the leftmost tip to the right canvas edge. Aim for 80–90% of canvas width, preferably around 88%, when compatible with the protected scale and construction. For cables with proportions comparable to a round three-core NYM, aim for 60–70% of canvas height, including the slight diagonal. Keep transparent space above and below. Preserve all exposed ends and real layers, and let the intact body continue beyond the right edge. Use these as framing targets without stretching the silhouette or changing its construction. Keep every applicable stripping step separately legible. Show adequate exposed metal and strip each insulated conductor individually without a planar fan.",
+  "profile": {
+    "family": "греющийкабельdhp-10v240wсвилкой",
+    "productType": "cable",
+    "cores": 1,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "coreColors": [
+      "white"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": null,
+      "outerMaterial": null,
+      "screen": false,
+      "screenType": null,
+      "screenPlacement": null,
+      "armor": false,
+      "armorType": null,
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "visualizationType": "SIMPLE",
+    "schematicAssumptions": {
+      "Количество жил": {
+        "value": 1,
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "illustrationScope": "ГРЕЮЩИЙКАБЕЛЬDHP-10V240WСВИЛКОЙ"
+  },
+  "renderingProfile": {
+    "family": "греющийкабельdhp-10v240wсвилкой",
+    "productType": "cable",
+    "cores": 1,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "coreColors": [
+      "white"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": null,
+      "outerMaterial": null,
+      "screen": false,
+      "screenType": null,
+      "screenPlacement": null,
+      "armor": false,
+      "armorType": null,
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "visualizationType": "SIMPLE",
+    "schematicAssumptions": {
+      "Количество жил": {
+        "value": 1,
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "illustrationScope": "ГРЕЮЩИЙКАБЕЛЬDHP-10V240WСВИЛКОЙ"
+  },
+  "geometryRequirements": {
+    "status": "REQUIREMENTS_DEFINED_NOT_PIXEL_VERIFIED",
+    "mode": "UNIFORM",
+    "expectedInsulatedCoreCount": 1,
+    "expectedMetalEndCount": 1,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "metalDiameterGroups": [
+      {
+        "count": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "ratioFormula": "all relative diameters = 1",
+    "insulationOuterDiameterRule": "Equal outer diameters when insulation construction and wall thickness are equal",
+    "globalScale": "UNCHANGED_REFERENCE_SCALE",
+    "metalEndRule": "Own centred bare conductor extension per core; constant cylindrical diameter for circular solid conductor; stranded remains stranded",
+    "geometryScope": "Conductor geometry only; preserve approved composition, tilt, stripping length, material and lighting",
+    "pixelVerification": "NOT_AUTOMATED",
+    "automaticApproval": false,
+    "mandatoryReviewChecks": [
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders"
+    ]
+  },
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "греющийкабельdhp-10v240wсвилкой",
+    "unconfirmedRenderingAssumptions": {
+      "Количество жил": {
+        "value": 1,
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "insulatedCoreCount": 1,
+    "coreMetalEndCount": 1,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": false,
+      "type": null
+    },
+    "screenVisualStandard": null,
+    "screenType": null,
+    "screenFunction": null,
+    "armorFunction": null,
+    "screenRendering": null,
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": "catalog-construction-1",
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "fireBarrierStatus": "unknown",
+    "separatorStatus": "unknown",
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black",
+        "material": null
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 2,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "cores": [
+      {
+        "id": 1,
+        "color": "white",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "absent",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    },
+    "targetAssembly": "Cutaway of the flat blue heating segment only. Two parallel copper bus conductors embedded side by side in one dark self-regulating conductive-polymer matrix. Expose electrical insulation, then the thin aluminium foil and protective braid as one screening assembly, then the blue TPE outer sheath. No mains plug, cold lead or armour in the cutaway.",
+    "heatingAssembly": {
+      "kind": "self-regulating",
+      "busConductors": 2,
+      "geometry": "flat",
+      "matrix": "conductive polymer",
+      "screen": "aluminium foil and protective braid",
+      "outerSheath": "blue TPE"
+    }
+  },
+  "visualCompositionContract": {
+    "version": "cable-illustration-rules-2",
+    "rulesSha256": "f888087187445d9aafe0f8872c876eeae6e1952dde013e883ba1c09ad780c3ff",
+    "framing": "horizontal with protected slight tilt, all tips intact, roughly 80–90% width where practical, intact cable continuing right",
+    "layout": "preserve target cross-section and core arrangement; keep the visible ends compact",
+    "cutPlane": "match documented interfaces; interstitial fill must stay within the jacket cut plane",
+    "insulationExposure": "PROTECTED_BASELINE",
+    "multicoreComposition": null,
+    "prohibitedChanges": [
+      "core count",
+      "core geometry",
+      "materials",
+      "layer inventory",
+      "layer order"
+    ]
+  },
+  "referenceSelection": {
+    "librarySize": 468,
+    "compatible": 1,
+    "ranking": [
+      {
+        "visualKey": "kgvvng-a-ls__1c__stranded__round__1core-brown__p-29aa123557a0ad22",
+        "role": "GEOMETRY_MATCH"
+      }
+    ],
+    "choices": {
+      "primary": [],
+      "geometry": [
+        "e962e763d2a8271e11e38fcc8a6f4ce2f120115cc6924e1a7e920960a80a061b",
+        "a5b250c6f4edcce372fa64e35170281572335bf0eedb0b81aa5a9641abe13b07",
+        "2eb8cdcce4757a3f929171575ba210379fcf218737c79b190794983390486ef6"
+      ]
+    },
+    "groupChoices": {
+      "primary": [],
+      "geometry": [
+        "e962e763d2a8271e11e38fcc8a6f4ce2f120115cc6924e1a7e920960a80a061b",
+        "a5b250c6f4edcce372fa64e35170281572335bf0eedb0b81aa5a9641abe13b07",
+        "2eb8cdcce4757a3f929171575ba210379fcf218737c79b190794983390486ef6"
+      ]
+    }
+  },
+  "coreArrangement": {
+    "id": "target-layout",
+    "instruction": "Arrange the exact target core count as one compact bundle about the cable axis, matching any group sizes in the contract. Each tip remains separately visible.",
+    "mode": "GEOMETRIC_REFERENCE"
+  },
+  "multicoreStripping": null,
+  "multicoreComposition": null,
+  "strippingComposition": null,
+  "layerContact": {
+    "version": "layer-contact-1.0.0",
+    "scope": "Prospective rendering and manual QA only; never change approved PNGs or visualKey",
+    "confirmedSingleCoreFamilies": [
+      "kgvvng-a-ls",
+      "vvgng-a-ls"
+    ],
+    "basis": "User-confirmed rendering requirement for the existing single-core technical profiles: common jacket tightly encloses the individually insulated core.",
+    "directContact": "For a confirmed directly adjacent jacket/insulation interface, show continuous tight contact, no visible air annulus and no free hollow tube. Preserve the distinct cut edges, order and realistic thickness of actual layers.",
+    "exceptions": "Do not remove or compress documented fillers, separators, screens, armour, fire barriers, spacers, tubes or intentional voids. Unknown adjacency is not evidence of direct contact. Do not infer direct contact from core count alone.",
+    "verification": "Manual pixel inspection required. HTTP success and PNG alpha do not verify layer contact. Unverifiable geometry remains NEEDS_REVIEW.",
+    "mode": "PRESERVE_DOCUMENTED_INTERFACES_NO_ASSUMPTION",
+    "status": "MANUAL_REVIEW_REQUIRED"
+  },
+  "geometryPilot": null,
+  "cutQuality": null,
+  "cutRevision": {
+    "version": "gallery-correction-1",
+    "sourceSha256": "41342b10228d85c3f4d3d4ad077755c5ef2040ba452bd07ccfb6116f34dbd32b"
+  },
+  "galleryCorrection": {
+    "sha256": "41342b10228d85c3f4d3d4ad077755c5ef2040ba452bd07ccfb6116f34dbd32b",
+    "decisionHash": "4bd42f57cc1136aea944af8f7435f5ff7e9c92fea0c4bc6118bab79903a30134",
+    "reason": "Уточнённый конструктивный контракт. Исправления по замечаниям владельца к визуальной группе.",
+    "note": "Уточнённый конструктивный контракт. Исправления по замечаниям владельца к визуальной группе."
+  },
+  "geometryReference": null,
+  "outerSheathGeometry": "ROUND",
+  "approvedStyleReference": {
+    "path": "/Users/Shared/yuzhural-site/data/cable-approved-results/8fd614b579f0e9951048410b63278a843b39ebcba67588d70fe066c33ee57a80-e962e763d2a8271e11e38fcc8a6f4ce2f120115cc6924e1a7e920960a80a061b/image.png",
+    "sha256": "e962e763d2a8271e11e38fcc8a6f4ce2f120115cc6924e1a7e920960a80a061b",
+    "visualKey": "kgvvng-a-ls__1c__stranded__round__1core-brown__p-29aa123557a0ad22",
+    "profile": {
+      "family": "kgvvng-a-ls",
+      "productType": "flexible-cable",
+      "cores": 1,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "stranded",
+      "conductorShape": "circular",
+      "geometry": "round",
+      "hasOuterJacket": true,
+      "outerJacket": "black",
+      "armor": false,
+      "armorType": null,
+      "shield": false,
+      "shieldType": null,
+      "specialElements": [],
+      "coreColors": [
+        "brown"
+      ],
+      "coreColorScheme": "1core-brown",
+      "pairedGroupSize": null,
+      "sectionKey": null,
+      "unresolvedModifiers": [],
+      "unresolvedFamilySuffix": null,
+      "visualizationType": "SIMPLE"
+    },
+    "familyAnchor": false,
+    "reviewedCoreLayout": null,
+    "archiveOnly": false,
+    "approvalStatus": "APPROVED",
+    "permission": "PRIMARY",
+    "preferredRole": "FAMILY_PRIMARY",
+    "preferenceAt": "2026-11-22T04:19:29.984Z",
+    "role": "GEOMETRY_MATCH",
+    "allowedUse": "positions of the insulated cores only",
+    "evidence": {
+      "technicalFamily": "kgvvng-a-ls",
+      "approvalStatus": "APPROVED",
+      "prohibitedTransfer": [
+        "colours",
+        "metal",
+        "stripping lengths",
+        "materials",
+        "screens",
+        "armor",
+        "fillers and other layers",
+        "style"
+      ]
+    }
+  },
+  "referenceStatus": "GEOMETRY_MATCH",
+  "referenceInputs": [
+    {
+      "position": 1,
+      "role": "protected-style",
+      "sha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+      "evidence": {
+        "approvalStatus": "PROTECTED_STYLE",
+        "technicalFamily": null,
+        "prohibitedTransfer": [
+          "all construction anatomy"
+        ]
+      }
+    },
+    {
+      "position": 2,
+      "role": "GEOMETRY_MATCH",
+      "sha256": "e962e763d2a8271e11e38fcc8a6f4ce2f120115cc6924e1a7e920960a80a061b",
+      "visualKey": "kgvvng-a-ls__1c__stranded__round__1core-brown__p-29aa123557a0ad22",
+      "allowedUse": "positions of the insulated cores only",
+      "evidence": {
+        "technicalFamily": "kgvvng-a-ls",
+        "approvalStatus": "APPROVED",
+        "prohibitedTransfer": [
+          "colours",
+          "metal",
+          "stripping lengths",
+          "materials",
+          "screens",
+          "armor",
+          "fillers and other layers",
+          "style"
+        ]
+      }
+    }
+  ],
+  "qualityStatus": "NEEDS_REVIEW",
+  "automaticProductionBinding": false,
+  "catalogSource": {
+    "version": "catalog-construction-1",
+    "sku": "YU-0007872",
+    "family": "ГРЕЮЩИЙКАБЕЛЬDHP-10V240WСВИЛКОЙ",
+    "fields": {
+      "cores": 1
+    },
+    "renderingAssumptions": {
+      "Количество жил": {
+        "value": 1,
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Конструкция токопроводящей жилы": {
+        "value": "Однопроволочная",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "colorSources": {
+      "insulation": {
+        "value": [
+          "white"
+        ],
+        "basis": "illustrative",
+        "status": "UNCONFIRMED"
+      },
+      "outerJacket": {
+        "value": "black",
+        "basis": "illustrative"
+      },
+      "conductor": {
+        "value": "copper",
+        "basis": "schematic-default"
+      }
+    },
+    "provenance": {
+      "cores": [
+        {
+          "value": 1,
+          "source": "product.cores"
+        }
+      ]
+    },
+    "recovered": {},
+    "derivations": {
+      "hasOuterJacket": "Материал оболочки"
+    },
+    "conductorExecution": "unknown",
+    "illustrationConductorConstruction": "solid"
+  },
+  "visualKey": "greyuschiykabeldhp-10v240wsvilkoy__1c__solid__round__colors-unknown__p-216d0db9ed1b19c6",
+  "status": "requesting"
+}

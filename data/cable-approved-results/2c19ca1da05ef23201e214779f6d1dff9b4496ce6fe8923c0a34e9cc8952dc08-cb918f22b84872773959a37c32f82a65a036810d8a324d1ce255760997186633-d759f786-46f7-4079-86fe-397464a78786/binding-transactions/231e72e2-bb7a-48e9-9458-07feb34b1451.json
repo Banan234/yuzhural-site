@@ -1,0 +1,90 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "cb918f22b84872773959a37c32f82a65a036810d8a324d1ce255760997186633",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/2c19ca1da05ef23201e214779f6d1dff9b4496ce6fe8923c0a34e9cc8952dc08-cb918f22b84872773959a37c32f82a65a036810d8a324d1ce255760997186633-d759f786-46f7-4079-86fe-397464a78786/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002945",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_80a92b0817d0553600a06e8d657d0187bc837cb6c779c058776da681e67aa1b5.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2945,
+          "sourceName": "КВГ  5х 4 нг(А)FRLS",
+          "productName": "КВГнг(А)-FRLS 5х4",
+          "primaryCores": 5,
+          "cores": 5,
+          "section": 4,
+          "visualKey": "mkshv__5c__stranded__round__colors-unknown__p-0b82b13043b4790f",
+          "sha256": "cb918f22b84872773959a37c32f82a65a036810d8a324d1ce255760997186633",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мкшв",
+              "productType": "cable",
+              "cores": 5,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red"
+              ],
+              "outerJacket": "black",
+              "specialElements": [
+                "fire-barrier"
+              ],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": true,
+                "fireBarrierMaterial": "mica-containing-tapes",
+                "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "separatorStatus": "unknown"
+              },
+              "visualizationType": "MULTICORE + LAYERED"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "cb918f22b84872773959a37c32f82a65a036810d8a324d1ce255760997186633",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T09:55:42.035Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "231e72e2-bb7a-48e9-9458-07feb34b1451"
+  },
+  "galleryPlacement": true
+}

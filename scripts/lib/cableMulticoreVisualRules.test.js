@@ -2,7 +2,7 @@ import { it, expect } from 'vitest';
 import {
   deriveMulticoreStrippingRule as derive,
   multicoreStrippingPrompt,
-} from './cableMulticoreVisualRules.js';
+} from './cableMulticoreComposition.js';
 it('extends only insulated length for both multicore types', () => {
   for (const visualizationType of ['MULTICORE', 'MULTICORE + LAYERED']) {
     const r = derive({ visualizationType });

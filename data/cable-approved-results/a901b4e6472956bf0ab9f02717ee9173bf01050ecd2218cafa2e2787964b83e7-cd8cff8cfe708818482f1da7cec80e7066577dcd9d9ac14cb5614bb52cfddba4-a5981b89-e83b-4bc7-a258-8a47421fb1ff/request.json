@@ -1,0 +1,51 @@
+{
+  "status": "PREPARED_NOT_SENT",
+  "purpose": "manual-review-of-existing-png",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "profile": {
+    "family": "avbshv",
+    "productType": "power-cable",
+    "cores": 3,
+    "conductorMaterial": "aluminium",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": true,
+    "armorType": "steel-tapes",
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [],
+    "coreColors": [
+      "brown",
+      "blue",
+      "yellow-green"
+    ],
+    "coreColorScheme": "3core-brown-blue-yellow-green",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "LAYERED",
+    "technicalConstruction": {
+      "fireBarrier": false,
+      "screen": false,
+      "armor": true,
+      "innerSheath": "PVC",
+      "source": "https://www.uncomtech.ru/marks/download/V10N",
+      "basis": "Внутренняя ПВХ-оболочка под стальной ленточной бронёй подтверждена документацией на АВБШв и пользователем для этой иллюстрации. Правило ограничено указанными SKU и не определяет изготовителя партии."
+    }
+  },
+  "reference": {
+    "path": "assets/cable-style-reference/layered.png",
+    "source": "outputs/visual-reference-v2.1/layered-tape-armour.png",
+    "sha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+  },
+  "sourceReview": {
+    "sha256": "cd8cff8cfe708818482f1da7cec80e7066577dcd9d9ac14cb5614bb52cfddba4",
+    "standardVersion": "approved-cable-style-1.0.0",
+    "group": "outputs/cable-style-batch-drafts/a756f65d0c5c4ba6cb6b1c3b3274141635aefc42540f74cfaeaf4538e2508a06/group.json",
+    "request": "outputs/cable-style-batch-drafts/a756f65d0c5c4ba6cb6b1c3b3274141635aefc42540f74cfaeaf4538e2508a06/request.json"
+  }
+}

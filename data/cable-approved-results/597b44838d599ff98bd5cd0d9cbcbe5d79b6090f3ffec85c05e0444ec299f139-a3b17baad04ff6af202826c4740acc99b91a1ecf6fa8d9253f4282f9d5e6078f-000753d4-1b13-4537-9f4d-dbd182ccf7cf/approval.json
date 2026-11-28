@@ -1,0 +1,120 @@
+{
+  "reviewSchemaVersion": "cable-review-2",
+  "scope": {
+    "family": "ppgeng-a-hf",
+    "skus": [
+      "YU-0003190",
+      "YU-0007521"
+    ]
+  },
+  "defectRules": [],
+  "status": "APPROVED",
+  "sha256": "a3b17baad04ff6af202826c4740acc99b91a1ecf6fa8d9253f4282f9d5e6078f",
+  "reviewer": "Пользователь",
+  "APPROVED_FOR_CATALOG": true,
+  "APPROVED_AS_REFERENCE": true,
+  "checks": {
+    "coreCount": true,
+    "material": true,
+    "colours": true,
+    "layers": true,
+    "direction": true,
+    "proportions": true,
+    "stripping": true,
+    "background": true,
+    "referenceMatch": true,
+    "metalEndCount": true,
+    "equalDiameters": true,
+    "relativeDiameters": true,
+    "coaxialStripping": true,
+    "geometryConsistency": true,
+    "noExtraCylinders": true,
+    "frameAndLeftMargin": true,
+    "visibleConstruction": true,
+    "individualStripping": true
+  },
+  "note": "Пользователь утвердил вариант с укороченным на 40 пикселей экраном медного цвета и удлинёнными медными концами. Цвет экрана является явным исключением для этого PNG. Броня отсутствует.",
+  "observations": {
+    "sha256": "a3b17baad04ff6af202826c4740acc99b91a1ecf6fa8d9253f4282f9d5e6078f",
+    "ends": [
+      {
+        "x": 215,
+        "y": 450,
+        "complete": true
+      },
+      {
+        "x": 392,
+        "y": 481,
+        "complete": true
+      },
+      {
+        "x": 213,
+        "y": 615,
+        "complete": true
+      },
+      {
+        "x": 385,
+        "y": 648,
+        "complete": true
+      }
+    ],
+    "insulatedCoreCount": 4,
+    "additionalConductorCount": 0,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "coreColors": [
+      "brown",
+      "black",
+      "grey",
+      "yellow-green"
+    ],
+    "layerRoles": [
+      "individual-insulation",
+      "screen",
+      "outer-jacket"
+    ]
+  },
+  "reviewedRules": {
+    "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "layers.screen",
+      "geometry.sheath",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ],
+    "checks": [
+      "coreCount",
+      "material",
+      "colours",
+      "layers",
+      "direction",
+      "proportions",
+      "stripping",
+      "background",
+      "referenceMatch",
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders",
+      "frameAndLeftMargin",
+      "visibleConstruction",
+      "individualStripping"
+    ]
+  },
+  "visualKey": "ppgeng-a-hf__4c__solid__round__4core-brown-black-grey-yellow-green__p-77b3a3ccf8b14e6a",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "reviewedAt": "2026-11-18T04:13:55.650Z"
+}

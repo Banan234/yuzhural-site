@@ -1,0 +1,289 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "a5b250c6f4edcce372fa64e35170281572335bf0eedb0b81aa5a9641abe13b07",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/3038fa82d9110f207bf1f8d253f42b4be666f01721e725d37e0a682e94a94955-a5b250c6f4edcce372fa64e35170281572335bf0eedb0b81aa5a9641abe13b07-99d548b8-6bd5-4419-9d70-d53064fb3ff6/image.png",
+    "changes": [
+      {
+        "sku": "YU-0000849",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_5538b28cef5635451fb0f5b0bb89a8f1c213615fe19dd2ea4e758a783b6ad38b.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 849,
+          "sourceName": "ВВГ  1х 16 нгFRLS",
+          "productName": "ВВГнг-FRLS 1х16",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 16,
+          "visualKey": "vvgng-a-frls__1c__solid__round__1core-brown__p-3cbd07de24e1e9ca",
+          "sha256": "a5b250c6f4edcce372fa64e35170281572335bf0eedb0b81aa5a9641abe13b07",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "vvgng-a-frls",
+              "productType": "power-cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [
+                "fire-barrier"
+              ],
+              "coreColors": [
+                "brown"
+              ],
+              "coreColorScheme": "1core-brown",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "LAYERED",
+              "technicalConstruction": {
+                "fireBarrier": true,
+                "fireBarrierMaterial": "mica-containing-tapes",
+                "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+                "screen": false,
+                "screenType": null,
+                "armor": false,
+                "armorType": null,
+                "innerSheath": false,
+                "drainWire": false,
+                "source": "https://www.uncomtech.ru/marks/download/V13A",
+                "basis": "User confirmed two polymer layers for this rendering; documented FRLS mica barrier retained."
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"brown\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":true,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null],[\"fire-barrier\",\"each-core-under-individual-insulation\",null,\"around-each-conductor-under-individual-insulation\"]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a5b250c6f4edcce372fa64e35170281572335bf0eedb0b81aa5a9641abe13b07",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-18T15:35:15.330Z"
+          },
+          "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+        }
+      },
+      {
+        "sku": "YU-0000863",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_5538b28cef5635451fb0f5b0bb89a8f1c213615fe19dd2ea4e758a783b6ad38b.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 863,
+          "sourceName": "ВВГ  1х 95 нг(А)FRLS",
+          "productName": "ВВГнг(А)-FRLS 1х95",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 95,
+          "visualKey": "vvgng-a-frls__1c__solid__round__1core-brown__p-3cbd07de24e1e9ca",
+          "sha256": "a5b250c6f4edcce372fa64e35170281572335bf0eedb0b81aa5a9641abe13b07",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "vvgng-a-frls",
+              "productType": "power-cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [
+                "fire-barrier"
+              ],
+              "coreColors": [
+                "brown"
+              ],
+              "coreColorScheme": "1core-brown",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "LAYERED",
+              "technicalConstruction": {
+                "fireBarrier": true,
+                "fireBarrierMaterial": "mica-containing-tapes",
+                "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+                "screen": false,
+                "screenType": null,
+                "armor": false,
+                "armorType": null,
+                "innerSheath": false,
+                "drainWire": false,
+                "source": "https://www.uncomtech.ru/marks/download/V13A",
+                "basis": "User confirmed two polymer layers for this rendering; documented FRLS mica barrier retained."
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"brown\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":true,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null],[\"fire-barrier\",\"each-core-under-individual-insulation\",null,\"around-each-conductor-under-individual-insulation\"]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a5b250c6f4edcce372fa64e35170281572335bf0eedb0b81aa5a9641abe13b07",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-18T15:35:15.330Z"
+          },
+          "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+        }
+      },
+      {
+        "sku": "YU-0000865",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_5538b28cef5635451fb0f5b0bb89a8f1c213615fe19dd2ea4e758a783b6ad38b.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 865,
+          "sourceName": "ВВГ  1х185 нгFRLS",
+          "productName": "ВВГнг-FRLS 1х185",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 185,
+          "visualKey": "vvgng-a-frls__1c__solid__round__1core-brown__p-3cbd07de24e1e9ca",
+          "sha256": "a5b250c6f4edcce372fa64e35170281572335bf0eedb0b81aa5a9641abe13b07",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "vvgng-a-frls",
+              "productType": "power-cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [
+                "fire-barrier"
+              ],
+              "coreColors": [
+                "brown"
+              ],
+              "coreColorScheme": "1core-brown",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "LAYERED",
+              "technicalConstruction": {
+                "fireBarrier": true,
+                "fireBarrierMaterial": "mica-containing-tapes",
+                "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+                "screen": false,
+                "screenType": null,
+                "armor": false,
+                "armorType": null,
+                "innerSheath": false,
+                "drainWire": false,
+                "source": "https://www.uncomtech.ru/marks/download/V13A",
+                "basis": "User confirmed two polymer layers for this rendering; documented FRLS mica barrier retained."
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"brown\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":true,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null],[\"fire-barrier\",\"each-core-under-individual-insulation\",null,\"around-each-conductor-under-individual-insulation\"]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a5b250c6f4edcce372fa64e35170281572335bf0eedb0b81aa5a9641abe13b07",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true,
+              "frameAndLeftMargin": true,
+              "visibleConstruction": true,
+              "individualStripping": true
+            },
+            "reviewedAt": "2026-11-18T15:35:15.330Z"
+          },
+          "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "f75b0366-cfeb-42f6-822e-33adbed144d4"
+  },
+  "galleryPlacement": true
+}

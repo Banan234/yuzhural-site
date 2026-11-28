@@ -1,0 +1,113 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "12fb726ef26e6ec8538ef1f5655aba1c0993f649f59893db071da9736345544e",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/767a17dfa0ee168c88421dde85f06d2bbbc259977cb7fad66099ccd7eac225ac-12fb726ef26e6ec8538ef1f5655aba1c0993f649f59893db071da9736345544e-545e4209-67ab-47de-82fc-4fb1204c8e6c/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001087",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_796b96ced04cae7877b1e88e56a2915eb77f11531efd28e2d07dd6aa7e21133c.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1087,
+          "sourceName": "ВРГ  2х4",
+          "productName": "ВРГ 2х4",
+          "primaryCores": 2,
+          "cores": 2,
+          "section": 4,
+          "visualKey": "vrg__2c__solid__round__colors-unknown__p-d4c465e40349fba8",
+          "sha256": "12fb726ef26e6ec8538ef1f5655aba1c0993f649f59893db071da9736345544e",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "врг",
+              "productType": "power-cable",
+              "cores": 2,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "brown",
+                "blue"
+              ],
+              "specialElements": [],
+              "visualizationType": "SIMPLE",
+              "schematicAssumptions": {
+                "Материал жилы": {
+                  "value": "Медь",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": null,
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "outerJacket": "black"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "12fb726ef26e6ec8538ef1f5655aba1c0993f649f59893db071da9736345544e",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T08:23:42.868Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "ced4ff1f-8157-4199-994c-d85fb2a7a201"
+  },
+  "galleryPlacement": true
+}

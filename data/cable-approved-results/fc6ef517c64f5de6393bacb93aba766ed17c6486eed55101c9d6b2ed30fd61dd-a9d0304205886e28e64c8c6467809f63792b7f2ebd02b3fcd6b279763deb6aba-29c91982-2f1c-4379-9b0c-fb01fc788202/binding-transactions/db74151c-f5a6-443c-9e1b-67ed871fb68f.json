@@ -1,0 +1,109 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "a9d0304205886e28e64c8c6467809f63792b7f2ebd02b3fcd6b279763deb6aba",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/fc6ef517c64f5de6393bacb93aba766ed17c6486eed55101c9d6b2ed30fd61dd-a9d0304205886e28e64c8c6467809f63792b7f2ebd02b3fcd6b279763deb6aba-29c91982-2f1c-4379-9b0c-fb01fc788202/image.png",
+    "changes": [
+      {
+        "sku": "YU-0000287",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_b082520ad9b51f06c239d95941dceebfc406085d4d3c453047dd95eeaf92748d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 287,
+          "sourceName": "АПвПуГ 1х 70мк/16-10",
+          "productName": "АПвПуГ 1х70мк/16 10кВ",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 70,
+          "visualKey": "apvpug__1c__stranded__round__colors-unknown__p-85479a92cbaf20a6",
+          "sha256": "a9d0304205886e28e64c8c6467809f63792b7f2ebd02b3fcd6b279763deb6aba",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "апвпуг",
+              "productType": "power-cable",
+              "cores": 1,
+              "conductorMaterial": "aluminium",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "brown"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Сшитый полиэтилен",
+                "outerMaterial": "Полиэтилен",
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "visualizationType": "LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"aluminium\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"brown\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a9d0304205886e28e64c8c6467809f63792b7f2ebd02b3fcd6b279763deb6aba",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T07:49:27.356Z"
+          },
+          "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "db74151c-f5a6-443c-9e1b-67ed871fb68f"
+  },
+  "galleryPlacement": true
+}

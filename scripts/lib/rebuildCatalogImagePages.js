@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { withCatalogImagePolicy } from '../../shared/productImages.js';
+import { cableSectionVariantReader } from './cableCatalogProfile.js';
 import { isGeneratedCableImage } from '../../shared/generatedCableImagePath.js';
 
 const entries = (dir) =>
@@ -81,5 +82,5 @@ export async function rebuildCatalogImagePages({
       overridesPath,
     });
   };
-  await withCatalogImagePolicy(policy, render);
+  await withCatalogImagePolicy(policy && { ...policy, readProfile: policy.readProfile ?? cableSectionVariantReader(products) }, render);
 }

@@ -1,39 +1,29 @@
-import { cableGroupReferenceChoices, cableReferenceLayoutId } from './cableGroupReferences.js';
+import { cableCorrectionConstruction } from './cableCorrectionConstruction.js';
+import { makeVisualIdentity } from './cableVisualClassification.js';
+import { acquirePriceImportLock } from './importLock.js';
+import { cableGroupReferenceChoices } from './cableGroupReferences.js';
+import { cableReferenceLayoutId } from './cableReferenceCompatibility.js';
 import { cableRegistryReview } from './cableReviewPolicy.js';
 import familyVisualRules from '../../data/familyVisualRules.json' with { type: 'json' };
 import classificationRules from '../../data/cableVisualClassificationRules.json' with { type: 'json' };
 import { resolveFamilyVisualRule } from './familyVisualRules.js';
 import { loadCableCatalogItem } from './cableCatalogProfile.js';
-import { loadCableReviewDecisions } from './cableReviewDecisions.js';
-import { assertCableIllustrationPrompt, cableIllustrationRules, cableIllustrationRulesHash, selectCableIllustrationRules } from './cableIllustrationRules.js';
-import { validateVvgCutRevision, vvgCutPrompt, vvgCutQuality } from './cableVvgCutQuality.js';
-import { buildCableCompositionContract } from './cableCompositionContract.js';
-import { usesScreenedVvgStripping } from './cableStrippingComposition.js';
-import { cableGenerationClaimKey, cableGenerationReservationKey, findCableGenerationClaim, findHistoricalCatalogClaim, readCableGenerationClaims, reserveCableGeneration } from './cableGenerationClaims.js';
+import { assertCableIllustrationPrompt, cableIllustrationRules, cableIllustrationRulesHash, selectCableIllustrationRules, vvgCutPrompt, vvgCutQuality, buildCableCompositionContract } from './cableIllustrationRules.js';
+import { usesScreenedVvgStripping, deriveMulticoreComposition, multicoreCompositionPrompt, multicoreCompositionReviewChecks, inspectMulticoreComposition, deriveStrippingCompositionPreference, strippingCompositionPrompt, deriveMulticoreStrippingRule, multicoreStrippingPrompt } from './cableMulticoreComposition.js';
+import { describeCableGenerationClaim, findCableGenerationClaim, findHistoricalCableConductorClaim, indexedHistoricalApprovalHold, readCableGenerationClaims, refreshCablePaymentAliases, reserveCableGeneration, canRetryCableClaim } from './cableGenerationClaims.js';
 import { CABLE_FRAME_REVIEW_CHECKS } from './cableCoreGeometry.js';
 import { PNG } from 'pngjs';
-import { deriveMulticoreComposition, multicoreCompositionPrompt, multicoreCompositionReviewChecks, inspectMulticoreComposition } from './cableMulticoreComposition.js';
-import { selectCableGenerationReferences } from './cableApprovedStyleReference.js';
-import {deriveLayerContactRule,layerContactPrompt} from './cableLayerContact.js';
-import {deriveStrippingCompositionPreference,strippingCompositionPrompt} from './cableStrippingComposition.js';
+import { findApprovedGeometryReference, selectCableGenerationReferences } from './cableApprovedStyleReference.js';
+import { deriveLayerContactRule, layerContactPrompt, buildCableTechnicalProfile, technicalProfilePrompt, visibleCableSpecialElements } from './cableTechnicalProfile.js';
 import {
   outerSheathGeometryPrompt,
   deriveOuterSheathGeometry,
 } from './cableOuterSheathGeometry.js';
-import { findApprovedGeometryReference } from './cableGeometryReferences.js';
 import {
   prepareGeometryPilot,
   geometryPilotPrompt,
 } from './cableGeometryPilot.js';
-import {
-  deriveMulticoreStrippingRule,
-  multicoreStrippingPrompt,
-} from './cableMulticoreVisualRules.js';
-import { approvedCableVerificationContext, findExistingCatalogCable, findHistoricalCatalogApproval, selectReusableCableResults } from './cableApprovedResults.js';
-import {
-  buildCableTechnicalProfile,
-  technicalProfilePrompt,
-} from './cableTechnicalProfile.js';
+import { findExistingCatalogCable, loadCableApprovalProfiles, selectReusableCableResults } from './cableApprovedResults.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -47,6 +37,9 @@ import {
 export const PINNED_STYLE_SHA256 =
   '9efe6f176dd789859814e89c2e41571c3d8c18268fabb662ab5e1893e95dfa60';
 const hash = (b) => createHash('sha256').update(b).digest('hex');
+function cableReviewError(message) {
+  return Object.assign(new Error(message), { queueStatus: 'NEEDS_REVIEW' });
+}
 export async function loadCableImageStyle(root) {
   const buffer = await fs.readFile(path.join(root, 'cable-image-style.json'));
   if (hash(buffer) !== PINNED_STYLE_SHA256)
@@ -74,6 +67,8 @@ export async function loadCableImageStyle(root) {
   return style;
 }
 export async function prepareCableStyleRequest(root, profile, options) {
+  if (Object.keys(options ?? {}).some(key => !['geometryInput', 'geometryPilotSku', 'referenceChoices'].includes(key)))
+    throw Error('NEEDS_TECHNICAL_REVIEW: legacy generation modes are disabled');
   return buildCableStyleRequest(root, profile, await loadCableImageStyle(root), options);
 }
 
@@ -83,25 +78,88 @@ async function buildCableStyleRequest(
   style,
   {
     geometryInput = {},
-    editTarget = null,
-    strippingCorrection = null,
     geometryPilotSku = null,
-    geometryRevision = null,
-    vvgCutRevision = false,
-    vvgReviewRevision = false,
-    layoutRevision = null,
     referenceChoices = null,
     galleryCorrection = null,
+    referenceLibrary,
+    registry,
+    compactPrompt = false,
+    correctionConstruction = null,
+    visibleTwistedPairs = profile.pairedGroupSize === 2 ? profile.cores / 2 : 0,
   } = {}
 ) {
+  const transport = await fs.readFile(path.join(root, 'data/cableImageConfig.json'), 'utf8').then(JSON.parse).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return { provider: style.provider, apiBaseUrl: style.baseUrl, apiKeyEnv: 'IMAGE_API_KEY', model: style.model };
+  });
+  const catalogProfile = profile;
+  if (correctionConstruction) {
+    profile = correctionConstruction.profile;
+    visibleTwistedPairs = profile.pairedGroupSize === 2 ? profile.cores / 2 : 0;
+  }
   if (profile?.schematicAssumptions?.fireBarrier?.basis === 'unknown-barrier-construction' ||
       profile?.technicalConstruction?.fireBarrierStatus === 'present-not-exposed') {
     throw Error('NEEDS_TECHNICAL_REVIEW: для огнестойкого исполнения не подтверждены материал или расположение барьера');
   }
+  if (profile?.cores === 1 && profile.technicalConstruction) {
+    const wire = ({
+      бин: { finish: 'silver-plated', insulation: 'glass-fibre overwrap of combined glass-PTFE insulation', underlay: 'PTFE tape insulation' },
+      пал: { insulation: 'lacquer-impregnated heat-resistant fibrous insulation', underlay: 'thin PTFE-4 tape wrapping' },
+      мгшв: { finish: 'tinned', insulation: 'PVC insulation', underlay: 'thin fibrous yarn winding' },
+      'сип-3': { insulation: 'black light-stabilised cross-linked polyethylene', compactedAluminium: true },
+      нпп: profile.technicalConstruction.transcabUnscreened &&
+        { finish: 'tinned', insulation: 'halogen-free thermoplastic insulation', unshielded: true },
+      habiacablee2419: { finish: 'silver-plated', insulation: 'blue extruded PTFE insulation', strands: 19 },
+      бпдо: profile.shield && { finish: 'tinned', insulation: 'PTFE outer insulation', underlay: 'radiation-crosslinked polyethylene inner insulation' },
+      бпвл: profile.shield && { finish: 'tinned', insulation: 'PVC insulation', separator: 'lacquered textile braid over PVC and below the overall screen' },
+      ркгм: { insulation: 'silicone rubber', covering: 'woven glass-fibre braid impregnated with heat-resistant varnish' },
+    })[profile.family];
+    if (wire) {
+      const { finish, insulation, underlay, compactedAluminium, strands, unshielded, separator, covering } = wire;
+      profile = {
+        ...profile, conductorConstruction: 'stranded',
+        ...(finish && { conductorFinish: finish }),
+        ...(compactedAluminium && { conductorMaterial: 'aluminium' }),
+        ...(unshielded && { shield: false, shieldType: null }),
+        hasOuterJacket: Boolean(covering), outerJacket: covering ? 'natural glass fibre' : null,
+        coreColors: [compactedAluminium ? 'black' : ['мгшв', 'нпп', 'habiacablee2419'].includes(profile.family)
+          ? profile.outerJacket ?? profile.coreColors[0] : profile.coreColors[0]],
+        visualizationType: unshielded ? 'SIMPLE' : profile.visualizationType,
+        technicalConstruction: {
+          ...profile.technicalConstruction, insulationMaterial: insulation, outerMaterial: covering ?? null,
+          ...(underlay && { insulationUnderlay: underlay }),
+          ...(compactedAluminium && { conductorDetail: 'compact multiwire aluminium-alloy core with distinct wire faces' }),
+          ...(strands && { conductorDetail: 'exactly ' + strands + ' strands in one conductor' }),
+          ...(separator && { separator }),
+          ...(unshielded && { screen: false, screenType: null, screenPlacement: null }),
+        },
+      };
+    }
+  }
+  const construction = profile?.technicalConstruction;
+  const assumedJacket = profile?.schematicAssumptions?.['Наружная оболочка']?.basis === 'schematic-default';
+  const enamelOnly = profile?.cores === 1 && construction?.insulationMaterial === 'Эмаль' &&
+    (profile.hasOuterJacket === false || (assumedJacket && !construction.outerMaterial));
+  const lacqueredBraid = profile?.hasOuterJacket === true &&
+    (construction?.outerMaterial === 'Лакированная волокнистая оплётка' ||
+      (profile.family === 'бпвл' && assumedJacket && !construction?.outerMaterial));
+  const insulationOnlyWire = profile.cores === 1 && !construction?.outerMaterial &&
+    !profile.shield && !profile.armor && ['прка', 'нв4', 'sif'].includes(profile.family);
+  if ((enamelOnly || insulationOnlyWire) && assumedJacket) {
+    const assumptions = { ...profile.schematicAssumptions };
+    delete assumptions['Наружная оболочка'];
+    profile = { ...profile, hasOuterJacket: false, outerJacket: null, schematicAssumptions: assumptions,
+      ...(insulationOnlyWire && profile.outerJacket && {
+        coreColors: [profile.outerJacket], markingColors: [],
+      }) };
+  }
+  if (lacqueredBraid && !construction?.outerMaterial)
+    profile = { ...profile, technicalConstruction: { ...construction,
+      outerMaterial: 'Лакированная волокнистая оплётка' } };
   const geometryPilot = geometryPilotSku
     ? await prepareGeometryPilot(root, profile, geometryPilotSku)
     : null;
-  const geometryReference = await findApprovedGeometryReference(root, profile);
+  const geometryReference = await findApprovedGeometryReference(root, profile, registry);
   const outerSheathGeometry = deriveOuterSheathGeometry(profile);
   if (outerSheathGeometry === 'UNKNOWN')
     throw Error('NEEDS_TECHNICAL_REVIEW: outer sheath geometry unknown');
@@ -128,7 +186,7 @@ async function buildCableStyleRequest(
   )
     throw Error('NEEDS_REVIEW: exact core count/colours required');
   if (
-    !['copper', 'aluminium'].includes(profile.conductorMaterial) ||
+    !['copper', 'aluminium', 'steel'].includes(profile.conductorMaterial) ||
     !['solid', 'stranded'].includes(profile.conductorConstruction)
   )
     throw Error('NEEDS_REVIEW: conductor material/construction required');
@@ -145,11 +203,15 @@ async function buildCableStyleRequest(
       ['geometry', 'hasOuterJacket', 'conductorMaterial'].every(field =>
         rule.structure[field] == null || rule.structure[field] === profile[field]);
   });
-  const protectedGeometry = Boolean(profile.schematicAssumptions) ||
+  const documentedSip2Bundle = profile.family === 'сип-2' && profile.geometry === 'twisted-bundle' &&
+    profile.cores === 4 && profile.hasOuterJacket === false && profile.conductorConstruction === 'stranded' &&
+    profile.coreLayout?.sectionGroups?.some(group => group.role === 'N' && group.count === 1);
+  const protectedGeometry = (outerSheathGeometry === 'NO_COMMON_SHEATH' && (profile.cores === 2 || profile.family === 'сип-2' || (profile.cores === 3 && profile.armor) || (profile.cores <= 3 && profile.shield)) &&
+    Boolean(correctionConstruction?.anatomy)) || documentedSip2Bundle || Boolean(profile.schematicAssumptions) ||
     (outerSheathGeometry === 'NO_COMMON_SHEATH' && type === 'SIMPLE' && profile.cores === 1 && profile.geometry === 'round') || (outerSheathGeometry === 'ROUND' && profile.geometry === 'round') ||
     (outerSheathGeometry === 'FLAT' && profile.geometry === 'flat' && profile.family === 'shvvp' && profile.cores === 3) ||
     (outerSheathGeometry === 'FLAT' && profile.technicalConstruction?.reviewedFlatLayout === true &&
-      (profile.cores === 2 || (profile.cores === 4 && profile.pairedGroupSize === 2)));
+      (profile.cores === 2 || profile.cores === 3 || (profile.cores === 4 && profile.pairedGroupSize === 2)));
   if (
     typeof profile.armor !== 'boolean' ||
     typeof profile.shield !== 'boolean' ||
@@ -158,17 +220,16 @@ async function buildCableStyleRequest(
     throw Error('NEEDS_REVIEW: layer construction unknown');
   if (
     profile.armor &&
-    !['steel-tapes', 'steel-wires', 'corrugated-steel-tape'].includes(profile.armorType) &&
+    !['steel-tapes', 'steel-wires', 'aluminium-wires', 'corrugated-steel-tape'].includes(profile.armorType) &&
     !(profile.armorType === 'schematic-armor' && profile.schematicAssumptions?.['Тип брони'])
   )
     throw Error('NEEDS_REVIEW: unsupported armour');
   if (
-    (profile.specialElements || []).some(
+    visibleCableSpecialElements(profile).some(
       (x) =>
         ![
           'fire-barrier',
-          'drain-wire',
-          ...(geometryPilot || geometryReference ? ['twisted-insulated-cores'] : []),
+          ...(geometryPilot || geometryReference || documentedSip2Bundle ? ['twisted-insulated-cores'] : []),
         ].includes(x)
     )
   )
@@ -179,81 +240,19 @@ async function buildCableStyleRequest(
     profile.specialElements?.includes('fire-barrier');
   if (layered && !type.includes('LAYERED'))
     throw Error('NEEDS_REVIEW: type/layer conflict');
-  const technicalProfile = buildCableTechnicalProfile(profile);
+  const technicalProfile = buildCableTechnicalProfile(profile, { geometryRequirements, outerSheathGeometry });
+  if (correctionConstruction?.anatomy)
+    technicalProfile.targetAssembly = correctionConstruction.anatomy;
+  if (correctionConstruction?.opticalAssembly) technicalProfile.opticalAssembly = correctionConstruction.opticalAssembly;
+  if (correctionConstruction?.heatingAssembly) technicalProfile.heatingAssembly = correctionConstruction.heatingAssembly;
+  const technicalPrompt = technicalProfilePrompt(technicalProfile, { compact: compactPrompt });
+  const assemblyPrompt = correctionConstruction?.coaxialSubassembly
+    ? technicalPrompt.replace('NO SCREEN.', 'No overall screen. The coaxial subassembly has its own nested metallic screen.')
+    : technicalPrompt;
   const screenedCompact = usesScreenedVvgStripping(profile);
-  let multicoreStripping = screenedCompact ? null : deriveMulticoreStrippingRule(profile);
+  const multicoreStripping = screenedCompact ? null : deriveMulticoreStrippingRule(profile);
   const cutQuality = vvgCutQuality(profile, technicalProfile);
-  let cutRevision = null;
-  let target = null;
-  if (editTarget || strippingCorrection || geometryRevision || vvgCutRevision || vvgReviewRevision) {
-    if (vvgCutRevision && (!editTarget || strippingCorrection || geometryRevision || geometryPilotSku))
-      throw Error('VVG correction requires one saved draft or approved source');
-    if (vvgReviewRevision && (!editTarget || strippingCorrection || geometryRevision || geometryPilotSku || vvgCutRevision))
-      throw Error('VVG review revision requires one previously reviewed source');
-    const validRevision =
-      geometryPilot &&
-      ((geometryPilotSku === 'YU-0005219' &&
-        geometryRevision === 'tight-flat-sheath') ||
-        (geometryPilotSku === 'YU-0004818' &&
-          geometryRevision === 'compact-sip-ends'));
-    if (
-      geometryRevision &&
-      (!validRevision || !editTarget || strippingCorrection)
-    )
-      throw Error('NEEDS_REVIEW: unsupported geometry revision');
-    if (
-      !geometryRevision && !vvgCutRevision && !vvgReviewRevision &&
-      (!editTarget ||
-        !strippingCorrection ||
-        !multicoreStripping ||
-        strippingCorrection.min !== 1.25 ||
-        strippingCorrection.max !== 1.3)
-    )
-      throw Error('NEEDS_REVIEW: unsupported targeted stripping correction');
-    const targetPath = path.resolve(root, editTarget);
-    const actualTarget = await fs.realpath(targetPath);
-    const actualRoot = await fs.realpath(root);
-    const approvedArchive = path.join(actualRoot, 'data/cable-approved-results') + path.sep;
-    if (!actualTarget.startsWith(path.join(actualRoot, 'outputs') + path.sep) &&
-        !(vvgCutRevision && actualTarget.startsWith(approvedArchive)) &&
-        !(vvgReviewRevision && actualTarget.startsWith(path.join(actualRoot, 'data/product-image-metadata/review-decisions') + path.sep)))
-      throw Error('Edit target must be a saved draft inside outputs');
-    const bytes = await fs.readFile(actualTarget);
-    validateCableImagePng(bytes, {
-      background: 'transparent',
-      composition: { rightEdgeCrop: false },
-    });
-    target = {
-      path: targetPath,
-      sha256: hash(bytes),
-      role: 'previous-generation-edit-target',
-    };
-    if (vvgCutRevision) {
-      const source = JSON.parse(await fs.readFile(path.join(path.dirname(targetPath), 'group.json')));
-      cutRevision = validateVvgCutRevision({
-        quality: cutQuality, profile, sourceProfile: source.profile, sourceSha256: target.sha256,
-      });
-    }
-    if (vvgReviewRevision) {
-      const source = (await loadCableReviewDecisions(root))
-        .find(({ decision }) => decision.sha256 === target.sha256 && decision.disposition === 'NEEDS_CORRECTION');
-      const sourceGroup = source && JSON.parse(await fs.readFile(path.join(source.decisionDir, 'group.json')));
-      const mode = screenedCompact ? 'screened-compact-stripping'
-        : ['vvgng-a-frls', 'vvg-catalog-frls'].includes(profile.family) && profile.cores === 1 ? 'frls-layer-allowlist' : null;
-      if (!mode || !sourceGroup || hash(JSON.stringify(sourceGroup.profile)) !== hash(JSON.stringify(profile)))
-        throw Error('NEEDS_REVIEW: correction source or construction does not match the durable review');
-      cutRevision = { version: 'vvg-review-revision-1', mode, sourceSha256: target.sha256 };
-      multicoreStripping = null;
-    }
-    if (!geometryRevision && !cutRevision)
-      multicoreStripping = {
-        ...multicoreStripping,
-        insulatedCoreExposedLengthRatio: { min: 1.25, max: 1.3 },
-        correctionBaseline: target,
-        correction:
-          'Move jacket cut RIGHT relative to fixed bare-metal ends; no global scaling',
-      };
-  }
+  const cutRevision = galleryCorrection && { version:'gallery-correction-1', sourceSha256:galleryCorrection.sha256 };
   const perimeterFive = cableReferenceLayoutId(profile) === 'five-perimeter';
   const layout = perimeterFive ? {
     id: 'five-perimeter', requiresReviewedLayout: true,
@@ -265,45 +264,22 @@ async function buildCableStyleRequest(
       : profile.geometry === 'flat' ? 'Keep the target cores side by side within the flat cross-section.'
       : 'Arrange the exact target core count as one compact bundle about the cable axis, matching any group sizes in the contract. Each tip remains separately visible.',
   };
-  if (layoutRevision) {
-    if (target || layoutRevision.sku !== 'YU-0002637' || !perimeterFive ||
-        layoutRevision.sha256 !== '89709f81046132fe86750af532397830cccb2c0e5658451501010f0394ca211d')
-      throw Error('Invalid perimeter-layout revision');
-    cutRevision = { version: 'family-layout-revision-1', mode: layout.id, sourceSha256: layoutRevision.sha256 };
-  }
-  if (galleryCorrection) {
-    if (target || cutRevision) throw Error('Conflicting correction modes');
-    cutRevision = { version:'gallery-correction-1', sourceSha256:galleryCorrection.sha256 };
-  }
-  let approvedReferences = [];
-  let referenceSelection = null;
-  if (!target) {
-    const preferred = referenceChoices ?? await cableGroupReferenceChoices(root, profile);
-    try {
-      const selection = await selectCableGenerationReferences(root, profile, {
-        layout,
-        preferred,
-        excludeSha256: reference.sha256,
-      });
-      approvedReferences = selection.selected;
-      referenceSelection = { librarySize: selection.librarySize, compatible: selection.compatibleReferenceCount,
-        ranking: selection.ranking, choices:selection.choices, groupChoices:selection.groupChoices };
-    } catch (error) {
-      if (error.code !== 'ENOENT') throw error;
-      if (preferred?.primary || preferred?.geometry)
-        throw Error('Файл назначенного референса или его запись в архиве отсутствует. Проверьте назначения группы.',{cause:error});
-    }
-  }
+  const preferred = referenceChoices ?? await cableGroupReferenceChoices(root, profile);
+  const selection = await selectCableGenerationReferences(root, profile, {
+    layout, preferred, excludeSha256: reference.sha256, referenceLibrary, registry,
+  });
+  const approvedReferences = selection.selected;
+  const referenceSelection = { librarySize: selection.librarySize, compatible: selection.compatibleReferenceCount,
+    ranking: selection.ranking, choices: selection.choices, groupChoices: selection.groupChoices };
   const approvedStyleReference = approvedReferences[0] ?? null;
-  if (!target && !geometryPilot && !geometryReference && !familyTemplate && !protectedGeometry &&
+  if (!geometryPilot && !geometryReference && !familyTemplate && !protectedGeometry &&
       !approvedReferences.some(entry => entry.role === 'GEOMETRY_MATCH'))
-    throw Error('NEEDS_REVIEW: unsupported layout for protected style: ' + outerSheathGeometry +
+    throw cableReviewError('NEEDS_REVIEW: unsupported layout for protected style: ' + outerSheathGeometry +
       ', ' + profile.cores + ' cores, ' + type);
   const referenceStatus = approvedStyleReference?.role || 'PROTECTED_STYLE_ONLY';
-  const referenceEntries = target ? [target] : approvedReferences;
-  const uniqueReferences = [...new Set(referenceEntries.map(entry => entry.sha256))];
+  const uniqueReferences = [...new Set(approvedReferences.map(entry => entry.sha256))];
   const positionOf = sha256 => uniqueReferences.indexOf(sha256) + 2;
-  const additionalReferences = target ? [target] : uniqueReferences.map(sha256 =>
+  const additionalReferences = uniqueReferences.map(sha256 =>
     approvedReferences.find(entry => entry.sha256 === sha256)).map(entry => ({
     ...entry,
     permission: {
@@ -322,97 +298,148 @@ async function buildCableStyleRequest(
         prohibitedTransfer: ['all construction anatomy', ...(screenedCompact ? ['axial insulation exposure lengths'] : [])],
       },
     },
-    ...referenceEntries.map(({ sha256, visualKey, role, allowedUse, evidence, rank }) => ({
+    ...approvedReferences.map(({ sha256, visualKey, role, allowedUse, evidence, rank }) => ({
       position: positionOf(sha256),
-      role: target ? 'historical-edit-target' : role,
+      role,
       sha256,
       ...(visualKey && { visualKey }),
       ...(allowedUse && { allowedUse }),
       ...(evidence && { evidence, rank }),
-      ...(target && {
-        allowedUse: 'same-construction source canvas for a targeted edit only',
-        evidence: {
-          technicalFamily: profile.family, approvalStatus: 'EDIT_TARGET_NOT_A_POSITIVE_REFERENCE',
-          prohibitedTransfer: ['the diagnosed defect', 'any feature outside the technical contract'],
-        },
-      }),
     })),
   ];
   const geometricInput = referenceInputs.find(input => input.role === 'GEOMETRY_MATCH');
-  const sharedReference = uniqueReferences.length < referenceEntries.length;
+  const sharedReference = uniqueReferences.length < approvedReferences.length;
   const supplementalInstructions = approvedReferences.length
     ? ' ' + approvedReferences.map(({ sha256, role, allowedUse, evidence }) =>
       `INPUT ${positionOf(sha256)} (${role}): use only ${allowedUse}. ${sharedReference ? 'For this role, do' : 'Do'} not transfer ${evidence.prohibitedTransfer.join(', ')}.`).join(' ') +
       (sharedReference ? ' The same uploaded image has both roles. Apply each permission and restriction within its stated role.' : '') +
-      ' The target contract governs all core counts, colours, conductor properties and layers. Input 1 controls the protected camera and scale.'
+      ' The target contract governs all core counts, colours, conductor properties and layers. Input 1 controls the protected camera and scale. No reference transfers its background, glow, shadow, haze or surrounding light spill.'
     : '';
   const strippingComposition = screenedCompact ? null : deriveStrippingCompositionPreference(profile);
   const layerContact = deriveLayerContactRule(profile, technicalProfile);
-  const multicoreComposition = deriveMulticoreComposition(profile, {
-    historicalTargetedEdit: Boolean(target),
-  });
-  const activeRules = selectCableIllustrationRules(profile, technicalProfile, { editTarget: Boolean(target) });
+  const multicoreComposition = deriveMulticoreComposition(profile);
+  const activeRules = selectCableIllustrationRules(profile, technicalProfile);
   const ruleTrace = { version: cableIllustrationRules.version, sha256: cableIllustrationRulesHash,
     ids: activeRules.map(rule => rule.id) };
   const visualCompositionContract = buildCableCompositionContract(profile, {
-    editTarget: target, multicoreComposition, strippingComposition, multicoreStripping,
+    multicoreComposition, strippingComposition, multicoreStripping,
   });
-  const prompt =
+  const transparentCutout = 'TRANSPARENT CUTOUT: render the cable as an isolated opaque object in an empty RGBA canvas. Every pixel outside the physical cable silhouette must have alpha 0, including the top, bottom and left margins and the space between exposed cores. Intermediate alpha is confined to a narrow antialiased object edge. Lighting, reflections and highlights exist only on the actual cable surfaces. Do not render a floor, backdrop, gradient, vignette, fog, bloom, glow, light spill, cast shadow or ambient shadow outside the object. Discard any background or atmospheric effects visible in reference images; transfer surface lighting only.';
+  const prompt = transparentCutout + ' ' +
     (!profile.schematicAssumptions && profile.technicalConstruction?.source === 'catalog-construction-1'
       ? 'Use only the provided catalog facts. Do not research or consult outside technical documentation or infer missing construction. ' : '') +
     (profile.schematicAssumptions
       ? 'SCHEMATIC ILLUSTRATION. The unconfirmedRenderingAssumptions in the contract are rendering conventions only. Use them for the illustration and do not claim them as product specifications. Do not research or add external information. Do not expose any other undocumented layer. ' : '') +
-    'TECHNICAL_CONTRACT (immutable anatomy). ' + technicalProfilePrompt(technicalProfile) +
-    ' VISUAL_COMPOSITION_CONTRACT ' + JSON.stringify(visualCompositionContract) +
+    'TECHNICAL_CONTRACT (immutable anatomy). ' + assemblyPrompt +
+    (technicalProfile.targetAssembly ? ' TARGET ASSEMBLY: ' + technicalProfile.targetAssembly + ' ' : '') +
+    (visibleTwistedPairs
+      ? ` Show exactly ${visibleTwistedPairs} visibly twisted pairs. The two insulated cores of each pair helically wind around one another along the exposed insulated length, with a clearly visible crossover. Keep pairs separate and every metal tip distinct and visible. `
+      : '') +
+    (outerSheathGeometry === 'NO_COMMON_SHEATH' && technicalProfile.insulatedCoreCount === 1 &&
+      technicalProfile.layers.length === 1 && technicalProfile.layers[0].role === 'individual-insulation'
+      ? ' Single insulated wire: show one continuous insulation layer from the sole stripped edge to the right frame edge. Show exactly one diameter transition from bare conductor to insulation. Preserve this one-layer cross-section across the whole image. '
+      : '') +
+    (technicalProfile.layers.some(layer => layer.scope === 'overall-over-screen')
+      ? ' STEP ORDER, moving from RIGHT to LEFT toward the exposed cores: outer black jacket, helical round steel wire armor, black polymer bedding sleeve, thin silver mesh screen, any belt tape listed in the contract, then twisted pairs with their own screens only if listed. The black bedding sleeve must sit between the round armor wires and the common screen. The steel wires and screen must never touch. '
+      : '') +
+    (technicalProfile.layers.some(layer => layer.role === 'screen' && layer.scope === 'each-core')
+      ? ' HIGH-VOLTAGE PHASE CONSTRUCTION: expose a separate thin silver mesh screen on EACH of the three phase cores. There is no overall metallic screen band around the bundle. Moving from each metal tip toward its own insulated phase, show a short black conductor screen, XLPE, a second thin black semiconductive screen, then its individual silver mesh screen. Keep three complete visible phase stacks. '
+      : '') +
+    (profile.family === 'сбвбпу' && profile.cores === 48
+      ? ' COUNT LAYOUT: four compact depth groups, each containing exactly six twisted pairs, twelve distinct copper cut faces. Stagger the four groups along the axis enough to see all 48 cut faces. The water-blocking tape is matte fibrous polymer, not reflective metal. '
+      : '') +
+    (['вэовкв-вп', 'мкэкшв'].includes(profile.family) && profile.pairedGroupSize === 2 && profile.cores === 16 && profile.technicalConstruction?.innerSheathOverScreen
+      ? ' COUNT LAYOUT: four compact depth positions with two distinct twisted pairs at each position. Show all eight pairs, with two independently visible copper cut faces in every pair. Avoid a single vertical column hiding the back pairs. '
+      : '') +
+    (profile.family === 'зкп' && profile.pairedGroupSize === 4
+      ? ' STAR QUAD: four individually insulated conductors at the corners of a square around a thin nonmetallic centering cord. Along the exposed length show one clear helical crossover as the entire quad rotates together around its axis. Do not align the four cores as parallel straight rods. Show exactly four metal tips and no independently twisted pairs. The centering cord must never have a metal tip. '
+      : '') +
+    (profile.family === 'вэквкв-вп' && profile.cores === 12
+      ? ' Keep six visible twisted pairs in a compact 2-by-3 depth arrangement, exactly two tips in each pair for twelve separate metal tips. Stagger front and back pairs axially so no tip is hidden. Keep the short mica step on each of the twelve conductors. '
+      : '') +
+    (documentedSip2Bundle
+      ? ' Show an open helically twisted bundle all the way to the right frame edge, with four individually black-insulated conductors still distinguishable on the right. No continuous common jacket or cut jacket lip. Show exactly three equal larger phase tips and one slightly smaller neutral messenger tip. ALL FOUR exposed tips and cut faces must be cool silver-grey ALUMINIUM, never copper-colored. Each tip is a compact bundle of distinct metal strands with individually visible silver strand ends. The protected reference supplies lighting only, never the metal hue or a solid rod. '
+      : '') +
+    (technicalProfile.conductorDetail ? ' Show ' + technicalProfile.conductorDetail + '. ' : '') +
+    (enamelOnly ? ' Render the enamel as an extremely thin lacquer film directly on the single conductor, with only a subtle step at the short stripped metal tip. ' : '') +
+    (lacqueredBraid ? ' The outer-jacket role is fulfilled solely by thin lacquered textile braid. Show fine visible textile weave over the PVC insulation. Do not add a smooth polymer tube, metal mesh or any extra covering. ' : '') +
+    (compactPrompt
+      ? ` Composition: ${visualCompositionContract.framing}; ${visualCompositionContract.layout}; ${visualCompositionContract.cutPlane}. `
+      : ' VISUAL_COMPOSITION_CONTRACT ' + JSON.stringify(visualCompositionContract)) +
     (familyTemplate || protectedGeometry ? ' Use the target construction and composition contracts for target layout; images define style and only their permitted reference features. ' : '') +
-    ' Composition adjustments must never change the technical contract. ' + layerContactPrompt(layerContact) +
+    ' ' + layerContactPrompt(layerContact) +
     multicoreCompositionPrompt(multicoreComposition) +
     supplementalInstructions +
     (galleryCorrection ? ' REVIEW CORRECTION (subordinate to the technical contract): ' +
       JSON.stringify({ reason:galleryCorrection.reason, note:galleryCorrection.note }) + '. ' : '') +
-    (!target ? ' CORE ARRANGEMENT: ' + layout.instruction +
-      (geometricInput ? ' Use the geometry image for positions only.' : ' Use this explicit layout diagram in words; no geometric PNG is supplied.') : '') +
+    (' CORE ARRANGEMENT: ' + layout.instruction +
+      (geometricInput ? ' Use the geometry image for positions only.' : ' Use this explicit layout diagram in words; no geometric PNG is supplied.')) +
     vvgCutPrompt(cutQuality) +
-    (cutRevision?.mode === 'flush-filling' ? ' In INPUT 2 trim only the excess visible fill back to the jacket cut plane. Do not shift the jacket cut, change the core arrangement, insulation thickness or any stripping length.' : '') +
-    (vvgCutRevision ? ' INPUT 2 is the exact correction target. Apply only the VVG cut-quality correction above. Preserve the original copper tips, exposed metal lengths, insulation colors, material, view, and overall scale. Render a truly transparent background with no halo.' : '') +
-    (cutRevision?.mode === 'screened-compact-stripping'
-      ? ' INPUT 2 is the exact correction target. Shorten only the visible insulated lengths relative to the screen and outer sheath steps. Preserve metal tips, layout, diameters, insulation walls, layer inventory, order, geometry and scale.' : '') +
-    (cutRevision?.mode === 'frls-layer-allowlist'
-      ? ' INPUT 2 is the exact correction target. Remove only visible steps outside the TECHNICAL_CONTRACT allowlist. Preserve the short mica step and the documented inner and outer PVC sheaths. Keep all other positions, geometry, stripping lengths and scale.' : '') +
     ' ' + activeRules.flatMap(rule => rule.prompt ?? []).join(' ') +
-    ` Use the attached USER-APPROVED ${type} reference as the mandatory visual standard, version ${style.version}. This reference defines style, scale, composition, tilt, camera, materials appearance, lighting, detail, left margin, proportions and exposed metal/insulation lengths${screenedCompact ? ', except insulation exposure which must follow SCREENED VVG COMPACT STRIPPING' : multicoreStripping || strippingComposition ? ', except the applicable insulated-core exposure amendment below' : ''}. Preserve these parameters; no artistic experiments. Rebuild internal geometry as required by the supplied technical contract: exact insulated core count, colours, actual conductor material, solid/stranded construction and documented layers/family details. Do not copy the reference core count when it differs from target. ${profile.conductorMaterial === 'aluminium' ? 'ALUMINIUM conductors, silver-grey, never copper.' : 'COPPER conductors.'} ${profile.conductorConstruction === 'solid' ? 'Each core contains one SOLID conductor.' : 'Each core is STRANDED; show fine wires inside each core, not extra insulated cores.'} EXACTLY ${profile.cores} insulated cores. Compact volumetric bundle, never flat fan. Intact body on RIGHT continues beyond right canvas edge; stripped end and bare conductor extensions on LEFT fully visible. Match reference bare-metal length with clear insulation boundary; no ferrules/lugs. Include only documented construction layers; never add screen/armour if false. True transparent PNG, no dark halos, haze, baked shadows, background residue, text or logos. Nominal section does not change overall reference scale. ${coreGeometryPrompt(geometryRequirements)} Target visualProfile: ${JSON.stringify(profile)}. Mandatory constraints: ${JSON.stringify(style.constraints)}. ${strippingComposition && !target ? strippingCompositionPrompt(strippingComposition, referenceInputs.find(input => input.role === 'FAMILY_PRIMARY')?.position ?? 1) : multicoreStrippingPrompt(multicoreStripping)} ${target && !geometryRevision && !cutRevision ? 'TARGETED EDIT: image 1 is the immutable generic STYLE reference only. Image 2 is the PREVIOUS GENERATION of the target cable and is the spatial edit target. Keep all target conductor ends anchored at their existing positions, same length and diameter. Move the black common jacket cut/opening to the RIGHT along the cable axis, exposing 25-30% more of each black insulated core than IMAGE 2. Do NOT move the copper ends left or scale any object. The elliptical jacket mouth moves right, the black insulation becomes visible in the newly uncovered area. Preserve jacket wall thickness, exact target core count, camera, tilt, canvas and global scale of image 2. This targeted 25-30% correction overrides the default 20-25% instruction. No extra ends. Do not transfer anatomy from image 1.' : ''} ${geometryPilot ? geometryPilotPrompt(geometryPilot, profile) : ''} ${outerSheathGeometryPrompt(profile)} ${geometryReference ? 'Supplemental user-approved construction reference exists for this exact profile; preserve its image through APPROVED reuse.' : ''} ${geometryRevision ? geometryRevisionPrompt(geometryRevision) : ''}`;
-  assertCableIllustrationPrompt(activeRules, prompt);
+    ` Use the attached USER-APPROVED ${type} reference as the mandatory visual standard, version ${style.version}. This reference defines style, scale, composition, tilt, camera, surface rendering quality, lighting on cable surfaces only, detail, left margin, proportions and exposed metal/insulation lengths${screenedCompact ? ', except insulation exposure which must follow SCREENED VVG COMPACT STRIPPING' : multicoreStripping || strippingComposition ? ', except the applicable insulated-core exposure amendment below' : ''}. Preserve these parameters; no artistic experiments. ${outerSheathGeometry === 'FLAT' ? 'Maintain the documented flat cross-section with side-by-side cores within the sheath; do not turn it into a round bundle or spread the exposed ends into a fan.' : 'Keep the documented arrangement compact; do not fan out the exposed ends.'} Intact body on RIGHT continues beyond right canvas edge; stripped end and bare conductor extensions on LEFT fully visible. Match reference bare-metal length with clear insulation boundary; no ferrules/lugs. True transparent PNG, no dark halos, haze, baked shadows, background residue, text or logos. Nominal section does not change overall reference scale. ${coreGeometryPrompt(geometryRequirements)} Mandatory constraints: ${JSON.stringify(style.constraints)}. ${strippingComposition ? strippingCompositionPrompt(strippingComposition, referenceInputs.find(input => input.role === 'FAMILY_PRIMARY')?.position ?? 1) : multicoreStrippingPrompt(multicoreStripping)} ${geometryPilot ? geometryPilotPrompt(geometryPilot, profile) : ''} ${outerSheathGeometryPrompt(profile)} ${geometryReference ? 'Supplemental user-approved construction reference exists for this exact profile; preserve its image through APPROVED reuse.' : ''} ${compactPrompt ? '' : transparentCutout}`;
+  const finalPrompt = correctionConstruction?.heatingAssembly
+    ? transparentCutout + ' Protected input 1 is the mandatory visual standard for camera, scale and rendering quality only. True transparent PNG. ' +
+      'Intact body on RIGHT continues beyond right canvas edge. Keep the smallest practical clear left margin and every applicable stripping step separately legible. ' +
+      'One-to-one numbered core/end mapping applies to the exposed bus conductors or heating element described below. ' +
+      'MANDATORY CORE GEOMETRY: preserve the documented heating element arrangement and cross-section. ' +
+      `OUTER_SHEATH_GEOMETRY=${technicalProfile.heatingAssembly.geometry.toUpperCase()}. ` +
+      'Visible layers are an exhaustive allowlist: ' + technicalProfile.targetAssembly +
+      ' Heating assembly: ' + JSON.stringify(technicalProfile.heatingAssembly) + ' ' +
+      (technicalProfile.heatingAssembly.screen === null ? '' :
+        'UNIVERSAL SYMBOLIC SCREEN: show the screening assembly as one thin, flexible silver layer with fine crossing lines. The documented screen material does not set the rendered color or texture. ') +
+      activeRules.flatMap(rule => rule.prompt ?? []).join(' ')
+    : correctionConstruction?.optical
+    ? transparentCutout + ' Protected input 1 is the mandatory visual standard for camera, lighting and surface quality only. True transparent PNG. ' +
+      'Intact body on RIGHT continues beyond right canvas edge. Keep the smallest practical clear left margin. ' +
+      'One-to-one numbered core/end mapping applies to the optical fibres only. MANDATORY CORE GEOMETRY: glass fibres inside their protective optical module or modules as specified below. No electrically conductive cores. ' +
+      'OUTER_SHEATH_GEOMETRY=ROUND. Render every applicable stripping step separately legible. Visible layers are an exhaustive allowlist: ' +
+      technicalProfile.targetAssembly + ' FUTURE COMMON-SHEATH COMPOSITION PREFERENCE: keep enough of the exposed optical module visible for its layers to be read. ' +
+      activeRules.flatMap(rule => rule.prompt ?? []).join(' ')
+    : technicalProfile.bareConductor
+    ? transparentCutout + ' ' + technicalProfilePrompt(technicalProfile) +
+      ' Use input 1 as the mandatory visual standard for camera, scale and lighting only. True transparent PNG. ' +
+      'Intact body on RIGHT continues beyond right canvas edge as the same bare metal. Keep the smallest practical clear left margin. ' +
+      'One-to-one numbered core/end mapping: the single end is the cut face of the entire strand bundle. ' +
+      'MANDATORY CORE GEOMETRY: one round strand bundle of constant diameter. OUTER_SHEATH_GEOMETRY=NO_COMMON_SHEATH. ' +
+      'Visible layers are an exhaustive allowlist: none. Without insulation, every applicable stripping step separately legible means the cut face alone.'
+    : prompt;
+  assertCableIllustrationPrompt(activeRules, finalPrompt);
   return {
     ruleTrace,
+    manualChecksRequired: [...new Set([
+      ...CABLE_STYLE_REVIEW_CHECKS, ...CABLE_FRAME_REVIEW_CHECKS, ...(cutQuality?.checks ?? []),
+      ...multicoreCompositionReviewChecks(multicoreComposition),
+      ...(perimeterFive ? ['fivePerimeterAllCoresInsideJacket'] : []),
+      ...activeRules.flatMap(rule => rule.review ?? []),
+    ])],
     standardVersion: style.version,
     standardSha256: PINNED_STYLE_SHA256,
     reference: { ...reference },
     endpoint: style.endpoint,
     model: style.model,
-    prompt,
-    profile,
+    prompt: finalPrompt,
+    profile: catalogProfile,
+    ...(correctionConstruction && { renderingProfile: profile }),
     geometryRequirements,
     technicalProfile,
     visualCompositionContract,
     referenceSelection,
-    ...(!target && { coreArrangement: { ...layout, mode: geometricInput ? 'GEOMETRIC_REFERENCE' : 'EXPLICIT_SCHEME' } }),
+    coreArrangement: { ...layout, mode: geometricInput ? 'GEOMETRIC_REFERENCE' : 'EXPLICIT_SCHEME' },
     multicoreStripping,
     multicoreComposition,
     strippingComposition,
     layerContact,
-    editTarget: target,
     geometryPilot,
-    geometryRevision,
     cutQuality,
     cutRevision,
     ...(galleryCorrection && { galleryCorrection }),
     geometryReference,
     outerSheathGeometry,
     config: {
-      provider: style.provider,
-      apiBaseUrl: style.baseUrl,
-      apiKeyEnv: 'IMAGE_API_KEY',
-      model: style.model,
+      provider: transport.provider,
+      apiBaseUrl: transport.apiBaseUrl,
+      apiKeyEnv: transport.apiKeyEnv,
+      model: transport.model,
       imageEndpoint: 'edits',
       referenceImage: path.join(root, reference.path),
       requiredReferenceSha256: reference.sha256,
@@ -443,43 +470,60 @@ export async function generateCableStyleDraft({
   providerFactory = createImageProvider,
   sku,
   dryRun = false,
-  confirmedOnly = false,
   approvedSha,
+  catalog,
+  queueGroup,
+  previewSnapshot,
+  visibleTwistedPairs = 0,
+  retryUnknownClaim,
 }) {
-  if (requestOptions?.geometryPilotSku || requestOptions?.geometryRevision || requestOptions?.strippingCorrection ||
-      requestOptions?.editTarget || requestOptions?.vvgCutRevision || requestOptions?.vvgReviewRevision)
+  const replacementBatch = requestOptions?.replacementBatch;
+  if (Object.keys(requestOptions ?? {}).some(key => !['correctionSourceSha', 'replacementBatch'].includes(key)) ||
+      (replacementBatch !== undefined && (!/^[a-z0-9-]+$/u.test(replacementBatch) ||
+        requestOptions.correctionSourceSha)))
     throw Error('NEEDS_TECHNICAL_REVIEW: legacy generation modes are disabled');
-  const catalog = await loadCableCatalogItem(root, sku);
-  const style = await loadCableImageStyle(root);
+  catalog ??= await loadCableCatalogItem(root, sku);
+  if (previewSnapshot && !dryRun) throw Error('Preview snapshots cannot submit paid requests');
+  const { style = await loadCableImageStyle(root), bindings, registry: snapshotRegistry, approvals: cachedApprovals } =
+    previewSnapshot ?? {};
   if (!Object.values(requestOptions ?? {}).some(Boolean) && !profile && !visualKey) {
-    const existing = await findExistingCatalogCable({root,catalog,style});
-    if (existing) return {
-      status: 'EXISTING_STANDARD_APPROVED', approvedDraftDir: existing.absoluteDraftDir,
-      sha256: existing.sha256, visualKey: existing.visualKey, automaticProductionBinding: false,
-    };
+    const existing = await findExistingCatalogCable({ root, catalog, style, bindings, registry: cachedApprovals?.registry ?? snapshotRegistry });
+    if (existing) {
+      if (approvedSha && approvedSha !== existing.sha256)
+        throw cableReviewError('NEEDS_REVIEW: existing binding requires reconciliation: ' + sku);
+      return {
+        status: 'EXISTING_STANDARD_APPROVED', sku, image: existing.image,
+        approvedDraftDir: existing.absoluteDraftDir, sha256: existing.sha256,
+        visualKey: existing.visualKey, automaticProductionBinding: false,
+      };
+    }
   }
   if (catalog.issues.length)
     throw Error('NEEDS_TECHNICAL_REVIEW: ' + catalog.issues.join(' | '));
-  if (confirmedOnly && catalog.profile.schematicAssumptions)
-    throw Error('NEEDS_TECHNICAL_REVIEW: catalog construction is incomplete for ' + sku +
-      ' (' + Object.keys(catalog.profile.schematicAssumptions).join(', ') + ')');
   if ((profile && hash(JSON.stringify(profile)) !== hash(JSON.stringify(catalog.profile))) ||
       (visualKey && visualKey !== catalog.visualKey))
     throw Error('NEEDS_TECHNICAL_REVIEW: requested construction differs from the catalog');
-  profile = catalog.profile;
-  visualKey = catalog.visualKey;
-  const reusable = !requestOptions?.correctionSourceSha &&
-    await selectReusableCableResults({
-      root, visualKey, profile, family: catalog.product.markFamily,
-      request: approvedCableVerificationContext(style, profile),
-      catalog, includeAlternatives: dryRun,
-    });
-  const { selected, alternatives } = reusable || {};
-  const approved = approvedSha && selected?.sha256 !== approvedSha
-    ? alternatives?.find(option => option.sha256 === approvedSha)
-    : selected;
+  profile = queueGroup?.profile ?? catalog.profile;
+  if (queueGroup && catalog.source?.colorSources?.outerJacket?.basis === 'explicit-sku')
+    profile = { ...profile, outerJacket: catalog.profile.outerJacket };
+  visualKey = queueGroup ? makeVisualIdentity(profile).visualKey : catalog.visualKey;
+  const approvals = cachedApprovals ?? await loadCableApprovalProfiles(root, snapshotRegistry);
+  const plans = previewSnapshot?.profiles;
+  const profileKey = plans && JSON.stringify([visualKey, profile]);
+  if (plans && !plans.has(profileKey)) plans.set(profileKey, {});
+  const plan = plans?.get(profileKey);
+  const findReusable = () => selectReusableCableResults({
+    root, visualKey, profile, style, approvedSha, approvals, allowIncompatibleApproval: Boolean(replacementBatch),
+  });
+  const reusable = !requestOptions?.correctionSourceSha && await (
+    plan && !approvedSha ? (plan.reuse ??= findReusable()) : findReusable()
+  );
+  const { selected: approved, alternatives = [] } = reusable || {};
   if (approvedSha && !approved?.APPROVED_FOR_CATALOG)
-    throw Error('NEEDS_REVIEW: approve this exact PNG for the SKU in the gallery first: ' + sku);
+    throw cableReviewError('NEEDS_REVIEW: approve this exact PNG for the SKU in the gallery first: ' + sku);
+  if (!approved && alternatives.length)
+    return { status: 'MULTIPLE_APPROVED_IMAGES', sku,
+      alternatives: alternatives.map(({ sha256, visualKey }) => ({ sha256, visualKey })) };
   if (approved)
     return {
       status: 'APPROVED_DRAFT_NOT_PUBLISHED',
@@ -495,35 +539,27 @@ export async function generateCableStyleDraft({
         alternatives: alternatives.map(({ sha256, visualKey }) => ({ sha256, visualKey })),
       }),
     };
-  if (requestOptions?.layoutRevision) {
-    const { sha256, sku: revisionSku, draftDir } = requestOptions.layoutRevision;
-    const prior = await fs.realpath(path.resolve(root, draftDir));
-    const outputRoot = await fs.realpath(path.join(root, 'outputs'));
-    if (!prior.startsWith(outputRoot + path.sep)) throw Error('Layout revision source must be an existing draft');
-    const decisions = await loadCableReviewDecisions(root);
-    if (!decisions.some(({ decision }) => decision.sha256 === sha256 &&
-        decision.status === 'NEEDS_REVIEW' && decision.disposition === 'NEEDS_CORRECTION'))
-      throw Error('Layout revision requires a durable correction decision');
-    const [png, old] = await Promise.all([fs.readFile(path.join(prior, 'image.png')),
-      fs.readFile(path.join(prior, 'group.json'), 'utf8').then(JSON.parse)]);
-    if (sku !== revisionSku || old.status !== 'NEEDS_REVIEW' || old.visualKey !== visualKey ||
-        hash(png) !== sha256 || !old.members.some(member => member.sku === sku))
-      throw Error('Perimeter layout correction requires the exact pending draft');
-  }
-  if (requestOptions?.referenceChoices || requestOptions?.galleryCorrection)
-    throw Error('Choose correction references through the review gallery.');
-  const correctionSha = requestOptions?.correctionSourceSha ?? requestOptions?.layoutRevision?.sha256;
+  const correctionSha = requestOptions?.correctionSourceSha;
   const registry = correctionSha && JSON.parse(await fs.readFile(path.join(root,'data/cable-approved-results/registry.json'), 'utf8'));
   const correction = registry && cableRegistryReview(registry, correctionSha);
-  const savedCorrection = correction?.catalog === 'NEEDS_CORRECTION' ? correction.correction : null;
+  const savedCorrection = ['NEEDS_CORRECTION', 'APPROVED'].includes(correction?.catalog) ? correction.correction : null;
   let galleryCorrection = null;
   if (requestOptions?.correctionSourceSha) {
-    if (requestOptions.editTarget || requestOptions.layoutRevision || !/^[a-f0-9]{64}$/u.test(correctionSha) ||
+    if (!/^[a-f0-9]{64}$/u.test(correctionSha) ||
         savedCorrection?.visualKey !== visualKey || savedCorrection?.profileHash !== hash(JSON.stringify(profile)))
       throw Error('The gallery correction does not match this catalog profile');
     const event = registry.reviewBySha256[correctionSha].at(-1);
     galleryCorrection = { sha256:correctionSha, decisionHash:event.hash,
       reason:savedCorrection.reason, note:event.note };
+    const palette = catalog.source?.colorSources?.insulation;
+    if (event.note?.startsWith('Для этого черновика применить типовую палитру семейства.\n') &&
+        palette?.basis === 'family-catalogue-palette' &&
+        palette.value?.length === profile.cores && palette.value.every(Boolean)) {
+      // Keep the original correction identity check above. The new draft
+      // records its own visible construction with the requested colours.
+      profile = { ...profile, coreColors: [...palette.value], coreColorScheme: null };
+      visualKey = makeVisualIdentity(profile).visualKey;
+    }
   }
   const preferred = savedCorrection?.references;
   let referenceChoices = null;
@@ -534,36 +570,46 @@ export async function generateCableStyleDraft({
       geometry: preferred.geometry || (assigned?.geometry === preferred.primary ? '' : assigned?.geometry),
     };
   }
-  const request = await buildCableStyleRequest(root, profile, style, { ...requestOptions, referenceChoices, galleryCorrection });
-  request.catalogSource = catalog.source;
-  let claims;
-  if (!request.cutRevision || requestOptions?.layoutRevision || galleryCorrection) {
-    const bindings = await fs.readFile(path.join(root, 'shared/generatedProductImages.json'), 'utf8')
-      .then(JSON.parse).catch(error => {
-        if (error.code === 'ENOENT') return null;
-        throw error;
-      });
-    if (bindings?.bySku?.[sku]?.status === 'approved')
-      throw Error('NEEDS_TECHNICAL_REVIEW: existing catalog image requires explicit reconciliation: ' + sku);
-    if (await findHistoricalCatalogApproval(root, sku, profile))
-      return { status: 'HISTORICAL_PROFILE_REVIEW_REQUIRED', cached: true, automaticProductionBinding: false };
-    claims = !requestOptions?.layoutRevision && await readCableGenerationClaims(root);
-    const previous = galleryCorrection && findCableGenerationClaim(claims, profile);
-    const hold = previous?.status === 'REQUEST_OUTCOME_UNKNOWN' ? previous :
-      claims && await findHistoricalCatalogClaim(sku, profile, galleryCorrection
-      ? new Map([...claims].filter(([, claim]) => claim.status === 'REQUEST_OUTCOME_UNKNOWN'))
-      : claims);
-    if (hold) return {
-      ...hold, originalStatus: hold.status, status: 'HISTORICAL_PROFILE_REVIEW_REQUIRED',
-      cached: true, automaticProductionBinding: false,
+  const currentBindings = bindings ?? await fs.readFile(path.join(root, 'shared/generatedProductImages.json'), 'utf8')
+    .then(JSON.parse).catch(error => {
+      if (error.code === 'ENOENT') return null;
+      throw error;
+    });
+  if (!galleryCorrection && currentBindings?.bySku?.[sku]?.status === 'approved')
+    throw Error('NEEDS_TECHNICAL_REVIEW: existing catalog image requires explicit reconciliation: ' + sku);
+  const claims = previewSnapshot?.claims ?? await readCableGenerationClaims(root);
+  const revision = replacementBatch ? { version: 'missing-image-replacement-1', batch: replacementBatch }
+    : galleryCorrection && { version: 'gallery-correction-1', sourceSha256: galleryCorrection.sha256 };
+  await refreshCablePaymentAliases(claims, sku, profile, visualKey, revision, approvals.profiles);
+  const previous = findCableGenerationClaim(claims, profile, revision, sku) ??
+    (!revision && findHistoricalCableConductorClaim(claims, catalog));
+  if (previous && !canRetryCableClaim(previous, retryUnknownClaim, revision)) {
+    const { historical, ...attempt } = previous;
+    const cache = previewSnapshot?.claimDetails;
+    if (cache && !cache.has(previous.key)) cache.set(previous.key, describeCableGenerationClaim(root, previous));
+    return {
+      ...attempt, ...await (cache?.get(previous.key) ?? describeCableGenerationClaim(root, previous)), cached: true, automaticProductionBinding: false,
+      ...(historical && { originalStatus: attempt.status, status: 'HISTORICAL_PROFILE_REVIEW_REQUIRED' }),
     };
   }
+  if (!revision && indexedHistoricalApprovalHold(claims, sku, profile))
+    return { status: 'HISTORICAL_PROFILE_REVIEW_REQUIRED', cached: true, automaticProductionBinding: false,
+      reason: 'У конструкции есть историческое утверждение. Сверьте его профиль и допуск перед новым запросом.' };
+  const profileOptions = {
+    correctionConstruction: galleryCorrection?.note.startsWith('Уточнённый конструктивный контракт. ')
+      ? cableCorrectionConstruction(profile, sku) : null,
+    referenceChoices, galleryCorrection, referenceLibrary: previewSnapshot?.references, registry: approvals.registry,
+    compactPrompt: env.CABLE_IMAGE_COMPACT_PROMPT === '1',
+    visibleTwistedPairs: visibleTwistedPairs || undefined,
+  };
+  const prepare = () => buildCableStyleRequest(root, profile, style, profileOptions);
+  const requestSlot = visibleTwistedPairs ? 'twistedPairRequest' : 'request';
+  const request = { ...await (plan && !galleryCorrection ? (plan[requestSlot] ??= prepare()) : prepare()),
+    catalogSource: catalog.source,
+    ...(replacementBatch && { cutRevision: revision }),
+    ...(retryUnknownClaim && { retryOf: retryUnknownClaim }),
+    ...(queueGroup && { queueGroup: queueGroup.number, skus: queueGroup.members.map(member => member.sku) }) };
   if (dryRun) {
-    const key = cableGenerationReservationKey(profile, request.cutRevision);
-    const originalKey = cableGenerationClaimKey(profile, request.cutRevision);
-    const records = claims || await readCableGenerationClaims(root, key === originalKey ? key : undefined);
-    const previous = findCableGenerationClaim(records, profile, request.cutRevision, key);
-    if (previous) return previous;
     const { config, ...preview } = request;
     return { status: 'PREPARED_NOT_SENT', sku, visualKey, request: preview };
   }
@@ -571,8 +617,52 @@ export async function generateCableStyleDraft({
   if (!output.startsWith(path.join(root, 'outputs') + path.sep))
     throw Error('Draft output must be inside outputs/');
   await fs.mkdir(output, { recursive: true });
-  const occupied = await reserveCableGeneration({ root, profile, sku, outputDir: output, visualKey, revision: request.cutRevision });
-  if (occupied) return { ...occupied, cached: true, cache: true, automaticProductionBinding: false };
+  const registryDir = path.join(root, 'data/cable-approved-results');
+  await fs.mkdir(registryDir, { recursive: true });
+  const lockPath = path.join(registryDir, '.registry.lock');
+  const lock = await acquirePriceImportLock(lockPath);
+  if (!lock) throw Error('Cable approval registry is busy');
+  let occupied;
+  try {
+    const liveRegistry = await fs.readFile(path.join(registryDir, 'registry.json'), 'utf8')
+      .then(JSON.parse).catch(error => {
+        if (error.code === 'ENOENT') return null;
+        throw error;
+      });
+    let currentApprovals = approvals;
+    if (JSON.stringify(liveRegistry) !== JSON.stringify(approvals.registry)) {
+      currentApprovals = await loadCableApprovalProfiles(root, liveRegistry);
+      if (galleryCorrection) {
+        const head = liveRegistry?.reviewBySha256?.[correctionSha]?.at(-1);
+        if (head?.hash !== galleryCorrection.decisionHash)
+          throw Error('NEEDS_REVIEW: correction changed before reservation; refresh the plan');
+      } else {
+        const live = await selectReusableCableResults({
+          root, visualKey, profile, style, approvals: currentApprovals, allowIncompatibleApproval: Boolean(replacementBatch),
+        });
+        if (live.selected || live.alternatives.length)
+          throw Error('NEEDS_REVIEW: a compatible approved PNG became available; refresh the plan');
+      }
+    }
+    const liveBindings = await fs.readFile(path.join(root, 'shared/generatedProductImages.json'), 'utf8')
+      .then(JSON.parse).catch(error => {
+        if (error.code === 'ENOENT') return null;
+        throw error;
+      });
+    if (!galleryCorrection && liveBindings?.bySku?.[sku]?.status === 'approved')
+      throw Error('NEEDS_REVIEW: the SKU received a binding before reservation; refresh the plan');
+    occupied = await reserveCableGeneration({ root, profile, sku, outputDir: output, visualKey,
+      revision: request.cutRevision, approvalProfiles: currentApprovals.profiles, retryUnknownClaim });
+  } finally {
+    await lock();
+  }
+  if (occupied) {
+    const { historical, ...attempt } = occupied;
+    return {
+      ...attempt, ...await describeCableGenerationClaim(root, occupied), cached: true, cache: true, automaticProductionBinding: false,
+      ...(historical && { originalStatus: attempt.status, status: 'HISTORICAL_PROFILE_REVIEW_REQUIRED' }),
+    };
+  }
   const claim = path.join(output, 'request.json');
   await fs.writeFile(
     claim,
@@ -585,7 +675,7 @@ export async function generateCableStyleDraft({
   );
   let responseReceived = false;
   try {
-    const result = await providerFactory(request.config, { env }).generate({
+    const result = await providerFactory({ ...request.config, providerJobFile: path.join(output, 'provider-job.json') }, { env }).generate({
       prompt: request.prompt,
     });
     responseReceived = true;
@@ -602,6 +692,9 @@ export async function generateCableStyleDraft({
       referenceSha256: request.reference.sha256,
       model: request.model,
       httpStatus: result.httpStatus,
+      requestId: result.requestId ?? null,
+      usage: result.usage ?? null,
+      ...(queueGroup && { queueGroup: queueGroup.number, skus: request.skus }),
       validation,
       compositionCheck: validation.compositionCheck,
       multicorePixelReview: request.multicoreComposition
@@ -615,7 +708,6 @@ export async function generateCableStyleDraft({
       strippingComposition: request.strippingComposition,
       layerContact: request.layerContact,
       geometryPilot: request.geometryPilot,
-      geometryRevision: request.geometryRevision,
       outerSheathGeometry: request.outerSheathGeometry,
       constructionCheck: request.technicalProfile.verification,
       geometryCheck: {
@@ -625,12 +717,7 @@ export async function generateCableStyleDraft({
       },
       status: 'NEEDS_REVIEW',
       automaticProductionBinding: false,
-      manualChecksRequired: [...new Set([
-        ...CABLE_STYLE_REVIEW_CHECKS, ...CABLE_FRAME_REVIEW_CHECKS, ...(request.cutQuality?.checks ?? []),
-        ...multicoreCompositionReviewChecks(request.multicoreComposition),
-        ...selectCableIllustrationRules(profile, request.technicalProfile, { editTarget: Boolean(request.editTarget) })
-          .flatMap(rule => rule.review ?? []),
-      ])],
+      manualChecksRequired: request.manualChecksRequired,
     };
     await fs.writeFile(
       path.join(output, 'review.json'),
@@ -659,15 +746,4 @@ export async function generateCableStyleDraft({
     );
     throw error;
   }
-}
-
-function geometryRevisionPrompt(kind) {
-  const common =
-    'TARGETED GEOMETRY REVISION: Image 1 is the protected style reference ONLY. Image 2 is the exact PREVIOUS GENERATION to edit. Preserve image 2 scale, material, core diameters, metal-end length, tilt, direction, lighting and transparent canvas. Do not enlarge or globally shrink/stretch the object. ';
-  return (
-    common +
-    (kind === 'tight-flat-sheath'
-      ? 'SHVVP: change ONLY the black common sheath fit. Bring the sheath side walls inward so they closely hug the TWO existing brown/blue insulated stranded-copper cores, with no oversized empty side cavities. Keep normal thin wall thickness and the genuinely FLAT/OVAL capsule cross-section, not a circular tube. Do not shrink the two cores. Exactly two copper bundles. No new layers, no armor/screen.'
-      : 'SIP-4: gently bring the FOUR stripped ends and nearby insulated tips closer toward one central compact cluster. Remove the visual separation into two widely spaced pairs. Keep every end separately readable, four BLACK individually insulated stranded-ALUMINIUM cores, same diameters and length. Preserve right-side helical twist and overall bundle scale. Do NOT add a common outer jacket or a fifth carrier conductor; no SIP-2 construction.')
-  );
 }

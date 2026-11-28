@@ -1,3 +1,5 @@
+import { archiveApprovedCableResult, approvedCableVerificationContext, verifyApprovedCableResult } from './cableApprovedResults.js';
+import { cableCorrectionConstruction } from './cableCorrectionConstruction.js';
 import { readCableCatalogProfile } from './cableCatalogProfile.js';
 import { generateCableStyleDraft, loadCableImageStyle } from './cableImageStyle.js';
 import { imageDisposition } from './cableSkuImageFacts.js';
@@ -10,10 +12,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect, vi } from 'vitest';
+import { acquirePriceImportLock } from './importLock.js';
+import { cableDisplaySource, getGeneratedProductImage } from '../../shared/productImages.js';
 import {
   recordCableStyleReview,
   prepareApprovedBindingPatch,
-  applyApprovedBindingPatch,
+  applyApprovedBindingPatches,
   digest,
 } from './cableStyleBatch.js';
 const project = path.resolve(
@@ -83,25 +87,74 @@ function catalogGroup(items, standardVersion) {
   };
 }
 describe('protected cable review and placement', () => {
+  it('verifies an approved correction that removes the original screen', async () => {
+    const root = await fixture();
+    try {
+      const sku = 'YU-0001355';
+      const group = catalogGroup(products, 'approved-cable-style-1.1.0');
+      group.members = [{ sku }];
+      Object.assign(group.profile, {
+        cores: 3, coreColors: ['white', 'blue', 'orange'], shield: true,
+        shieldType: 'foil', visualizationType: 'MULTICORE + LAYERED',
+      });
+      Object.assign(group.profile.technicalConstruction, {
+        screen: true, screenType: 'foil', screenPlacement: 'under-outer-jacket',
+      });
+      const style = await loadCableImageStyle(root);
+      const original = approvedCableVerificationContext(style, group.profile);
+      const renderingProfile = cableCorrectionConstruction(group.profile, sku).profile;
+      const corrected = approvedCableVerificationContext(style, renderingProfile);
+      group.technicalProfile = corrected.technicalProfile;
+      const draftDir = path.join(root, 'outputs');
+      const png = await fs.readFile(path.join(root, corrected.reference.path));
+      await fs.writeFile(path.join(draftDir, 'image.png'), png);
+      await fs.writeFile(path.join(draftDir, 'request.json'), JSON.stringify({
+        ...corrected, renderingProfile,
+        galleryCorrection: { note: 'Уточнённый конструктивный контракт. Удаление экрана.' },
+      }));
+      const registry = { byVisualKey: {} };
+      const entry = await archiveApprovedCableResult({
+        root, draftDir, group, stagedRegistry: registry,
+        approval: { status: 'APPROVED', sha256: digest(png), reviewer: 'Test',
+          standardVersion: style.version, visualKey: group.visualKey,
+          checks: Object.fromEntries(CABLE_STYLE_REVIEW_CHECKS.map(key => [key, true])) },
+      });
+      await expect(verifyApprovedCableResult(root, registry, group.visualKey, group.profile,
+        original, { sha256: entry.sha256, forReuse: true })).resolves.toMatchObject({ sha256: entry.sha256 });
+    } finally {
+      await fs.rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it('reports a retryable placement error while a price import holds the catalog lock', async () => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'cable-placement-lock-'));
+    const release = await acquirePriceImportLock(path.join(root, 'data/.price-import.lock'));
+    try {
+      await expect(applyApprovedBindingPatches({ root })).rejects.toMatchObject({ code: 'CATALOG_BUSY' });
+    } finally {
+      await release();
+      await fs.rm(root, { recursive: true, force: true });
+    }
+  });
   it('protects photos, explicit overrides and unknown provenance; permits old generated replacement', () => {
     const p = products[0];
     expect(
-      imageDisposition({ ...p, image: '/photo.jpg' }, p, null).protected
+      imageDisposition({ ...p, image: '/photo.jpg' }, p, null)
     ).toBe(true);
-    expect(imageDisposition(p, { image: '/manual.png' }, null).protected).toBe(
+    expect(imageDisposition(p, { image: '/manual.png' }, null)).toBe(
       true
     );
     expect(
       imageDisposition(p, p, null, {
         overrides: { [p.name]: { image: '/manual.png' } },
-      }).protected
+      })
     ).toBe(true);
     expect(
       imageDisposition(
         p,
         { image: '/old.png' },
         { kind: 'generated-illustration', image: '/old.png' }
-      ).protected
+      )
     ).toBe(false);
   });
   it('resumes a saved valid PNG without any second request, and binds only after exact manual review', async () => {
@@ -183,7 +236,9 @@ describe('protected cable review and placement', () => {
       await fs.writeFile(groupFile, JSON.stringify({ ...draft, draftKey: digest(png) }));
       const requestFile = path.join(draftDir, 'request.json');
       const originalRequest = await fs.readFile(requestFile, 'utf8');
-      const mutatedRequest = JSON.parse(originalRequest);
+      const historicalRequest = JSON.parse(originalRequest);
+      historicalRequest.ruleTrace.sha256 = digest('previous complete rule registry');
+      const mutatedRequest = { ...historicalRequest };
       mutatedRequest.prompt = mutatedRequest.prompt.replaceAll('smallest practical clear left margin', '');
       await fs.writeFile(requestFile, JSON.stringify(mutatedRequest));
       await expect(recordCableStyleReview({
@@ -193,7 +248,7 @@ describe('protected cable review and placement', () => {
             .map(key => [key, true])),
         },
       })).rejects.toThrow('frame.horizontal');
-      await fs.writeFile(requestFile, originalRequest);
+      await fs.writeFile(requestFile, JSON.stringify(historicalRequest));
       await recordCableStyleReview({
         root,
         draftDir,
@@ -217,14 +272,29 @@ describe('protected cable review and placement', () => {
       expect(generate).toHaveBeenCalledTimes(1);
       const durablePatch = await prepareApprovedBindingPatch({ ...bindingArgs, draftDir: durableDir });
       expect(durablePatch.changes).toHaveLength(2);
+      const reviewed = await prepareApprovedBindingPatch({
+        ...bindingArgs,
+        draftDir: durableDir,
+        reviewedReuse: {
+          S1: { sha256: digest(png), source: cableDisplaySource(products[0]), basis: 'Reviewed matching construction' },
+          S2: { sha256: '0'.repeat(64), source: cableDisplaySource(products[1]), basis: 'Different PNG' },
+        },
+      });
+      const [accepted, differentPng] = reviewed.changes.map(change => change.after);
+      expect(accepted.display?.sku).toBe('S1');
+      expect(differentPng.display).toBeUndefined();
+      const reviewedMapping = { bySku: { S1: accepted } };
+      expect(getGeneratedProductImage(products[0], reviewedMapping, permissionsRegistry)).toBe(accepted.image);
+      expect(getGeneratedProductImage({ ...products[0], cores: 3 }, reviewedMapping, permissionsRegistry)).toBe('');
       const patch = await prepareApprovedBindingPatch(bindingArgs);
       expect(patch.changes).toHaveLength(2);
-      await applyApprovedBindingPatch(bindingArgs);
+      await applyApprovedBindingPatches({root, assignments:[bindingArgs]});
       const bindings = JSON.parse(
         await fs.readFile(path.join(root, 'shared/generatedProductImages.json'))
       );
       expect(bindings.bySku.S1.image).toBe(bindings.bySku.S2.image);
       expect(bindings.bySku.S2.section).toBe(2.5);
+      expect(bindings.bySku.S2.typicalIllustration.sectionGroup).toBe(true);
       await expect(recordCableStyleReview({
         root,
         draftDir,
@@ -276,7 +346,7 @@ describe('protected cable review and placement', () => {
   it('keeps rejection after the working draft is removed and archives approved alternatives separately', async () => {
     const root = await fixture();
     try {
-      const { loadCableReviewDecisions } = await import('./cableReviewDecisions.js');
+      const { loadCableReviewDecisions } = await import('./cableReviewPolicy.js');
       const { readCableGenerationClaims, cableGenerationClaimKey } = await import('./cableGenerationClaims.js');
       const style = await loadCableImageStyle(root);
       const group = catalogGroup(products, style.version);

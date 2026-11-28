@@ -1,0 +1,479 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f",
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "kvbshv",
+    "insulatedCoreCount": 4,
+    "coreMetalEndCount": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": true,
+      "type": "steel-tapes"
+    },
+    "screen": {
+      "present": false,
+      "type": null
+    },
+    "screenVisualStandard": null,
+    "screenType": null,
+    "screenFunction": null,
+    "armorFunction": "mechanical-protection",
+    "screenRendering": null,
+    "armorType": "steel-tapes",
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": null,
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black"
+      },
+      {
+        "role": "armor",
+        "function": "mechanical-protection",
+        "scope": "overall",
+        "type": "steel-tapes",
+        "appearance": "overlapping steel armor tapes"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 3,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "additionalConductors": [],
+    "cores": [
+      {
+        "id": 1,
+        "color": "black",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "brown",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 3,
+        "color": "blue",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 4,
+        "color": "yellow-green",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "unknown",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "profile": {
+    "family": "kvbshv",
+    "productType": "control-cable",
+    "cores": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": true,
+    "armorType": "steel-tapes",
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [],
+    "coreColors": [
+      "black",
+      "brown",
+      "blue",
+      "yellow-green"
+    ],
+    "coreColorScheme": "4core-black-brown-blue-yellow-green",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "LAYERED"
+  },
+  "visualKey": "kvbshv__4c__solid__round__4core-black-brown-blue-yellow-green__p-99a7613ec691e0b4",
+  "members": [
+    {
+      "sku": "YU-0002367",
+      "name": "КВБбШв 4х1.5",
+      "productHash": "d24f359076ac25bc6819f119564fb525198568a65aa56cccb3862ea0385ce679",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002368",
+      "name": "КВБбШвнг 4х1.5",
+      "productHash": "d3684da0168b1f38dc47ee99f501aee81f142b69f82894a06cfcb35320070b9a",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002370",
+      "name": "КВБбШвнг(А) 4х1.5",
+      "productHash": "19052da850ae84f2d98528ef18b5d2ed33d522241fe37446f46feda9e141437c",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002371",
+      "name": "КВБбШвнг(А)-LS 4х1.5",
+      "productHash": "b442afae6d768f2714330b75ba6ab72f6a9883086d7582584ddb7b95c65a24b7",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002373",
+      "name": "КВБбШвнг(А)-ХЛ 4х1.5",
+      "productHash": "d401c9781e2fd2b76d17140e447f45a39b07a4c49140bd475d5d0505ef86fcb5",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002374",
+      "name": "КВБбШв 4х2.5",
+      "productHash": "a43564a1123aefac79f2becd271854d926b0a464dfbd738e879eaaecc04e5257",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002376",
+      "name": "КВБбШвнг(А)-LS 4х2.5",
+      "productHash": "00f4e0dde68f11e097c96e6cdeba510e9d69eb9709b962d1b8d0cebeb6ae4e8c",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002377",
+      "name": "КВБбШвнг(А)-ХЛ 4х2.5",
+      "productHash": "508e86794281356b6bafd1c176df0e99621fce3cc9a8b718eb9ab626cae790db",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002378",
+      "name": "КВБбШв 4х4",
+      "productHash": "d747aa05ddd3ff55d1212f237c75ce3cf140256a652f3058bcbce1e57a5170dd",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002379",
+      "name": "КВБбШвнг(А)-LS 4х4",
+      "productHash": "483b1c3d4d4964a16681b63666fd35ff0aaab59fa08e1d6a67985e9244c74cac",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002494",
+      "name": "КВБбШв 4х1",
+      "productHash": "fec3c0aa6c1121339970c146ebcbbb265acb3a99ed03097c212355aa3f31ed45",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002496",
+      "name": "КВБбШвнг(А) 4х1",
+      "productHash": "31569fdffbaa4a0b1d3cd755bfbbfe2cb991c116d0e06b225627a43a6e45cb4d",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002497",
+      "name": "КВБбШвнг(А)-LS 4х1",
+      "productHash": "6d3ab627258b3f6c89d50775f2188d8020b6cea4dfe41197f4503a9bdb796bf8",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002499",
+      "name": "КВБбШвнг(А)-ХЛ 4х1",
+      "productHash": "51de8a46dc43c47b426c8a18e031a2678f16bd4220e668d7c300a2ea3683ba75",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002550",
+      "name": "КВБШв 4х1",
+      "productHash": "24d5a07e1a40abd27149456a2a48949f907a590f00705eb6c6e82bf06296c9d0",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002551",
+      "name": "КВБШвнг 4х1",
+      "productHash": "4a6fcf48ef078b8b33de2b88e4fb94d6afb6b45557e720250f14bc63e54bee18",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002552",
+      "name": "КВБШвнг(А)-LS 4х1",
+      "productHash": "31a71af5f51533b01db81f586b87ee5bb7e31da9001232c2ad82dd9e9d5ca184",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002553",
+      "name": "КВБШв 4х1.5",
+      "productHash": "d9f5875d51482d83197152e7b72773c202954b4dd97ae22d21b398d4629a0e0a",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002554",
+      "name": "КВБШвнг 4х1.5",
+      "productHash": "1b950e70b5ff38175a1def7b828451673d4fdbe1e1ce52430ccceca03310ae24",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0002556",
+      "name": "КВБШвнг(А)-ХЛ 4х2.5",
+      "productHash": "8511099e7b91a3d00481b8d7c384159882e25ccfefe44e4cfa85ccc9b760676a",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007428",
+      "name": "КВБбШвнг(А)-LS-ХЛ 4х1",
+      "productHash": "410f8ad6b9d9d2e5a5a6e0aa32c95e01873ac86b102ee160199a697b6f31a43d",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007429",
+      "name": "КВБбШвнг-ХЛ 4х1.5",
+      "productHash": "1a7573fea26c0e3afdbc6842e76413109a09255ed044e786ef4ccb738a735a63",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007430",
+      "name": "КВБбШвнг(А)-LS-ХЛ 4х1.5",
+      "productHash": "1a7d5bcdc7929b4557b5af19f1d3208267b5c87673bf17b3c1831c8caf9167f6",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0007431",
+      "name": "КВБбШвнг-LS 4х2.5",
+      "productHash": "407ec2a6851cf1ba9f576dbc446e07b10129726888f276d3ffcdc1d4069ccdbc",
+      "oldBinding": null
+    }
+  ],
+  "visibleConstructionGroup": true,
+  "validation": {
+    "width": 1774,
+    "height": 887,
+    "has_alpha_channel": true,
+    "touches_right_edge": true,
+    "right_edge_foreground_ratio": 0.5388951521984217,
+    "compositionCheck": {
+      "rightEdge": {
+        "status": "EDGE_EVIDENCE_PRESENT",
+        "supportedPixels": 477,
+        "longestSupportedRun": 477,
+        "minimumRun": 18,
+        "semanticVerification": "MANUAL_REQUIRED: edge pixels must belong to intact sheath/body",
+        "automaticRegeneration": false,
+        "required": true
+      },
+      "leftTips": {
+        "status": "LEFT_MARGIN_PRESENT",
+        "semanticVerification": "MANUAL_REQUIRED: all metal tips fully visible"
+      },
+      "framing": {
+        "horizontalCanvas": true,
+        "occupiedWidthRatio": 0.915445321307779,
+        "leftMarginRatio": 0.08455467869222097,
+        "topMarginRatio": 0.08004509582863585,
+        "bottomMarginRatio": 0.18038331454340473,
+        "semanticVerification": "MANUAL_REQUIRED: alpha bounds can include residual background"
+      },
+      "automaticRegeneration": false
+    },
+    "has_transparency": true,
+    "transparent_ratio": 0.529798454184138,
+    "non_opaque_ratio": 0.9995170119819159,
+    "foreground_ratio": 0.4695577736286,
+    "bounds": {
+      "minX": 150,
+      "minY": 71,
+      "maxX": 1773,
+      "maxY": 726
+    },
+    "warnings": [],
+    "sha256": "928bb8677fbc3f68b649f8979a80652c91a63d63bd4c4a25d140437635c18758",
+    "bytes": 1262268
+  },
+  "draftKey": "03f4664f3cbfad76fde235da045a515eb1032913e94ccd3859de92e33ff5022c",
+  "status": "APPROVED",
+  "automaticProductionBinding": false,
+  "sourceEdit": {
+    "method": "codex-built-in-imagegen",
+    "sha256": "2ea0e1e60fb46bdc0167a21be671a7af76208ba1b62c43a809228df4d11af0ce",
+    "geometrySourceSha256": "1b59baa540d0d0278e7eee014f1d08713972037738d3471c73a78ef9ac7e48f6",
+    "paidRequests": 0
+  },
+  "multicoreComposition": null,
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "kvbshv",
+      "skus": [
+        "YU-0002367",
+        "YU-0002368",
+        "YU-0002370",
+        "YU-0002371",
+        "YU-0002373",
+        "YU-0002374",
+        "YU-0002376",
+        "YU-0002377",
+        "YU-0002378",
+        "YU-0002379",
+        "YU-0002494",
+        "YU-0002496",
+        "YU-0002497",
+        "YU-0002499",
+        "YU-0002550",
+        "YU-0002551",
+        "YU-0002552",
+        "YU-0002553",
+        "YU-0002554",
+        "YU-0002556",
+        "YU-0007428",
+        "YU-0007429",
+        "YU-0007430",
+        "YU-0007431"
+      ]
+    },
+    "defectRules": [],
+    "status": "APPROVED",
+    "sha256": "928bb8677fbc3f68b649f8979a80652c91a63d63bd4c4a25d140437635c18758",
+    "reviewer": "Пользователь",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": true,
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true,
+      "frameAndLeftMargin": true,
+      "visibleConstruction": true,
+      "individualStripping": true
+    },
+    "note": "Пользователь утвердил точный PNG для каталога и использования как референса. Укладка 2×2, четыре однопроволочных медных конца, чёрная внутренняя оболочка под стальной бронёй по явному требованию пользователя.",
+    "observations": {
+      "sha256": "928bb8677fbc3f68b649f8979a80652c91a63d63bd4c4a25d140437635c18758",
+      "ends": [
+        {
+          "x": 289,
+          "y": 452,
+          "complete": true
+        },
+        {
+          "x": 606,
+          "y": 465,
+          "complete": true
+        },
+        {
+          "x": 271,
+          "y": 649,
+          "complete": true
+        },
+        {
+          "x": 571,
+          "y": 656,
+          "complete": true
+        }
+      ],
+      "insulatedCoreCount": 4,
+      "additionalConductorCount": 0,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "coreColors": [
+        "black",
+        "brown",
+        "blue",
+        "yellow-green"
+      ],
+      "layerRoles": [
+        "individual-insulation",
+        "inner-sheath",
+        "armor",
+        "outer-jacket"
+      ]
+    },
+    "reviewedRules": {
+      "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+      "ids": [
+        "frame.horizontal",
+        "frame.style",
+        "frame.background",
+        "frame.right-edge",
+        "core.count",
+        "core.geometry",
+        "core.stripping",
+        "layers.contract",
+        "geometry.sheath",
+        "multi.stripping",
+        "references.permissions",
+        "catalog.preserve",
+        "generation.claim",
+        "catalog.scope"
+      ],
+      "checks": [
+        "coreCount",
+        "material",
+        "colours",
+        "layers",
+        "direction",
+        "proportions",
+        "stripping",
+        "background",
+        "referenceMatch",
+        "metalEndCount",
+        "equalDiameters",
+        "relativeDiameters",
+        "coaxialStripping",
+        "geometryConsistency",
+        "noExtraCylinders",
+        "frameAndLeftMargin",
+        "visibleConstruction",
+        "individualStripping"
+      ]
+    },
+    "visualKey": "kvbshv__4c__solid__round__4core-black-brown-blue-yellow-green__p-99a7613ec691e0b4",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-17T18:59:02.486Z"
+  }
+}

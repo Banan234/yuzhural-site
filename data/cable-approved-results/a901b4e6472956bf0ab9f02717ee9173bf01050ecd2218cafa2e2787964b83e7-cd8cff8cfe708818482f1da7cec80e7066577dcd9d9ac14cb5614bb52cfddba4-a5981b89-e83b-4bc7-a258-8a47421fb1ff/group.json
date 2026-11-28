@@ -1,0 +1,144 @@
+{
+  "draftKey": "cae2c498b2b67122950ebe21c9915d3d29aacc69074d0070e4457ac5bab12b8c",
+  "visualKey": "avbshv__3c__solid__round__3core-brown-blue-yellow-green__p-76e575effe307d42",
+  "profile": {
+    "family": "avbshv",
+    "productType": "power-cable",
+    "cores": 3,
+    "conductorMaterial": "aluminium",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": true,
+    "armorType": "steel-tapes",
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [],
+    "coreColors": [
+      "brown",
+      "blue",
+      "yellow-green"
+    ],
+    "coreColorScheme": "3core-brown-blue-yellow-green",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "LAYERED",
+    "technicalConstruction": {
+      "fireBarrier": false,
+      "screen": false,
+      "armor": true,
+      "innerSheath": "PVC",
+      "source": "https://www.uncomtech.ru/marks/download/V10N",
+      "basis": "Внутренняя ПВХ-оболочка под стальной ленточной бронёй подтверждена документацией на АВБШв и пользователем для этой иллюстрации. Правило ограничено указанными SKU и не определяет изготовителя партии."
+    }
+  },
+  "members": [
+    {
+      "sku": "YU-0000016",
+      "productHash": "adf4afd1bfd2d498c60576a0784ace34dce3df5b316909d6d04cad5185a56692",
+      "oldBinding": null
+    },
+    {
+      "sku": "YU-0000019",
+      "productHash": "b55423a76f2b31b8d32ebaf9e8cb73b80d860b048d7bc14b440dab7778aa4975",
+      "oldBinding": null
+    }
+  ],
+  "referenceSha256": "77faedb4e001968085053f1b01e247fa431990302bb63f286af27eb810ca100f",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "status": "APPROVED",
+  "sourceReview": {
+    "sha256": "cd8cff8cfe708818482f1da7cec80e7066577dcd9d9ac14cb5614bb52cfddba4",
+    "standardVersion": "approved-cable-style-1.0.0",
+    "group": "outputs/cable-style-batch-drafts/a756f65d0c5c4ba6cb6b1c3b3274141635aefc42540f74cfaeaf4538e2508a06/group.json",
+    "request": "outputs/cable-style-batch-drafts/a756f65d0c5c4ba6cb6b1c3b3274141635aefc42540f74cfaeaf4538e2508a06/request.json"
+  },
+  "automaticProductionBinding": false,
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "avbshv",
+      "skus": [
+        "YU-0000016",
+        "YU-0000019"
+      ]
+    },
+    "defectRules": [],
+    "sha256": "cd8cff8cfe708818482f1da7cec80e7066577dcd9d9ac14cb5614bb52cfddba4",
+    "reviewer": "Пользователь",
+    "note": "Пользователь подтвердил все проверки исходного PNG. Повторная проверка по 1.1.0. Исходный PNG и история генерации 1.0.0 сохранены.",
+    "status": "APPROVED",
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true,
+      "frameAndLeftMargin": true,
+      "visibleConstruction": true,
+      "individualStripping": true
+    },
+    "preserveExistingApproval": true,
+    "manualGallery": true,
+    "APPROVED_FOR_CATALOG": true,
+    "visualAttestation": true,
+    "reviewedRules": {
+      "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+      "ids": [
+        "frame.horizontal",
+        "frame.style",
+        "frame.background",
+        "frame.right-edge",
+        "core.count",
+        "core.geometry",
+        "core.stripping",
+        "layers.contract",
+        "geometry.sheath",
+        "multi.stripping",
+        "references.permissions",
+        "catalog.preserve",
+        "generation.claim",
+        "catalog.scope"
+      ],
+      "checks": [
+        "coreCount",
+        "material",
+        "colours",
+        "layers",
+        "direction",
+        "proportions",
+        "stripping",
+        "background",
+        "referenceMatch",
+        "metalEndCount",
+        "equalDiameters",
+        "relativeDiameters",
+        "coaxialStripping",
+        "geometryConsistency",
+        "noExtraCylinders",
+        "frameAndLeftMargin",
+        "visibleConstruction",
+        "individualStripping"
+      ]
+    },
+    "APPROVED_AS_REFERENCE": true,
+    "visualKey": "avbshv__3c__solid__round__3core-brown-blue-yellow-green__p-76e575effe307d42",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-16T18:49:01.024Z",
+    "archiveOnly": false
+  }
+}

@@ -4,8 +4,8 @@ import { getImageVariants } from '../lib/responsiveImages.js';
 import {
   getCatalogQueryItems,
   getCatalogSections,
-  buildCatalogFacetsForQuery,
 } from '../lib/catalogQuery.js';
+import { buildCatalogFacetsForQuery } from '../shared/catalogQuery.js';
 import { CATALOG_SEO_PAGE_SIZE } from '../shared/catalogSeoPolicy.js';
 import { isProductPending } from '../shared/productAvailability.js';
 // Файл рендерит build-time HTML для статических страниц и важных карточек товаров с SEO-метаданными.

@@ -9,10 +9,6 @@ import {
   generateCableStyleDraft,
   prepareCableStyleRequest,
 } from './cableImageStyle.js';
-import {
-  CABLE_REVIEW_IMAGE_CSS,
-  comparisonImageWidth,
-} from './cableReviewImages.js';
 const root = path.resolve(import.meta.dirname, '../..');
 function image({ gap = 0, aa = false, noise = false, left = 12 } = {}) {
   const p = new PNG({ width: 200, height: 100 });
@@ -80,6 +76,13 @@ it('main generator records a real PNG composition warning with one stubbed call,
     'bare conductor extensions on LEFT fully visible'
   );
   expect(request.prompt).toContain('Preserve reference global scale');
+  expect(request.prompt).toContain('preferably around 88%');
+  expect(request.prompt).toContain('60–70% of canvas height');
+  expect(request.config).toMatchObject({
+    size: '1536x1024',
+    format: 'png',
+    background: 'transparent',
+  });
   expect(request.config.composition.rightEdgeCrop).toBe(true);
   const sandbox = await fs.mkdtemp(path.join(os.tmpdir(), 'cable-claim-test-'));
     const out = path.join(sandbox, 'outputs', 'draft');
@@ -112,19 +115,9 @@ it('main generator records a real PNG composition warning with one stubbed call,
     await fs.rm(sandbox, { recursive: true, force: true });
   }
 });
-it('report images use natural proportions; comparison widths preserve the same pixel scale', async () => {
-  expect(CABLE_REVIEW_IMAGE_CSS).toContain('height:auto;max-height:none');
-  expect(comparisonImageWidth(1774, 1774)).toBe('100%');
-  expect(comparisonImageWidth(887, 1774)).toBe('50%');
-  expect(() => comparisonImageWidth(200, 100)).toThrow();
-  const renderer = await fs.readFile(
-    path.join(root, 'scripts/renderCableStyleReviews.js'),
-    'utf8'
-  );
-  expect(renderer).toContain('${CABLE_REVIEW_IMAGE_CSS}');
-  expect(renderer).not.toContain('max-height:450px');
-  // CSS is not a validator input: a different container cannot turn edge evidence into a PNG failure.
-  expect(
-    validateCableImagePng(image(), config).compositionCheck.rightEdge.status
-  ).toBe('EDGE_EVIDENCE_PRESENT');
+it('shows the PNG with natural proportions in the working gallery', async () => {
+  const gallery = await fs.readFile(path.join(root, 'scripts/cable-gallery/index.html'), 'utf8');
+  expect(gallery).toMatch(/#preview img\{[^}]*height:auto/);
+  expect(validateCableImagePng(image(), config).compositionCheck.rightEdge.status)
+    .toBe('EDGE_EVIDENCE_PRESENT');
 });

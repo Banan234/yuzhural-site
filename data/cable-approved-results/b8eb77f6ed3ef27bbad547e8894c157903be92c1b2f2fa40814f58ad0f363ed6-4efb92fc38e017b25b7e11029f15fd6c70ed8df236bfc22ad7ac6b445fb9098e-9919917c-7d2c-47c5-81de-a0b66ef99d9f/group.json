@@ -1,0 +1,128 @@
+{
+  "visualKey": "kg-hl__2c__stranded__round__2core-brown-blue__p-45444adf7808b0f7",
+  "profile": {
+    "family": "kg-hl",
+    "productType": "flexible-cable",
+    "cores": 2,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "stranded",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [],
+    "coreColors": [
+      "brown",
+      "blue"
+    ],
+    "coreColorScheme": "2core-brown-blue",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "SIMPLE"
+  },
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+  "draftKey": "515feca17ea02270e3940aa3b7e78147222f19be63cc26cc46452a3738583be7",
+  "members": [
+    {
+      "sku": "YU-0004030",
+      "name": "КГхл 2х1.5",
+      "sourceName": "КГ хл  2х1.5",
+      "id": 4030,
+      "slug": "kg-hl-2h1-5-33y",
+      "section": 1.5,
+      "primaryCores": 2,
+      "visualKey": "kg-hl__2c__stranded__round__2core-brown-blue__p-45444adf7808b0f7",
+      "visualizationType": "SIMPLE",
+      "productHash": "8cfbe2c51010c145697a9720d77c3af12d51128689ab6562210d9c966fdc6df1",
+      "oldBinding": {
+        "image": "/product-images/generated/kg-hl__2core.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 4030,
+        "sourceName": "КГ хл  2х1.5",
+        "productName": "КГ хл 2х1.5",
+        "primaryCores": 2,
+        "cores": 2,
+        "section": 1.5,
+        "family": "kg-hl",
+        "sectionAffectsVisual": false,
+        "colors": [
+          "brown",
+          "blue"
+        ],
+        "visualKey": "kg-hl__2c__stranded__round__2core-brown-blue__p-45444adf7808b0f7",
+        "sha256": "4fcafc51e6eb8416182154e600766189d788027e25175330965fe5a28bf76569",
+        "auxiliaryCores": 0,
+        "auxiliarySection": null,
+        "productionPlanId": "99b436af3f40b68bf660da28c3b70ad8f952ca8cf369c59a37ca9ec8df8d7764"
+      },
+      "disposition": {
+        "protected": false,
+        "image": "/product-images/generated/kg-hl__2core.png",
+        "oldGenerated": {
+          "image": "/product-images/generated/kg-hl__2core.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "productId": 4030,
+          "sourceName": "КГ хл  2х1.5",
+          "productName": "КГ хл 2х1.5",
+          "primaryCores": 2,
+          "cores": 2,
+          "section": 1.5,
+          "family": "kg-hl",
+          "sectionAffectsVisual": false,
+          "colors": [
+            "brown",
+            "blue"
+          ],
+          "visualKey": "kg-hl__2c__stranded__round__2core-brown-blue__p-45444adf7808b0f7",
+          "sha256": "4fcafc51e6eb8416182154e600766189d788027e25175330965fe5a28bf76569",
+          "auxiliaryCores": 0,
+          "auxiliarySection": null,
+          "productionPlanId": "99b436af3f40b68bf660da28c3b70ad8f952ca8cf369c59a37ca9ec8df8d7764"
+        }
+      },
+      "reason": null,
+      "status": "REPLACE_LEGACY"
+    }
+  ],
+  "status": "APPROVED",
+  "manualReview": {
+    "status": "APPROVED",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": false,
+    "reviewer": "Пользователь",
+    "sha256": "4efb92fc38e017b25b7e11029f15fd6c70ed8df236bfc22ad7ac6b445fb9098e",
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true
+    },
+    "basis": "Пользователь одобрил все оставшиеся кандидаты A из последнего отчёта по конструкции, композиции, цветам и прилеганию слоёв и поручил применить их. Автоматическая проверка подтверждает альфа-канал и наличие пикселей на правом крае, а техническое содержание утверждено вручную.",
+    "publicationAuthorized": true,
+    "visualKey": "kg-hl__2c__stranded__round__2core-brown-blue__p-45444adf7808b0f7",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-10T08:21:09.528Z",
+    "profileHash": "1ee66fad02a8c552340cc66c910370461622cc9755fb9745185d16dc5df6aef5"
+  },
+  "automaticProductionBinding": false
+}

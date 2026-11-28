@@ -1,0 +1,160 @@
+{
+  "status": "APPROVED",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "profile": {
+    "family": "сбвг",
+    "productType": "cable",
+    "cores": 48,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "coreColors": [
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": "Полиэтилен",
+      "outerMaterial": "ПВХ-пластикат",
+      "screen": false,
+      "screenType": null,
+      "screenPlacement": null,
+      "armor": false,
+      "armorType": null,
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "pairedGroupSize": 2,
+    "visualizationType": "MULTICORE",
+    "schematicAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    }
+  },
+  "visualKey": "sbvg__48c__solid__round__colors-unknown__p-2d040e7317f9ef6b",
+  "members": [
+    {
+      "sku": "YU-0007271",
+      "name": "СБВГнг 24х2х0.9",
+      "oldBinding": null
+    }
+  ],
+  "validation": {
+    "sha256": "d1598a7d3b75a628cb0e1bdcb8f130667988166b149aec2e4b1ad70d4649bc7d"
+  },
+  "reusedFrom": {
+    "draftDir": "outputs/cable-sku-drafts/38bfeeef-cd7e-44b4-9b8d-625d83a8ae07",
+    "visualKey": "sbvbpu__48c__solid__round__colors-unknown__p-46ff03704f72bae5",
+    "sha256": "d1598a7d3b75a628cb0e1bdcb8f130667988166b149aec2e4b1ad70d4649bc7d",
+    "constructionKey": "{\"version\":\"catalog-illustration-1\",\"cores\":48,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+  },
+  "draftKey": "19aa5f0d92a77935c665d8930ebf00ea01452e691d819ec812ea1b5644bb54d2",
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "сбвг",
+      "skus": [
+        "YU-0007271"
+      ]
+    },
+    "defectRules": [],
+    "sha256": "d1598a7d3b75a628cb0e1bdcb8f130667988166b149aec2e4b1ad70d4649bc7d",
+    "reviewer": "Владелец каталога",
+    "note": "Владелец утвердил точный PNG по зелёной отметке в таблице «Генерация 11».",
+    "status": "APPROVED",
+    "archiveOnly": false,
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": false,
+    "manualGallery": true,
+    "ownerVisualApproval": true,
+    "visualKey": "sbvg__48c__solid__round__colors-unknown__p-2d040e7317f9ef6b",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-27T17:58:59.948Z"
+  },
+  "automaticProductionBinding": false
+}

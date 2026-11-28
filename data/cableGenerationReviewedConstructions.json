@@ -156,5 +156,154 @@
         "section": 50
       }
     }
+  },
+  "avbshv__3c__solid__round__3core-brown-blue-yellow-green__p-67eafb2bfda08d6e": {
+    "profile": {
+      "family": "avbshv",
+      "productType": "power-cable",
+      "cores": 3,
+      "conductorMaterial": "aluminium",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "geometry": "round",
+      "hasOuterJacket": true,
+      "outerJacket": "black",
+      "armor": true,
+      "armorType": "steel-tapes",
+      "shield": false,
+      "shieldType": null,
+      "specialElements": [],
+      "coreColors": [
+        "brown",
+        "blue",
+        "yellow-green"
+      ],
+      "coreColorScheme": "3core-brown-blue-yellow-green",
+      "pairedGroupSize": null,
+      "sectionKey": null,
+      "unresolvedModifiers": [],
+      "unresolvedFamilySuffix": null,
+      "visualizationType": "LAYERED",
+      "technicalConstruction": {
+        "fireBarrier": false,
+        "screen": false,
+        "armor": true,
+        "innerSheath": "PVC",
+        "source": "https://www.uncomtech.ru/marks/download/V10N",
+        "basis": "Внутренняя ПВХ-оболочка под стальной ленточной бронёй подтверждена документацией на АВБШв и пользователем для этой иллюстрации. Правило ограничено указанными SKU и не определяет изготовителя партии."
+      }
+    },
+    "members": {
+      "YU-0000016": {
+        "id": 16,
+        "sourceName": "АВБШВ  3х10",
+        "section": 10
+      },
+      "YU-0000019": {
+        "id": 19,
+        "sourceName": "АВБШВ  3х4",
+        "section": 4
+      }
+    }
+  },
+  "vvgng-a-frls__1c__solid__round__1core-brown__p-3cbd07de24e1e9ca": {
+    "profile": {
+      "family": "vvgng-a-frls",
+      "productType": "power-cable",
+      "cores": 1,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "geometry": "round",
+      "hasOuterJacket": true,
+      "outerJacket": "black",
+      "armor": false,
+      "armorType": null,
+      "shield": false,
+      "shieldType": null,
+      "specialElements": [
+        "fire-barrier"
+      ],
+      "coreColors": [
+        "brown"
+      ],
+      "coreColorScheme": "1core-brown",
+      "pairedGroupSize": null,
+      "sectionKey": null,
+      "unresolvedModifiers": [],
+      "unresolvedFamilySuffix": null,
+      "visualizationType": "LAYERED",
+      "technicalConstruction": {
+        "fireBarrier": true,
+        "fireBarrierMaterial": "mica-containing-tapes",
+        "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+        "screen": false,
+        "screenType": null,
+        "armor": false,
+        "armorType": null,
+        "innerSheath": false,
+        "drainWire": false,
+        "source": "https://www.uncomtech.ru/marks/download/V13A",
+        "basis": "User confirmed two polymer layers for this rendering; documented FRLS mica barrier retained."
+      }
+    },
+    "members": {
+      "YU-0000757": {
+        "id": 757,
+        "sourceName": "ВВГ  1х1.5 нг(А)FRLS",
+        "section": 1.5
+      }
+    }
+  },
+  "vvgng-a-frls__3c__solid__round__3core-brown-blue-yellow-green__p-ed85516fe27273e7": {
+    "profile": {
+      "family": "vvgng-a-frls",
+      "productType": "power-cable",
+      "cores": 3,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "solid",
+      "conductorShape": "circular",
+      "geometry": "round",
+      "hasOuterJacket": true,
+      "outerJacket": "black",
+      "armor": false,
+      "armorType": null,
+      "shield": false,
+      "shieldType": null,
+      "specialElements": [
+        "fire-barrier"
+      ],
+      "coreColors": [
+        "brown",
+        "blue",
+        "yellow-green"
+      ],
+      "coreColorScheme": "3core-brown-blue-yellow-green",
+      "pairedGroupSize": null,
+      "sectionKey": null,
+      "unresolvedModifiers": [],
+      "unresolvedFamilySuffix": null,
+      "visualizationType": "LAYERED",
+      "technicalConstruction": {
+        "fireBarrier": true,
+        "fireBarrierMaterial": "mica-containing-tapes",
+        "fireBarrierPlacement": "around-each-conductor-under-individual-insulation",
+        "screen": false,
+        "screenType": null,
+        "armor": false,
+        "armorType": null,
+        "innerSheath": false,
+        "drainWire": false,
+        "source": "https://www.uncomtech.ru/marks/download/V13A",
+        "basis": "User confirmed two polymer layers for this rendering; documented FRLS mica barrier retained."
+      }
+    },
+    "members": {
+      "YU-0000924": {
+        "id": 924,
+        "sourceName": "ВВГ  3х4 нг(А)FRLS",
+        "section": 4
+      }
+    }
   }
 }

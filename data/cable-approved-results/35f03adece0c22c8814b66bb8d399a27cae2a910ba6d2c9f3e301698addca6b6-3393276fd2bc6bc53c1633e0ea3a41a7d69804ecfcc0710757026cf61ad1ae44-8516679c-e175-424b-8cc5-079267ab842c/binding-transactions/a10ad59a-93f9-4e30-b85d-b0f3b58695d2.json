@@ -1,0 +1,89 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "3393276fd2bc6bc53c1633e0ea3a41a7d69804ecfcc0710757026cf61ad1ae44",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/35f03adece0c22c8814b66bb8d399a27cae2a910ba6d2c9f3e301698addca6b6-3393276fd2bc6bc53c1633e0ea3a41a7d69804ecfcc0710757026cf61ad1ae44-8516679c-e175-424b-8cc5-079267ab842c/image.png",
+    "changes": [
+      {
+        "sku": "YU-0006935",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_d992a68378d3846f90f11cbb79fd33377e370daaff61a74264aa79828b34e13b.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 6935,
+          "sourceName": "КПЭП  2х2х0.8 нг(А)HF",
+          "productName": "КПЭПнг(А)-HF 2х2х0.8",
+          "primaryCores": 2,
+          "cores": 4,
+          "section": 0.8,
+          "visualKey": "kpep__4c__solid__round__colors-unknown__p-8c25668395038e52",
+          "sha256": "3393276fd2bc6bc53c1633e0ea3a41a7d69804ecfcc0710757026cf61ad1ae44",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "кпэп",
+              "productType": "cable",
+              "cores": 4,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Безгалогенная полимерная композиция",
+                "outerMaterial": "Безгалогенная полимерная композиция",
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": "Thin non-metallic PET tape immediately around the insulated core assembly",
+                "fireBarrierStatus": "unknown"
+              },
+              "pairedGroupSize": 2,
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":4,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"separator\",\"documented-interface-only\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "3393276fd2bc6bc53c1633e0ea3a41a7d69804ecfcc0710757026cf61ad1ae44",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T18:44:56.396Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "a10ad59a-93f9-4e30-b85d-b0f3b58695d2"
+  },
+  "galleryPlacement": true
+}

@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { digest } from './lib/cableStyleBatch.js';
-import { loadCableReviewDecisions } from './lib/cableReviewDecisions.js';
+import { loadCableReviewDecisions } from './lib/cableReviewPolicy.js';
 import { cableIllustrationDefects } from './lib/cableIllustrationDefects.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));

@@ -1,10 +1,7 @@
 // Файл проверяет хук фильтров каталога: URL-параметры, сортировку, категории и запросы API.
 
 import { describe, expect, it } from 'vitest';
-import {
-  applyCatalogFiltersAndSort as applyServerCatalogFiltersAndSort,
-  getCatalogSearchFilteredProducts,
-} from '../../lib/catalogQuery.js';
+import { getCatalogSearchFilteredProducts } from '../../lib/catalogQuery.js';
 import {
   applyCatalogFiltersAndSort,
   filterProductsBySearch,
@@ -123,7 +120,7 @@ describe('catalog filter URL parsing', () => {
     const serverQuery = Object.fromEntries(searchParams.entries());
     const clientFilters = parseCatalogFilters(searchParams);
 
-    const serverResult = applyServerCatalogFiltersAndSort(
+    const serverResult = applyCatalogFiltersAndSort(
       getCatalogSearchFilteredProducts(items, serverQuery.search),
       serverQuery
     );

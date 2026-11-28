@@ -1,0 +1,624 @@
+{
+  "ruleTrace": {
+    "version": "cable-illustration-rules-2",
+    "sha256": "f888087187445d9aafe0f8872c876eeae6e1952dde013e883ba1c09ad780c3ff",
+    "ids": [
+      "frame.horizontal",
+      "frame.style",
+      "frame.background",
+      "frame.right-edge",
+      "core.count",
+      "core.geometry",
+      "core.stripping",
+      "layers.contract",
+      "geometry.sheath",
+      "multi.stripping",
+      "references.permissions",
+      "catalog.preserve",
+      "generation.claim",
+      "catalog.scope"
+    ]
+  },
+  "manualChecksRequired": [
+    "coreCount",
+    "material",
+    "colours",
+    "layers",
+    "direction",
+    "proportions",
+    "stripping",
+    "background",
+    "referenceMatch",
+    "metalEndCount",
+    "equalDiameters",
+    "relativeDiameters",
+    "coaxialStripping",
+    "geometryConsistency",
+    "noExtraCylinders",
+    "frameAndLeftMargin",
+    "visibleConstruction",
+    "individualStripping"
+  ],
+  "standardVersion": "approved-cable-style-1.1.0",
+  "standardSha256": "9efe6f176dd789859814e89c2e41571c3d8c18268fabb662ab5e1893e95dfa60",
+  "reference": {
+    "path": "assets/cable-style-reference/simple.png",
+    "source": "outputs/visual-reference-v2.1/simple-round.png",
+    "sha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+  },
+  "endpoint": "images/edits",
+  "model": "gpt-image-2.5-flare",
+  "prompt": "TRANSPARENT CUTOUT: render the cable as an isolated opaque object in an empty RGBA canvas. Every pixel outside the physical cable silhouette must have alpha 0, including the top, bottom and left margins and the space between exposed cores. Intermediate alpha is confined to a narrow antialiased object edge. Lighting, reflections and highlights exist only on the actual cable surfaces. Do not render a floor, backdrop, gradient, vignette, fog, bloom, glow, light spill, cast shadow or ambient shadow outside the object. Discard any background or atmospheric effects visible in reference images; transfer surface lighting only. Protected input 1 is the mandatory visual standard for camera, lighting and surface quality only. True transparent PNG. Intact body on RIGHT continues beyond right canvas edge. Keep the smallest practical clear left margin. One-to-one numbered core/end mapping applies to the optical fibres only. MANDATORY CORE GEOMETRY: central loose tube, no electrically conductive cores. OUTER_SHEATH_GEOMETRY=ROUND. Render every applicable stripping step separately legible. Visible layers are an exhaustive allowlist: Armored fibre-optic cable. Expose a single central polymer loose tube with very thin glass optical fibres emerging from hydrophobic gel. Around the tube show round galvanized steel wire armor and then one common black polyethylene jacket. No electrical conductors, no copper, no power wires. Separate each layer with visible axial steps. FUTURE COMMON-SHEATH COMPOSITION PREFERENCE: keep enough of the exposed optical module visible for its layers to be read. The cable is predominantly horizontal with the protected slight diagonal. Leave the smallest practical clear left margin with every end fully in frame. Measure framing by the visible cable silhouette from the leftmost tip to the right canvas edge. Aim for 80–90% of canvas width, preferably around 88%, when compatible with the protected scale and construction. For cables with proportions comparable to a round three-core NYM, aim for 60–70% of canvas height, including the slight diagonal. Keep transparent space above and below. Preserve all exposed ends and real layers, and let the intact body continue beyond the right edge. Use these as framing targets without stretching the silhouette or changing its construction. Keep every applicable stripping step separately legible. Show adequate exposed metal and strip each insulated conductor individually without a planar fan.",
+  "profile": {
+    "family": "окпб-му-ве",
+    "productType": "cable",
+    "cores": 2,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "coreColors": [
+      "white",
+      "blue"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": null,
+      "outerMaterial": null,
+      "screen": false,
+      "screenType": null,
+      "screenPlacement": null,
+      "armor": false,
+      "armorType": null,
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "visualizationType": "SIMPLE",
+    "schematicAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    }
+  },
+  "renderingProfile": {
+    "family": "окпб-му-ве",
+    "productType": "cable",
+    "cores": 2,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "coreColors": [
+      "white",
+      "blue"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": null,
+      "outerMaterial": null,
+      "screen": false,
+      "screenType": null,
+      "screenPlacement": null,
+      "armor": false,
+      "armorType": null,
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": false,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "visualizationType": "SIMPLE"
+  },
+  "geometryRequirements": {
+    "status": "REQUIREMENTS_DEFINED_NOT_PIXEL_VERIFIED",
+    "mode": "UNIFORM",
+    "expectedInsulatedCoreCount": 2,
+    "expectedMetalEndCount": 2,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "metalDiameterGroups": [
+      {
+        "count": 2,
+        "relativeDiameter": 1
+      }
+    ],
+    "ratioFormula": "all relative diameters = 1",
+    "insulationOuterDiameterRule": "Equal outer diameters when insulation construction and wall thickness are equal",
+    "globalScale": "UNCHANGED_REFERENCE_SCALE",
+    "metalEndRule": "Own centred bare conductor extension per core; constant cylindrical diameter for circular solid conductor; stranded remains stranded",
+    "geometryScope": "Conductor geometry only; preserve approved composition, tilt, stripping length, material and lighting",
+    "pixelVerification": "NOT_AUTOMATED",
+    "automaticApproval": false,
+    "mandatoryReviewChecks": [
+      "metalEndCount",
+      "equalDiameters",
+      "relativeDiameters",
+      "coaxialStripping",
+      "geometryConsistency",
+      "noExtraCylinders"
+    ]
+  },
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "окпб-му-ве",
+    "insulatedCoreCount": 2,
+    "coreMetalEndCount": 2,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": false,
+      "type": null
+    },
+    "screenVisualStandard": null,
+    "screenType": null,
+    "screenFunction": null,
+    "armorFunction": null,
+    "screenRendering": null,
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": "catalog-construction-1",
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "fireBarrierStatus": "unknown",
+    "separatorStatus": "unknown",
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black",
+        "material": null
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 2,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "cores": [
+      {
+        "id": 1,
+        "color": "white",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "blue",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "absent",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    },
+    "targetAssembly": "Armored fibre-optic cable. Expose a single central polymer loose tube with very thin glass optical fibres emerging from hydrophobic gel. Around the tube show round galvanized steel wire armor and then one common black polyethylene jacket. No electrical conductors, no copper, no power wires. Separate each layer with visible axial steps."
+  },
+  "visualCompositionContract": {
+    "version": "cable-illustration-rules-2",
+    "rulesSha256": "f888087187445d9aafe0f8872c876eeae6e1952dde013e883ba1c09ad780c3ff",
+    "framing": "horizontal with protected slight tilt, all tips intact, roughly 80–90% width where practical, intact cable continuing right",
+    "layout": "preserve target cross-section and core arrangement; keep the visible ends compact",
+    "cutPlane": "match documented interfaces; interstitial fill must stay within the jacket cut plane",
+    "insulationExposure": {
+      "version": "common-sheath-stripping-composition-1.0.0",
+      "mode": "conditional-composition-preference",
+      "insulatedCoreExposedLengthRatio": {
+        "min": 1.2,
+        "max": 1.3
+      },
+      "bareMetalLengthRatio": 1,
+      "overallScaleRatio": 1,
+      "baseline": "current selected APPROVED reference; one extension only, never compound with multicore-stripping-1.0.0",
+      "applicability": "Confirmed common outer sheath and at least two individually insulated cores; only where the cable construction and composition permit. Do not infer a common sheath from core count.",
+      "exceptions": "Do not apply to sheathless wires, twisted sheathless bundles or single-core constructions mechanically. If constructionAllowsExtendedStripping is false, retain safe stripping geometry; never sacrifice documented layer visibility or invent bends.",
+      "preserve": [
+        "bare-metal-length",
+        "core-count",
+        "core-diameters",
+        "colors",
+        "jacket-thickness",
+        "overall-scale",
+        "camera",
+        "tilt",
+        "direction",
+        "composition",
+        "documented-layer-visibility"
+      ],
+      "approvedResults": "Future requests only. Existing APPROVED pixels, statuses and bindings remain unchanged; this preference never triggers regeneration.",
+      "status": "CONDITIONAL_PREFERENCE_NOT_PIXEL_VERIFIED",
+      "pixelVerification": "MANUAL_REQUIRED"
+    },
+    "multicoreComposition": null,
+    "prohibitedChanges": [
+      "core count",
+      "core geometry",
+      "materials",
+      "layer inventory",
+      "layer order"
+    ]
+  },
+  "referenceSelection": {
+    "librarySize": 243,
+    "compatible": 1,
+    "ranking": [
+      {
+        "visualKey": "mkesh__2c__stranded__round__colors-unknown__p-3ac2f5fbc66c7705",
+        "role": "GEOMETRY_MATCH"
+      }
+    ],
+    "choices": {
+      "primary": [],
+      "geometry": [
+        "1fb67dce6eca72890a5632456202daac661c59c27842e2b444580d45081660ab",
+        "c6ee7cae461a4b8a54db445ec24ebb25b55a4ad59747d9b485d76b5f0884b03d",
+        "dcee544f0fbb93d4761f7d80b7166febaae84ba801c577ebd4e78e2e65076d07"
+      ]
+    },
+    "groupChoices": {
+      "primary": [],
+      "geometry": [
+        "1fb67dce6eca72890a5632456202daac661c59c27842e2b444580d45081660ab",
+        "c6ee7cae461a4b8a54db445ec24ebb25b55a4ad59747d9b485d76b5f0884b03d",
+        "dcee544f0fbb93d4761f7d80b7166febaae84ba801c577ebd4e78e2e65076d07"
+      ]
+    }
+  },
+  "coreArrangement": {
+    "id": "target-layout",
+    "instruction": "Arrange the exact target core count as one compact bundle about the cable axis, matching any group sizes in the contract. Each tip remains separately visible.",
+    "mode": "GEOMETRIC_REFERENCE"
+  },
+  "multicoreStripping": null,
+  "multicoreComposition": null,
+  "strippingComposition": {
+    "version": "common-sheath-stripping-composition-1.0.0",
+    "mode": "conditional-composition-preference",
+    "insulatedCoreExposedLengthRatio": {
+      "min": 1.2,
+      "max": 1.3
+    },
+    "bareMetalLengthRatio": 1,
+    "overallScaleRatio": 1,
+    "baseline": "current selected APPROVED reference; one extension only, never compound with multicore-stripping-1.0.0",
+    "applicability": "Confirmed common outer sheath and at least two individually insulated cores; only where the cable construction and composition permit. Do not infer a common sheath from core count.",
+    "exceptions": "Do not apply to sheathless wires, twisted sheathless bundles or single-core constructions mechanically. If constructionAllowsExtendedStripping is false, retain safe stripping geometry; never sacrifice documented layer visibility or invent bends.",
+    "preserve": [
+      "bare-metal-length",
+      "core-count",
+      "core-diameters",
+      "colors",
+      "jacket-thickness",
+      "overall-scale",
+      "camera",
+      "tilt",
+      "direction",
+      "composition",
+      "documented-layer-visibility"
+    ],
+    "approvedResults": "Future requests only. Existing APPROVED pixels, statuses and bindings remain unchanged; this preference never triggers regeneration.",
+    "status": "CONDITIONAL_PREFERENCE_NOT_PIXEL_VERIFIED",
+    "pixelVerification": "MANUAL_REQUIRED"
+  },
+  "layerContact": {
+    "version": "layer-contact-1.0.0",
+    "scope": "Prospective rendering and manual QA only; never change approved PNGs or visualKey",
+    "confirmedSingleCoreFamilies": [
+      "kgvvng-a-ls",
+      "vvgng-a-ls"
+    ],
+    "basis": "User-confirmed rendering requirement for the existing single-core technical profiles: common jacket tightly encloses the individually insulated core.",
+    "directContact": "For a confirmed directly adjacent jacket/insulation interface, show continuous tight contact, no visible air annulus and no free hollow tube. Preserve the distinct cut edges, order and realistic thickness of actual layers.",
+    "exceptions": "Do not remove or compress documented fillers, separators, screens, armour, fire barriers, spacers, tubes or intentional voids. Unknown adjacency is not evidence of direct contact. Do not infer direct contact from core count alone.",
+    "verification": "Manual pixel inspection required. HTTP success and PNG alpha do not verify layer contact. Unverifiable geometry remains NEEDS_REVIEW.",
+    "mode": "PRESERVE_DOCUMENTED_INTERFACES_NO_ASSUMPTION",
+    "status": "MANUAL_REVIEW_REQUIRED"
+  },
+  "geometryPilot": null,
+  "cutQuality": null,
+  "cutRevision": {
+    "version": "gallery-correction-1",
+    "sourceSha256": "fdd91e3418c3705aabbd3ff89e206783ff1893b4336c2a82ab068b4e18cdd0e4"
+  },
+  "galleryCorrection": {
+    "sha256": "fdd91e3418c3705aabbd3ff89e206783ff1893b4336c2a82ab068b4e18cdd0e4",
+    "decisionHash": "7f205ed123602aa46d9c9fc7507547df05ee8aecd9d8df5cdfcf84ccd8fcb77f",
+    "reason": "Уточнённый конструктивный контракт. Добавить центральный оптический модуль с волокнами и гидрофобным заполнителем, кругл",
+    "note": "Уточнённый конструктивный контракт. Добавить центральный оптический модуль с волокнами и гидрофобным заполнителем, круглую проволочную броню. Сохранить чёрную ПЭ-оболочку. Убрать медные жилы."
+  },
+  "geometryReference": null,
+  "outerSheathGeometry": "ROUND",
+  "approvedStyleReference": {
+    "path": "/Users/Shared/yuzhural-site/data/cable-approved-results/d3a4fca2479e4f553b6bf0679c4d8130d499273b18580f30a60fb637551a4a96-1fb67dce6eca72890a5632456202daac661c59c27842e2b444580d45081660ab-a2e1306f-fd95-4073-9203-483e7ba95a4c/image.png",
+    "sha256": "1fb67dce6eca72890a5632456202daac661c59c27842e2b444580d45081660ab",
+    "visualKey": "mkesh__2c__stranded__round__colors-unknown__p-3ac2f5fbc66c7705",
+    "profile": {
+      "family": "мкэш",
+      "productType": "cable",
+      "cores": 2,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "stranded",
+      "conductorShape": "circular",
+      "geometry": "round",
+      "hasOuterJacket": true,
+      "armor": false,
+      "armorType": null,
+      "shield": true,
+      "shieldType": null,
+      "coreColors": [
+        "white",
+        "blue"
+      ],
+      "outerJacket": "black",
+      "specialElements": [],
+      "technicalConstruction": {
+        "source": "catalog-construction-1",
+        "insulationMaterial": "ПВХ-пластикат",
+        "outerMaterial": "ПВХ-пластикат",
+        "screen": true,
+        "screenType": null,
+        "screenPlacement": "under-outer-jacket",
+        "armor": false,
+        "armorType": null,
+        "fireBarrier": false,
+        "fireBarrierMaterial": null,
+        "fireBarrierPlacement": null,
+        "innerSheath": false,
+        "interstitialFilling": {
+          "status": "unknown"
+        },
+        "separator": null,
+        "fireBarrierStatus": "unknown",
+        "separatorStatus": "unknown"
+      },
+      "conductorFinish": "tinned",
+      "visualizationType": "MULTICORE + LAYERED"
+    },
+    "technicalLayers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black",
+        "material": "ПВХ-пластикат"
+      },
+      {
+        "role": "screen",
+        "scope": "overall",
+        "type": null,
+        "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+        "visualType": "silver-mesh-foil",
+        "materialClaim": false,
+        "placement": "under-outer-jacket",
+        "function": "electromagnetic-screening"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core",
+        "material": "ПВХ-пластикат"
+      }
+    ],
+    "familyAnchor": false,
+    "reviewedCoreLayout": null,
+    "archiveOnly": false,
+    "approvalStatus": "APPROVED",
+    "permission": "PRIMARY",
+    "preferredRole": "FAMILY_PRIMARY",
+    "preferenceAt": "2026-11-25T09:57:01.994Z",
+    "role": "GEOMETRY_MATCH",
+    "allowedUse": "positions of the insulated cores only",
+    "evidence": {
+      "technicalFamily": "мкэш",
+      "approvalStatus": "APPROVED",
+      "prohibitedTransfer": [
+        "colours",
+        "metal",
+        "stripping lengths",
+        "materials",
+        "screens",
+        "armor",
+        "fillers and other layers",
+        "style"
+      ]
+    }
+  },
+  "referenceStatus": "GEOMETRY_MATCH",
+  "referenceInputs": [
+    {
+      "position": 1,
+      "role": "protected-style",
+      "sha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+      "evidence": {
+        "approvalStatus": "PROTECTED_STYLE",
+        "technicalFamily": null,
+        "prohibitedTransfer": [
+          "all construction anatomy"
+        ]
+      }
+    },
+    {
+      "position": 2,
+      "role": "GEOMETRY_MATCH",
+      "sha256": "1fb67dce6eca72890a5632456202daac661c59c27842e2b444580d45081660ab",
+      "visualKey": "mkesh__2c__stranded__round__colors-unknown__p-3ac2f5fbc66c7705",
+      "allowedUse": "positions of the insulated cores only",
+      "evidence": {
+        "technicalFamily": "мкэш",
+        "approvalStatus": "APPROVED",
+        "prohibitedTransfer": [
+          "colours",
+          "metal",
+          "stripping lengths",
+          "materials",
+          "screens",
+          "armor",
+          "fillers and other layers",
+          "style"
+        ]
+      }
+    }
+  ],
+  "qualityStatus": "NEEDS_REVIEW",
+  "automaticProductionBinding": false,
+  "catalogSource": {
+    "version": "catalog-construction-1",
+    "sku": "YU-0003457",
+    "family": "ОКПБ-МУ-ВЕ",
+    "fields": {
+      "cores": 2
+    },
+    "renderingAssumptions": {
+      "Материал жилы": {
+        "value": "Медь",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Конструкция токопроводящей жилы": {
+        "value": "Однопроволочная",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Форма кабеля": {
+        "value": "Круглый",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Наружная оболочка": {
+        "value": "Да",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Экранированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Бронированный": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      },
+      "Внутренняя оболочка": {
+        "value": "Нет",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "colorSources": {
+      "insulation": {
+        "value": [
+          "white",
+          "blue"
+        ],
+        "basis": "illustrative",
+        "status": "UNCONFIRMED"
+      },
+      "outerJacket": {
+        "value": "black",
+        "basis": "illustrative"
+      },
+      "conductor": {
+        "value": "copper",
+        "basis": "schematic-default"
+      }
+    },
+    "provenance": {
+      "cores": [
+        {
+          "value": 2,
+          "source": "product.cores"
+        }
+      ]
+    },
+    "recovered": {},
+    "derivations": {
+      "hasOuterJacket": "Материал оболочки"
+    },
+    "conductorExecution": "unknown",
+    "illustrationConductorConstruction": "solid"
+  },
+  "visualKey": "okpb-mu-ve__2c__solid__round__colors-unknown__p-ff7e057a52ff5dc0",
+  "status": "requesting"
+}

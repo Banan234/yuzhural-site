@@ -1,0 +1,267 @@
+{
+  "status": "reviewed-reuse",
+  "standardVersion": "approved-cable-style-1.1.0",
+  "profile": {
+    "family": "мкэкшв",
+    "productType": "cable",
+    "cores": 10,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "stranded",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "armor": true,
+    "armorType": "steel-wires",
+    "shield": true,
+    "shieldType": null,
+    "coreColors": [
+      "white",
+      "blue",
+      "orange",
+      "green",
+      "red",
+      "brown",
+      "white",
+      "blue",
+      "orange",
+      "green"
+    ],
+    "outerJacket": "black",
+    "specialElements": [],
+    "technicalConstruction": {
+      "source": "catalog-construction-1",
+      "insulationMaterial": "ПВХ-пластикат",
+      "outerMaterial": "ПВХ-пластикат",
+      "screen": true,
+      "screenType": null,
+      "screenPlacement": "under-outer-jacket",
+      "armor": true,
+      "armorType": "steel-wires",
+      "fireBarrier": false,
+      "fireBarrierMaterial": null,
+      "fireBarrierPlacement": null,
+      "innerSheath": null,
+      "innerSheathPresent": true,
+      "interstitialFilling": {
+        "status": "unknown"
+      },
+      "separator": null,
+      "fireBarrierStatus": "unknown",
+      "separatorStatus": "unknown"
+    },
+    "schematicAssumptions": {
+      "Расположение экрана": {
+        "value": "Под наружной оболочкой",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "pairedGroupSize": 2,
+    "visualizationType": "MULTICORE + LAYERED"
+  },
+  "reference": {
+    "path": "assets/cable-style-reference/multicore-layered.png",
+    "source": "outputs/visual-reference-position-options/variant-C.png",
+    "sha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+  },
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "мкэкшв",
+    "unconfirmedRenderingAssumptions": {
+      "Расположение экрана": {
+        "value": "Под наружной оболочкой",
+        "status": "UNCONFIRMED",
+        "basis": "schematic-default"
+      }
+    },
+    "insulatedCoreCount": 10,
+    "coreMetalEndCount": 10,
+    "groups": {
+      "count": 5,
+      "coresPerGroup": 2
+    },
+    "conductorMaterial": "copper",
+    "conductorConstruction": "stranded",
+    "conductorShape": "circular",
+    "armor": {
+      "present": true,
+      "type": "steel-wires"
+    },
+    "screen": {
+      "present": true,
+      "type": null
+    },
+    "screenVisualStandard": {
+      "version": "universal-screen-1.0.0",
+      "mode": "symbolic-catalog-illustration",
+      "appliesTo": "every profile with confirmed screen presence",
+      "materialClaim": false,
+      "visualType": "silver-mesh-foil",
+      "color": "silver-metallic",
+      "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+      "placement": "under outer protection and around the inner cable assembly; when armor is present show screen and armor as TWO distinct concentric structural layers, screen inside armor",
+      "technicalDisclaimer": "User-approved symbolic visual convention; neither actual screen material nor actual manufacturer construction is asserted. Retain confirmed technical data separately; never recolor the core conductors to match this symbolic screen."
+    },
+    "screenType": null,
+    "screenFunction": "electromagnetic-screening",
+    "armorFunction": "mechanical-protection",
+    "screenRendering": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+    "armorType": "steel-wires",
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": "catalog-construction-1",
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "fireBarrierStatus": "unknown",
+    "separatorStatus": "unknown",
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "black",
+        "material": "ПВХ-пластикат"
+      },
+      {
+        "role": "armor",
+        "function": "mechanical-protection",
+        "scope": "overall",
+        "type": "steel-wires",
+        "appearance": "steel armor wires"
+      },
+      {
+        "role": "screen",
+        "scope": "overall",
+        "type": null,
+        "appearance": "ONE thin flexible silver-metallic screening layer combining a fine clearly visible CROSSHATCH mesh texture with the delicate continuous surface of foil; closely spaced crossing wire-like lines, not coarse mesh; subtle flexibility, negligible edge thickness; no thick spiral tapes, broad metal strips, raised armor seams or rigid metal cylinder",
+        "visualType": "silver-mesh-foil",
+        "materialClaim": false,
+        "placement": "under-outer-jacket",
+        "function": "electromagnetic-screening"
+      },
+      {
+        "role": "inner-sheath",
+        "scope": "overall-under-screen-if-present",
+        "material": null,
+        "appearance": "ordinary non-metallic polymer inner sheath; neither screen nor armor"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core",
+        "material": "ПВХ-пластикат"
+      }
+    ],
+    "layerRoleCount": 5,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "cores": [
+      {
+        "id": 1,
+        "color": "white",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 1
+      },
+      {
+        "id": 2,
+        "color": "blue",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 1
+      },
+      {
+        "id": 3,
+        "color": "orange",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 2
+      },
+      {
+        "id": 4,
+        "color": "green",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 2
+      },
+      {
+        "id": 5,
+        "color": "red",
+        "metalEndId": 5,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 3
+      },
+      {
+        "id": 6,
+        "color": "brown",
+        "metalEndId": 6,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 3
+      },
+      {
+        "id": 7,
+        "color": "white",
+        "metalEndId": 7,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 4
+      },
+      {
+        "id": 8,
+        "color": "blue",
+        "metalEndId": 8,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 4
+      },
+      {
+        "id": 9,
+        "color": "orange",
+        "metalEndId": 9,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 5
+      },
+      {
+        "id": 10,
+        "color": "green",
+        "metalEndId": 10,
+        "metalEndCount": 1,
+        "relativeDiameter": 1,
+        "group": 5
+      }
+    ],
+    "innerSheath": {
+      "status": "present",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "black"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "reusedFrom": {
+    "draftDir": "outputs/cable-sku-drafts/51d61969-3c7c-478b-97f3-b42f1386feb0",
+    "visualKey": "mkekshv__10c__stranded__round__colors-unknown__p-f4b5525656a61afd",
+    "sha256": "ada12c2533207bac5f99b9d0c284733ff732d2c318326527751bac0c096db997",
+    "constructionKey": "{\"version\":\"catalog-illustration-1\",\"cores\":10,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-wires\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"inner-sheath\",\"overall-under-screen-if-present\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+  }
+}

@@ -189,8 +189,8 @@ function referencePlan(rows) {
       'layered-foil-shield',
       'LAYERED',
       4,
-      'Ступенчатый разрез общего фольгового экрана; контактный провод отдельно от изолированных жил',
-      (p) => p.shieldType === 'overall-foil-with-drain',
+      'Ступенчатый разрез общего экрана',
+      (p) => p.shieldType === 'overall-foil',
     ],
     [
       'layered-copper-shield',
@@ -225,8 +225,8 @@ function referencePlan(rows) {
       'combined-foil-shield',
       'MULTICORE + LAYERED',
       7,
-      'Компактный многожильный срез плюс экран и контактный провод',
-      (p) => p.shieldType === 'overall-foil-with-drain',
+      'Компактный многожильный срез с общим экраном',
+      (p) => p.shieldType === 'overall-foil',
     ],
     [
       'combined-dense-fire-barrier',

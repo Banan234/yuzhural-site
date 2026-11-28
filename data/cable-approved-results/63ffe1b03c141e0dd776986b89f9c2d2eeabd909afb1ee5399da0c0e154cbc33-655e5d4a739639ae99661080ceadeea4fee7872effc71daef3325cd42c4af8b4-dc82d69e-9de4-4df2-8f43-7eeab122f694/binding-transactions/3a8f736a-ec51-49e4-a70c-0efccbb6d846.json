@@ -1,0 +1,75 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "655e5d4a739639ae99661080ceadeea4fee7872effc71daef3325cd42c4af8b4",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/63ffe1b03c141e0dd776986b89f9c2d2eeabd909afb1ee5399da0c0e154cbc33-655e5d4a739639ae99661080ceadeea4fee7872effc71daef3325cd42c4af8b4-dc82d69e-9de4-4df2-8f43-7eeab122f694/image.png",
+    "changes": [
+      {
+        "sku": "YU-0008066",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_6f352866a5ed8a190bd5488ee7d82c843b16ac47338db48bb4db7ec45753ab5c.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 8066,
+          "sourceName": "ПВС 3х 6 бел",
+          "productName": "ПВС 3х6 белый",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 6,
+          "visualKey": "pvs__3c__stranded__round__3core-brown-blue-yellow-green__p-99030b489aaf1177",
+          "sha256": "655e5d4a739639ae99661080ceadeea4fee7872effc71daef3325cd42c4af8b4",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "pvs",
+              "productType": "flexible-wire",
+              "cores": 3,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "white",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "blue",
+                "yellow-green"
+              ],
+              "coreColorScheme": "3core-brown-blue-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE",
+              "markingColors": [
+                "white"
+              ]
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "655e5d4a739639ae99661080ceadeea4fee7872effc71daef3325cd42c4af8b4",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-20T08:23:42.470Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "3a8f736a-ec51-49e4-a70c-0efccbb6d846"
+  },
+  "galleryPlacement": true
+}

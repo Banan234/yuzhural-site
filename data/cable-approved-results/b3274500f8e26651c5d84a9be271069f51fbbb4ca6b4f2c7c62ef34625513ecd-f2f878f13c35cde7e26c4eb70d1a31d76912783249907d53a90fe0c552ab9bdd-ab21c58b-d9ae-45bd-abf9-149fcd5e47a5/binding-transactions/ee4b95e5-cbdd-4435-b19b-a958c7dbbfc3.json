@@ -1,0 +1,95 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "f2f878f13c35cde7e26c4eb70d1a31d76912783249907d53a90fe0c552ab9bdd",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/b3274500f8e26651c5d84a9be271069f51fbbb4ca6b4f2c7c62ef34625513ecd-f2f878f13c35cde7e26c4eb70d1a31d76912783249907d53a90fe0c552ab9bdd-ab21c58b-d9ae-45bd-abf9-149fcd5e47a5/image.png",
+    "changes": [
+      {
+        "sku": "YU-0006849",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_879edf643ac30a20ee2bb676172e2170bffcd87a89964c8af4e5a437fa154b1e.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 6849,
+          "sourceName": "КВКБШВ 14х1 нг(А)LS",
+          "productName": "КВКБШВнг(А)-LS 14х1",
+          "primaryCores": 14,
+          "cores": 14,
+          "section": 1,
+          "visualKey": "kvkbshvng-a-ls__14c__solid__round__14core-control-black__p-c8848a6c2d1107be",
+          "sha256": "f2f878f13c35cde7e26c4eb70d1a31d76912783249907d53a90fe0c552ab9bdd",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kvkbshvng-a-ls",
+              "productType": "control-cable",
+              "cores": 14,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": true,
+              "armorType": "steel-wires",
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "coreColorScheme": "14core-control-black",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE + LAYERED",
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "screen": false,
+                "fireBarrier": false,
+                "armor": true,
+                "armorType": "steel-wires",
+                "insulationMaterial": "ПВХ-пластикат пониженной пожароопасности",
+                "outerMaterial": "ПВХ-пластикат пониженной пожароопасности",
+                "innerSheath": "ПВХ-пластикат пониженной пожароопасности",
+                "basis": "ТУ 16.К13-021-95, Подольскабель, раздел «Конструкция»"
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":14,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-wires\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"inner-sheath\",\"overall-under-screen-if-present\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "f2f878f13c35cde7e26c4eb70d1a31d76912783249907d53a90fe0c552ab9bdd",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T08:22:38.496Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "ee4b95e5-cbdd-4435-b19b-a958c7dbbfc3"
+  },
+  "galleryPlacement": true
+}

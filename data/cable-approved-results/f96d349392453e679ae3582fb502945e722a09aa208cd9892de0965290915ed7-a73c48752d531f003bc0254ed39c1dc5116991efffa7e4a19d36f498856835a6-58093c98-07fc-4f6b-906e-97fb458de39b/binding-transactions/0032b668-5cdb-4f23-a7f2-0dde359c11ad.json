@@ -1,0 +1,108 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "a73c48752d531f003bc0254ed39c1dc5116991efffa7e4a19d36f498856835a6",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/f96d349392453e679ae3582fb502945e722a09aa208cd9892de0965290915ed7-a73c48752d531f003bc0254ed39c1dc5116991efffa7e4a19d36f498856835a6-58093c98-07fc-4f6b-906e-97fb458de39b/image.png",
+    "changes": [
+      {
+        "sku": "YU-0006841",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_6ecccaead067712478c3adadd2663722f3ae4ab5da3d5bfe43d6ab7e86dff9ed.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 6841,
+          "sourceName": "HELUKABEL LiYv 1х0.25 черн",
+          "productName": "HELUKABEL LiYv 1х0.25 чёрный",
+          "primaryCores": 1,
+          "cores": 1,
+          "section": 0.25,
+          "visualKey": "liyv__1c__stranded__round__colors-unknown__p-74c73eab9e7b4e05",
+          "sha256": "a73c48752d531f003bc0254ed39c1dc5116991efffa7e4a19d36f498856835a6",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "liyv",
+              "productType": "cable",
+              "cores": 1,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": false,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "black"
+              ],
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": null,
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "conductorFinish": "tinned",
+              "visualizationType": "SIMPLE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":1,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":\"tinned\",\"surface\":null,\"sheath\":false,\"jacket\":null,\"colors\":[\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "a73c48752d531f003bc0254ed39c1dc5116991efffa7e4a19d36f498856835a6",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T09:55:44.241Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "0032b668-5cdb-4f23-a7f2-0dde359c11ad"
+  },
+  "galleryPlacement": true
+}

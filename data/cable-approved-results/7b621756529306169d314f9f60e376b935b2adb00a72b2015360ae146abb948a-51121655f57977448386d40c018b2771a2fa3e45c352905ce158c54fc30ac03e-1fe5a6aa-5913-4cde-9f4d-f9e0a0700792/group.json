@@ -1,0 +1,128 @@
+{
+  "visualKey": "vvgng-a-hl__2c__solid__round__2core-brown-blue__p-42cdc5c3b8ab08e5",
+  "profile": {
+    "family": "vvgng-a-hl",
+    "productType": "power-cable",
+    "cores": 2,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "solid",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [],
+    "coreColors": [
+      "brown",
+      "blue"
+    ],
+    "coreColorScheme": "2core-brown-blue",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "SIMPLE"
+  },
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+  "draftKey": "df0b68e171ff456cd048110c0cc44e0299566d7d6728f64e0fdbbd3708fb842c",
+  "members": [
+    {
+      "sku": "YU-0007195",
+      "name": "ВВГнг(А)-ХЛ 2х1.5",
+      "sourceName": "ВВГ  2х1.5 нг(А)хл",
+      "id": 7195,
+      "slug": "vvg-2h1-5-ng-a-hl-5jv",
+      "section": 1.5,
+      "primaryCores": 2,
+      "visualKey": "vvgng-a-hl__2c__solid__round__2core-brown-blue__p-42cdc5c3b8ab08e5",
+      "visualizationType": "SIMPLE",
+      "productHash": "3bf34df5a379ca0c6e78d7ce28618fade7963ab3787a4378bccce7714f769f18",
+      "oldBinding": {
+        "image": "/product-images/generated/vvgnga-hl__2core.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 7195,
+        "sourceName": "ВВГ  2х1.5 нг(А)хл",
+        "productName": "ВВГнг(А)-ХЛ 2х1.5",
+        "primaryCores": 2,
+        "cores": 2,
+        "section": 1.5,
+        "family": "vvgng-a-hl",
+        "sectionAffectsVisual": false,
+        "colors": [
+          "brown",
+          "blue"
+        ],
+        "visualKey": "vvgng-a-hl__2c__solid__round__2core-brown-blue__p-42cdc5c3b8ab08e5",
+        "sha256": "548ebbe43625b5292ce784274e304c7d3e6256555040a9a61720fefe4d53ecee",
+        "auxiliaryCores": 0,
+        "auxiliarySection": null,
+        "productionPlanId": "99b436af3f40b68bf660da28c3b70ad8f952ca8cf369c59a37ca9ec8df8d7764"
+      },
+      "disposition": {
+        "protected": false,
+        "image": "/product-images/generated/vvgnga-hl__2core.png",
+        "oldGenerated": {
+          "image": "/product-images/generated/vvgnga-hl__2core.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "productId": 7195,
+          "sourceName": "ВВГ  2х1.5 нг(А)хл",
+          "productName": "ВВГнг(А)-ХЛ 2х1.5",
+          "primaryCores": 2,
+          "cores": 2,
+          "section": 1.5,
+          "family": "vvgng-a-hl",
+          "sectionAffectsVisual": false,
+          "colors": [
+            "brown",
+            "blue"
+          ],
+          "visualKey": "vvgng-a-hl__2c__solid__round__2core-brown-blue__p-42cdc5c3b8ab08e5",
+          "sha256": "548ebbe43625b5292ce784274e304c7d3e6256555040a9a61720fefe4d53ecee",
+          "auxiliaryCores": 0,
+          "auxiliarySection": null,
+          "productionPlanId": "99b436af3f40b68bf660da28c3b70ad8f952ca8cf369c59a37ca9ec8df8d7764"
+        }
+      },
+      "reason": null,
+      "status": "REPLACE_LEGACY"
+    }
+  ],
+  "status": "APPROVED",
+  "manualReview": {
+    "status": "APPROVED",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": false,
+    "reviewer": "Пользователь",
+    "sha256": "51121655f57977448386d40c018b2771a2fa3e45c352905ce158c54fc30ac03e",
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true
+    },
+    "basis": "Пользователь одобрил все оставшиеся кандидаты A из последнего отчёта по конструкции, композиции, цветам и прилеганию слоёв и поручил применить их. Автоматическая проверка подтверждает альфа-канал и наличие пикселей на правом крае, а техническое содержание утверждено вручную.",
+    "publicationAuthorized": true,
+    "visualKey": "vvgng-a-hl__2c__solid__round__2core-brown-blue__p-42cdc5c3b8ab08e5",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-10T08:21:10.341Z",
+    "profileHash": "9686a1a52986d14a119e1cfeceed280af491fcf196bf51d4a5949d852a393bcb"
+  },
+  "automaticProductionBinding": false
+}

@@ -1,0 +1,128 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "d7a3cbc93eeb807ab982c9c6ab133ac6ae1bfcb994e8b8529aede51a289c0abc",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/23d80bf0a8b2e0e078a2118a9b0dbb63e297767f2dd641478069f204e4fa53bc-d7a3cbc93eeb807ab982c9c6ab133ac6ae1bfcb994e8b8529aede51a289c0abc-cc7317a4-9eb1-48dd-8224-2196072ff053/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002012",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_2642cc65188efac3b286f1d1b5dbf5e837bbc74458978f4ae22976da4b0dd15d.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2012,
+          "sourceName": "BITflame AS FE 180/E90 10х2х0.8",
+          "productName": "BITflame AS FE 180/E90 10х2х0.8",
+          "primaryCores": 10,
+          "cores": 20,
+          "section": 0.8,
+          "visualKey": "bitflameasfe180-e90__20c__solid__round__colors-unknown__p-baa1fc6a5f9ed05f",
+          "sha256": "d7a3cbc93eeb807ab982c9c6ab133ac6ae1bfcb994e8b8529aede51a289c0abc",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "bitflameasfe180/e90",
+              "productType": "cable",
+              "cores": 20,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue",
+                "orange",
+                "green",
+                "red",
+                "brown",
+                "white",
+                "blue"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "Слюдяная лента и безгалогенный компаунд",
+                "outerMaterial": "Безгалогенная полимерная композиция",
+                "screen": false,
+                "screenType": null,
+                "screenPlacement": null,
+                "armor": false,
+                "armorType": null,
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": false,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "pairedGroupSize": 2,
+              "visualizationType": "MULTICORE",
+              "schematicAssumptions": {
+                "Форма кабеля": {
+                  "value": "Круглый",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Экранированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Бронированный": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                },
+                "Внутренняя оболочка": {
+                  "value": "Нет",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":20,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":\"слюдяная лента и безгалогенный компаунд|безгалогенная полимерная композиция\",\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\",\"orange\",\"green\",\"red\",\"brown\",\"white\",\"blue\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "d7a3cbc93eeb807ab982c9c6ab133ac6ae1bfcb994e8b8529aede51a289c0abc",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-26T19:09:54.089Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "b47b9f75-400c-4d32-bd0e-19b2585c3ad3"
+  },
+  "galleryPlacement": true
+}

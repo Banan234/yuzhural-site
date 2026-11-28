@@ -1,9 +1,22 @@
-import { usesScreenedVvgStripping } from './cableStrippingComposition.js';
+import multicoreStrippingRule from '../../data/cableMulticoreVisualRules.json' with { type: 'json' };
 import rules from '../../data/cableMulticoreCompositionRules.json' with { type: 'json' };
 
 export function hasFourEqualRoundCores(profile) {
   return profile.cores === 4 && profile.geometry === 'round' &&
     profile.conductorShape === 'circular' && !profile.coreLayout && !profile.pairedGroupSize;
+}
+
+export function hasRoundThreePlusOneCores(profile) {
+  const groups = profile.coreLayout?.sectionGroups;
+  return profile.cores === 4 && profile.geometry === 'round' && profile.hasOuterJacket === true &&
+    profile.conductorShape === 'circular' && !profile.pairedGroupSize && groups?.length === 2 &&
+    groups.every(group => (group.conductorShape ?? profile.conductorShape) === 'circular') &&
+    groups.some(group => group.count === 3) && groups.some(group => group.count === 1);
+}
+
+export function hasFourRoundCablePairs(profile) {
+  return profile.cores === 8 && profile.pairedGroupSize === 2 &&
+    profile.geometry === 'round' && profile.conductorShape === 'circular' && profile.hasOuterJacket === true;
 }
 
 export function deriveMulticoreComposition(profile, { historicalTargetedEdit = false } = {}) {
@@ -13,7 +26,11 @@ export function deriveMulticoreComposition(profile, { historicalTargetedEdit = f
     version: rules.version,
     frame: rules.frame,
     bundle: hasFourEqualRoundCores(profile) ? rules.bundle :
-      rules.bundle.split(' For four equal round cores')[0],
+      rules.bundle.split(' For four equal round cores')[0] + (hasRoundThreePlusOneCores(profile)
+        ? ' Pack the four cores in a compact two-by-two cross-section, two in front and two offset in depth; never place the four tips in a single row or diagonal staircase. Put the reduced core in one of the four positions, preserving its target diameter.'
+        : '') + (hasFourRoundCablePairs(profile)
+        ? ' Arrange the four pair axes in a staggered two-by-two cross-section like four individual cores of a round cable. Each position holds one distinct twisted pair. Show eight separate tips. Each unmarked core keeps one continuous target color across the entire visible length, including both sides of its crossover. The front core has a crisp edge and occludes the back core without any blending or color swaps.'
+        : ''),
     stripping: rules.stripping,
     review: rules.review,
   };
@@ -61,7 +78,7 @@ export function inspectMulticoreComposition(png, validation, profile, technical,
     conductorMaterial: profile.conductorMaterial,
     conductorConstruction: profile.conductorConstruction,
     conductorShape: profile.conductorShape,
-    additionalConductorCount: technical.additionalConductors.length,
+    additionalConductorCount: 0,
   })) {
     if (observed?.[field] == null) missing.push(field);
     else report('profile-mismatch-' + field, observed[field] !== expected);
@@ -137,4 +154,35 @@ export function measureMulticoreSheathAxis({ width, height, data }) {
   const slope = xs.reduce((sum, value, i) => sum + (value - x) * (ys[i] - y), 0) /
     xs.reduce((sum, value) => sum + (value - x) ** 2, 0);
   return { slope, intercept: y - slope * x, diameter: mean(diameters) / Math.hypot(1, slope) };
+}
+
+import strippingCompositionRule from '../../data/cableStrippingCompositionRules.json' with { type: 'json' };
+export const usesScreenedVvgStripping = profile =>
+  /^vvg(?:ng|e|[-]|$)/u.test(profile.family) && profile.shield === true &&
+  profile.hasOuterJacket === true && profile.cores > 1;
+
+export function deriveStrippingCompositionPreference(profile){
+ if(usesScreenedVvgStripping(profile) || profile.hasOuterJacket!==true || !Number.isInteger(profile.cores) || profile.cores<2 || profile.constructionAllowsExtendedStripping===false)return null;
+ return {...strippingCompositionRule,status:'CONDITIONAL_PREFERENCE_NOT_PIXEL_VERIFIED',pixelVerification:'MANUAL_REQUIRED'};
+}
+export function strippingCompositionPrompt(r, referencePosition = 1){
+ if(!r)return '';
+ return `FUTURE COMMON-SHEATH COMPOSITION PREFERENCE ${r.version}: where technically and visually appropriate, expose approximately 20-30% more INDIVIDUALLY INSULATED core length between the common jacket cut and metal ends than in the CURRENT selected APPROVED reference (INPUT ${referencePosition}). This is a conditional preference, not a mechanical transformation for every construction. Remove more common sheath, not more individual insulation. Keep bare metal length unchanged; no proportional metal extension. Keep global scale, pose, tilt, direction and tidy composition. No crowded cores, intersections, extra bends or stretched geometry. Preserve every documented layer and its readable step length. If this cannot be achieved naturally, retain safe construction and flag manual review rather than forcing extension. This is ONE 1.2-1.3 adjustment, replacing the older 1.2-1.25 multicore composition target for this request, NEVER multiplying the two. Do not modify or regenerate existing APPROVED. Rule: ${JSON.stringify(r)}.`;
+}
+
+export function deriveMulticoreStrippingRule(profile) {
+  if (!multicoreStrippingRule.appliesTo.includes(profile.visualizationType)) return null;
+  if (profile.constructionAllowsExtendedStripping === false)
+    throw Error(
+      'NEEDS_REVIEW: multicore stripping extension conflicts with confirmed construction'
+    );
+  return {
+    ...multicoreStrippingRule,
+    status: 'REQUIREMENTS_DEFINED_NOT_PIXEL_VERIFIED',
+    pixelVerification: 'MANUAL_REQUIRED',
+  };
+}
+export function multicoreStrippingPrompt(r) {
+  if (!r) return '';
+  return `PERMANENT MULTICORE STRIPPING AMENDMENT ${r.version}: this is the ONLY authorized exception to the original reference insulated-core stripping length. Increase ONLY the visible insulated-core length between the jacket cut and the bare metal by approximately ${Math.round((r.insulatedCoreExposedLengthRatio.min - 1) * 100)}-${Math.round((r.insulatedCoreExposedLengthRatio.max - 1) * 100)}% (ratio ${r.insulatedCoreExposedLengthRatio.min}-${r.insulatedCoreExposedLengthRatio.max}) compared with the current baseline. Remove a little more common outer jacket to expose more natural insulated-core length. Keep bare metallic conductor extensions EXACTLY the same length; do NOT lengthen bare copper. Keep core count, core diameters, colors, jacket wall thickness, global cable scale, camera, tilt, right-to-left direction, position and overall composition unchanged. Compact three-dimensional bundle, no long flat fan or unnatural stretching. ${r.constructionSafety} Do not change SIMPLE or LAYERED without MULTICORE. Previous APPROVED results are grandfathered without modification. Rule metadata: ${JSON.stringify(r)}.`;
 }

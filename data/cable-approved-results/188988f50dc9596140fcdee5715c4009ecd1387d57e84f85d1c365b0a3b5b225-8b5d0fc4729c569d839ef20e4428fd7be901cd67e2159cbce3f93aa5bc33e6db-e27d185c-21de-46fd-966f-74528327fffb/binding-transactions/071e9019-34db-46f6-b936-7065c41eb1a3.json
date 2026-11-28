@@ -1,0 +1,97 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "8b5d0fc4729c569d839ef20e4428fd7be901cd67e2159cbce3f93aa5bc33e6db",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/188988f50dc9596140fcdee5715c4009ecd1387d57e84f85d1c365b0a3b5b225-8b5d0fc4729c569d839ef20e4428fd7be901cd67e2159cbce3f93aa5bc33e6db-e27d185c-21de-46fd-966f-74528327fffb/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001725",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_251403ba1b90d8c40be1a2379fa76fffdfc22bd557e4db7d47c46b99806a5de9.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1725,
+          "sourceName": "МКЭКШВ нг(А)LS-хл  1х2х1",
+          "productName": "МКЭКШВнг(А)-LS-ХЛ 1х2х1",
+          "primaryCores": 1,
+          "cores": 2,
+          "section": 1,
+          "visualKey": "mkekshv__2c__stranded__round__colors-unknown__p-7c27b273d13a6092",
+          "sha256": "8b5d0fc4729c569d839ef20e4428fd7be901cd67e2159cbce3f93aa5bc33e6db",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "мкэкшв",
+              "productType": "cable",
+              "cores": 2,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "armor": true,
+              "armorType": "steel-wires",
+              "shield": true,
+              "shieldType": null,
+              "coreColors": [
+                "white",
+                "blue"
+              ],
+              "outerJacket": "black",
+              "specialElements": [],
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "screen": true,
+                "screenType": null,
+                "screenPlacement": "under-outer-jacket",
+                "armor": true,
+                "armorType": "steel-wires",
+                "fireBarrier": false,
+                "fireBarrierMaterial": null,
+                "fireBarrierPlacement": null,
+                "innerSheath": null,
+                "innerSheathPresent": true,
+                "interstitialFilling": {
+                  "status": "unknown"
+                },
+                "separator": null,
+                "fireBarrierStatus": "unknown",
+                "separatorStatus": "unknown"
+              },
+              "schematicAssumptions": {
+                "Расположение экрана": {
+                  "value": "Под наружной оболочкой",
+                  "status": "UNCONFIRMED",
+                  "basis": "schematic-default"
+                }
+              },
+              "pairedGroupSize": 2,
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":2,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"white\",\"blue\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":2,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-wires\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"inner-sheath\",\"overall-under-screen-if-present\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}",
+            "sectionGroup": true
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "8b5d0fc4729c569d839ef20e4428fd7be901cd67e2159cbce3f93aa5bc33e6db",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-27T09:36:49.142Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "071e9019-34db-46f6-b936-7065c41eb1a3"
+  },
+  "galleryPlacement": true
+}

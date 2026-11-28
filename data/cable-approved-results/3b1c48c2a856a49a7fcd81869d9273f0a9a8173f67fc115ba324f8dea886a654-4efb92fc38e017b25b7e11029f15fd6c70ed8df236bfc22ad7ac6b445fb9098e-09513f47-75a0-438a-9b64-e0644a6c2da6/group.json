@@ -1,0 +1,128 @@
+{
+  "visualKey": "pvsng-a-ls__2c__stranded__round__2core-brown-blue__p-0d2fb06b04dc8391",
+  "profile": {
+    "family": "pvsng-a-ls",
+    "productType": "flexible-wire",
+    "cores": 2,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "stranded",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "black",
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [],
+    "coreColors": [
+      "brown",
+      "blue"
+    ],
+    "coreColorScheme": "2core-brown-blue",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "SIMPLE"
+  },
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+  "draftKey": "515feca17ea02270e3940aa3b7e78147222f19be63cc26cc46452a3738583be7",
+  "members": [
+    {
+      "sku": "YU-0004905",
+      "name": "ПВСнг(А)-LS 2х1 (чёрный)",
+      "sourceName": "ПВС 2х 1 нг(А)LS (черн.)",
+      "id": 4905,
+      "slug": "pvs-2h1-ng-a-ls-chern-3s9",
+      "section": 1,
+      "primaryCores": 2,
+      "visualKey": "pvsng-a-ls__2c__stranded__round__2core-brown-blue__p-0d2fb06b04dc8391",
+      "visualizationType": "SIMPLE",
+      "productHash": "1b582eae170c616a4e5e3c2bd2de94f7d2778d20b5413c3e8d58169ff0cc2080",
+      "oldBinding": {
+        "image": "/product-images/generated/pvsnga-ls__2core__jacket-black-pvc.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 4905,
+        "sourceName": "ПВС 2х 1 нг(А)LS (черн.)",
+        "productName": "ПВСнг(А)-LS 2х1 (черн.)",
+        "primaryCores": 2,
+        "cores": 2,
+        "section": 1,
+        "family": "pvsng-a-ls",
+        "sectionAffectsVisual": false,
+        "colors": [
+          "brown",
+          "blue"
+        ],
+        "visualKey": "pvsng-a-ls__2c__stranded__round__2core-brown-blue__p-0d2fb06b04dc8391",
+        "sha256": "a2c44c1c20c84e895045268c215b14d87eeb63b5b39538662b8ef8cde3aa7767",
+        "auxiliaryCores": 0,
+        "auxiliarySection": null,
+        "productionPlanId": "99b436af3f40b68bf660da28c3b70ad8f952ca8cf369c59a37ca9ec8df8d7764"
+      },
+      "disposition": {
+        "protected": false,
+        "image": "/product-images/generated/pvsnga-ls__2core__jacket-black-pvc.png",
+        "oldGenerated": {
+          "image": "/product-images/generated/pvsnga-ls__2core__jacket-black-pvc.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "productId": 4905,
+          "sourceName": "ПВС 2х 1 нг(А)LS (черн.)",
+          "productName": "ПВСнг(А)-LS 2х1 (черн.)",
+          "primaryCores": 2,
+          "cores": 2,
+          "section": 1,
+          "family": "pvsng-a-ls",
+          "sectionAffectsVisual": false,
+          "colors": [
+            "brown",
+            "blue"
+          ],
+          "visualKey": "pvsng-a-ls__2c__stranded__round__2core-brown-blue__p-0d2fb06b04dc8391",
+          "sha256": "a2c44c1c20c84e895045268c215b14d87eeb63b5b39538662b8ef8cde3aa7767",
+          "auxiliaryCores": 0,
+          "auxiliarySection": null,
+          "productionPlanId": "99b436af3f40b68bf660da28c3b70ad8f952ca8cf369c59a37ca9ec8df8d7764"
+        }
+      },
+      "reason": null,
+      "status": "REPLACE_LEGACY"
+    }
+  ],
+  "status": "APPROVED",
+  "manualReview": {
+    "status": "APPROVED",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": false,
+    "reviewer": "Пользователь",
+    "sha256": "4efb92fc38e017b25b7e11029f15fd6c70ed8df236bfc22ad7ac6b445fb9098e",
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true
+    },
+    "basis": "Пользователь одобрил все оставшиеся кандидаты A из последнего отчёта по конструкции, композиции, цветам и прилеганию слоёв и поручил применить их. Автоматическая проверка подтверждает альфа-канал и наличие пикселей на правом крае, а техническое содержание утверждено вручную.",
+    "publicationAuthorized": true,
+    "visualKey": "pvsng-a-ls__2c__stranded__round__2core-brown-blue__p-0d2fb06b04dc8391",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-10T08:21:09.528Z",
+    "profileHash": "d6b4ca08c141412178dfe47aafe52360d81b804d1242214fc0e8e9763e36a6d5"
+  },
+  "automaticProductionBinding": false
+}

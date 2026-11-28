@@ -1,0 +1,311 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/7cabb1821acd9b5bf9c90c7268f164fd8259097c861cc0e4a8d0cf8b63a8c26e-996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a/image.png",
+    "changes": [
+      {
+        "sku": "YU-0004910",
+        "before": {
+          "image": "/product-images/generated/style1_9c09526f9da534311a8882c582c1b678d20ea8eb3c4291caa49174369bfda7be.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4910,
+          "sourceName": "ПВС 2х 1.5+1х1.5 нг(А)LS (бел)",
+          "productName": "ПВСнг(А)-LS 2х1.5+1х1.5 (белый)",
+          "primaryCores": 2,
+          "cores": 3,
+          "section": 1.5,
+          "visualKey": "pvs__3c__stranded__round__3core-brown-blue-yellow-green__p-f426943bb179b11b",
+          "sha256": "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "pvs",
+              "productType": "flexible-wire",
+              "cores": 3,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "white",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "blue",
+                "yellow-green"
+              ],
+              "coreColorScheme": "3core-brown-blue-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true
+            },
+            "reviewedAt": "2026-11-09T11:49:07.026Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0004910",
+            "source": "d6f8e0a832a86c2075a0207cdcfdd0ad9a912e08c2b4569cc78253e3b77af6a6"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_9c09526f9da534311a8882c582c1b678d20ea8eb3c4291caa49174369bfda7be.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4910,
+          "sourceName": "ПВС 2х 1.5+1х1.5 нг(А)LS (бел)",
+          "productName": "ПВСнг(А)-LS 2х1.5+1х1.5 (белый)",
+          "primaryCores": 2,
+          "cores": 3,
+          "section": 1.5,
+          "visualKey": "pvs__3c__stranded__round__3core-brown-blue-yellow-green__p-f426943bb179b11b",
+          "sha256": "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "pvs",
+              "productType": "flexible-wire",
+              "cores": 3,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "white",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "blue",
+                "yellow-green"
+              ],
+              "coreColorScheme": "3core-brown-blue-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":3,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"white\",\"colors\":[\"blue\",\"brown\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true
+            },
+            "reviewedAt": "2026-11-09T11:49:07.026Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      },
+      {
+        "sku": "YU-0004917",
+        "before": {
+          "image": "/product-images/generated/style1_9c09526f9da534311a8882c582c1b678d20ea8eb3c4291caa49174369bfda7be.png",
+          "status": "approved",
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4917,
+          "sourceName": "ПВС 3х 1 нг(А)LS бел",
+          "productName": "ПВСнг(А)-LS 3х1 белый",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 1,
+          "visualKey": "pvs__3c__stranded__round__3core-brown-blue-yellow-green__p-f426943bb179b11b",
+          "sha256": "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-shared-visible-construction-1",
+            "profile": {
+              "family": "pvs",
+              "productType": "flexible-wire",
+              "cores": 3,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "white",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "blue",
+                "yellow-green"
+              ],
+              "coreColorScheme": "3core-brown-blue-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            }
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true
+            },
+            "reviewedAt": "2026-11-09T11:49:07.026Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+          "display": {
+            "sku": "YU-0004917",
+            "source": "d6f8e0a832a86c2075a0207cdcfdd0ad9a912e08c2b4569cc78253e3b77af6a6"
+          }
+        },
+        "after": {
+          "image": "/product-images/generated/style1_9c09526f9da534311a8882c582c1b678d20ea8eb3c4291caa49174369bfda7be.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": true,
+          "productId": 4917,
+          "sourceName": "ПВС 3х 1 нг(А)LS бел",
+          "productName": "ПВСнг(А)-LS 3х1 белый",
+          "primaryCores": 3,
+          "cores": 3,
+          "section": 1,
+          "visualKey": "pvs__3c__stranded__round__3core-brown-blue-yellow-green__p-f426943bb179b11b",
+          "sha256": "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "pvs",
+              "productType": "flexible-wire",
+              "cores": 3,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "stranded",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "white",
+              "armor": false,
+              "armorType": null,
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "brown",
+                "blue",
+                "yellow-green"
+              ],
+              "coreColorScheme": "3core-brown-blue-yellow-green",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "SIMPLE"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":3,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"stranded\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"white\",\"colors\":[\"blue\",\"brown\",\"yellow-green\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "996238fff8bd9a589d99b87029408181cf487152d0c2178f502e2eb002506d0a",
+            "reviewer": "Пользователь",
+            "checks": {
+              "coreCount": true,
+              "material": true,
+              "colours": true,
+              "layers": true,
+              "direction": true,
+              "proportions": true,
+              "stripping": true,
+              "background": true,
+              "referenceMatch": true,
+              "metalEndCount": true,
+              "equalDiameters": true,
+              "relativeDiameters": true,
+              "coaxialStripping": true,
+              "geometryConsistency": true,
+              "noExtraCylinders": true
+            },
+            "reviewedAt": "2026-11-09T11:49:07.026Z"
+          },
+          "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "af4567be-c4de-4a91-96e1-17bc0cb8fc99"
+  },
+  "galleryPlacement": true
+}

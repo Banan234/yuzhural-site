@@ -70,26 +70,9 @@ it('reuses the verified historical PUGV geometry without invoking the provider',
     })).resolves.toMatchObject({status: 'APPROVED_DRAFT_NOT_PUBLISHED'});
     expect(calls).toBe(0);
   }));
-it('prepares two exact geometry revisions with previous-image input and no geometry transfer', () =>
+it('rejects old targeted image edits even with an allowed geometry pilot', () =>
   withCableStyleSandbox(async ({ root, classify, editTarget }) => {
-    for (const [sku, geometryRevision] of [
-      ['YU-0005219', 'tight-flat-sheath'],
-      ['YU-0004818', 'compact-sip-ends'],
-    ]) {
-      const r = await prepareCableStyleRequest(
-        root,
-        classify(sku).visualProfile,
-        {
-          geometryPilotSku: sku,
-          geometryRevision,
-          editTarget,
-        }
-      );
-      expect(r.config.additionalReferenceImages).toHaveLength(1);
-      expect(r.geometryRevision).toBe(geometryRevision);
-      expect(r.outerSheathGeometry).toBe(
-        sku === 'YU-0005219' ? 'FLAT' : 'NO_COMMON_SHEATH'
-      );
-      expect(r.prompt).toContain('Image 2 is the exact PREVIOUS GENERATION');
-    }
+    await expect(prepareCableStyleRequest(root, classify('YU-0005219').visualProfile, {
+      geometryPilotSku: 'YU-0005219', geometryRevision: 'tight-flat-sheath', editTarget,
+    })).rejects.toThrow('legacy generation modes are disabled');
   }));

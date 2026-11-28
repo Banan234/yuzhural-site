@@ -1,0 +1,697 @@
+{
+  "standardVersion": "approved-cable-style-1.1.0",
+  "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44",
+  "technicalProfile": {
+    "version": "construction-contract-4",
+    "outerSheathGeometry": "ROUND",
+    "family": "pvs",
+    "insulatedCoreCount": 4,
+    "coreMetalEndCount": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "stranded",
+    "conductorShape": "circular",
+    "armor": {
+      "present": false,
+      "type": null
+    },
+    "screen": {
+      "present": false,
+      "type": null
+    },
+    "screenVisualStandard": null,
+    "screenType": null,
+    "screenFunction": null,
+    "armorFunction": null,
+    "screenRendering": null,
+    "armorType": null,
+    "fireBarrierMaterial": null,
+    "fireBarrierPlacement": null,
+    "layerOrder": "outside-to-conductor; interstitial filler occupies spaces, not a concentric envelope",
+    "constructionSource": null,
+    "constructionEvidence": null,
+    "constructionBasis": null,
+    "fireBarrier": false,
+    "layers": [
+      {
+        "role": "outer-jacket",
+        "scope": "overall",
+        "appearance": "white"
+      },
+      {
+        "role": "individual-insulation",
+        "scope": "each-core"
+      }
+    ],
+    "layerRoleCount": 2,
+    "layerCountScope": "role count; each-core roles repeat on every core; not a count of manufacturing tape wraps",
+    "additionalConductors": [],
+    "cores": [
+      {
+        "id": 1,
+        "color": "brown",
+        "metalEndId": 1,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 2,
+        "color": "black",
+        "metalEndId": 2,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 3,
+        "color": "grey",
+        "metalEndId": 3,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      },
+      {
+        "id": 4,
+        "color": "yellow-green",
+        "metalEndId": 4,
+        "metalEndCount": 1,
+        "relativeDiameter": 1
+      }
+    ],
+    "innerSheath": {
+      "status": "unknown",
+      "material": null
+    },
+    "separator": null,
+    "interstitialFilling": {
+      "status": "unknown"
+    },
+    "outerSheath": {
+      "status": "present",
+      "appearance": "white"
+    },
+    "verification": {
+      "status": "NEEDS_REVIEW",
+      "pixelVerification": "NOT_AUTOMATED",
+      "insulatedCoreCount": null,
+      "coreMetalEndCount": null,
+      "additionalConductorCount": null,
+      "layerRoles": null
+    }
+  },
+  "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+  "profile": {
+    "family": "pvs",
+    "productType": "flexible-wire",
+    "cores": 4,
+    "conductorMaterial": "copper",
+    "conductorConstruction": "stranded",
+    "conductorShape": "circular",
+    "geometry": "round",
+    "hasOuterJacket": true,
+    "outerJacket": "white",
+    "armor": false,
+    "armorType": null,
+    "shield": false,
+    "shieldType": null,
+    "specialElements": [],
+    "coreColors": [
+      "brown",
+      "black",
+      "grey",
+      "yellow-green"
+    ],
+    "coreColorScheme": "4core-brown-black-grey-yellow-green",
+    "pairedGroupSize": null,
+    "sectionKey": null,
+    "unresolvedModifiers": [],
+    "unresolvedFamilySuffix": null,
+    "visualizationType": "SIMPLE"
+  },
+  "members": [
+    {
+      "sku": "YU-0002002",
+      "name": "ПВС 4х25",
+      "productHash": "a4c31fbdfcb43a8813e85a4b563cd3dcf35cc9dee99ab3a58fea6dae1742a965",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_49bd1ba7aae95a9a0f84f0d60019f822944e48f6f73de7187915e7da309e2edf.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 2002,
+        "sourceName": "ПВС 4х 25",
+        "productName": "ПВС 4х25",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 25,
+        "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+        "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.795Z"
+        },
+        "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+      }
+    },
+    {
+      "sku": "YU-0004924",
+      "name": "ПВС 3х1.5+1х1.5",
+      "productHash": "0b028eb18c2fcdf1841cec7ac7ce112426a39c08f0572a080aafbafe0e76f4a4",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_49bd1ba7aae95a9a0f84f0d60019f822944e48f6f73de7187915e7da309e2edf.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 4924,
+        "sourceName": "ПВС 3х 1.5+1х1.5",
+        "productName": "ПВС 3х1.5+1х1.5",
+        "primaryCores": 3,
+        "cores": 4,
+        "section": 1.5,
+        "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+        "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.795Z"
+        },
+        "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+      }
+    },
+    {
+      "sku": "YU-0004928",
+      "name": "ПВС 3х4+1х4",
+      "productHash": "8a3d23671b71b8292e9054a4456482b860cf88b9134977a19d68fbdc1831dd5d",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_49bd1ba7aae95a9a0f84f0d60019f822944e48f6f73de7187915e7da309e2edf.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 4928,
+        "sourceName": "ПВС 3х4+1х4",
+        "productName": "ПВС 3х4+1х4",
+        "primaryCores": 3,
+        "cores": 4,
+        "section": 4,
+        "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+        "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.795Z"
+        },
+        "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+      }
+    },
+    {
+      "sku": "YU-0004929",
+      "name": "ПВС 4х0.75",
+      "productHash": "93ef495d1cc18bf2aad72b942971c18d48dfc29c22d91727dd384175b05ddd2a",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_49bd1ba7aae95a9a0f84f0d60019f822944e48f6f73de7187915e7da309e2edf.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 4929,
+        "sourceName": "ПВС 4х 0.75",
+        "productName": "ПВС 4х0.75",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 0.75,
+        "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+        "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.795Z"
+        },
+        "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+      }
+    },
+    {
+      "sku": "YU-0004932",
+      "name": "ПВС 4х1 (белый)",
+      "productHash": "1500ab254ef836ccaa231c53a9833fa9543f4e16c2e21c83555f1755d4ff2905",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_49bd1ba7aae95a9a0f84f0d60019f822944e48f6f73de7187915e7da309e2edf.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 4932,
+        "sourceName": "ПВС 4х 1 (бел)",
+        "productName": "ПВС 4х1 (белый)",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 1,
+        "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+        "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.795Z"
+        },
+        "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+      }
+    },
+    {
+      "sku": "YU-0004934",
+      "name": "ПВС 4х1.5 (белый)",
+      "productHash": "9551beb5c88241bde9ab8ff079b4a9febeeca532241286d17f906b122de8a4e6",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_49bd1ba7aae95a9a0f84f0d60019f822944e48f6f73de7187915e7da309e2edf.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 4934,
+        "sourceName": "ПВС 4х 1.5 (бел)",
+        "productName": "ПВС 4х1.5 (белый)",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 1.5,
+        "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+        "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.795Z"
+        },
+        "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+      }
+    },
+    {
+      "sku": "YU-0004937",
+      "name": "ПВС 4х2.5",
+      "productHash": "294f6242a81674ebb50ac92f779c4e3034c5a5a19b212647cf05fc50aba85fe6",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_49bd1ba7aae95a9a0f84f0d60019f822944e48f6f73de7187915e7da309e2edf.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 4937,
+        "sourceName": "ПВС 4х 2.5",
+        "productName": "ПВС 4х2.5",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 2.5,
+        "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+        "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.795Z"
+        },
+        "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+      }
+    },
+    {
+      "sku": "YU-0004939",
+      "name": "ПВС 4х4",
+      "productHash": "838a5e7760b5b41478b97e58a9a233a9f3d0e4aa3ef68363ad8b186b0629f7a4",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_49bd1ba7aae95a9a0f84f0d60019f822944e48f6f73de7187915e7da309e2edf.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 4939,
+        "sourceName": "ПВС 4х 4",
+        "productName": "ПВС 4х4",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 4,
+        "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+        "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.795Z"
+        },
+        "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+      }
+    },
+    {
+      "sku": "YU-0004940",
+      "name": "ПВС 4х6",
+      "productHash": "3da57fb4c864b47c90345010828b401ae9d9d2003c342a04df377cebeb396e8e",
+      "oldBinding": {
+        "image": "/product-images/generated/style1_49bd1ba7aae95a9a0f84f0d60019f822944e48f6f73de7187915e7da309e2edf.png",
+        "status": "approved",
+        "kind": "generated-illustration",
+        "productId": 4940,
+        "sourceName": "ПВС 4х 6",
+        "productName": "ПВС 4х6",
+        "primaryCores": 4,
+        "cores": 4,
+        "section": 6,
+        "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+        "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+        "styleVersion": "approved-cable-style-1.1.0",
+        "manualReview": {
+          "status": "APPROVED",
+          "sha256": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+          "reviewer": "Пользователь",
+          "checks": {
+            "coreCount": true,
+            "material": true,
+            "colours": true,
+            "layers": true,
+            "direction": true,
+            "proportions": true,
+            "stripping": true,
+            "background": true,
+            "referenceMatch": true,
+            "metalEndCount": true,
+            "equalDiameters": true,
+            "relativeDiameters": true,
+            "coaxialStripping": true,
+            "geometryConsistency": true,
+            "noExtraCylinders": true
+          },
+          "reviewedAt": "2026-11-09T12:44:09.795Z"
+        },
+        "referenceSha256": "125293395238ae58681f1fc53425ebf944095437812c166e0af9b38debaf9d44"
+      }
+    }
+  ],
+  "validation": {
+    "width": 1774,
+    "height": 887,
+    "has_alpha_channel": true,
+    "touches_right_edge": true,
+    "right_edge_foreground_ratio": 0.5310033821871477,
+    "compositionCheck": {
+      "rightEdge": {
+        "status": "EDGE_EVIDENCE_PRESENT",
+        "supportedPixels": 470,
+        "longestSupportedRun": 470,
+        "minimumRun": 18,
+        "semanticVerification": "MANUAL_REQUIRED: edge pixels must belong to intact sheath/body",
+        "automaticRegeneration": false,
+        "required": true
+      },
+      "leftTips": {
+        "status": "LEFT_MARGIN_PRESENT",
+        "semanticVerification": "MANUAL_REQUIRED: all metal tips fully visible"
+      },
+      "framing": {
+        "horizontalCanvas": true,
+        "occupiedWidthRatio": 0.830890642615558,
+        "leftMarginRatio": 0.16910935738444194,
+        "topMarginRatio": 0.06313416009019165,
+        "bottomMarginRatio": 0.1555806087936866,
+        "semanticVerification": "MANUAL_REQUIRED: alpha bounds can include residual background"
+      },
+      "automaticRegeneration": false
+    },
+    "has_transparency": true,
+    "transparent_ratio": 0.558144766761273,
+    "non_opaque_ratio": 0.999431218057651,
+    "foreground_ratio": 0.44129153538077887,
+    "bounds": {
+      "minX": 300,
+      "minY": 56,
+      "maxX": 1773,
+      "maxY": 748
+    },
+    "warnings": [],
+    "sha256": "d8e8faf614b7ca0369b29546e9fed97972902bc0a713120acb1cde80c0b04692",
+    "bytes": 1183682
+  },
+  "draftKey": "44f0f4ef506a4f97b7f269d084abefe1ad2eaf3772bc5ef4e5ced0dba74fc3da",
+  "status": "APPROVED",
+  "automaticProductionBinding": false,
+  "sourceEdit": {
+    "method": "codex-built-in-imagegen",
+    "geometrySourceSha256": "3d5be3694ad1f7f4950de556839fa5b13cb5af91be76f4dce93fa82cc98b532e",
+    "replaces": "95351a5935b282a5f191ad0682da00fb46a1a6fa33d5d859f1ae65b0f9d49cb5",
+    "paidRequests": 0
+  },
+  "multicoreComposition": null,
+  "manualReview": {
+    "reviewSchemaVersion": "cable-review-2",
+    "scope": {
+      "family": "pvs",
+      "skus": [
+        "YU-0002002",
+        "YU-0004924",
+        "YU-0004928",
+        "YU-0004929",
+        "YU-0004932",
+        "YU-0004934",
+        "YU-0004937",
+        "YU-0004939",
+        "YU-0004940"
+      ]
+    },
+    "defectRules": [],
+    "status": "APPROVED",
+    "sha256": "d8e8faf614b7ca0369b29546e9fed97972902bc0a713120acb1cde80c0b04692",
+    "reviewer": "Пользователь",
+    "APPROVED_FOR_CATALOG": true,
+    "APPROVED_AS_REFERENCE": true,
+    "checks": {
+      "coreCount": true,
+      "material": true,
+      "colours": true,
+      "layers": true,
+      "direction": true,
+      "proportions": true,
+      "stripping": true,
+      "background": true,
+      "referenceMatch": true,
+      "metalEndCount": true,
+      "equalDiameters": true,
+      "relativeDiameters": true,
+      "coaxialStripping": true,
+      "geometryConsistency": true,
+      "noExtraCylinders": true,
+      "frameAndLeftMargin": true,
+      "visibleConstruction": true,
+      "individualStripping": true
+    },
+    "note": "Пользователь утвердил PNG с уменьшенным зазором для каталога и как дополнительный референс. Четыре отдельных многопроволочных медных конца, компактная укладка 2×2 и белая оболочка с краем снаружи пучка.",
+    "observations": {
+      "sha256": "d8e8faf614b7ca0369b29546e9fed97972902bc0a713120acb1cde80c0b04692",
+      "ends": [
+        {
+          "x": 338,
+          "y": 426,
+          "complete": true
+        },
+        {
+          "x": 589,
+          "y": 444,
+          "complete": true
+        },
+        {
+          "x": 340,
+          "y": 624,
+          "complete": true
+        },
+        {
+          "x": 579,
+          "y": 644,
+          "complete": true
+        }
+      ],
+      "insulatedCoreCount": 4,
+      "additionalConductorCount": 0,
+      "conductorMaterial": "copper",
+      "conductorConstruction": "stranded",
+      "conductorShape": "circular",
+      "coreColors": [
+        "brown",
+        "black",
+        "grey",
+        "yellow-green"
+      ],
+      "layerRoles": [
+        "individual-insulation",
+        "outer-jacket"
+      ]
+    },
+    "reviewedRules": {
+      "sha256": "9bb3d75ea45c835eb79db63f9861f0b80fa2d61059ffd606bb46fb66cb758b14",
+      "ids": [
+        "frame.horizontal",
+        "frame.style",
+        "frame.background",
+        "frame.right-edge",
+        "core.count",
+        "core.geometry",
+        "core.stripping",
+        "layers.contract",
+        "geometry.sheath",
+        "multi.stripping",
+        "references.permissions",
+        "catalog.preserve",
+        "generation.claim",
+        "catalog.scope"
+      ],
+      "checks": [
+        "coreCount",
+        "material",
+        "colours",
+        "layers",
+        "direction",
+        "proportions",
+        "stripping",
+        "background",
+        "referenceMatch",
+        "metalEndCount",
+        "equalDiameters",
+        "relativeDiameters",
+        "coaxialStripping",
+        "geometryConsistency",
+        "noExtraCylinders",
+        "frameAndLeftMargin",
+        "visibleConstruction",
+        "individualStripping"
+      ]
+    },
+    "visualKey": "pvs__4c__stranded__round__4core-brown-black-grey-yellow-green__p-e7ee66de6d3c8eb0",
+    "standardVersion": "approved-cable-style-1.1.0",
+    "reviewedAt": "2026-11-17T11:12:00.841Z"
+  }
+}

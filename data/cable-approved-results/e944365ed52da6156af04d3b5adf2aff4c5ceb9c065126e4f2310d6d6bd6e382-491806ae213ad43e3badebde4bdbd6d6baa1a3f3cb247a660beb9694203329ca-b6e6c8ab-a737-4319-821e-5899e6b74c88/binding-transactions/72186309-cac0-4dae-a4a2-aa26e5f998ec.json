@@ -1,0 +1,78 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "491806ae213ad43e3badebde4bdbd6d6baa1a3f3cb247a660beb9694203329ca",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/e944365ed52da6156af04d3b5adf2aff4c5ceb9c065126e4f2310d6d6bd6e382-491806ae213ad43e3badebde4bdbd6d6baa1a3f3cb247a660beb9694203329ca-b6e6c8ab-a737-4319-821e-5899e6b74c88/image.png",
+    "changes": [
+      {
+        "sku": "YU-0002832",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_325d59f95722bb31b50bb405930b76838f7de3800f4646474a3ca43960681715.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 2832,
+          "sourceName": "КВВГ  8х 0.75 э нг",
+          "productName": "КВВГэнг 8х0.75",
+          "primaryCores": 8,
+          "cores": 8,
+          "section": 0.75,
+          "visualKey": "kvvgeng__8c__solid__round__8core-control-black__p-f12a88a2cd200bf6",
+          "sha256": "491806ae213ad43e3badebde4bdbd6d6baa1a3f3cb247a660beb9694203329ca",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kvvgeng",
+              "productType": "control-cable",
+              "cores": 8,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": false,
+              "armorType": null,
+              "shield": true,
+              "shieldType": "overall-foil",
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "coreColorScheme": "8core-control-black",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE + LAYERED"
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":8,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":null,\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"screen\",\"overall\",\"overall\",null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "491806ae213ad43e3badebde4bdbd6d6baa1a3f3cb247a660beb9694203329ca",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-22T10:25:06.528Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "72186309-cac0-4dae-a4a2-aa26e5f998ec"
+  },
+  "galleryPlacement": true
+}

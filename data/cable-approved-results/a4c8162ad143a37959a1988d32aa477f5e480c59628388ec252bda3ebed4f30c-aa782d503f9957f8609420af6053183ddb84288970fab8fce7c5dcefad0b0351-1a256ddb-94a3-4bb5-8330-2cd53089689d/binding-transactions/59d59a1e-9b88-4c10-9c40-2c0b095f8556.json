@@ -1,0 +1,91 @@
+{
+  "status": "APPLIED",
+  "patch": {
+    "status": "PREPARED_NOT_APPLIED",
+    "pngSha256": "aa782d503f9957f8609420af6053183ddb84288970fab8fce7c5dcefad0b0351",
+    "sourcePng": "/Users/Shared/yuzhural-site/data/cable-approved-results/a4c8162ad143a37959a1988d32aa477f5e480c59628388ec252bda3ebed4f30c-aa782d503f9957f8609420af6053183ddb84288970fab8fce7c5dcefad0b0351-1a256ddb-94a3-4bb5-8330-2cd53089689d/image.png",
+    "changes": [
+      {
+        "sku": "YU-0001851",
+        "before": null,
+        "after": {
+          "image": "/product-images/generated/style1_47d9c56a9c9f2b27c8ccf4d728f1cdfb4f76562255732fe63f1c2578a469a6de.png",
+          "status": "approved",
+          "conductorAware": true,
+          "kind": "generated-illustration",
+          "APPROVED_FOR_CATALOG": true,
+          "APPROVED_AS_REFERENCE": false,
+          "productId": 1851,
+          "sourceName": "КВКБШВ 10х1",
+          "productName": "КВКБШВ 10х1",
+          "primaryCores": 10,
+          "cores": 10,
+          "section": 1,
+          "visualKey": "kvkbshv__10c__solid__round__10core-control-black__p-7c8b85a3622bff30",
+          "sha256": "aa782d503f9957f8609420af6053183ddb84288970fab8fce7c5dcefad0b0351",
+          "styleVersion": "approved-cable-style-1.1.0",
+          "typicalIllustration": {
+            "policy": "cable-construction-2",
+            "profile": {
+              "family": "kvkbshv",
+              "productType": "control-cable",
+              "cores": 10,
+              "conductorMaterial": "copper",
+              "conductorConstruction": "solid",
+              "conductorShape": "circular",
+              "geometry": "round",
+              "hasOuterJacket": true,
+              "outerJacket": "black",
+              "armor": true,
+              "armorType": "steel-wires",
+              "shield": false,
+              "shieldType": null,
+              "specialElements": [],
+              "coreColors": [
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black",
+                "black"
+              ],
+              "coreColorScheme": "10core-control-black",
+              "pairedGroupSize": null,
+              "sectionKey": null,
+              "unresolvedModifiers": [],
+              "unresolvedFamilySuffix": null,
+              "visualizationType": "MULTICORE + LAYERED",
+              "technicalConstruction": {
+                "source": "catalog-construction-1",
+                "screen": false,
+                "fireBarrier": false,
+                "armor": true,
+                "armorType": "steel-wires",
+                "insulationMaterial": "ПВХ-пластикат",
+                "outerMaterial": "ПВХ-пластикат",
+                "innerSheath": "ПВХ-пластикат",
+                "basis": "ТУ 16.К13-021-95, Подольскабель, раздел «Конструкция»"
+              }
+            },
+            "v4Key": "{\"version\":\"catalog-illustration-1\",\"cores\":10,\"geometry\":\"round\",\"conductorShape\":\"circular\",\"metal\":\"copper\",\"strands\":\"solid\",\"finish\":null,\"surface\":null,\"sheath\":true,\"jacket\":\"black\",\"colors\":[\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\",\"black\"],\"stripe\":null,\"secondColor\":null,\"marking\":[],\"pairs\":null,\"coaxial\":false,\"sections\":null,\"fire\":false,\"armor\":\"steel-wires\",\"layers\":[[\"outer-jacket\",\"overall\",null,null],[\"armor\",\"overall\",null,null],[\"inner-sheath\",\"overall-under-screen-if-present\",null,null],[\"individual-insulation\",\"each-core\",null,null]],\"special\":[]}"
+          },
+          "manualReview": {
+            "status": "APPROVED",
+            "sha256": "aa782d503f9957f8609420af6053183ddb84288970fab8fce7c5dcefad0b0351",
+            "reviewer": "Владелец каталога",
+            "ownerVisualApproval": true,
+            "reviewedAt": "2026-11-25T08:22:36.768Z"
+          },
+          "referenceSha256": "40e6c0db611b3a47756c8c2d18b4b876627210f8b2412fe6e89f4df6d327624c"
+        }
+      }
+    ],
+    "productionManifestChanged": false,
+    "transactionId": "59d59a1e-9b88-4c10-9c40-2c0b095f8556"
+  },
+  "galleryPlacement": true
+}

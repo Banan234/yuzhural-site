@@ -14,10 +14,9 @@
   ],
   "supportedGeometries": ["round", "flat", "twisted-bundle"],
   "armorTypes": ["steel-tapes", "steel-wires"],
-  "shieldTypes": ["overall-foil-with-drain", "overall-copper-tape"],
+  "shieldTypes": ["overall-foil", "overall-copper-tape"],
   "separateFillerLayers": ["inner-sheath"],
   "knownSpecialElements": [
-    "drain-wire",
     "fire-barrier",
     "twisted-insulated-cores"
   ],
@@ -38,5 +37,5 @@
     "invalid_structured_value"
   ],
   "familyOverrides": {},
-  "layerCounting": "Visible structural envelopes along one radial path: core insulation, common outer jacket, armour, screen, documented inner sheath and fire barrier. Copper strands, separate cores, bare drain and exact filler diameter are not extra layers. This is not a claim about the full physical manufacturing stack."
+  "layerCounting": "Visible structural envelopes along one radial path: core insulation, common outer jacket, armour, screen, documented inner sheath and fire barrier. Copper strands, separate cores and exact filler diameter are not extra layers. This is not a claim about the full physical manufacturing stack."
 }
