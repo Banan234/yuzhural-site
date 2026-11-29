@@ -39,7 +39,8 @@ export async function archiveApprovedCableResult({
   stagedRegistry,
 }) {
   if (approval.status !== 'APPROVED') return;
-  const png = await fs.readFile(path.join(draftDir, 'image.png'));
+  const sourcePng = path.join(draftDir, 'image.png');
+  const png = await fs.readFile(sourcePng);
   if (
     hash(png) !== approval.sha256 ||
     approval.visualKey !== group.visualKey ||
@@ -72,8 +73,29 @@ export async function archiveApprovedCableResult({
     const gallerySuffix = stagedRegistry ? '-' + randomUUID() : '';
     const dir = path.join(base, hash(group.visualKey) + '-' + approval.sha256 + gallerySuffix);
     await fs.mkdir(dir, { recursive: true });
+    const archivedPng = path.join(dir, 'image.png');
     try {
-      await fs.writeFile(path.join(dir, 'image.png'), png, { flag: 'wx' });
+      const draftRoot = path.join(await fs.realpath(root), 'outputs', 'cable-sku-drafts');
+      const resolvedSource = await fs.realpath(sourcePng);
+      let linked = false;
+      // SKU drafts are created once. Retain their path for paid request history.
+      if (resolvedSource.startsWith(draftRoot + path.sep) &&
+          (await fs.lstat(sourcePng)).isFile()) {
+        try {
+          await fs.link(sourcePng, archivedPng);
+          linked = true;
+        } catch (error) {
+          if (!['EXDEV', 'ENOTSUP', 'EPERM', 'EACCES', 'EMLINK'].includes(error.code)) throw error;
+        }
+      }
+      if (linked) {
+        if (hash(await fs.readFile(archivedPng)) !== approval.sha256) {
+          await fs.unlink(archivedPng);
+          throw Error('Approved draft changed during archival');
+        }
+      } else {
+        await fs.writeFile(archivedPng, png, { flag: 'wx' });
+      }
     } catch (e) {
       if (
         e.code !== 'EEXIST' ||

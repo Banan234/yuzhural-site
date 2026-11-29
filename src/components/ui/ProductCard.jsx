@@ -1,6 +1,8 @@
+import { trackEvent } from '../../lib/analytics.js';
 import { addCableImagePreviewQuery } from '../../lib/cableImagePreview.js';
 import { getProductPurchaseItem } from '../../../shared/productOffers.js';
 import { getProductReferenceSpecs } from '../../../shared/productReferenceSpecs.js';
+import { cableCutItem, isCutToLength, planCableCut } from '../../lib/cableCut.js';
 import { getCartQuantityLimit } from '../../lib/cartQuantity.js';
 import ResponsiveProductImage from './ResponsiveProductImage.jsx';
 import { formatManufacturerTitle } from '../../../shared/manufacturerTitle.js';
@@ -12,6 +14,7 @@ import { useCartStore } from '../../store/useCartStore';
 import {
   CardActions,
   CardPrice,
+  CartIcon,
   CartQuantityControl,
   ProductBadges,
   ProductMeta,
@@ -42,12 +45,22 @@ export default function ProductCard({ product, variant = 'default' }) {
       (Number(b.price) > 0 ? Number(b.price) : Infinity)
   )[0];
   const purchaseProduct = getProductPurchaseItem(product, cheapestOffer?.id);
+  const cutToLength = isCutToLength(product);
+  const cartProduct = cutToLength
+    ? cableCutItem(product, purchaseProduct, 1)
+    : purchaseProduct;
+  const maxQuantity = getCartQuantityLimit(cartProduct);
   const [requestedQuantity, setRequestedQuantity] = useState('1');
   const addItem = useCartStore((state) => state.addItem);
   const quantity = useCartStore(
     (state) =>
-      state.items.find((item) => item.id === purchaseProduct.id)?.quantity || 0
+      state.items.find((item) => item.id === cartProduct.id)?.quantity || 0
   );
+  const requestedLength = Math.ceil(Number(requestedQuantity.replace(',', '.')) || 1);
+  const cutPlan = cutToLength ? planCableCut({
+    ...cartProduct,
+    quantity: quantity || requestedLength,
+  }) : null;
   const updateItemQuantity = useCartStore((state) => state.updateItemQuantity);
   const decreaseItem = useCartStore((state) => state.decreaseItem);
   const isStockVariant = variant === 'stock';
@@ -147,9 +160,8 @@ export default function ProductCard({ product, variant = 'default' }) {
           title: 'Получить КП',
           items: [
             {
-              ...purchaseProduct,
-              quantity:
-                quantity || Number(requestedQuantity.replace(',', '.')) || 1,
+              ...cartProduct,
+              quantity: quantity || requestedLength,
             },
           ],
           subtitle:
@@ -163,7 +175,9 @@ export default function ProductCard({ product, variant = 'default' }) {
   }
 
   function handleAddToCart() {
-    addItem({ ...purchaseProduct, quantity: 1 });
+    if (addItem({ ...cartProduct, quantity: 1 })) {
+      trackEvent('cart-add', { sku: purchaseProduct.sku });
+    }
   }
 
   if (variant === 'catalog-list') {
@@ -215,12 +229,12 @@ export default function ProductCard({ product, variant = 'default' }) {
           {quantity > 0 ? (
             <CartQuantityControl
               quantity={quantity}
-              maxQuantity={getCartQuantityLimit(purchaseProduct)}
+              maxQuantity={maxQuantity}
               title={displayTitle}
               onIncrease={handleAddToCart}
-              onDecrease={() => decreaseItem(purchaseProduct.id)}
+              onDecrease={() => decreaseItem(cartProduct.id)}
               onQuantityChange={(value) =>
-                updateItemQuantity(purchaseProduct.id, value)
+                updateItemQuantity(cartProduct.id, value)
               }
             />
           ) : (
@@ -237,6 +251,9 @@ export default function ProductCard({ product, variant = 'default' }) {
               {quantity > 0 ? 'В корзине' : 'В корзину'}
             </button>
           )}
+          {quantity > 0 && cutPlan?.message ? (
+            <p className="product-card__cut-note">{cutPlan.message}</p>
+          ) : null}
         </div>
       </article>
     );
@@ -290,11 +307,11 @@ export default function ProductCard({ product, variant = 'default' }) {
               quantity={
                 quantity || Number(requestedQuantity.replace(',', '.')) || 1
               }
-              maxQuantity={getCartQuantityLimit(purchaseProduct)}
+              maxQuantity={maxQuantity}
               title={displayTitle}
               onQuantityChange={(value) =>
                 quantity > 0
-                  ? updateItemQuantity(purchaseProduct.id, value)
+                  ? updateItemQuantity(cartProduct.id, value)
                   : setRequestedQuantity(String(value))
               }
               onIncrease={() =>
@@ -303,7 +320,7 @@ export default function ProductCard({ product, variant = 'default' }) {
                   : setRequestedQuantity(
                       String(
                         Math.min(
-                          getCartQuantityLimit(purchaseProduct),
+                          maxQuantity,
                           (Number(requestedQuantity.replace(',', '.')) || 1) + 1
                         )
                       )
@@ -311,11 +328,11 @@ export default function ProductCard({ product, variant = 'default' }) {
               }
               onDecrease={() =>
                 quantity > 0
-                  ? decreaseItem(purchaseProduct.id)
+                  ? decreaseItem(cartProduct.id)
                   : setRequestedQuantity(
                       String(
                         Math.max(
-                          Math.min(1, getCartQuantityLimit(purchaseProduct)),
+                          Math.min(1, maxQuantity),
                           (Number(requestedQuantity.replace(',', '.')) || 1) - 1
                         )
                       )
@@ -326,42 +343,56 @@ export default function ProductCard({ product, variant = 'default' }) {
               type="button"
               className={`product-card__secondary${quantity > 0 ? ' product-card__secondary--in-cart' : ''}`}
               disabled={
-                quantity > 0 || getCartQuantityLimit(purchaseProduct) <= 0
+                quantity > 0 || maxQuantity <= 0
               }
               onClick={() => {
                 const parsed = Number(
                   requestedQuantity.trim().replace(',', '.')
                 );
                 const amount = Math.min(
-                  getCartQuantityLimit(purchaseProduct),
+                  maxQuantity,
                   Number.isFinite(parsed) && parsed > 0 ? Math.ceil(parsed) : 1
                 );
                 setRequestedQuantity(String(amount).replace('.', ','));
-                addItem({ ...purchaseProduct, quantity: amount });
+                if (addItem({ ...cartProduct, quantity: amount })) {
+                  trackEvent('cart-add', { sku: purchaseProduct.sku });
+                }
               }}
               aria-label={
                 quantity > 0
                   ? `${displayTitle} в корзине`
-                  : `Добавить ${displayTitle} в корзину`
+                  : maxQuantity <= 0
+                    ? `${displayTitle} недоступен для добавления`
+                    : `Добавить ${displayTitle} в корзину`
               }
             >
-              {quantity > 0 ? 'В корзине' : 'В корзину'}
+              <span className="product-card__catalog-cart-label">
+                {quantity > 0 ? 'В корзине' : 'В корзину'}
+              </span>
+              <span className="product-card__catalog-cart-icon">
+                <CartIcon
+                  status={quantity > 0 ? 'added' : maxQuantity <= 0 ? 'unavailable' : 'add'}
+                />
+              </span>
             </button>
           </div>
         ) : (
           <CardActions
             isStockVariant={isStockVariant}
             quantity={quantity}
-            maxQuantity={getCartQuantityLimit(purchaseProduct)}
+            maxQuantity={maxQuantity}
             title={displayTitle}
-            onDecrease={() => decreaseItem(purchaseProduct.id)}
+            onDecrease={() => decreaseItem(cartProduct.id)}
             onQuantityChange={(value) =>
-              updateItemQuantity(purchaseProduct.id, value)
+              updateItemQuantity(cartProduct.id, value)
             }
             onAddToCart={handleAddToCart}
             onOpenQuote={handleOpenQuote}
           />
         )}
+        {cutPlan?.message && (quantity > 0 || variant === 'catalog-tile') ? (
+          <p className="product-card__cut-note" role="status">{cutPlan.message}</p>
+        ) : null}
       </div>
     </article>
   );

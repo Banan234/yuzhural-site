@@ -29,6 +29,7 @@ export default function Modal({
   ariaLabel = 'Диалоговое окно',
   fallbackFocusRef,
   closeIcon,
+  closeDisabled = false,
 }) {
   const modalRef = useRef(null);
   const onCloseRef = useRef(onClose);
@@ -128,6 +129,7 @@ export default function Modal({
         <button
           type="button"
           className="modal-close"
+          disabled={closeDisabled}
           onClick={onClose}
           aria-label="Закрыть"
         >

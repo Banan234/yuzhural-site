@@ -38,6 +38,24 @@ describe('HomeHeroCarousel', () => {
     }
   });
 
+  it('не переключает слайды автоматически при уменьшенном движении', () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('matchMedia', vi.fn(() => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })));
+    const view = setup();
+    try {
+      act(() => vi.advanceTimersByTime(18000));
+      expect(document.querySelector('.home-concept__hero-counter')).toHaveTextContent('01 / 04');
+    } finally {
+      view.unmount();
+      vi.unstubAllGlobals();
+      vi.useRealTimers();
+    }
+  });
+
   it('начинает с основного предложения и циклически листает стрелками', () => {
     setup();
     expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute(
@@ -49,7 +67,7 @@ describe('HomeHeroCarousel', () => {
     ).toHaveAttribute('aria-haspopup', 'dialog');
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Показать слайд 3: Самовывоз со склада',
+        name: 'Получение заказа',
       })
     );
     expect(
@@ -57,7 +75,7 @@ describe('HomeHeroCarousel', () => {
     ).toHaveAttribute('href', '/delivery/');
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Показать слайд 1: Кабель под ваш проект',
+        name: 'Кабель и провод',
       })
     );
     expect(screen.getByRole('heading', { level: 1 })).toBeVisible();
@@ -65,7 +83,7 @@ describe('HomeHeroCarousel', () => {
   it('переключается по индикатору и оставляет только текущий слайд доступным', () => {
     setup();
     fireEvent.click(
-      screen.getByRole('button', { name: 'Показать слайд 2: Подбор кабеля' })
+      screen.getByRole('button', { name: 'Подбор под задачу' })
     );
     expect(
       screen.getByRole('link', { name: /Подобрать кабель/ })
@@ -77,7 +95,7 @@ describe('HomeHeroCarousel', () => {
       screen.queryByRole('button', { name: /Отправить заявку/ })
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'Показать слайд 2: Подбор кабеля' })
+      screen.getByRole('button', { name: 'Подбор под задачу' })
     ).toHaveAttribute('aria-current', 'true');
     expect(
       document.querySelectorAll('.home-concept__hero-slide[inert]')
@@ -86,7 +104,7 @@ describe('HomeHeroCarousel', () => {
   it('поддерживает клавиатуру без перехвата сочетаний с модификаторами', () => {
     setup();
     const next = screen.getByRole('button', {
-      name: 'Показать слайд 1: Кабель под ваш проект',
+      name: 'Кабель и провод',
     });
     fireEvent.keyDown(next, { key: 'ArrowRight', ctrlKey: true });
     expect(screen.getByRole('heading', { level: 1 })).toBeVisible();

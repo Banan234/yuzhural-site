@@ -1,7 +1,10 @@
 import {
   calculateQuote,
   quoteMoneyPayload,
+  formatQuoteMoney,
 } from '../../../shared/quoteMoney.js';
+import { getQuoteCutKey, getQuoteCutParts } from '../../../shared/quoteCuts.js';
+import { planCableCut, quoteCutItems } from '../../lib/cableCut.js';
 import { formatPhone } from '../../lib/formatPhone';
 import { PERSONAL_DATA_CONSENT_VERSION } from '../../../shared/personalDataConsent';
 // Файл реализует лид-форму на главном экране, включая отправку, аналитику и антибот-поля.
@@ -13,6 +16,7 @@ import { submitLeadRequest } from '../../lib/submitLeadRequest';
 import { captureException } from '../../lib/errorTracking';
 import {
   MAX_QUOTE_CUSTOMER_COMMENT_LENGTH,
+  MAX_QUOTE_ITEMS,
   isValidRussianPhone,
 } from '../../../shared/quoteValidation.js';
 import { formatMessage, messages } from '../../../shared/messages.js';
@@ -55,9 +59,21 @@ export default function HeroLeadForm({
   draftRef,
   quoteItems = null,
   onQuoteSent,
+  onPendingChange,
 }) {
   const isCallback = mode === 'callback';
   const isQuote = quoteItems !== null;
+  const quoteRows = isQuote ? quoteItems.map((item) => ({
+    item,
+    plan: item.cutToLength ? planCableCut(item) : null,
+  })) : [];
+  const requestItems = quoteRows.flatMap(({ item, plan }) => quoteCutItems(item, plan));
+  const cutParts = getQuoteCutParts(requestItems);
+  const cutKey = cutParts.length ? getQuoteCutKey(cutParts) : '';
+  const [confirmedCutKey, setConfirmedCutKey] = useState('');
+  useEffect(() => {
+    setConfirmedCutKey('');
+  }, [cutKey]);
   const submissionRef = useRef(draftRef?.current?.submission || null);
   const [previousPhone, setPreviousPhone] = useState(
     draftRef?.current?.previousPhone || ''
@@ -75,9 +91,12 @@ export default function HeroLeadForm({
   const [errors, setErrors] = useState({});
   const [serverMessage, setServerMessage] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [confirmedSummary, setConfirmedSummary] = useState(null);
+  const quote = isQuote ? calculateQuote(requestItems) : null;
   const commentRef = useRef(null);
   const phoneRef = useRef(null);
   const consentRef = useRef(null);
+  const cutConfirmationRef = useRef(null);
   const statusRef = useRef(null);
   const submittingRef = useRef(false);
   const [submittedPhone, setSubmittedPhone] = useState('');
@@ -93,6 +112,7 @@ export default function HeroLeadForm({
   const errorIds = {
     phone: `${fieldIds.phone}-error`,
     consent: `${fieldIds.consent}-error`,
+    cutConfirmation: `${idPrefix}-cut-confirmation-error`,
   };
 
   useEffect(() => {
@@ -133,6 +153,7 @@ export default function HeroLeadForm({
       if (!mountedRef.current) return;
       sentFormRef.current = snapshot;
       setRequestId(result.requestId || '');
+      setConfirmedSummary(result.quoteSummary || null);
       setIsSubmitted(true);
       setFile(null);
       setSubmittedPhone(snapshot.form.phone.trim());
@@ -159,6 +180,7 @@ export default function HeroLeadForm({
       setServerMessage(error.message || messages.errors.leadForm.submitFailed);
     } finally {
       if (submission) submission.pending = null;
+      onPendingChange?.(false);
       if (mountedRef.current) {
         submittingRef.current = false;
         setIsSubmitting(false);
@@ -200,6 +222,10 @@ export default function HeroLeadForm({
 
     if (!form.consent) {
       nextErrors.consent = messages.errors.leadForm.consentRequired;
+    }
+
+    if (cutKey && confirmedCutKey !== cutKey) {
+      nextErrors.cutConfirmation = 'Подтвердите длины отдельных отрезков.';
     }
 
     return nextErrors;
@@ -271,15 +297,19 @@ export default function HeroLeadForm({
     const nextErrors = validate();
 
     if (Object.keys(nextErrors).length > 0) {
+      trackEvent('form-invalid', { operation: isCallback ? 'callback' : isQuote ? 'quote' : 'lead' });
       setErrors(nextErrors);
       setIsSubmitted(false);
-      (nextErrors.phone ? phoneRef : consentRef).current?.focus();
+      const firstError = nextErrors.phone ? phoneRef
+        : nextErrors.consent ? consentRef : cutConfirmationRef;
+      firstError.current?.focus();
       return;
     }
 
     try {
       submittingRef.current = true;
       setIsSubmitting(true);
+      onPendingChange?.(true);
       setServerMessage('');
 
       let payload = {
@@ -302,7 +332,11 @@ export default function HeroLeadForm({
         company_website: honeypot,
       };
       if (isQuote) {
-        const money = calculateQuote(quoteItems);
+        if (requestItems.length > MAX_QUOTE_ITEMS) {
+          setServerMessage('В заявке слишком много отрезков и позиций. Отправьте их несколькими заявками.');
+          return;
+        }
+        const money = quote;
         payload = {
           ...payload,
           customer: {
@@ -315,6 +349,7 @@ export default function HeroLeadForm({
             consentVersion: payload.consentVersion,
           },
           items: money.items,
+          ...(cutKey ? { cutConfirmation: confirmedCutKey } : {}),
           ...quoteMoneyPayload(money),
           requestType: 'quote',
         };
@@ -361,7 +396,7 @@ export default function HeroLeadForm({
       const promise = submitLeadRequest(
         payload,
         file,
-        isQuote ? { endpoint: '/api/quote' } : {}
+        isQuote ? { endpoint: '/api/quote' } : { operation: isCallback ? 'callback' : 'lead' }
       );
       const submission = submissionRef.current;
       const snapshot = { form, file };
@@ -375,6 +410,7 @@ export default function HeroLeadForm({
       setIsSubmitted(false);
       setServerMessage(error.message || messages.errors.leadForm.submitFailed);
     } finally {
+      onPendingChange?.(false);
       if (mountedRef.current) {
         submittingRef.current = false;
         setIsSubmitting(false);
@@ -384,7 +420,7 @@ export default function HeroLeadForm({
 
   return (
     <div
-      className={`hero-lead-card${isCallback ? ' hero-lead-card--callback' : ''}`}
+      className={`hero-lead-card ym-hide-content${isCallback ? ' hero-lead-card--callback' : ''}`}
     >
       <div className="hero-lead-card__head">
         <h2 className="hero-lead-card__title">{title}</h2>
@@ -420,6 +456,12 @@ export default function HeroLeadForm({
               : serverMessage}
           </p>
           {requestId && <p>Заявка № {requestId}</p>}
+          {confirmedSummary?.totalComplete && (
+            <p>Предварительная сумма: {formatQuoteMoney(confirmedSummary.totalKopecks)}</p>
+          )}
+          {confirmedSummary?.unknownPriceCount > 0 && (
+            <p>Стоимость позиций без цены уточнит менеджер.</p>
+          )}
           {isCallback ? (
             <button
               type="button"
@@ -483,16 +525,50 @@ export default function HeroLeadForm({
 
       {!isSubmitted ? (
         <form
-          className="hero-lead-form"
+          className="hero-lead-form ym-hide-content"
           onSubmit={handleSubmit}
           noValidate
           aria-busy={isSubmitting}
         >
+          {isSubmitting && onPendingChange && (
+            <p role="status">Отправляем заявку. Дождитесь подтверждения.</p>
+          )}
           {previousPhone ? (
             <p>
               Исправление номера: ранее указали {previousPhone}. Отправим
               менеджеру новый номер взамен предыдущего.
             </p>
+          ) : null}
+          {quoteRows.length > 0 ? (
+            <section className="hero-lead-form__quote-summary" aria-label="Состав заявки">
+              <strong>Состав заявки</strong>
+              <ul>
+                {quoteRows.map(({ item, plan }, index) => (
+                  <li key={item.id ?? index}>
+                    <span>
+                      {item.title || item.name}
+                      {plan?.parts.length === 1 && plan.parts[0].sku
+                        ? ` · ${plan.parts[0].sku}`
+                        : !plan && item.sku ? ` · ${item.sku}` : ''}
+                      {' · '}{Number(item.quantity).toLocaleString('ru-RU')} {item.unit}
+                    </span>
+                    {plan?.parts.length === 0 ? <div>{plan.message}</div> : null}
+                    {plan?.parts.length > 1 ? (
+                      <ul>
+                        {plan.parts.map((part) => (
+                          <li key={part.id}>
+                            {part.sku} · {part.quantity.toLocaleString('ru-RU')} м
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+              {quote.complete && (
+                <p>Предварительная сумма: {formatQuoteMoney(quote.totalKopecks)}</p>
+              )}
+            </section>
           ) : null}
           <HoneypotField
             value={honeypot}
@@ -645,6 +721,43 @@ export default function HeroLeadForm({
               {errors.consent}
             </span>
           ) : null}
+
+          {cutKey && (
+            <>
+              <label className="hero-lead-form__consent">
+                <input
+                  ref={cutConfirmationRef}
+                  name="cutConfirmation"
+                  type="checkbox"
+                  checked={confirmedCutKey === cutKey}
+                  required
+                  disabled={isSubmitting}
+                  onChange={(event) => {
+                    setConfirmedCutKey(event.target.checked ? cutKey : '');
+                    setErrors((prev) => ({ ...prev, cutConfirmation: '' }));
+                    setServerMessage('');
+                  }}
+                  aria-invalid={errors.cutConfirmation ? 'true' : undefined}
+                  aria-describedby={errors.cutConfirmation ? errorIds.cutConfirmation : undefined}
+                />
+                <span>
+                  Подтверждаю, что запрашиваю кабель отдельными отрезками.
+                  {quoteRows.filter(({ plan }) => plan?.parts.length > 1).map(({ item, plan }) => (
+                    <span key={item.id} style={{ display: 'block' }}>
+                      {item.title || item.name} — {plan.parts.map(({ quantity }) =>
+                        `${quantity.toLocaleString('ru-RU', { maximumFractionDigits: 6 })} м`
+                      ).join(' + ')}.
+                    </span>
+                  ))}
+                </span>
+              </label>
+              {errors.cutConfirmation && (
+                <span id={errorIds.cutConfirmation} className="field-error">
+                  {errors.cutConfirmation}
+                </span>
+              )}
+            </>
+          )}
 
           {isCallback ? (
             <p className="hero-lead-form__privacy">

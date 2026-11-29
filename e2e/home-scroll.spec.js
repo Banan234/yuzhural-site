@@ -32,3 +32,27 @@ test('scrolling past the header keeps the page at the requested position', async
     );
   }
 });
+
+test('editing header search preserves the scroll position on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 428, height: 926 });
+  await page.goto('/');
+  await expect(page.locator('#home-hero-title')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+
+  const search = page.getByRole('combobox', { name: 'Поиск по каталогу' });
+  const top = await page.evaluate(async () => {
+    window.scrollTo({ top: 2300, behavior: 'instant' });
+    await new Promise(requestAnimationFrame);
+    return window.scrollY;
+  });
+  expect(top).toBeGreaterThan(0);
+
+  const field = await search.boundingBox();
+  await page.mouse.click(field.x + field.width / 2, field.y + field.height / 2);
+  await expect(search).toBeFocused();
+  for (const key of ['v', 'v', 'g', 'Backspace', 'Backspace', 'Backspace']) {
+    await search.press(key);
+    expect(await page.evaluate(() => window.scrollY)).toBe(top);
+  }
+  await expect(search).toBeEmpty();
+});

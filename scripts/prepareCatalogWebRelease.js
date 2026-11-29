@@ -289,6 +289,29 @@ export async function prepareCatalogWebRelease({
     const expected = await copyWebTemplate(templateDir, copiedTemplate);
     const template = await loadTemplate({ outputDir: copiedTemplate });
     const publicDir = path.join(staged, 'public');
+    const { publicPriceContacts } = await import(
+      pathToFileURL(
+        path.join(projectRoot, 'scripts/lib/publicPriceContacts.js')
+      )
+    );
+    const { refreshBuyerPriceContacts } = await import(
+      pathToFileURL(path.join(projectRoot, 'scripts/lib/buyerPrice.js'))
+    );
+    for (const [name, refreshContacts] of [
+      ['price.xls', publicPriceContacts],
+      ['price-buyer.xlsx', refreshBuyerPriceContacts],
+    ]) {
+      // An older rollback image may not have the buyer-price refresh helper.
+      if (!refreshContacts) continue;
+      const file = path.join(publicDir, name);
+      const bytes = await fs.readFile(file).catch((error) => {
+        if (error.code === 'ENOENT') return null;
+        throw error;
+      });
+      if (!bytes) continue;
+      const refreshed = refreshContacts(bytes);
+      if (refreshed !== bytes) await fs.writeFile(file, refreshed);
+    }
     await fs.rm(path.join(publicDir, 'product'), {
       recursive: true,
       force: true,

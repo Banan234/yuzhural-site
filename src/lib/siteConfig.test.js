@@ -1,6 +1,6 @@
 // Файл проверяет конфигурацию сайта, URL, контакты и обязательные поля company metadata.
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   SITE_EMAIL,
   SITE_OFFICE_ADDRESS,
@@ -10,6 +10,26 @@ import {
   SITE_TAX_ID,
   buildOrganizationJsonLd,
 } from './siteConfig.js';
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
+
+it('uses the same configured number for visible text, dialing and organization metadata', async () => {
+  vi.stubEnv('SITE_PHONE', '+79991234567');
+  vi.stubEnv('SITE_PHONE_DISPLAY', '+7 (904) 306-94-94');
+  vi.resetModules();
+  const {
+    SITE_PHONE_DISPLAY,
+    SITE_PHONE_HREF,
+    buildOrganizationJsonLd: organization,
+  } = await import('./siteConfig.js');
+
+  expect(SITE_PHONE_DISPLAY).toBe('+7\u00a0(999)\u00a0123‑45‑67');
+  expect(SITE_PHONE_HREF).toBe('tel:+79991234567');
+  expect(organization().telephone).toBe('+79991234567');
+});
 
 describe('buildOrganizationJsonLd', () => {
   it('содержит реальные централизованные реквизиты компании', () => {

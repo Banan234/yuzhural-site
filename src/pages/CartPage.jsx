@@ -2,6 +2,7 @@ import {
   clampCartQuantity,
   getCartQuantityLimit,
 } from '../lib/cartQuantity.js';
+import { planCableCut, quoteCutItems } from '../lib/cableCut.js';
 import {
   calculateQuote,
   formatQuoteMoney,
@@ -12,13 +13,15 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Container from '../components/ui/Container';
-import { useCartStore } from '../store/useCartStore';
+import { LIVE_CART_IMAGE, useCartStore } from '../store/useCartStore';
 import { useSEO } from '../hooks/useSEO';
 import { CATALOG_CANONICAL_PATH } from '../lib/canonicalPaths.js';
 import { trackEvent } from '../lib/analytics';
 import { expectOkApiJson } from '../lib/apiResponse';
 import { captureException } from '../lib/errorTracking';
 import { formatProductPrice } from '../lib/productPrice';
+import { isProductPending } from '../../shared/productAvailability.js';
+import { MAX_QUOTE_ITEMS } from '../../shared/quoteValidation.js';
 import { messages } from '../../shared/messages.js';
 import {
   getProductImage,
@@ -40,19 +43,37 @@ export default function CartPage() {
   });
   const {
     items: storedItems,
-    updateItemQuantity,
+    updateItemQuantity: setCartQuantity,
     removeItem,
     clearCart,
     syncWithCatalog,
   } = useCartStore();
-  const money = calculateQuote(storedItems);
-  const items = money.items;
+  const items = storedItems.filter((item) => !isProductPending(item));
+  const cutPlans = items.map((item) => item.cutToLength ? planCableCut(item) : null);
+  const quoteItems = items.flatMap((item, index) => quoteCutItems(item, cutPlans[index]));
+  const money = calculateQuote(quoteItems);
   const [isPdfBuilding, setIsPdfBuilding] = useState(false);
   const pdfBuildingRef = useRef(false);
   const [pdfError, setPdfError] = useState('');
   const [syncNotice, setSyncNotice] = useState(null);
-  const [catalogImages, setCatalogImages] = useState(new Map());
+  const [catalogCheckFailed, setCatalogCheckFailed] = useState(false);
   const syncRanRef = useRef(false);
+
+  function updateItemQuantity(id, amount) {
+    const item = useCartStore.getState().items.find((entry) => entry.id === id);
+    const result = setCartQuantity(id, amount);
+    const updated = useCartStore.getState().items.find((entry) => entry.id === id);
+    if (item && updated?.quantity !== item.quantity) {
+      trackEvent('cart-quantity', { sku: item.sku });
+    }
+    return result;
+  }
+
+  function removeTrackedItem(id) {
+    const item = useCartStore.getState().items.find((entry) => entry.id === id);
+    removeItem(id);
+    if (item) trackEvent('cart-remove', { sku: item.sku });
+  }
 
   async function handleRemoveItem(event, id) {
     const button = event.currentTarget;
@@ -61,7 +82,7 @@ export default function CartPage() {
       !row?.animate ||
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     ) {
-      removeItem(id);
+      removeTrackedItem(id);
       return;
     }
     button.disabled = true;
@@ -77,35 +98,44 @@ export default function CartPage() {
     } catch {
       // A cancelled animation must not cancel the requested removal.
     }
-    removeItem(id);
+    removeTrackedItem(id);
     animation.cancel();
   }
 
   useEffect(() => {
     if (syncRanRef.current) return;
-    const catalogIds = items
+    const catalogIds = [...new Set(items
       .filter((item) => !item.manual)
-      .map((item) => Number(item.id))
-      .filter((id) => Number.isFinite(id) && id > 0);
+      .flatMap((item) => item.cutToLength ? item.cutOffers.map((offer) => offer.id) : [item.id])
+      .map(Number)
+      .filter((id) => Number.isFinite(id) && id > 0))];
     if (catalogIds.length === 0) {
       syncRanRef.current = true;
       return;
     }
     const controller = new AbortController();
-    fetch('/api/products/lookup', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ids: catalogIds }),
-      signal: controller.signal,
-    })
-      .then((response) =>
-        expectOkApiJson(response, messages.errors.api.lookupFailed)
-      )
+    async function checkCatalog() {
+      const data = { found: [], missing: [], pending: [] };
+      for (let start = 0; start < catalogIds.length; start += MAX_QUOTE_ITEMS) {
+        const response = await fetch('/api/products/lookup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ids: catalogIds.slice(start, start + MAX_QUOTE_ITEMS),
+            ...(items.some((item) => item.cutToLength) ? { includeCutOffers: true } : {}),
+          }),
+          signal: controller.signal,
+        });
+        const result = await expectOkApiJson(response, messages.errors.api.lookupFailed);
+        data.found.push(...(result.found || []));
+        data.missing.push(...(result.missing || []));
+        data.pending.push(...(result.pending || []));
+      }
+      return data;
+    }
+    checkCatalog()
       .then((data) => {
         if (controller.signal.aborted) return;
-        setCatalogImages(
-          new Map(data.found.map((item) => [Number(item.id), item.image]))
-        );
         const summary = syncWithCatalog({
           found: data.found,
           missing: data.missing,
@@ -116,6 +146,7 @@ export default function CartPage() {
           summary.removed.length > 0 ||
           summary.pending?.length > 0 ||
           summary.priceChanged.length > 0 ||
+          summary.quantityChanged.length > 0 ||
           summary.slugChanged > 0
         ) {
           setSyncNotice(summary);
@@ -123,6 +154,7 @@ export default function CartPage() {
       })
       .catch((error) => {
         if (controller.signal.aborted || error.name === 'AbortError') return;
+        setCatalogCheckFailed(true);
         captureException(error, { source: 'CartPage.syncWithCatalog' });
       });
     return () => controller.abort();
@@ -136,7 +168,7 @@ export default function CartPage() {
     setIsPdfBuilding(true);
     try {
       const { generateQuotePdf } = await import('../lib/quotePdf.js');
-      await generateQuotePdf({ items });
+      await generateQuotePdf({ items: quoteItems });
       trackEvent('price-download', {
         items: items.length,
         ...(money.complete ? { total: money.totalPrice } : {}),
@@ -164,7 +196,7 @@ export default function CartPage() {
   const cartSummaryTotal = getQuoteTotalDisplay(money);
 
   return (
-    <section className="section cart-page">
+    <section className="section cart-page ym-hide-content">
       <Container>
         <Link to={CATALOG_CANONICAL_PATH} className="cart-page__back">
           <span aria-hidden="true">←</span> Вернуться в каталог
@@ -247,6 +279,13 @@ export default function CartPage() {
           </div>
         ) : null}
 
+        {catalogCheckFailed && items.length > 0 ? (
+          <p className="cart-sync-notice" role="status">
+            Не удалось проверить цены и остатки. Обновите страницу, чтобы
+            проверить их снова. Товары в корзине сохранятся.
+          </p>
+        ) : null}
+
         {syncNotice ? (
           <div className="cart-sync-notice" role="status">
             <strong>Каталог обновился — список актуализирован.</strong>
@@ -265,6 +304,12 @@ export default function CartPage() {
               {syncNotice.priceChanged.length > 0 ? (
                 <li>Обновлены цены: {syncNotice.priceChanged.length}</li>
               ) : null}
+              {syncNotice.quantityChanged.map(({ id, title, before, after, unit }) => (
+                <li key={id}>
+                  {title}: количество изменилось с {formatNumber(before)} до{' '}
+                  {formatNumber(after)} {unit}.
+                </li>
+              ))}
               {syncNotice.slugChanged > 0 ? (
                 <li>Обновлены ссылки: {syncNotice.slugChanged}</li>
               ) : null}
@@ -298,16 +343,19 @@ export default function CartPage() {
                 {items.map((item, index) => {
                   const quantity = Number(item.quantity || 0);
                   const unit = item.unit || 'м';
-                  const lineTotalKopecks = money.rows[index].lineKopecks;
-                  const itemPrice = formatProductPrice(item.price, unit, {
+                  const cutPlan = cutPlans[index];
+                  const lineTotalKopecks = calculateQuote(quoteCutItems(item, cutPlan)).totalKopecks;
+                  const itemPrice = formatProductPrice(cutPlan ? cutPlan.parts[0]?.price : item.price, unit, {
                     fallback: 'Цена по запросу',
                   });
                   return (
                     <article key={item.id} className="cart-item">
                       <img
                         src={getProductImage(
-                          !item.manual && isGeneratedCableImage(item.image)
-                            ? { ...item, image: catalogImages.get(Number(item.id)) }
+                          !item.manual &&
+                          isGeneratedCableImage(item.image) &&
+                          item[LIVE_CART_IMAGE] !== item.image
+                            ? { ...item, image: undefined }
                             : item
                         )}
                         alt={getProductImageAlt(item)}
@@ -335,8 +383,10 @@ export default function CartPage() {
                             <span>{item.title}</span>
                           )}
                         </h2>
-                        {item.category ? (
-                          <p className="cart-item__category">{item.category}</p>
+                        {cutPlan ? (
+                          <p className="cart-item__cut" role="status">
+                            {cutPlan.message || `Один отрезок · ${cutPlan.parts[0].sku}`}
+                          </p>
                         ) : null}
                       </div>
                       <div className="cart-item__quantity">
@@ -362,7 +412,7 @@ export default function CartPage() {
                             aria-label={`${unit === 'м' ? 'Метраж' : 'Количество'}: ${item.title}`}
                             type="number"
                             min={Math.min(1, getCartQuantityLimit(item))}
-                            max={getCartQuantityLimit(item)}
+                            max={item.cutToLength ? undefined : getCartQuantityLimit(item)}
                             step="any"
                             defaultValue={quantity}
                             onBlur={(event) => {
@@ -401,7 +451,7 @@ export default function CartPage() {
                             : 'По запросу'}
                         </strong>
                         <span className="cart-item__price">
-                          {itemPrice.text}
+                          {cutPlan?.parts.length > 1 ? 'По ценам отрезков' : itemPrice.text}
                         </span>
                       </div>
                       <button

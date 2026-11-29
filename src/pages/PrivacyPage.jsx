@@ -160,15 +160,13 @@ export default function PrivacyPage() {
     <section className="section privacy-page">
       <Container>
         <Breadcrumbs current="Политика конфиденциальности" />
+      </Container>
+      <Container>
         <article className="privacy-doc">
           <header className="privacy-doc__header">
             <h1 className="page-title privacy-doc__title">
               Политика конфиденциальности
             </h1>
-            <p className="privacy-doc__paragraph">
-              Редакция от 25 октября 2026 года. Проект для утверждения
-              оператором.
-            </p>
           </header>
 
           <section className="privacy-doc__section">
@@ -527,7 +525,7 @@ export default function PrivacyPage() {
                 },
                 {
                   number: '6.2.',
-                  text: 'Яндекс.Метрика и аналитические cookie включаются только после отдельного выбора категории «Аналитика». До такого выбора скрипт Метрики не загружается, а события посещения не отправляются. Пользователь может в любой момент отключить категорию в настройках cookie.',
+                  text: 'Яндекс.Метрика и аналитические cookie включаются только после отдельного выбора категории «Аналитика». До такого выбора скрипт Метрики не загружается, а события посещения не отправляются. Если включён Вебвизор, он помогает увидеть клики, прокрутку и переходы. Поля ввода и блоки с данными заявок, чата и корзины скрываются. Пользователь может в любой момент отключить категорию в настройках cookie.',
                 },
                 {
                   number: '6.3.',

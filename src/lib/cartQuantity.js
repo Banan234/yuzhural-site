@@ -1,7 +1,7 @@
 import { usesWholeQuantity } from '../../shared/orderQuantity.js';
 
 export function getCartQuantityLimit(product) {
-  if (product?.manual || product?.stock == null || product.stock === '')
+  if (product?.cutToLength || product?.manual || product?.stock == null || product.stock === '')
     return Infinity;
   const stock = Number(product.stock);
   if (!Number.isFinite(stock)) return Infinity;

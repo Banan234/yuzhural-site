@@ -595,6 +595,15 @@ function termMatches(doc, term) {
   );
 }
 
+export function isExactCatalogSearch(items, search) {
+  const index = getIndex(items);
+  const plan = parseCatalogSearch(search, index);
+  return !plan.invalid && (
+    index.skus.has(compact(plan.sku || search)) ||
+    index.titles.has(normalizeCatalogSearchText(search))
+  );
+}
+
 export function searchCatalogProducts(items, search) {
   if (search == null || search === '') return items;
   if (typeof search !== 'string') return [];

@@ -4,7 +4,6 @@ import { useDialogFocus } from '../../hooks/useDialogFocus';
 
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { CATALOG_MENU } from './catalogMenuData';
 import {
   ABOUT_CANONICAL_PATH,
   CATALOG_CANONICAL_PATH,
@@ -16,7 +15,7 @@ import { SERVICES_PATH } from '../../lib/cableServices';
 import { SITE_PHONE_DISPLAY, SITE_PHONE_HREF } from '../../lib/siteConfig';
 import CallbackButton from '../forms/CallbackButton';
 
-export default function MobileNav({ id, isOpen, onClose, onOpenQuote }) {
+export default function MobileNav({ id, isOpen, onClose }) {
   const dialogRef = useDialogFocus(isOpen);
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -38,11 +37,6 @@ export default function MobileNav({ id, isOpen, onClose, onOpenQuote }) {
 
   if (!isOpen) {
     return null;
-  }
-
-  function handleQuoteClick() {
-    onClose();
-    onOpenQuote();
   }
 
   return (
@@ -101,42 +95,20 @@ export default function MobileNav({ id, isOpen, onClose, onOpenQuote }) {
                 <span />
                 <span />
               </span>
-              Весь каталог
+              Каталог
               <span className="mobile-nav__chevron" aria-hidden="true">
                 ›
               </span>
             </Link>
-            <Link
-              to="/marks/"
-              className="mobile-nav__all-catalog"
-              onClick={onClose}
-            >
-              Алфавитный перечень марок
-              <span className="mobile-nav__chevron" aria-hidden="true">
-                ›
-              </span>
-            </Link>
-            <div className="mobile-nav__catalog">
-              {CATALOG_MENU.map((group) => (
-                <details key={group.slug} className="mobile-nav__catalog-group">
-                  <summary>{group.title}</summary>
-                  <div className="mobile-nav__catalog-links">
-                    <Link to={group.links[0].to} onClick={onClose}>
-                      Смотреть все: {group.title.toLocaleLowerCase('ru-RU')}
-                    </Link>
-                    {group.links.slice(1).map((link) => (
-                      <Link key={link.to} to={link.to} onClick={onClose}>
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
-                </details>
-              ))}
-            </div>
           </nav>
 
           <nav className="mobile-nav__section" aria-label="Основная навигация">
             <div className="mobile-nav__links">
+              <Link to="/marks/" onClick={onClose}>
+                Алфавитный перечень марок
+              </Link>
+              <Link to={SERVICES_PATH} onClick={onClose}>Сервисы</Link>
+              <Link to={CONTACTS_CANONICAL_PATH} onClick={onClose}>Контакты</Link>
               <Link to="/how-to-order/" onClick={onClose}>
                 Как заказать
               </Link>
@@ -149,14 +121,8 @@ export default function MobileNav({ id, isOpen, onClose, onOpenQuote }) {
               <Link to={PAYMENT_CANONICAL_PATH} onClick={onClose}>
                 Оплата
               </Link>
-              <Link to={SERVICES_PATH} onClick={onClose}>
-                Сервисы и калькуляторы
-              </Link>
               <Link to="/quality/" onClick={onClose}>
                 Качество и документы
-              </Link>
-              <Link to={CONTACTS_CANONICAL_PATH} onClick={onClose}>
-                Контакты
               </Link>
               <Link to={ABOUT_CANONICAL_PATH} onClick={onClose}>
                 О компании
@@ -167,17 +133,10 @@ export default function MobileNav({ id, isOpen, onClose, onOpenQuote }) {
 
         <div className="mobile-nav__footer">
           <CallbackButton
-            className="mobile-nav__cta mobile-nav__cta--secondary"
+            className="mobile-nav__cta"
             source="Заказ звонка: мобильное меню"
             onOpen={onClose}
           />
-          <button
-            type="button"
-            className="mobile-nav__cta"
-            onClick={handleQuoteClick}
-          >
-            Запросить КП
-          </button>
           <a href={SITE_PHONE_HREF} className="mobile-nav__phone">
             {SITE_PHONE_DISPLAY}
           </a>

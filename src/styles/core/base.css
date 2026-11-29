@@ -2,8 +2,10 @@
 
 /* TOKENS */
 :root {
-  --site-content-max-width: 1800px;
+  --content-max-width: clamp(1358px, 1358px + (100vw - 1470px) * 0.67, 2000px);
+  --site-content-max-width: calc(var(--content-max-width) + 52px);
   --site-gutter: clamp(12px, 2.5vw, 30px);
+  --content-gutter: clamp(16px, 4vw, 56px);
   --text-caption: 0.875rem;
   --text-small: 0.9375rem;
   --text-ui: 1rem;
@@ -114,6 +116,12 @@ textarea,
     calc(100% - 2 * var(--site-gutter))
   );
   margin: 0 auto;
+}
+
+/* Containers that also hold breadcrumbs keep the navigation's original edge. */
+:where(main) .container:not(:where(:has(> .breadcrumbs))) {
+  --site-content-max-width: var(--content-max-width);
+  --site-gutter: var(--content-gutter);
 }
 
 /* COMMON UI */
@@ -264,6 +272,11 @@ html {
   html {
     scroll-padding-top: 100px;
   }
+}
+
+/* The sticky search stays visible while the browser scrolls the caret into view. */
+html:has(.site-header__search-input:focus) {
+  scroll-padding-top: 0;
 }
 
 /* Native buttons replacing former specification links keep their link styling. */

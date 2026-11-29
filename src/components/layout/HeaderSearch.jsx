@@ -111,6 +111,11 @@ export default function HeaderSearch() {
   }, [activeSearchSuggestionId, shouldShowSearchSuggestions]);
 
   useEffect(() => {
+    if (window.matchMedia?.('(max-width: 640px)').matches) {
+      setSearchPlaceholder('Поиск по каталогу');
+      return;
+    }
+
     if (isSearchFocused) {
       setSearchPlaceholder(SEARCH_PLACEHOLDERS[placeholderIndexRef.current]);
       advancePlaceholderRef.current = true;
@@ -202,7 +207,7 @@ export default function HeaderSearch() {
     }
 
     if (value) {
-      trackEvent('search-submit', { query: value, source: 'header' });
+      trackEvent('search-submit', { length: Math.min(value.length, 128), source: 'header' });
     }
 
     if (!value) {
@@ -310,7 +315,7 @@ export default function HeaderSearch() {
     setHeaderSearch(query);
     setIsSearchSuggestionsOpen(false);
     setActiveSearchSuggestionIndex(-1);
-    trackEvent('search-submit', { query, source: 'header-suggestion' });
+    trackEvent('search-submit', { length: Math.min(query.length, 128), source: 'header-suggestion' });
     const params = new URLSearchParams({ search: query });
     if (suggestion.filterMark) params.set('mark', suggestion.filterMark);
     navigate(`${CATALOG_CANONICAL_PATH}?${params}`);
@@ -353,7 +358,7 @@ export default function HeaderSearch() {
   }
 
   return (
-    <form className="site-header__search-inline" onSubmit={handleSearchSubmit}>
+    <form className="site-header__search-inline ym-hide-content" onSubmit={handleSearchSubmit}>
       <div className="site-header__search-field">
         <input
           id={HEADER_SEARCH_INPUT_ID}
@@ -369,9 +374,11 @@ export default function HeaderSearch() {
               loadSearchSuggestions(headerSearch);
             }
           }}
-          onBlur={() => {
+          onBlur={(event) => {
+            const input = event.currentTarget;
             setIsSearchFocused(false);
             window.setTimeout(() => {
+              if (document.activeElement === input) return;
               setIsSearchSuggestionsOpen(false);
               setActiveSearchSuggestionIndex(-1);
             }, 120);
@@ -409,56 +416,58 @@ export default function HeaderSearch() {
             <path d="m20 20-4-4" />
           </svg>
         </button>
+      </div>
 
-        <div
-          id={HEADER_SEARCH_LISTBOX_ID}
-          ref={suggestionListRef}
-          className="site-header__search-suggestions"
-          role="listbox"
-          aria-label="Подсказки поиска по каталогу"
-          hidden={!shouldShowSearchSuggestions}
-        >
-          {shouldShowSearchLoadingStatus ? (
-            <div
-              id={HEADER_SEARCH_STATUS_ID}
-              className="site-header__search-suggestion-status"
-              role="status"
-              aria-live="polite"
-            >
-              Ищем товары...
-            </div>
-          ) : (
-            searchSuggestions.map((suggestion, index) => {
-              const isActive = activeSearchSuggestionIndex === index;
+      <div
+        id={HEADER_SEARCH_LISTBOX_ID}
+        ref={suggestionListRef}
+        className="site-header__search-suggestions"
+        role="listbox"
+        aria-label="Подсказки поиска по каталогу"
+        hidden={!shouldShowSearchSuggestions}
+      >
+        {shouldShowSearchLoadingStatus ? (
+          <div
+            id={HEADER_SEARCH_STATUS_ID}
+            className="site-header__search-suggestion-status"
+            role="status"
+            aria-live="polite"
+          >
+            Ищем товары...
+          </div>
+        ) : (
+          searchSuggestions.map((suggestion, index) => {
+            const isActive = activeSearchSuggestionIndex === index;
 
-              return (
-                <button
-                  id={getHeaderSearchSuggestionId(index)}
-                  key={suggestion.key}
-                  type="button"
-                  role="option"
-                  aria-selected={isActive}
-                  tabIndex={-1}
-                  className={`site-header__search-suggestion${
-                    isActive ? ' site-header__search-suggestion--active' : ''
-                  }`}
-                  onMouseDown={(event) => event.preventDefault()}
-                  onMouseMove={() => setActiveSearchSuggestionIndex(index)}
-                  onClick={() => handleSearchSuggestionSelect(suggestion)}
-                >
-                  <span className="site-header__search-suggestion-mark">
-                    {suggestion.type === 'correction'
-                      ? `Возможно: ${suggestion.mark}`
-                      : suggestion.mark}
-                  </span>
-                  <span className="site-header__search-suggestion-count">
-                    {formatPositionCount(suggestion.count)}
-                  </span>
-                </button>
-              );
-            })
-          )}
-        </div>
+            return (
+              <button
+                id={getHeaderSearchSuggestionId(index)}
+                key={suggestion.key}
+                type="button"
+                role="option"
+                aria-selected={isActive}
+                tabIndex={-1}
+                className={`site-header__search-suggestion${
+                  isActive ? ' site-header__search-suggestion--active' : ''
+                }`}
+                onMouseDown={(event) => event.preventDefault()}
+                onMouseMove={() => setActiveSearchSuggestionIndex(index)}
+                onClick={() => handleSearchSuggestionSelect(suggestion)}
+              >
+                <span className="site-header__search-suggestion-mark">
+                  {suggestion.type === 'correction'
+                    ? `Возможно: ${suggestion.mark}`
+                    : suggestion.mark}
+                </span>
+                <span className="site-header__search-suggestion-count">
+                  {suggestion.type === 'task' && !suggestion.count
+                    ? 'Уточнить подбор'
+                    : formatPositionCount(suggestion.count)}
+                </span>
+              </button>
+            );
+          })
+        )}
       </div>
     </form>
   );

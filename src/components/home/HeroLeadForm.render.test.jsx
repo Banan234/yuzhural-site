@@ -9,6 +9,62 @@ import HeroLeadForm from './HeroLeadForm.jsx';
 import { expectFieldError } from '../../test/assertFieldError.js';
 
 describe('HeroLeadForm render flow', () => {
+  it('показывает отрезки перед отправкой и передаёт каждый отдельной строкой', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ ok: true, requestId: 'CUT-1' }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const cutItem = {
+        id: 1, title: 'ВВГ', sku: 'YU-1', quantity: 200, unit: 'м',
+        cutToLength: true, preferredCutOfferId: 1,
+        cutOffers: [
+          { id: 1, sku: 'YU-1', stock: 140, price: 100 },
+          { id: 2, sku: 'YU-2', stock: 100, price: 120 },
+        ],
+      };
+      const quoteForm = (quantity) => (
+        <HeroLeadForm submitLabel="Отправить заявку" quoteItems={[{ ...cutItem, quantity }]} />
+      );
+      const view = render(quoteForm(200));
+      const summary = screen.getByRole('region', { name: 'Состав заявки' });
+      expect(summary).toHaveTextContent('ВВГ · 200 м');
+      expect(summary).not.toHaveTextContent('Самый длинный остаток');
+      expect(summary).toHaveTextContent('YU-1 · 140 м');
+      expect(summary).toHaveTextContent('YU-2 · 60 м');
+      await user.type(screen.getByLabelText('Ваш телефон'), '+79001234567');
+      await user.click(screen.getByLabelText(/Даю согласие/));
+      const submit = screen.getByRole('button', { name: 'Отправить заявку' });
+      const confirm = screen.getByRole('checkbox', { name: /подтверждаю.*140 м.*60 м/i });
+      await user.click(submit);
+      expect(await screen.findByText('Подтвердите длины отдельных отрезков.')).toBeVisible();
+      expect(confirm).toHaveFocus();
+      expect(fetchMock).not.toHaveBeenCalled();
+      await user.click(confirm);
+      view.rerender(quoteForm(201));
+      expect(screen.getByRole('checkbox', { name: /подтверждаю.*140 м.*61 м/i })).not.toBeChecked();
+      view.rerender(quoteForm(100));
+      expect(screen.queryByRole('checkbox', { name: /подтверждаю/i })).not.toBeInTheDocument();
+      view.rerender(quoteForm(200));
+      expect(screen.getByRole('checkbox', { name: /подтверждаю/i })).not.toBeChecked();
+      await user.click(screen.getByRole('checkbox', { name: /подтверждаю/i }));
+      await user.click(screen.getByRole('button', { name: 'Отправить заявку' }));
+      expect(await screen.findByText('Заявка № CUT-1')).toBeVisible();
+      const payload = JSON.parse(fetchMock.mock.calls[0][1].body);
+      expect(JSON.parse(payload.cutConfirmation)).toEqual([
+        [1, 1, 'YU-1', 140], [1, 2, 'YU-2', 60],
+      ]);
+      expect(payload.items).toMatchObject([
+        { id: 1, sku: 'YU-1', quantity: 140, comment: 'Отрезок 1 из 2' },
+        { id: 2, sku: 'YU-2', quantity: 60, comment: 'Отрезок 2 из 2' },
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('отправляет файл с заказом звонка и сохраняет его после ошибки', async () => {
     const user = userEvent.setup();
     const fetchMock = vi.fn().mockRejectedValue(new Error('Ошибка отправки'));

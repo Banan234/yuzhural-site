@@ -1,3 +1,4 @@
+import { trackEvent } from '../lib/analytics.js';
 import { SearchableSiteSelect as SiteSelect } from '../components/ui/SiteSelect';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -8,6 +9,10 @@ import {
   lengthFromNetMass,
   positiveNumber,
 } from '../lib/cableLogistics';
+import {
+  WOODEN_DRUM_DIMENSIONS,
+  WOODEN_DRUM_DIMENSIONS_SOURCE,
+} from '../lib/cableDrums';
 import { serviceUrl } from '../lib/cableServices';
 import { CABLE_MASS_ENTRIES, CABLE_MASS_SOURCES } from '../lib/cableMass';
 
@@ -76,6 +81,7 @@ export default function CableDrumPage() {
     windingDiameterMm: '',
     widthMm: '',
   });
+  const [drumId, setDrumId] = useState('');
   const [gross, setGross] = useState('');
   const [tare, setTare] = useState('0');
   const [perKm, setPerKm] = useState('');
@@ -114,6 +120,19 @@ export default function CableDrumPage() {
     mode === 'geometry'
       ? `Оценка по геометрии намотки\nКабель: ${params.get('mark') || 'уточнить'}\nНаружный диаметр кабеля: ${geometry.cableDiameterMm} мм\nДиаметр шейки: ${geometry.coreDiameterMm} мм\nФактический диаметр намотки: ${geometry.windingDiameterMm} мм\nРабочая ширина: ${geometry.widthMm} мм\nПолных слоёв: ${geo?.layers || 0}; витков в слое: ${geo?.turns || 0}\nОриентировочная длина: ${valid ? FORMAT.format(result) : 'нет результата'} м\nРядная плотная намотка круглого кабеля. Частичные слои, зазоры и допуски не учтены.`
       : `Оценка по массе\nМасса брутто: ${gross} кг; масса тары и упаковки: ${tare} кг\nМасса нетто: ${net === null ? 'не определена' : FORMAT.format(net)} кг\nМасса 1 км кабеля: ${perKm} кг/км\nОриентировочная длина: ${valid ? FORMAT.format(result) : 'нет результата'} м${selectedRow ? `\n${selectedRow.mark} ${selectedRow.configuration}; ${selectedRow.voltageKv ?? 'напряжение не указано'} кВ\nИсточник: ${selectedRow.sourceUrl || CABLE_MASS_SOURCES[selectedRow.sourceId].url}` : '\nУдельная масса введена пользователем.'}\nТочность зависит от фактической массы тары и удельной массы партии.`;
+  function selectDrum(id) {
+    setDrumId(id);
+    trackEvent('service-action', { operation: 'drum-preset', outcome: id ? 'selected' : 'manual' });
+    const drum = WOODEN_DRUM_DIMENSIONS.find((item) => item.id === id);
+    if (!drum) return;
+    setCalculated(false);
+    setGeometry((current) => ({
+      ...current,
+      coreDiameterMm: String(drum.coreDiameterMm),
+      widthMm: String(drum.widthMm),
+    }));
+  }
+
   function setField(key, value) {
     setCalculated(false);
     setGeometry({ ...geometry, [key]: value });
@@ -146,6 +165,30 @@ export default function CableDrumPage() {
           {mode === 'geometry' ? (
             <>
               <div className="service-fields">
+                <div className="service-fields__wide">
+                  <label>
+                    Типоразмер деревянного барабана
+                    <SiteSelect
+                      value={drumId}
+                      onChange={(event) => selectDrum(event.target.value)}
+                    >
+                      <option value="">Ввести размеры вручную</option>
+                      {WOODEN_DRUM_DIMENSIONS.map((drum) => (
+                        <option key={drum.id} value={drum.id}>
+                          {`№ ${drum.number} · щёки Ø${drum.flangeDiameterMm} · шейка Ø${drum.coreDiameterMm} × ${drum.widthMm} мм`}
+                        </option>
+                      ))}
+                    </SiteSelect>
+                  </label>
+                  {drumId && (
+                    <p className="service-muted">
+                      Размеры шейки взяты из{' '}
+                      <a href={WOODEN_DRUM_DIMENSIONS_SOURCE}>ГОСТ 5151-79</a>.
+                      Измерьте диаметр намотки по кабелю. Если кабель занимает
+                      только часть шейки, укажите фактическую ширину намотки.
+                    </p>
+                  )}
+                </div>
                 <label>
                   Наружный диаметр кабеля, мм
                   <input
@@ -195,7 +238,10 @@ export default function CableDrumPage() {
                 <button
                   type="button"
                   className="button-primary"
-                  onClick={() => setCalculated(true)}
+                  onClick={() => {
+                    trackEvent('service-action', { operation: 'drum-calculate', outcome: geometryError ? 'invalid' : 'success' });
+                    setCalculated(true);
+                  }}
                 >
                   Рассчитать
                 </button>
@@ -213,6 +259,9 @@ export default function CableDrumPage() {
                     inputMode="decimal"
                     value={gross}
                     onChange={(event) => setGross(event.target.value)}
+                    onBlur={() => {
+                      if (gross) trackEvent('service-action', { operation: 'drum-mass', outcome: massLength > 0 ? 'success' : 'invalid' });
+                    }}
                   />
                   <small>Взвешенный кабель вместе с барабаном.</small>
                 </label>

@@ -45,59 +45,6 @@
   line-height: 1.55;
 }
 
-.marks-page__alphabet {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 28px;
-  padding: 20px 24px;
-  border: 1px solid #e7ebf0;
-  background: #fbfcfd;
-}
-
-.marks-page__alphabet-title {
-  margin-bottom: 2px;
-  color: #243449;
-  font-size: var(--text-body);
-}
-
-.marks-page__alphabet-row {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  align-items: start;
-  gap: 14px;
-}
-
-.marks-page__alphabet-row > span {
-  padding-top: 4px;
-  color: #748093;
-  font-size: var(--text-small);
-}
-
-.marks-page__alphabet-row > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 13px;
-}
-
-.marks-page__alphabet a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 24px;
-  min-height: 26px;
-  color: #35659a;
-  font-size: var(--text-body);
-  font-weight: var(--font-weight-medium);
-  text-decoration: none;
-}
-
-.marks-page__alphabet a:hover,
-.marks-page__alphabet a:focus-visible {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .marks-page__groups {
   background: #f6f8fb;
 }
@@ -177,6 +124,12 @@
   }
 }
 
+@media (max-width: 640px) {
+  .marks-page__group {
+    scroll-margin-top: 16px;
+  }
+}
+
 @media (max-width: 600px) {
   .marks-page {
     padding: 20px 0 52px;
@@ -199,32 +152,7 @@
     margin-top: 8px;
   }
 
-  .marks-page__alphabet {
-    gap: 12px;
-    margin-bottom: 20px;
-    padding: 18px;
-  }
-
-  .marks-page__alphabet-row {
-    display: block;
-  }
-
-  .marks-page__alphabet-row > span {
-    display: block;
-    margin-bottom: 5px;
-  }
-
-  .marks-page__alphabet-row > div {
-    gap: 4px 12px;
-  }
-
-  .marks-page__alphabet a {
-    min-width: 26px;
-    min-height: 32px;
-  }
-
   .marks-page__group {
-    scroll-margin-top: 132px;
     padding: 24px 18px 28px;
   }
 

@@ -109,7 +109,7 @@ describe('ProductListingView render flow', () => {
     ).toHaveAttribute('aria-pressed', 'true');
     expect(
       screen.getByRole('combobox', { name: 'Количество товаров на странице' })
-    ).toHaveValue('28');
+    ).toHaveValue('30');
   });
 
   it('даёт обычные ссылки пагинации с сохранением фильтров', () => {

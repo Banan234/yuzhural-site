@@ -101,6 +101,8 @@ export default function DeliveryPage() {
     <section className="section delivery-page">
       <Container>
         <Breadcrumbs current="Получение заказа" />
+      </Container>
+      <Container>
         <header className="delivery-page__intro">
           <h1 className="page-title">Получение заказа</h1>
           <p className="page-subtitle">

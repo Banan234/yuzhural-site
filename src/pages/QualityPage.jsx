@@ -6,7 +6,6 @@ import {
   SITE_REQUISITES,
   SITE_REQUEST_DOCUMENTS,
 } from '../lib/siteConfig';
-import { serviceUrl } from '../lib/cableServices';
 import evidence from '../../data/companyEvidence.json';
 import '../styles/pages/quality.css';
 function DocumentIcon() {
@@ -76,18 +75,15 @@ export default function QualityPage() {
             Документы на кабель
           </h2>
           <p>
-            Укажите полную марку и изготовителя. Подберём документы для
-            выбранной позиции и складской партии. Сертификат на другую марку или
-            каталог завода их не заменяет.
+            Всё из списка ниже предоставляем по запросу после оплаты заказа.
+            Чтобы мы могли подобрать документы для вашей партии, укажите
+            полную марку кабеля и изготовителя.
           </p>
           <ul>
             {SITE_REQUEST_DOCUMENTS.map((text) => (
               <li key={text}>{text}</li>
             ))}
           </ul>
-          <Link to={serviceUrl('manufacturers')}>
-            Документация изготовителей →
-          </Link>
         </section>
       </div>
       {approved('certificates').length > 0 && (
@@ -152,8 +148,10 @@ export default function QualityPage() {
         </section>
       )}
       <div className="purchase-actions">
+        <QuoteAction className="button-primary" to="/specification/">
+          Запросить КП
+        </QuoteAction>
         <Link to="/how-to-order/">Порядок заказа и вопросы →</Link>
-        <QuoteAction to="/specification/">Запросить КП по файлу →</QuoteAction>
       </div>
     </PurchaseLayout>
   );

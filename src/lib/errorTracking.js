@@ -31,6 +31,10 @@ const PHONE_RE =
 const SENSITIVE_QUERY_PARAM_RE =
   /([?&;])([^=&#;\s]*(?:email|e-?mail|phone|tel|telephone|mobile|whatsapp|telegram)[^=&#;\s]*=)([^&#;\s]*)/gi;
 const SENSITIVE_KEYS = new Set([
+  'attachment',
+  'attachments',
+  'body',
+  'payload',
   'authorization',
   'contactemail',
   'contactphone',
@@ -146,10 +150,27 @@ export function sanitizeSentryEvent(event) {
   if (!event || typeof event !== 'object') return event;
 
   const sanitized = sanitizeSentryValue(event);
-  if (sanitized.request?.url) {
-    sanitized.request.url = stripQueryFromUrl(sanitized.request.url);
+  if (sanitized.request) {
+    const { url, method } = sanitized.request;
+    sanitized.request = {
+      ...(url ? { url: stripQueryFromUrl(url) } : {}),
+      ...(method ? { method } : {}),
+    };
   }
+  delete sanitized.user;
   return sanitized;
+}
+
+const recentActions = [];
+const reportedErrors = new WeakSet();
+
+export function recordDiagnosticAction(name, data) {
+  recentActions.push({ name, data, at: Date.now() });
+  if (recentActions.length > 8) recentActions.shift();
+}
+
+export function clearDiagnosticActions() {
+  recentActions.length = 0;
 }
 
 function buildCaptureOptions(context) {
@@ -210,6 +231,12 @@ export function initErrorTracking() {
           // Сетевые ошибки от блокировщиков рекламы — не наши.
           /Failed to fetch.*mc\.yandex\.ru/,
         ],
+        beforeBreadcrumb(breadcrumb) {
+          return breadcrumb.category?.startsWith('ui.') ||
+            ['console', 'fetch', 'xhr', 'navigation'].includes(breadcrumb.category)
+            ? null
+            : breadcrumb;
+        },
         beforeSend: sanitizeSentryEvent,
       });
       sentryModule = Sentry;
@@ -252,7 +279,16 @@ function flushPending() {
 }
 
 export function captureException(error, context) {
-  if (!error) return;
+  if (!error || error.reportedByApi || (error.status >= 400 && error.status < 500)) return;
+  if (typeof error === 'object') {
+    if (reportedErrors.has(error)) return;
+    reportedErrors.add(error);
+  }
+  context = {
+    ...context,
+    ...(isClient() ? { route: stripQueryFromUrl(window.location.pathname) } : {}),
+    recentActions: [...recentActions],
+  };
 
   if (sentryModule) {
     sentryModule.captureException(error, buildCaptureOptions(context));

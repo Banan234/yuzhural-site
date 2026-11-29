@@ -1,6 +1,6 @@
 .admin-shell,
 .admin-login {
-  --admin-blue: var(--color-primary, #1858a8);
+  --admin-blue: var(--primary, #20669b);
   color: #1c2b40;
   font-family: inherit;
   font-size: 15px;
@@ -18,8 +18,8 @@
 }
 .admin-sidebar {
   background: #fff;
-  border-right: 1px solid #dce2eb;
-  padding: 32px 20px;
+  border-inline-end: 1px solid #dce2eb;
+  padding: 28px 20px;
   display: flex;
   flex-direction: column;
   position: sticky;
@@ -33,6 +33,11 @@
   color: var(--admin-blue);
   letter-spacing: 0.02em;
   display: block;
+}
+.admin-sidebar .admin-brand img {
+  display: block;
+  width: min(100%, 176px);
+  height: auto;
 }
 .admin-brand span {
   font-size: 12px;
@@ -120,11 +125,6 @@
   font-size: 32px;
   margin: 3px 0;
   line-height: 1.25;
-}
-.admin-eyebrow {
-  color: #64748b;
-  font-size: 13px;
-  margin: 0;
 }
 .admin-panel {
   background: white;
@@ -351,6 +351,31 @@
   border: 1px solid #bee1ca;
 }
 
+.admin-request-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(132px, auto);
+  gap: 12px;
+  margin-block-end: 16px;
+}
+.admin-request-controls .admin-field {
+  margin: 0;
+}
+.admin-shell .admin-list-row[aria-expanded="true"] {
+  border-color: #7bafd4;
+  background: #edf5fb;
+}
+.admin-list-row > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.admin-list-row .admin-badge {
+  flex: none;
+}
+@media (max-width: 480px) {
+  .admin-request-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .admin-list-row {
   width: 100%;
   display: flex;

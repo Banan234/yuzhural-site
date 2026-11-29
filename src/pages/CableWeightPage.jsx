@@ -1,3 +1,4 @@
+import { trackEvent } from '../lib/analytics.js';
 import { SearchableSiteSelect as SiteSelect } from '../components/ui/SiteSelect';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -259,6 +260,7 @@ export default function CableWeightPage() {
       );
       return;
     }
+    trackEvent('service-action', { operation: 'weight-add', outcome: 'success' });
     setItems((previous) => [
       ...previous,
       { ...current, id: crypto.randomUUID() },
@@ -341,6 +343,9 @@ export default function CableWeightPage() {
                 inputMode="decimal"
                 value={length}
                 onChange={(event) => setLength(event.target.value)}
+                onBlur={() => {
+                  if (length) trackEvent('service-action', { operation: 'weight-calculate', outcome: current ? 'success' : 'invalid' });
+                }}
                 aria-invalid={mark ? !mass : undefined}
               />
               <small>Больше нуля; можно использовать запятую.</small>

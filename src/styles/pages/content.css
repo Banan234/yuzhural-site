@@ -1116,9 +1116,6 @@
 }
 
 .privacy-doc {
-  width: 100%;
-  max-width: min(100%, calc(62.5vw + 367.5px));
-  margin-inline: auto;
   color: #233243;
 }
 
@@ -1505,19 +1502,14 @@
   }
 }
 
-.privacy-page .privacy-doc__title {
-  font-size: clamp(30px, 3.1vw, 42px);
-  line-height: 1.15;
-}
-
-.offer-page .privacy-doc__header {
+:is(.privacy-page, .offer-page) .privacy-doc__header {
   padding-bottom: 0;
 }
-.offer-page .privacy-doc__title {
+:is(.privacy-page, .offer-page) .privacy-doc__title {
   margin-bottom: 0;
   font-size: clamp(30px, 3.1vw, 42px);
   line-height: 1.15;
 }
-.offer-page .privacy-doc__header + .privacy-doc__section {
+:is(.privacy-page, .offer-page) .privacy-doc__header + .privacy-doc__section {
   margin-top: 24px;
 }

@@ -1,11 +1,18 @@
+import { trackConfirmedForm, trackEvent } from './analytics.js';
 import { expectOkApiJson } from './apiResponse';
 
 // Keep the timeout around reading the response body as well as the upload.
 export async function submitLeadRequest(
   payload,
   file,
-  { timeoutMs = 60000, endpoint = '/api/lead-request' } = {}
+  {
+    timeoutMs = 60000,
+    endpoint = '/api/lead-request',
+    operation = endpoint === '/api/quote' ? 'quote' : 'lead',
+  } = {}
 ) {
+  const count = Array.isArray(file) ? file.length : Number(Boolean(file));
+  trackEvent('form-attempt', { operation, count });
   const controller = new AbortController();
   let timer;
   const timeout = new Promise((_, reject) => {
@@ -40,8 +47,15 @@ export async function submitLeadRequest(
     );
   })();
   try {
-    return await Promise.race([request, timeout]);
+    const result = await Promise.race([request, timeout]);
+    trackConfirmedForm(operation, count, result.requestId);
+    return result;
   } catch (error) {
+    trackEvent('form-failure', {
+      operation,
+      count,
+      outcome: error.status ? String(error.status) : controller.signal.aborted ? 'timeout' : 'network',
+    });
     if (error instanceof TypeError) {
       throw new Error(
         'Не удалось связаться с сервером. Проверьте подключение и повторите отправку — данные сохранены.'

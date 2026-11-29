@@ -24,6 +24,8 @@ export default function PersonalDataConsentPage() {
     <section className="section">
       <Container>
         <Breadcrumbs current="Согласие на обработку персональных данных" />
+      </Container>
+      <Container>
         <article className="privacy-doc">
           <h1 className="page-title">
             Согласие на обработку персональных данных

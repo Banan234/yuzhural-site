@@ -1,3 +1,5 @@
+import { searchCatalogByTask } from './lib/catalogTaskSearch.js';
+import { analyticsDay } from './lib/adminAnalytics.js';
 import { createAdminStore } from './lib/adminStore.js';
 import { createAdminRouter } from './lib/adminRouter.js';
 import { validAdminHash } from './lib/adminAuth.js';
@@ -6,6 +8,7 @@ import {
   formatMailTime,
   mailPageLink,
 } from './lib/formDelivery.js';
+import { getQuoteCutKey, getQuoteCutParts } from './shared/quoteCuts.js';
 import { isValidOrderQuantity } from './shared/orderQuantity.js';
 import { prepareProductDetail } from './lib/productPresentation.js';
 import {
@@ -78,7 +81,6 @@ const MAX_FEATURED_PRODUCTS_LIMIT = 50;
 const HSTS_MAX_AGE_SECONDS = 365 * 24 * 60 * 60;
 // Anti-bot time trap: 2s is low enough for browser autofill/manual submit,
 // but cuts off scripts that POST immediately after loading the form.
-const MIN_FORM_RENDER_MS = 2_000;
 // Response floor for form endpoints. Honeypot/fast-submit branches return a
 // fake success without SMTP; this delay keeps that branch from being trivially
 // distinguishable from a real sendMail path by response timing.
@@ -145,53 +147,13 @@ const API_PERMISSIONS_POLICY =
 
 // Honeypot: скрытое поле, которое реальный пользователь не видит и не заполняет.
 // Боты обычно заполняют все input'ы подряд — отдаём им фейковый success.
-function isHoneypotTriggered(body) {
+function isBotSubmission(req) {
+  const { body } = req;
   return Boolean(
     body &&
     typeof body.company_website === 'string' &&
     body.company_website.trim()
   );
-}
-
-function getHeaderValue(req, name) {
-  return String(req.get(name) || '').trim();
-}
-
-function hasBrowserLikeHeaders(req) {
-  return Boolean(
-    getHeaderValue(req, 'user-agent') && getHeaderValue(req, 'accept-language')
-  );
-}
-
-function hasSuspiciousSubmitTiming(body) {
-  const hasRenderedAt = Object.hasOwn(body || {}, 'rendered_at');
-  const hasSubmitAt = Object.hasOwn(body || {}, 'submit_at');
-
-  // Старые открытые вкладки после деплоя могут отправить payload без новых
-  // полей. Не блокируем отсутствие обоих значений, но режем битые/слишком
-  // быстрые значения, если клиент уже начал их присылать.
-  if (!hasRenderedAt && !hasSubmitAt) return false;
-  if (!hasRenderedAt || !hasSubmitAt) return true;
-
-  const renderedAt = Number(body.rendered_at);
-  const submitAt = Number(body.submit_at);
-
-  if (!Number.isFinite(renderedAt) || !Number.isFinite(submitAt)) {
-    return true;
-  }
-
-  return submitAt - renderedAt < MIN_FORM_RENDER_MS;
-}
-
-function getBotSubmissionSignal(req) {
-  if (isHoneypotTriggered(req.body)) return 'honeypot';
-  if (!hasBrowserLikeHeaders(req)) return 'missing_headers';
-  if (hasSuspiciousSubmitTiming(req.body)) return 'fast_submit';
-  return null;
-}
-
-function isBotSubmission(req) {
-  return Boolean(getBotSubmissionSignal(req));
 }
 
 function escapeHtml(value) {
@@ -1271,7 +1233,7 @@ export function createApp({
       })
       .catch((error) => {
         logger.error('startup.catalog_warm_failed', { err: error });
-        return 0;
+        return null;
       });
   }
 
@@ -1344,7 +1306,12 @@ export function createApp({
     .map((value) => value.trim())
     .filter(Boolean);
 
-  app.use(accessLog());
+  const analyticsStartedAt = new Date().toISOString();
+  app.use(accessLog(({ operation, statusCode }) => {
+    if (statusCode < 500 || !operation || !validAdminHash(env.ADMIN_PASSWORD_HASH)) return;
+    void adminStore.countApiFailure(analyticsDay(), operation, analyticsStartedAt)
+      .catch(() => logger.warn('analytics.api_failure_store_unavailable'));
+  }));
   app.use((req, res, next) => {
     app.locals.activeRequests += 1;
     let finished = false;
@@ -1359,6 +1326,7 @@ export function createApp({
   });
   app.use(
     cors({
+      exposedHeaders: ['X-Request-Id'],
       origin(origin, callback) {
         // Запросы без Origin (curl, same-origin, server-to-server) пропускаем.
         if (!origin) return callback(null, true);
@@ -1401,7 +1369,12 @@ export function createApp({
   app.use('/api/products', async (req, res, next) => {
     try { const state = await adminStore.read(); res.locals.adminCatalog = Object.keys(state.products).length > 0 || Object.keys(state.customProducts).length > 0; next(); } catch (error) { next(error); }
   });
-  app.use('/api/admin', createAdminRouter({ env, store: adminStore }));
+  app.use('/api/admin', createAdminRouter({
+    env,
+    store: adminStore,
+    readFailures: (since) => adminStore.readApiFailures(since, analyticsStartedAt)
+      .catch(() => null),
+  }));
   app.get('/api/catalog-revision', async (req, res) => {
     const state = await adminStore.read();
     res.set('Cache-Control', 'no-cache').json({
@@ -1618,7 +1591,7 @@ export function createApp({
       );
 
       try {
-        if (getBotSubmissionSignal(req)) {
+        if (isBotSubmission(req)) {
           return sendFormJson(res, formResponseStartedAt, formResponseDelayMs, {
             ok: true,
             message: messages.success.chatStarted,
@@ -1786,7 +1759,8 @@ export function createApp({
         allItems,
         categorySlug
       );
-      const searchResults = catalogQueryStore.getSearchFilteredProducts(
+      const taskResult = searchCatalogByTask(baseItems, req.query.search);
+      const searchResults = taskResult?.items ?? catalogQueryStore.getSearchFilteredProducts(
         baseItems,
         req.query.search
       );
@@ -1856,9 +1830,10 @@ export function createApp({
               ? {
                   query: req.query.search.trim(),
                   matchedBeforeFilters: searchResults.length,
-                  corrections: searchResults.length
+                  corrections: searchResults.length || taskResult
                     ? []
                     : getCatalogSearchCorrections(baseItems, req.query.search),
+                  ...(taskResult && { task: taskResult.task }),
                 }
               : null,
           // Дерево категорий считаем всегда по полному каталогу, чтобы фильтр в URL
@@ -2025,9 +2000,19 @@ export function createApp({
 
         const items = await catalogStore.loadCatalogProducts();
         const listItems = catalogStore.getCatalogProductListItems(
-          expandProductOffers(items)
+          expandProductOffers(items).filter((item) => seen.has(item.id))
         );
         const byId = new Map(listItems.map((item) => [item.id, item]));
+        const offersById = new Map();
+        if (req.body.includeCutOffers === true) {
+          for (const product of items) {
+            if (product.unit !== 'м' || !product.offers?.length) continue;
+            const offers = product.offers.map(({ id, sku, slug, stock, price }) => ({
+              id, sku, slug, stock, price,
+            }));
+            for (const offer of offers) offersById.set(offer.id, offers);
+          }
+        }
 
         const found = [];
         const missing = [];
@@ -2037,7 +2022,10 @@ export function createApp({
         );
         for (const id of requestedIds) {
           const item = byId.get(id);
-          if (item) found.push(item);
+          if (item) {
+            const cutOffers = offersById.get(id);
+            found.push(cutOffers ? { ...item, cutOffers } : item);
+          }
           else if (pendingIds.has(id)) {
             pending.push(id);
             missing.push(id);
@@ -2081,7 +2069,7 @@ export function createApp({
           );
         }
 
-        if (getBotSubmissionSignal(req)) {
+        if (isBotSubmission(req)) {
           return sendFormJson(res, formResponseStartedAt, formResponseDelayMs, {
             ok: true,
             message: messages.success.quoteSent,
@@ -2114,69 +2102,109 @@ export function createApp({
           );
         }
 
-        // Recalculate from rows, never from the client's declared total. Pending
-        // catalog identities remain unsaleable even if an old client sends a price.
-        const pendingIds = new Set();
-        let quantityProducts = null;
+        const cutParts = getQuoteCutParts(rawItems);
+        const cutGroupSizes = new Map();
+        for (const { group } of cutParts) {
+          cutGroupSizes.set(group, (cutGroupSizes.get(group) || 0) + 1);
+        }
+        const missingCutGroup = rawItems.some((item) =>
+          !item.manual && item.cutGroup == null && /^Отрезок \d+ из \d+$/.test(item.comment || '')
+        );
         if (
-          catalogStore.getPendingProducts &&
-          rawItems.some((item) => Number(item.id) > 0)
+          missingCutGroup ||
+          (cutParts.length
+            ? req.body.cutConfirmation !== getQuoteCutKey(cutParts) ||
+              cutParts.some(({ group, id, sku }) =>
+                !Number.isSafeInteger(group) || group <= 0 ||
+                !Number.isSafeInteger(id) || id <= 0 ||
+                typeof sku !== 'string' || !sku ||
+                cutGroupSizes.get(group) < 2
+              )
+            : req.body.cutConfirmation != null)
         ) {
-          quantityProducts = await catalogStore.loadCatalogProducts();
-          for (const product of catalogStore.getPendingProducts())
+          return sendFormErrorResponse(
+            res, formResponseStartedAt, formResponseDelayMs,
+            'Обновите страницу и подтвердите длины отдельных отрезков перед отправкой заявки.',
+            400
+          );
+        }
+
+        const pendingIds = new Set();
+        const catalogItems = rawItems.filter(
+          (item) => !item.manual && Number(item.id) > 0
+        );
+        const byId = catalogItems.length
+          ? new Map(
+              expandProductOffers(await catalogStore.loadCatalogProducts()).map(
+                (product) => [Number(product.id), product]
+              )
+            )
+          : new Map();
+        if (catalogItems.length) {
+          for (const product of catalogStore.getPendingProducts?.() || [])
             pendingIds.add(Number(product.id));
         }
-        // A fractional terminal quantity must match real catalog stock, never a
-        // balance supplied by the client. Integers keep the existing request path.
-        const fractionalItems = rawItems.filter(
-          (item) =>
-            !pendingIds.has(Number(item.id)) &&
-            !Number.isInteger(Number(item.quantity))
-        );
-        if (fractionalItems.length || quantityProducts) {
-          const products =
-            quantityProducts || (await catalogStore.loadCatalogProducts());
-          const byId = new Map(
-            expandProductOffers(products).map((product) => [
-              Number(product.id),
-              product,
-            ])
+
+        if (cutParts.some(({ id, sku }) => {
+          const product = byId.get(id);
+          return product?.unit !== 'м' || product.sku !== sku || pendingIds.has(id);
+        })) {
+          return sendFormErrorResponse(
+            res, formResponseStartedAt, formResponseDelayMs,
+            'Остатки кабеля изменились. Обновите страницу и проверьте длины отрезков.',
+            400
           );
-          const exceedsStock = rawItems.some((item) => {
-            const product = byId.get(Number(item.id));
-            return (
-              !item.manual &&
-              !pendingIds.has(Number(item.id)) &&
-              product &&
-              Number.isFinite(Number(product.stock)) &&
-              Number(item.quantity) > Number(product.stock)
-            );
-          });
-          if (
-            exceedsStock ||
-            fractionalItems.some((item) => {
-              const product = byId.get(Number(item.id));
-              return (
-                item.manual ||
-                !product ||
-                !isValidOrderQuantity({
-                  ...item,
-                  unit: product.unit,
-                  stock: product.stock,
-                })
-              );
-            })
-          ) {
-            return sendFormErrorResponse(
-              res,
-              formResponseStartedAt,
-              formResponseDelayMs,
-              messages.errors.api.invalidQuoteRequest,
-              400
-            );
-          }
         }
-        const quote = calculateQuote(rawItems, { pendingIds });
+
+        const exceedsStock = catalogItems.find((item) => {
+          const product = byId.get(Number(item.id));
+          return (
+            product?.stock != null &&
+            Number.isFinite(Number(product.stock)) &&
+            Number(item.quantity) > Number(product.stock)
+          );
+        });
+        if (exceedsStock) {
+          const product = byId.get(Number(exceedsStock.id));
+          return sendFormErrorResponse(
+            res,
+            formResponseStartedAt,
+            formResponseDelayMs,
+            `Изменился остаток: ${product.title || exceedsStock.title}. Доступно ${product.stock} ${product.unit || exceedsStock.unit}. Обновите корзину и проверьте количество.`,
+            400
+          );
+        }
+
+        const quoteItems = rawItems.map((item) => {
+          if (item.manual || !(Number(item.id) > 0)) return item;
+          const product = byId.get(Number(item.id));
+          return {
+            ...item,
+            price: product?.price ?? 0,
+            unit: product?.unit || item.unit,
+          };
+        });
+        const invalidFraction = quoteItems.some((item) => {
+          if (
+            pendingIds.has(Number(item.id)) ||
+            Number.isInteger(Number(item.quantity))
+          ) return false;
+          const product = byId.get(Number(item.id));
+          return (
+            item.manual || !product ||
+            !isValidOrderQuantity({ ...item, stock: product.stock })
+          );
+        });
+        if (invalidFraction) {
+          return sendFormErrorResponse(
+            res,
+            formResponseStartedAt,
+            formResponseDelayMs,
+            messages.errors.api.invalidQuoteRequest,
+            400
+          );
+        }
+        const quote = calculateQuote(quoteItems, { pendingIds });
         const items = quote.items;
         if (
           quote.invalid ||
@@ -2229,6 +2257,12 @@ export function createApp({
 
         <p><strong>Спецификации:</strong> ${(req.specificationAttachments || []).map((file) => escapeHtml(file.filename)).join(', ') || '—'}</p>
         <h3>Состав заявки</h3>
+        ${cutParts.length ? `
+          <div style="margin:12px 0;padding:10px 12px;border-left:4px solid #236ba4;background:#eef6fc;color:#24303c;">
+            <strong>Покупатель подтвердил длины отдельных отрезков</strong><br>
+            Перенесите длины из таблицы в счёт или спецификацию. Если они изменятся, согласуйте их с покупателем до оплаты.
+          </div>
+        ` : ''}
         <table style="border-collapse:collapse;width:100%;">
           <thead>
             <tr>
@@ -2256,6 +2290,7 @@ export function createApp({
           kind: 'quote',
           submissionId: req.body.submissionId,
           payload: { customer, items: rawItems },
+          ...(cutParts.length ? { cutConfirmation: { parts: cutParts } } : {}),
           consent: consentEvidence,
           attachments: req.specificationAttachments || [],
           customerEmail: replyTo,
@@ -2313,7 +2348,7 @@ export function createApp({
           );
         }
 
-        if (getBotSubmissionSignal(req)) {
+        if (isBotSubmission(req)) {
           return sendFormJson(res, formResponseStartedAt, formResponseDelayMs, {
             ok: true,
             message: messages.success.leadSentDetailed,
@@ -2572,6 +2607,10 @@ export async function startServer({
     vkBridge,
     formsDiagnostic: formsStartup.diagnostic,
   });
+  if (warmCatalogOnStart && (await app.locals.catalogWarmupPromise) === null) {
+    throw new Error('Не удалось подготовить каталог к запуску');
+  }
+
   let server;
   await new Promise((resolve, reject) => {
     let settled = false;

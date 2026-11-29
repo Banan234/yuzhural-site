@@ -128,6 +128,8 @@ export default function AboutPage() {
       <section className="section">
         <Container>
           <Breadcrumbs current="О компании" />
+        </Container>
+        <Container>
           <div className="about-page__hero">
             <div className="about-page__intro">
               <h1 className="page-title">О компании</h1>

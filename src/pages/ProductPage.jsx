@@ -4,10 +4,12 @@ import {
   clampCartQuantity,
   getCartQuantityLimit,
 } from '../lib/cartQuantity.js';
+import { cableCutItem, isCutToLength, planCableCut, quoteCutItems } from '../lib/cableCut.js';
+import { calculateQuote, formatQuoteMoney } from '../../shared/quoteMoney.js';
 import { formatManufacturerTitle } from '../../shared/manufacturerTitle.js';
 // Файл рендерит карточку товара, характеристики, похожие позиции, действия корзины и SEO.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Container from '../components/ui/Container';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
@@ -108,19 +110,33 @@ export default function ProductPage() {
   const [cartFeedback, setCartFeedback] = useState('');
   const [selectedTab, setSelectedTab] = useState(null);
   const [product, setProduct] = useState(() => initialProduct);
+  const trackedProduct = useRef(null);
   const [selectedOfferId, setSelectedOfferId] = useState(null);
   const [isImageOpen, setIsImageOpen] = useState(false);
   useEffect(() => {
     setIsImageOpen(false);
   }, [slug]);
-  const purchaseProduct = getProductPurchaseItem(
+  const preferredProduct = getProductPurchaseItem(
     product,
     selectedOfferId ?? product?.selectedOfferId
   );
+  const cutToLength = isCutToLength(product);
+  const enteredLength = Number(quantity);
+  const requestedLength =
+    Number.isFinite(enteredLength) && enteredLength > 0
+      ? Math.ceil(enteredLength)
+      : 1;
+  const cutItem = cutToLength
+    ? cableCutItem(product, preferredProduct, requestedLength)
+    : null;
+  const cutPlan = cutItem ? planCableCut(cutItem) : null;
+  const purchaseProduct = cutPlan?.parts.length === 1
+    ? getProductPurchaseItem(product, cutPlan.parts[0].id)
+    : preferredProduct;
   useEffect(() => {
-    if (purchaseProduct)
-      setQuantity((value) => clampCartQuantity(purchaseProduct, value));
-  }, [product, selectedOfferId]);
+    if (preferredProduct && !cutToLength)
+      setQuantity((value) => clampCartQuantity(preferredProduct, value));
+  }, [product, selectedOfferId, cutToLength]);
   useEffect(() => {
     setSelectedOfferId(null);
   }, [slug]);
@@ -197,14 +213,6 @@ export default function ProductPage() {
 
         setIsNotFound(!item);
         setProduct(item);
-        if (item) {
-          trackEvent('product-view', {
-            sku: item.sku || item.id,
-            slug: item.slug,
-            mark: item.mark,
-            category: item.catalogCategorySlug || item.catalogSectionSlug,
-          });
-        }
       } catch (requestError) {
         if (requestError.name === 'AbortError') {
           return;
@@ -255,6 +263,18 @@ export default function ProductPage() {
     return () => controller.abort();
   }, [initialProduct, slug, serverNotFound]);
 
+  useEffect(() => {
+    if (trackedProduct.current !== slug) trackedProduct.current = null;
+    if (!product || isLoading || product.slug !== slug || trackedProduct.current === slug) {
+      return;
+    }
+    trackedProduct.current = slug;
+    trackEvent('product-view', {
+      sku: product.sku || product.id,
+      category: product.catalogCategorySlug || product.catalogSectionSlug,
+    });
+  }, [isLoading, product, slug]);
+
   const breadcrumbJsonLd = buildProductBreadcrumbJsonLd(product);
   const productJsonLd = buildProductJsonLd(product);
 
@@ -272,6 +292,8 @@ export default function ProductPage() {
               { label: 'Товар' },
             ]}
           />
+        </Container>
+        <Container>
           <h1 className="page-title">Загружаем товар</h1>
           <p className="page-subtitle">
             Проверяем актуальные данные из прайса.
@@ -296,6 +318,8 @@ export default function ProductPage() {
               { label: 'Товар' },
             ]}
           />
+        </Container>
+        <Container>
           <h1 className="page-title">
             {error
               ? messages.errors.productApi.productLoadFailed
@@ -314,13 +338,27 @@ export default function ProductPage() {
 
   function openProductQuoteModal() {
     if (isProductPending(product)) return;
+    if (!isProductInStock && !cutItem) {
+      window.dispatchEvent(
+        new CustomEvent('open-quote-modal', {
+          detail: {
+            title: 'Запрос КП по этой позиции',
+            subtitle: 'Укажите нужное количество в комментарии и оставьте телефон.',
+            comment: `Поставка под заказ: ${productTitle} (${purchaseProduct.sku || 'без артикула'}). Нужное количество: `,
+            source: 'Карточка товара под заказ',
+            items: null,
+          },
+        })
+      );
+      return;
+    }
     window.dispatchEvent(
       new CustomEvent('open-cart-quote-modal', {
         detail: {
           title: 'Запрос КП по этой позиции',
           description:
             'Заполните форму, и мы подготовим коммерческое предложение по выбранной позиции.',
-          items: [{ ...purchaseProduct, quantity }],
+          items: [cutItem || { ...purchaseProduct, quantity }],
         },
       })
     );
@@ -407,16 +445,18 @@ export default function ProductPage() {
   const totalPrice = formatProductPrice(
     Number(purchaseProduct.price) * quantity
   );
+  const cutTotal = cutItem ? calculateQuote(quoteCutItems(cutItem, cutPlan)).totalKopecks : null;
   const formatNumber = (value) =>
     Number(value).toLocaleString('ru-RU', { maximumFractionDigits: 2 });
 
   function addProductToCart() {
     if (isProductPending(product)) return;
-    const added = addItem({ ...purchaseProduct, quantity });
+    const added = addItem(cutItem || { ...purchaseProduct, quantity });
+    if (added) trackEvent('cart-add', { sku: purchaseProduct.sku });
     setCartFeedback(
       added === false
         ? 'В корзине достигнут лимит позиций. Отправьте текущий список на расчёт.'
-        : `Добавлено в корзину: ${formatNumber(quantity)} ${unit}`
+        : `Добавлено в корзину: ${formatNumber(cutItem?.quantity ?? quantity)} ${unit}`
     );
   }
 
@@ -424,6 +464,8 @@ export default function ProductPage() {
     <section className="section product-detail-page">
       <Container>
         <Breadcrumbs items={getProductBreadcrumbs(product)} />
+      </Container>
+      <Container>
         <header className="product-page__heading">
           <h1 className="page-title">{productTitle}</h1>
           <div className="product-page__meta">
@@ -499,9 +541,9 @@ export default function ProductPage() {
               <div className="product-page__order">
                 <div className="product-page__pricing">
                   <div
-                    className={`product-page__availability${isProductInStock ? ' product-page__availability--in-stock' : ''}`}
+                    className={`product-page__availability${(cutPlan ? cutPlan.parts.length > 0 : isProductInStock) ? ' product-page__availability--in-stock' : ''}`}
                   >
-                    {isProductInStock && (
+                    {(cutPlan ? cutPlan.parts.length > 0 : isProductInStock) && (
                       <svg
                         className="product-page__availability-check"
                         viewBox="0 0 24 24"
@@ -515,20 +557,24 @@ export default function ProductPage() {
                         <path d="m5 12 4 4L19 6" />
                       </svg>
                     )}
-                    {isProductInStock
-                      ? `В наличии: ${formatNumber(purchaseProduct.stock || 0)} ${unit}`
-                      : 'Под заказ'}
+                    {cutPlan?.parts.length > 1
+                      ? 'В наличии отдельными отрезками'
+                      : cutPlan && !cutPlan.parts.length
+                        ? 'Под заказ'
+                        : isProductInStock
+                          ? `В наличии: ${formatNumber(purchaseProduct.stock || 0)} ${unit}`
+                          : 'Под заказ'}
                   </div>
                   <div className="product-page__price-label">
-                    {productPrice.hasPrice
+                    {productPrice.hasPrice && !cutPlan?.message
                       ? 'Ориентировочная цена'
                       : 'Стоимость поставки'}
                   </div>
                   <div
                     className={`product-page__price${productPrice.hasPrice ? '' : ' product-page__price--request'}`}
                   >
-                    {productPrice.value}
-                    {productPrice.unitLabel ? (
+                    {cutPlan?.message ? (cutPlan.parts.length ? 'По ценам отрезков' : 'Цена по запросу') : productPrice.value}
+                    {productPrice.unitLabel && !cutPlan?.message ? (
                       <span className="product-page__unit">
                         {productPrice.unitLabel}
                       </span>
@@ -540,95 +586,105 @@ export default function ProductPage() {
                       className="product-page__offer-link"
                       href="#product-offers"
                     >
-                      Остаток {purchaseProduct.sku} · Все цены ↓
+                      {cutPlan?.message ? 'Смотреть остатки и цены ↓' : `Остаток ${purchaseProduct.sku} · Все цены ↓`}
                     </a>
                   ) : null}
                 </div>
-                <div className="product-page__quantity">
-                  <label
-                    className="product-page__quantity-label"
-                    htmlFor={QUANTITY_INPUT_ID}
-                  >
-                    {unit === 'м' ? 'Нужная длина, м' : `Количество, ${unit}`}
-                  </label>
-                  <div className="product-qty">
-                    <button
-                      type="button"
-                      aria-label="Уменьшить количество товара"
-                      aria-controls={QUANTITY_INPUT_ID}
-                      onClick={() =>
-                        setQuantity((q) =>
-                          clampCartQuantity(
-                            purchaseProduct,
-                            Math.max(1, Math.ceil(q) - 1)
+                {(cutItem || isProductInStock) ? (
+                  <div className="product-page__quantity">
+                    <label
+                      className="product-page__quantity-label"
+                      htmlFor={QUANTITY_INPUT_ID}
+                    >
+                      {unit === 'м' ? 'Нужная длина, м' : `Количество, ${unit}`}
+                    </label>
+                    <div className="product-qty">
+                      <button
+                        type="button"
+                        aria-label="Уменьшить количество товара"
+                        aria-controls={QUANTITY_INPUT_ID}
+                        onClick={() =>
+                          setQuantity((q) =>
+                            cutItem
+                              ? Math.max(1, Math.ceil(q) - 1)
+                              : clampCartQuantity(purchaseProduct, Math.max(1, Math.ceil(q) - 1))
                           )
-                        )
-                      }
-                    >
-                      −
-                    </button>
-                    <input
-                      id={QUANTITY_INPUT_ID}
-                      type="number"
-                      aria-label="Количество товара"
-                      value={quantity}
-                      min={Math.min(1, getCartQuantityLimit(purchaseProduct))}
-                      max={getCartQuantityLimit(purchaseProduct)}
-                      step="any"
-                      inputMode="numeric"
-                      onChange={(event) =>
-                        setQuantity(
-                          clampCartQuantity(
-                            purchaseProduct,
-                            Math.max(1, Number(event.target.value) || 1)
+                        }
+                      >
+                        −
+                      </button>
+                      <input
+                        id={QUANTITY_INPUT_ID}
+                        type="number"
+                        aria-label="Количество товара"
+                        value={quantity}
+                        min={cutItem ? 1 : Math.min(1, getCartQuantityLimit(purchaseProduct))}
+                        max={cutItem ? undefined : getCartQuantityLimit(purchaseProduct)}
+                        step="any"
+                        inputMode="numeric"
+                        onBlur={() => {
+                          if (cutItem) setQuantity(requestedLength);
+                        }}
+                        onChange={(event) =>
+                          setQuantity(
+                            cutItem
+                              ? event.target.value
+                              : clampCartQuantity(purchaseProduct, Math.max(1, Number(event.target.value) || 1))
                           )
-                        )
-                      }
-                    />
-                    <button
-                      type="button"
-                      aria-label="Увеличить количество товара"
-                      disabled={
-                        quantity >= getCartQuantityLimit(purchaseProduct)
-                      }
-                      aria-controls={QUANTITY_INPUT_ID}
-                      onClick={() =>
-                        setQuantity((q) =>
-                          clampCartQuantity(purchaseProduct, q + 1)
-                        )
-                      }
-                    >
-                      +
-                    </button>
-                  </div>
-                  {productPrice.hasPrice ? (
-                    <div className="product-page__total" aria-live="polite">
-                      <span>Общая стоимость:</span>
-                      <strong>{totalPrice.value}</strong>
-                    </div>
-                  ) : null}
-                </div>
-                <div className="product-page__buttons">
-                  <button
-                    type="button"
-                    className="button-primary"
-                    onClick={addProductToCart}
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M3 3h2l3 12h10l3-9H6M9 20h.01M18 20h.01"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
+                        }
                       />
-                    </svg>
-                    Добавить в корзину
-                  </button>
+                      <button
+                        type="button"
+                        aria-label="Увеличить количество товара"
+                        disabled={
+                          !cutItem && quantity >= getCartQuantityLimit(purchaseProduct)
+                        }
+                        aria-controls={QUANTITY_INPUT_ID}
+                        onClick={() =>
+                          setQuantity((q) =>
+                            cutItem ? requestedLength + 1 : clampCartQuantity(purchaseProduct, q + 1)
+                          )
+                        }
+                      >
+                        +
+                      </button>
+                    </div>
+                    {cutPlan ? (
+                      <p className="product-page__order-note" role="status">
+                        {cutPlan.message || 'Можно отмотать одним отрезком.'}
+                      </p>
+                    ) : null}
+                    {(cutItem ? cutTotal !== null : productPrice.hasPrice) ? (
+                      <div className="product-page__total" aria-live="polite">
+                        <span>Общая стоимость:</span>
+                        <strong>{cutItem ? formatQuoteMoney(cutTotal) : totalPrice.value}</strong>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+                <div className="product-page__buttons">
+                  {(cutItem || isProductInStock) ? (
+                    <button
+                      type="button"
+                      className="button-primary"
+                      onClick={addProductToCart}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 3h2l3 12h10l3-9H6M9 20h.01M18 20h.01"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      Добавить в корзину
+                    </button>
+                  ) : null}
                   <button
                     type="button"
                     className="button-secondary"
@@ -660,7 +716,7 @@ export default function ProductPage() {
               selectedId={purchaseProduct.id}
               onSelect={(id) => {
                 setSelectedOfferId(id);
-                setQuantity(1);
+                if (!cutItem) setQuantity(1);
                 setCartFeedback('');
               }}
             />

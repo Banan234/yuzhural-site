@@ -72,10 +72,7 @@ export default function CookieConsent() {
   return (
     <>
       {!consent && (
-        <aside
-          className="cookie-consent"
-          aria-label="Настройки cookie"
-        >
+        <aside className="cookie-consent" aria-label="Настройки cookie">
           <p className="cookie-consent__message">
             Используем cookie для работы сайта и удобства.{' '}
             <a className="cookie-consent__text-button" href="/privacy#cookies">

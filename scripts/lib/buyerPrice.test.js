@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import XLSX from '@e965/xlsx';
-import { buildBuyerPrice, buyerPriceRows } from './buyerPrice.js';
+import {
+  buildBuyerPrice,
+  buyerPriceRows,
+  refreshBuyerPriceContacts,
+} from './buyerPrice.js';
+import { SITE_EMAIL, SITE_PHONE_DISPLAY } from '../../src/lib/siteConfig.js';
 
 const base = {
   id: 1,
@@ -52,6 +57,25 @@ describe('buyer price', () => {
     expect(entry('xl/tables/table1.xml')).toContain('ref="A6:I10"');
     expect(entry('xl/worksheets/sheet1.xml')).toContain('state="frozen"');
     expect(entry('xl/worksheets/sheet1.xml')).not.toContain('{{DATE}}');
+  });
+  it('updates the contact in an existing release workbook', async () => {
+    const buffer = await buildBuyerPrice([base], {
+      generatedAt: '2026-11-07T07:00:00Z',
+    });
+    const zip = XLSX.CFB.read(buffer, { type: 'buffer' });
+    const sheet = XLSX.CFB.find(zip, '/xl/worksheets/sheet1.xml');
+    sheet.content = Buffer.from(
+      Buffer.from(sheet.content)
+        .toString()
+        .replace(SITE_PHONE_DISPLAY, '+7 904 306-94-94')
+    );
+    const previous = XLSX.CFB.write(zip, { type: 'buffer', fileType: 'zip' });
+    const refreshed = refreshBuyerPriceContacts(previous);
+    const workbook = XLSX.read(refreshed, { type: 'buffer' });
+    expect(workbook.Sheets['Прайс'].A3.v).toBe(
+      `${SITE_PHONE_DISPLAY} · ${SITE_EMAIL}`
+    );
+    expect(workbook.Sheets['Прайс'].F7.v).toBe(base.price);
   });
   it('rejects invalid active commercial data and invalid publication dates', async () => {
     expect(() => buyerPriceRows([{ ...base, stock: null }])).toThrow();

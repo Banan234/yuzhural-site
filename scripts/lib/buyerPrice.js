@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import XLSX from '@e965/xlsx';
-import { SITE_EMAIL } from '../../src/lib/siteConfig.js';
+import { SITE_EMAIL, SITE_PHONE_DISPLAY } from '../../src/lib/siteConfig.js';
 import { isProductPending } from '../../shared/productAvailability.js';
 
 const templateUrl = new URL('../templates/buyer-price.xlsx', import.meta.url);
@@ -61,6 +61,37 @@ export function buyerPriceRows(products) {
     });
 }
 
+function applyBuyerPriceContacts(archive) {
+  let changed = false;
+  for (const entry of archive.FileIndex) {
+    if (!entry.name?.endsWith('.xml') || !entry.content) continue;
+    const text = Buffer.from(entry.content).toString('utf8');
+    const updated = text
+      .replace(
+        /\+7 (?:904 306-94-94|\(993\) 653-90-10)(?= · yuek\.sales@yandex\.com)/g,
+        xml(SITE_PHONE_DISPLAY)
+      )
+      .replaceAll('yuek.sales@yandex.com', xml(SITE_EMAIL));
+    if (updated !== text) {
+      entry.content = Buffer.from(updated);
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+export function refreshBuyerPriceContacts(buffer) {
+  const archive = XLSX.CFB.read(buffer, { type: 'buffer' });
+  if (!applyBuyerPriceContacts(archive)) return buffer;
+  return Buffer.from(
+    XLSX.CFB.write(archive, {
+      type: 'buffer',
+      fileType: 'zip',
+      compression: true,
+    })
+  );
+}
+
 // The layout is authored in Artifact Tool. Runtime only fills the OOXML template;
 // the deployed Node service needs no desktop authoring runtime or extra packages.
 export async function buildBuyerPrice(
@@ -82,16 +113,7 @@ export async function buildBuyerPrice(
   };
   const write = (name, content) =>
     XLSX.CFB.utils.cfb_add(archive, `/${name}`, Buffer.from(content));
-  // Contact text in the design template follows the same config as the header.
-  for (const entry of archive.FileIndex) {
-    if (entry.name?.endsWith('.xml') && entry.content) {
-      const text = Buffer.from(entry.content).toString('utf8');
-      if (text.includes('yuek.sales@yandex.com'))
-        entry.content = Buffer.from(
-          text.replaceAll('yuek.sales@yandex.com', xml(SITE_EMAIL))
-        );
-    }
-  }
+  applyBuyerPriceContacts(archive);
   let sheet = read('xl/worksheets/sheet1.xml');
   const sample = sheet.match(/<x:row r="7"[^>]*>[\s\S]*?<\/x:row>/)?.[0];
   if (!sample) throw new Error('В шаблоне отсутствует строка данных.');

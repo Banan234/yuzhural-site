@@ -26,6 +26,8 @@ describe('nginx security headers', () => {
     expect(config).toContain("object-src 'none'");
     expect(config).toContain("frame-ancestors 'none'");
     expect(config).toContain("script-src 'self' https://mc.yandex.ru");
+    expect(config).toMatch(/connect-src [^;]+https:\/\/mc\.webvisor\.com/);
+    expect(config).toMatch(/frame-src [^;]+https:\/\/mc\.yandex\.ru blob:/);
     expect(config).not.toContain("script-src 'self' 'unsafe-inline'");
     expect(config).toContain(
       "connect-src 'self' https://mc.yandex.ru https://*.mc.yandex.ru https://*.ingest.sentry.io https://*.sentry.io"

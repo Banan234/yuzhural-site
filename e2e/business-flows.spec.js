@@ -213,6 +213,79 @@ test('product quote modal submits QuoteForm payload', async ({ page }) => {
   expect(quotePayload.submit_at).toBeGreaterThan(quotePayload.rendered_at);
 });
 
+test('cart and footer quote share cart positions and the same draft', async ({ page }) => {
+  let payload;
+  await page.route('**/api/quote', async (route) => {
+    payload = route.request().postDataJSON();
+    await fulfillJson(route, { ok: true, requestId: 'YUEK-123456789ABC' });
+  });
+
+  await page.setViewportSize({ width: 390, height: 800 });
+  await openCartPageWithFixtureProduct(page);
+  await page.getByRole('button', { name: 'Принять необходимые' }).click();
+
+  const cartButton = page.getByRole('button', { name: 'Запросить коммерческое предложение' });
+  const footerButton = page.getByRole('contentinfo').getByRole('button', {
+    name: 'Запросить КП',
+    exact: true,
+  });
+  const dialog = page.getByRole('dialog', { name: 'Отправить заявку' });
+  const phone = dialog.getByLabel('Ваш телефон');
+  const comment = dialog.getByLabel(/О чём хотите узнать/);
+
+  await cartButton.click();
+  await phone.fill('+7 (900) 123-45-67');
+  await comment.fill('Нужна доставка');
+  await dialog.getByRole('checkbox', { name: /согласие/ }).check();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+
+  await footerButton.click();
+  await expect(phone).toHaveValue('+7 (900) 123-45-67');
+  await expect(comment).toHaveValue('Нужна доставка');
+  await expect(dialog.getByRole('checkbox', { name: /согласие/ })).toBeChecked();
+  await dialog.locator('button[type="submit"]').click();
+  await expect(dialog.getByText('Заявка № YUEK-123456789ABC')).toBeVisible();
+  expect(payload.items).toMatchObject([{ sku: 'E2E-VVG-001', quantity: 1 }]);
+  await expect(page.getByText('Ваша корзина пуста')).toBeVisible();
+});
+
+test('cart quote remains open until registration completes', async ({ page }) => {
+  let finish;
+  const waitForRelease = new Promise((resolve) => { finish = resolve; });
+  let requests = 0;
+  await page.route('**/api/quote', async (route) => {
+    requests += 1;
+    await waitForRelease;
+    await fulfillJson(route, {
+      ok: true,
+      requestId: 'YUEK-123456789ABC',
+      quoteSummary: { totalComplete: true, totalKopecks: 12000 },
+    });
+  });
+
+  await openCartPageWithFixtureProduct(page);
+  await page.getByRole('button', { name: 'Принять необходимые' }).click();
+  await page.getByRole('button', { name: 'Запросить коммерческое предложение' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Отправить заявку' });
+  await dialog.getByLabel('Ваш телефон').fill('+7 (900) 123-45-67');
+  await dialog.getByRole('checkbox', { name: /согласие/ }).check();
+  await dialog.locator('button[type="submit"]').click();
+
+  try {
+    await expect(dialog.getByRole('button', { name: 'Закрыть' })).toBeDisabled();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeVisible();
+  } finally {
+    finish();
+  }
+
+  await expect(dialog.getByText('Заявка № YUEK-123456789ABC')).toBeVisible();
+  await expect(dialog.getByText('Предварительная сумма: 120,00 ₽')).toBeVisible();
+  await expect(page.getByText('Ваша корзина пуста')).toBeVisible();
+  expect(requests).toBe(1);
+});
+
 test('cart page keeps quote CTA unavailable until there are positions', async ({
   page,
 }) => {

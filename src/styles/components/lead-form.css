@@ -31,7 +31,7 @@
   font-size: var(--text-body);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
-  color: #737a83;
+  color: #596575;
 }
 .hero-lead-form {
   display: grid;
@@ -82,7 +82,7 @@
 }
 .hero-lead-form__optional {
   font-weight: var(--font-weight-regular);
-  color: #8fa3bb;
+  color: #596575;
 }
 .hero-lead-form__field input,
 .hero-lead-form__textarea {
@@ -127,7 +127,7 @@
   align-items: flex-start;
   gap: 10px;
   line-height: 1.45;
-  color: #6b727b;
+  color: #596575;
   font-size: var(--text-caption);
 }
 .hero-lead-form__consent input {
@@ -325,4 +325,18 @@
 .hero-lead-form__success-heading .hero-lead-form__success-icon svg {
   width: 32px;
   height: 32px;
+}
+
+.hero-lead-form__quote-summary {
+  font-size: var(--text-ui);
+  overflow-wrap: anywhere;
+}
+
+.hero-lead-form__quote-summary ul {
+  margin: 6px 0 0;
+  padding-inline-start: 20px;
+}
+
+.hero-lead-form__quote-summary li + li {
+  margin-top: 4px;
 }

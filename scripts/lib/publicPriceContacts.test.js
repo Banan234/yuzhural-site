@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import XLSX from '@e965/xlsx';
 import { publicPriceContacts } from './publicPriceContacts.js';
-import { SITE_EMAIL } from '../../src/lib/siteConfig.js';
+import { SITE_EMAIL, SITE_PHONE_DISPLAY } from '../../src/lib/siteConfig.js';
 
 describe('publicPriceContacts', () => {
   it('updates public XLS contacts while preserving product values and the source', () => {
@@ -11,6 +11,7 @@ describe('publicPriceContacts', () => {
       XLSX.utils.aoa_to_sheet([
         ['E-mail: kabelhome@mail.ru'],
         ['Кабель', 123.45, 500],
+        ['Телефон: 8(351) 261-10-39, 271-84-76'],
       ]),
       'Прайс'
     );
@@ -24,6 +25,7 @@ describe('publicPriceContacts', () => {
       123.45,
       500,
     ]);
+    expect(sheet.A3.v).toBe(`Телефон: ${SITE_PHONE_DISPLAY}`);
     expect(source.equals(before)).toBe(true);
     expect(publicPriceContacts(output).equals(output)).toBe(true);
   });

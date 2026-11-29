@@ -127,6 +127,27 @@ describe('useCartStore item limit', () => {
 });
 
 describe('useCartStore.syncWithCatalog', () => {
+  it('обновляет список остатков для отмотки, сохраняя запрошенный метраж', async () => {
+    const store = await freshStore();
+    store.getState().addItem({
+      id: 1, title: 'ВВГ', unit: 'м', stock: 50, quantity: 200,
+      cutToLength: true,
+      cutOffers: [{ id: 1, stock: 50 }, { id: 2, stock: 170 }],
+    });
+    store.getState().syncWithCatalog({
+      found: [{
+        id: 1,
+        stock: 140,
+        cutOffers: [{ id: 1, stock: 140 }, { id: 3, stock: 250 }],
+      }],
+      missing: [2],
+    });
+    expect(store.getState().items[0]).toMatchObject({
+      quantity: 200,
+      cutOffers: [{ id: 1, stock: 140 }, { id: 3, stock: 250 }],
+    });
+  });
+
   it('удаляет позиции из missing и накапливает их в summary', async () => {
     const useCartStore = await freshStore();
     const { addItem, syncWithCatalog } = useCartStore.getState();

@@ -9,7 +9,10 @@ import {
   writeFileAtomic,
 } from './lib/importPublisher.js';
 import { formatCableProductTitle } from '../shared/productTitle.js';
-import { buildBuyerPrice } from './lib/buyerPrice.js';
+import {
+  buildBuyerPrice,
+  refreshBuyerPriceContacts,
+} from './lib/buyerPrice.js';
 import { publicPriceContacts } from './lib/publicPriceContacts.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -196,7 +199,12 @@ export async function syncRuntimeArtifacts({
       path.join(snapshot.publicDir, 'price-buyer.xlsx'),
       buyerPriceTarget
     );
-    if (!copiedBuyerPrice) {
+    if (copiedBuyerPrice) {
+      await fs.writeFile(
+        buyerPriceTarget,
+        refreshBuyerPriceContacts(await fs.readFile(buyerPriceTarget))
+      );
+    } else {
       // Bootstrap an older release using its data-file timestamp, never build time.
       await writeFileAtomic(
         buyerPriceTarget,

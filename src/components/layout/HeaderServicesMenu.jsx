@@ -55,6 +55,13 @@ export default function HeaderServicesMenu() {
             >
               Все сервисы
             </Link>
+            <Link
+              to="/marks/"
+              className="header-services__item header-services__marks"
+              onClick={() => setIsOpen(false)}
+            >
+              Алфавитный перечень
+            </Link>
             {CABLE_SERVICES.map((service) => (
               <Link
                 key={service.key}

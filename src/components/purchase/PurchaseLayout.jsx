@@ -20,6 +20,8 @@ export default function PurchaseLayout({ pageKey, children, className = '' }) {
     <section className={`purchase-page ${className}`.trim()}>
       <Container>
         <Breadcrumbs current={page.title} />
+      </Container>
+      <Container>
         <header className="purchase-heading">
           <h1>{page.title}</h1>
           <p>{page.description}</p>

@@ -90,6 +90,8 @@ export default function MarksPage() {
             { label: 'Алфавитный перечень' },
           ]}
         />
+      </Container>
+      <Container>
         <header className="marks-page__heading">
           <div className="marks-page__heading-line">
             <h1>Алфавитный перечень</h1>

@@ -7,7 +7,7 @@ describe('finite catalog SEO policy', () => {
     expect(policy('page=2&utm_source=fixture').canonical).toBe(
       '/catalog/?page=2'
     );
-    expect(policy('page=1&sort=default&limit=28').canonical).toBe('/catalog/');
+    expect(policy('page=1&sort=default&limit=30').canonical).toBe('/catalog/');
     expect(policy('page=3', '/catalog/kontrolnyy-kabel').canonical).toBe(
       '/catalog/kontrolnyy-kabel?page=3'
     );
@@ -18,8 +18,8 @@ describe('finite catalog SEO policy', () => {
     'sort=popular',
     'sort=price-asc&page=2',
     'limit=24',
-    'limit=56',
-    'limit=112',
+    'limit=60',
+    'limit=120',
     'category=provoda',
     'page=2&page=3',
   ])(

@@ -41,6 +41,26 @@ function mount(strict = true) {
 beforeEach(() => useCartStore.setState({ items: [{ ...saved }] }));
 
 describe('CartPage one-time catalog refresh lifecycle', () => {
+  it('объясняет, почему метраж в корзине состоит из отдельных отрезков', async () => {
+    const cutOffers = [
+      { ...saved, stock: 138 },
+      { ...saved, id: 2, stock: 406 },
+    ];
+    useCartStore.setState({
+      items: [{ ...saved, cutToLength: true, quantity: 500, cutOffers }],
+    });
+    vi.stubGlobal('fetch', vi.fn(async () => response({
+      ok: true, found: cutOffers, missing: [],
+    })));
+    try {
+      mount(false);
+      expect(await screen.findByText(/самый длинный остаток — 406 м/i))
+        .toHaveTextContent('Доступно отдельными отрезками: 406 м + 94 м.');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('restarts after StrictMode cleanup, updates commercial values and ignores the late cancelled response', async () => {
     const attempts = [];
     vi.stubGlobal(
@@ -128,6 +148,16 @@ describe('CartPage one-time catalog refresh lifecycle', () => {
     );
     expect(useCartStore.getState().items[0].price).toBe(123.45);
   });
+  it('explains a quantity reduction even when the price is unchanged', async () => {
+    useCartStore.setState({ items: [{ ...saved, quantity: 6 }] });
+    vi.stubGlobal('fetch', vi.fn(async () =>
+      response({ ok: true, found: [{ ...saved, stock: 4 }], missing: [] })
+    ));
+    mount(false);
+    expect(await screen.findByText(/количество изменилось с 6 до 4 м/)).toBeVisible();
+    expect(useCartStore.getState().items[0].quantity).toBe(4);
+  });
+
   it.each(['abort', 'network', '503'])(
     'preserves the previous snapshot on %s instead of reporting zero/missing',
     async (kind) => {
@@ -167,6 +197,9 @@ describe('CartPage one-time catalog refresh lifecycle', () => {
         screen.queryByText(/Сняты с поставки|Данные уточняются:/)
       ).not.toBeInTheDocument();
       expect(screen.getByRole('complementary')).toHaveTextContent('1,00 ₽');
+      const warning = screen.queryByText(/Не удалось проверить цены и остатки/);
+      if (kind === 'abort') expect(warning).not.toBeInTheDocument();
+      else expect(warning).toBeVisible();
     }
   );
   it.each([true, false])(
@@ -247,3 +280,32 @@ describe('CartPage one-time catalog refresh lifecycle', () => {
     expect(useCartStore.getState().items).toEqual([saved]);
   });
 });
+
+it.each([true, false])(
+  'uses the catalog image before lookup only for a newly added item (fresh=%s)',
+  async (fresh) => {
+    const image = '/product-images/generated/synthetic.png';
+    const lookup = deferred();
+    vi.stubGlobal('fetch', vi.fn(() => lookup.promise));
+    useCartStore.setState({ items: [] });
+
+    if (fresh) {
+      useCartStore.getState().addItem({ ...saved, image });
+    } else {
+      useCartStore.setState({ items: [{ ...saved, image }] });
+    }
+
+    mount(false);
+    const thumbnail = screen.getByRole('img', { name: /Синтетический кабель/ });
+    if (fresh) {
+      expect(thumbnail).toHaveAttribute('src', image);
+    } else {
+      expect(thumbnail).not.toHaveAttribute('src', image);
+    }
+
+    await act(async () =>
+      lookup.resolve(response({ ok: true, found: [saved], missing: [] }))
+    );
+    expect(thumbnail).not.toHaveAttribute('src', image);
+  }
+);

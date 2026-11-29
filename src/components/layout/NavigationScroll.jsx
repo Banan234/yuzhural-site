@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 
-export default function CatalogNavigationScroll() {
+export default function NavigationScroll() {
   const { pathname, hash } = useLocation();
   const navigationType = useNavigationType();
   const previousPath = useRef(pathname);
@@ -9,7 +9,7 @@ export default function CatalogNavigationScroll() {
   useLayoutEffect(() => {
     const changed = previousPath.current !== pathname;
     previousPath.current = pathname;
-    if (changed && pathname.startsWith('/catalog/') && !hash && navigationType !== 'POP') {
+    if (changed && !hash && navigationType !== 'POP') {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }, [pathname, hash, navigationType]);

@@ -6,7 +6,7 @@
   padding-block: 28px;
 }
 .contacts-page > .section:first-child {
-  padding-top: 20px;
+  padding-block: 20px 0;
 }
 .contacts-page > .section:last-child {
   padding-bottom: 56px;
@@ -32,6 +32,20 @@
 .contacts-page .contacts-page__hero {
   align-items: start;
   gap: 32px;
+}
+.contacts-page__hero-background {
+  padding-block: clamp(24px, 4vw, 64px);
+  background:
+    linear-gradient(90deg, rgb(12 28 43 / 86%), rgb(12 28 43 / 22%)),
+    url('/contacts-dispatch-hero.jpg') center 47% / cover no-repeat,
+    #172e43;
+}
+.contacts-page__hero .page-title,
+.contacts-page .contacts-page__hero .page-subtitle {
+  color: #fff;
+}
+.contacts-page .contacts-page__hero .page-subtitle {
+  max-width: 52ch;
 }
 .contacts-page .contacts-page__hero-card,
 .contacts-page .contact-card,
@@ -80,6 +94,14 @@
   border-radius: 4px;
 }
 @media (max-width: 600px) {
+  .contacts-page__hero-background {
+    background-image:
+      linear-gradient(rgb(12 28 43 / 80%), rgb(12 28 43 / 32%)),
+      url('/contacts-dispatch-hero.jpg');
+  }
+  .contacts-page .contacts-page__hero {
+    gap: 20px;
+  }
   .contacts-page > .section:first-child {
     padding-top: 12px;
   }

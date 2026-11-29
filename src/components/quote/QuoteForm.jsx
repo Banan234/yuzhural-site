@@ -131,6 +131,7 @@ export default function QuoteForm({
     const attachmentError = validateSpecificationFiles(files);
     setFileError(attachmentError);
     if (attachmentError || Object.keys(nextErrors).length > 0) {
+      trackEvent('form-invalid', { operation: 'quote' });
       setErrors(nextErrors);
       setIsSubmitted(false);
       return;
@@ -215,7 +216,7 @@ export default function QuoteForm({
   }
 
   return (
-    <div className="quote-form-wrap">
+    <div className="quote-form-wrap ym-hide-content">
       {(title || description) && (
         <div className="quote-form-head">
           {title && (

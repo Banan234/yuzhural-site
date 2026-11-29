@@ -194,10 +194,13 @@ export default function HomePage() {
             <h2 id="home-manufacturers-title">Производители в прайсе</h2>
           </div>
           <ul>
-            {SITE_MANUFACTURERS.slice(0, 7).map((name) => {
+            {SITE_MANUFACTURERS.slice(0, 8).map((name, index) => {
               const logo = SITE_MANUFACTURER_LOGOS[name];
               return (
-                <li key={name}>
+                <li
+                  key={name}
+                  className={index === 7 ? 'home-concept__manufacturer--mobile' : undefined}
+                >
                   {logo ? (
                     <>
                       <img

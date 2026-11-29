@@ -2,9 +2,10 @@ import CableImagePreviewNotice from '../catalog/CableImagePreviewNotice.jsx';
 // Файл задаёт общий каркас страниц: шапку, меню, футер, модалки и отслеживание pageview.
 
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import CatalogNavigationScroll from './CatalogNavigationScroll';
-import { Suspense, lazy, memo, useEffect, useRef, useState } from 'react';
+import NavigationScroll from './NavigationScroll';
+import { Suspense, lazy, memo, useCallback, useEffect, useRef, useState } from 'react';
 import Container from '../ui/Container';
+import TelegramIcon from '../ui/TelegramIcon';
 import Modal from '../ui/Modal';
 import HeroLeadForm from '../home/HeroLeadForm';
 import CallbackButton from '../forms/CallbackButton';
@@ -65,7 +66,7 @@ const RouteContent = memo(function RouteContent() {
         </div>
       }
     >
-      <CatalogNavigationScroll />
+      <NavigationScroll />
       <Outlet />
     </Suspense>
   );
@@ -86,6 +87,11 @@ function HeaderCartLink({ mobile = false }) {
     <Link
       to="/cart"
       className={`site-header__cart${mobile ? ' site-header__cart--mobile' : ''}`}
+      aria-label={
+        mobile
+          ? `Корзина${totalCount ? `, позиций: ${totalCount}` : ''}`
+          : undefined
+      }
     >
       <svg
         className="site-header__cart-icon site-header__cart-icon--svg"
@@ -101,9 +107,7 @@ function HeaderCartLink({ mobile = false }) {
         <circle cx="20" cy="21" r="1" />
         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
       </svg>
-      <span className="site-header__cart-label">
-        {mobile ? 'Список КП' : 'Корзина'}
-      </span>
+      <span className="site-header__cart-label">Корзина</span>
       {totalCount > 0 ? <span className="cart-badge">{totalCount}</span> : null}
     </Link>
   );
@@ -126,7 +130,11 @@ export default function MainLayout() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [leadModalOptions, setLeadModalOptions] = useState({});
   const callbackDraftRef = useRef(null);
+  const quoteDrafts = useRef(new Map());
+  const quotePending = useRef(false);
+  const [isQuotePending, setIsQuotePending] = useState(false);
   const [quoteModalOptions, setQuoteModalOptions] = useState({});
+  const { items: quoteItems = [] } = quoteModalOptions;
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const mobileMenuButtonRef = useRef(null);
   const [storageWarning, setStorageWarning] = useState(null);
@@ -134,6 +142,27 @@ export default function MainLayout() {
   useEffect(() => {
     setIsMobileNavOpen(false);
   }, [location.pathname, location.search]);
+
+  const showQuoteModal = useCallback((options) => {
+    if (quotePending.current) return;
+    const draftKey = options.useCartItems
+      ? 'cart'
+      : JSON.stringify([
+          options.source,
+          options.title,
+          options.comment,
+          options.items?.map((item) => item.id),
+        ]);
+    if (!quoteDrafts.current.has(draftKey)) {
+      quoteDrafts.current.set(draftKey, { current: null });
+    }
+    setQuoteModalOptions({
+      ...options,
+      draftKey,
+      draftRef: quoteDrafts.current.get(draftKey),
+    });
+    setIsQuoteModalOpen(true);
+  }, []);
 
   useEffect(() => {
     function handleOpenLead(event) {
@@ -153,12 +182,11 @@ export default function MainLayout() {
     }
 
     function handleOpenQuote(event) {
-      setQuoteModalOptions({
+      showQuoteModal({
         ...event.detail,
         useCartItems:
           event.type === 'open-cart-quote-modal' && !event.detail?.items,
       });
-      setIsQuoteModalOpen(true);
       trackEvent('quote-open', {
         source: event.detail?.source || event.type || 'cart',
         kind: 'quote',
@@ -174,7 +202,7 @@ export default function MainLayout() {
       window.removeEventListener('open-quote-modal', handleOpenLead);
       window.removeEventListener('open-cart-quote-modal', handleOpenQuote);
     };
-  }, []);
+  }, [showQuoteModal]);
 
   useEffect(() => {
     function handleStorageWriteFailed(event) {
@@ -200,12 +228,14 @@ export default function MainLayout() {
 
   useEffect(() => {
     if (!location.state?.openQuote) return;
-    setQuoteModalOptions({
+    showQuoteModal({
       comment: location.state.request || '',
       source: 'Прямая ссылка на спецификацию',
+      title: 'Заявка по спецификации',
+      subtitle: 'Вставьте список позиций или прикрепите файл и оставьте телефон.',
     });
-    setIsQuoteModalOpen(true);
-  }, [location.key]);
+    trackEvent('quote-open', { source: 'specification', kind: 'quote' });
+  }, [location.key, showQuoteModal]);
 
   function handleLogoClick(event) {
     if (location.pathname === '/' && !location.search && !location.hash) {
@@ -216,8 +246,7 @@ export default function MainLayout() {
 
   function openLeadModal(options = {}) {
     if (options.mode !== 'callback') {
-      setQuoteModalOptions(options);
-      setIsQuoteModalOpen(true);
+      showQuoteModal(options);
       trackEvent('quote-open', {
         source: options.source || 'quote',
         kind: 'quote',
@@ -226,7 +255,7 @@ export default function MainLayout() {
     }
     setLeadModalOptions(options);
     setIsLeadModalOpen(true);
-    trackEvent('quote-open', {
+    trackEvent('callback-open', {
       source: options.source || 'lead',
       kind: 'lead',
     });
@@ -297,7 +326,7 @@ export default function MainLayout() {
                   <img
                     src="/logo.png"
                     alt="ЮжУралЭлектроКабель"
-                    className="site-header__logo-image"
+                    className="site-logo-image"
                     width="600"
                     height="160"
                     loading="eager"
@@ -337,15 +366,7 @@ export default function MainLayout() {
                     aria-label="Написать в Telegram"
                     title="Telegram"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="22"
-                      height="22"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M21.4 3.7 18.1 20c-.2 1-1 1.2-1.8.6l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.5 13.1.6 11.6c-1-.3-1-1 .2-1.5L20 2.7c.9-.3 1.7.2 1.4 1Z" />
-                    </svg>
+                    <TelegramIcon />
                   </a>
                   <a
                     href={SITE_WHATSAPP_URL}
@@ -355,20 +376,12 @@ export default function MainLayout() {
                     aria-label="Написать в WhatsApp"
                     title="WhatsApp"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="23"
-                      height="23"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7A8.5 8.5 0 1 1 20.5 11.7Z" />
-                      <path d="m8.4 7.3 1.5 2.6-1 1.1c.9 1.8 2.1 2.9 3.9 3.7l1-1.1 2.7 1.4c-.3 1.4-1.2 2.1-2.6 1.8-4.1-.9-7-3.8-7.5-7.1-.2-1.2.5-2.1 2-2.4Z" />
-                    </svg>
+                    <img
+                      src="/whatsapp-logo.svg"
+                      width="40"
+                      height="40"
+                      alt=""
+                    />
                   </a>
                 </div>
 
@@ -390,6 +403,9 @@ export default function MainLayout() {
                   >
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.35 1.91.68 2.81a2 2 0 0 1-.45 2.11L8.04 8.91a16 16 0 0 0 7.05 7.05l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.85.56 2.81.68A2 2 0 0 1 22 16.92z" />
                   </svg>
+                  <span className="site-header__mobile-phone-number">
+                    {SITE_PHONE_DISPLAY}
+                  </span>
                 </a>
 
                 <button
@@ -426,7 +442,7 @@ export default function MainLayout() {
                 <NavLink
                   to="/marks/"
                   className={({ isActive }) =>
-                    `nav-link${isActive ? ' nav-link--active' : ''}`
+                    `nav-link site-header__marks${isActive ? ' nav-link--active' : ''}`
                   }
                 >
                   Алфавитный перечень
@@ -503,15 +519,6 @@ export default function MainLayout() {
             id={MOBILE_NAV_ID}
             isOpen={isMobileNavOpen}
             onClose={() => setIsMobileNavOpen(false)}
-            onOpenQuote={() =>
-              openLeadModal({
-                title: 'Запросить КП',
-                subtitle:
-                  'Оставьте телефон и список нужных позиций — подготовим коммерческое предложение.',
-                submitLabel: 'Запросить КП',
-                source: 'Мобильное меню',
-              })
-            }
           />
         </Suspense>
       ) : null}
@@ -525,15 +532,19 @@ export default function MainLayout() {
 
       <SiteFooter
         onManageCookies={openCookieSettings}
-        onOpenQuote={() =>
+        onOpenQuote={() => {
+          if (/^\/cart\/?$/.test(location.pathname) && cartItems.length) {
+            window.dispatchEvent(new CustomEvent('open-cart-quote-modal'));
+            return;
+          }
           openLeadModal({
             title: 'Получить КП',
             subtitle:
               'Оставьте телефон и список нужных позиций — подготовим коммерческое предложение.',
             submitLabel: 'Получить КП',
             source: 'CTA в футере',
-          })
-        }
+          });
+        }}
       />
 
       <CookieConsent />
@@ -592,6 +603,7 @@ export default function MainLayout() {
       <Modal
         isOpen={isQuoteModalOpen}
         windowClassName="modal-window--lead modal-window--callback"
+        closeDisabled={isQuotePending}
         ariaLabel={quoteModalOptions.title || 'Отправить заявку'}
         closeIcon={
           <svg
@@ -607,13 +619,19 @@ export default function MainLayout() {
           </svg>
         }
         onClose={() => {
+          if (quotePending.current) return;
           setIsQuoteModalOpen(false);
           setQuoteModalOptions({});
         }}
       >
         <HeroLeadForm
-          key={`${quoteModalOptions.source || 'quote'}:${quoteModalOptions.comment || ''}:${quoteModalOptions.items?.map((item) => item.id).join(',') || ''}`}
-          mode="callback"
+          key={quoteModalOptions.draftKey}
+          draftRef={quoteModalOptions.draftRef}
+          onPendingChange={(pending) => {
+            quotePending.current = pending;
+            setIsQuotePending(pending);
+          }}
+          mode={quoteItems === null ? 'lead' : 'callback'}
           title={quoteModalOptions.title || 'Отправить заявку'}
           subtitle={
             quoteModalOptions.subtitle ||
@@ -628,8 +646,7 @@ export default function MainLayout() {
               : undefined
           }
           quoteItems={
-            quoteModalOptions.items ||
-            (quoteModalOptions.useCartItems ? cartItems : [])
+            quoteModalOptions.useCartItems ? cartItems : quoteItems
           }
           onDone={() => setIsQuoteModalOpen(false)}
           idPrefix="modal-quote"

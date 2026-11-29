@@ -2015,6 +2015,15 @@ describe('POST /api/products/lookup', () => {
         { id: 1, stock: 10, price: 100, slug: 'balance-a' },
         { id: 2, stock: 3, price: 150, slug: 'balance-b' },
       ]);
+      const groupedResponse = await postLookup(localBaseUrl, {
+        ids: [1],
+        includeCutOffers: true,
+      });
+      const grouped = await groupedResponse.json();
+      expect(grouped.found[0].cutOffers).toMatchObject([
+        { id: 1, stock: 10, price: 100 },
+        { id: 2, stock: 3, price: 150 },
+      ]);
     });
   });
 
@@ -2082,6 +2091,94 @@ describe('POST /api/products/lookup', () => {
 });
 
 describe('POST /api/quote', () => {
+  it('uses current catalog prices and leaves unknown prices for calculation', async () => {
+    const original = validPayload.items[0];
+    const app = createTestApp({
+      catalogStore: createFixtureCatalogStore([
+        { ...original, price: 120, stock: 10 },
+      ]),
+    });
+    await withTestServer(app, async (url) => {
+      const response = await postJsonTo(url, '/api/quote', {
+        ...validPayload,
+        items: [
+          { ...original, price: 1, quantity: 6 },
+          { ...original, id: 999, sku: 'DISCONTINUED', price: 17 },
+        ],
+      });
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({
+        quoteSummary: { knownSubtotalKopecks: 72000, unknownPriceCount: 1, totalPrice: null },
+      });
+      expect(sendMailMock.mock.calls[0][0].html).toContain('720,00 ₽');
+    });
+  });
+
+  it('accepts split cuts only when the confirmation matches the submitted lengths', async () => {
+    const original = validPayload.items[0];
+    const first = { ...original, id: 1, sku: 'YU-CUT-1', stock: 140 };
+    const second = { ...original, id: 2, sku: 'YU-CUT-2', stock: 100 };
+    const app = createTestApp({ catalogStore: createFixtureCatalogStore([first, second]) });
+    const items = [
+      { ...first, quantity: 140, cutGroup: 1, comment: 'Отрезок 1 из 2' },
+      { ...second, quantity: 60, cutGroup: 1, comment: 'Отрезок 2 из 2' },
+    ];
+    const cutConfirmation = JSON.stringify([
+      [1, 1, first.sku, 140], [1, 2, second.sku, 60],
+    ]);
+    await withTestServer(app, async (url) => {
+      const missing = await postJsonTo(url, '/api/quote', { ...validPayload, items });
+      expect(missing.status).toBe(400);
+      const changed = await postJsonTo(url, '/api/quote', {
+        ...validPayload,
+        items: [items[0], { ...items[1], quantity: 61 }],
+        cutConfirmation,
+      });
+      expect(changed.status).toBe(400);
+      expect(sendMailMock).not.toHaveBeenCalled();
+      const accepted = await postJsonTo(url, '/api/quote', {
+        ...validPayload, items, cutConfirmation,
+      });
+      expect(accepted.status).toBe(200);
+      expect((await accepted.json()).requestId).toMatch(/^YUEK-/);
+      const [managerMail, customerMail] = sendMailMock.mock.calls.map(([mail]) => mail);
+      expect(managerMail.html).toContain('Покупатель подтвердил длины отдельных отрезков');
+      expect(managerMail.html).toContain('Перенесите длины из таблицы в счёт или спецификацию.');
+      expect(customerMail.html).not.toContain('Перенесите длины');
+    });
+  });
+
+  it('accepts a fractional cut within a verified metre balance', async () => {
+    const original = validPayload.items[0];
+    const app = createTestApp({
+      catalogStore: createFixtureCatalogStore([{ ...original, stock: 99.5 }]),
+    });
+    await withTestServer(app, async (url) => {
+      const response = await postJsonTo(url, '/api/quote', {
+        ...validPayload,
+        items: [{ ...original, quantity: 99.25, cutFromStock: true }],
+      });
+      expect(response.status).toBe(200);
+      expect(sendMailMock.mock.calls[0][0].html).toContain('99.25');
+      expect(sendMailMock.mock.calls[0][0].html).not.toContain('Покупатель подтвердил длины');
+    });
+  });
+
+  it('names the item and current balance when the requested quantity exceeds it', async () => {
+    const original = validPayload.items[0];
+    const app = createTestApp({
+      catalogStore: createFixtureCatalogStore([{ ...original, stock: 4 }]),
+    });
+    await withTestServer(app, async (url) => {
+      const response = await postJsonTo(url, '/api/quote', validPayload);
+      expect(response.status).toBe(400);
+      expect(await response.json()).toMatchObject({
+        message: expect.stringContaining(`${original.title}. Доступно 4 м.`),
+      });
+      expect(sendMailMock).not.toHaveBeenCalled();
+    });
+  });
+
   it.each([
     { quantity: 3, status: 400 },
     { quantity: 2, status: 200 },
@@ -2337,7 +2434,7 @@ describe('POST /api/quote', () => {
     expect(sendMailMock).not.toHaveBeenCalled();
   });
 
-  it('быстрый submit — фейковый success без отправки письма', async () => {
+  it('быстрая отправка КП регистрирует заявку', async () => {
     const res = await postJson('/api/quote', {
       ...validPayload,
       submit_at: validPayload.rendered_at + 500,
@@ -2346,10 +2443,11 @@ describe('POST /api/quote', () => {
 
     expect(res.status).toBe(200);
     expect(data.ok).toBe(true);
-    expect(sendMailMock).not.toHaveBeenCalled();
+    expect(data.requestId).toMatch(/^YUEK-[A-F0-9]{12}$/);
+    expect(sendMailMock).toHaveBeenCalledTimes(2);
   });
 
-  it('пустые браузерные headers — фейковый success без отправки письма', async () => {
+  it('регистрирует КП без заголовков браузера', async () => {
     const res = await postJson('/api/quote', validPayload, {
       headers: {
         'User-Agent': '',
@@ -2360,7 +2458,8 @@ describe('POST /api/quote', () => {
 
     expect(res.status).toBe(200);
     expect(data.ok).toBe(true);
-    expect(sendMailMock).not.toHaveBeenCalled();
+    expect(data.requestId).toMatch(/^YUEK-[A-F0-9]{12}$/);
+    expect(sendMailMock).toHaveBeenCalledTimes(2);
   });
 
   it('429 предлагает телефон или email', async () => {
@@ -2433,7 +2532,7 @@ describe('POST /api/quote', () => {
     expect(mailTransporter.sendMail).toHaveBeenCalledTimes(8);
   });
 
-  it('honeypot и быстрый submit учитываются отдельно от нормального лимита КП', async () => {
+  it('honeypot учитывается отдельно, быстрая заявка входит в обычный лимит КП', async () => {
     const mailTransporter = { sendMail: vi.fn().mockResolvedValue({}) };
     const app = createTestApp({
       mailTransporter,
@@ -2458,9 +2557,6 @@ describe('POST /api/quote', () => {
             submit_at: validPayload.rendered_at + 500,
           })
         ).status
-      ).toBe(200);
-      expect(
-        (await postJsonTo(localBaseUrl, '/api/quote', validPayload)).status
       ).toBe(200);
       expect(
         (await postJsonTo(localBaseUrl, '/api/quote', validPayload)).status
@@ -2900,7 +2996,7 @@ describe('POST /api/lead-request', () => {
     }
   });
 
-  it('быстрый submit — фейковый success без отправки письма', async () => {
+  it('быстрая отправка заявки регистрирует заявку', async () => {
     const res = await postJson('/api/lead-request', {
       ...validLeadPayload,
       submit_at: validLeadPayload.rendered_at + 500,
@@ -2909,7 +3005,8 @@ describe('POST /api/lead-request', () => {
 
     expect(res.status).toBe(200);
     expect(data.ok).toBe(true);
-    expect(sendMailMock).not.toHaveBeenCalled();
+    expect(data.requestId).toMatch(/^YUEK-[A-F0-9]{12}$/);
+    expect(sendMailMock).toHaveBeenCalledTimes(1);
   });
 });
 

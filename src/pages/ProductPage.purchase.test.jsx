@@ -11,6 +11,7 @@ import {
 } from '../lib/productsApi';
 import { useCartStore } from '../store/useCartStore';
 import ProductPage from './ProductPage';
+import { quoteCutItems } from '../lib/cableCut.js';
 
 vi.mock('../lib/productsApi', () => ({
   fetchProductBySlug: vi.fn(),
@@ -57,76 +58,37 @@ beforeEach(() => {
 });
 
 describe('ProductPage purchase and variants', () => {
-  it.each([120.5, 150])(
-    'orders the selected balance with its own identity, price and stock (%s)',
-    async (price) => {
-      mockProductResponse({
-        ...product,
-        stock: 55,
-        offers: [
-          {
-            id: 1,
-            slug: product.slug,
-            sku: 'YU-1',
-            price: 120.5,
-            stock: 50,
-            unit: 'м',
-          },
-          {
-            id: 2,
-            slug: 'second-balance',
-            sku: 'YU-2',
-            price,
-            stock: 5,
-            unit: 'м',
-          },
-        ],
-      });
-      setup();
-      const radio = await screen.findByRole('radio', {
-        name: 'Выбрать остаток YU-2',
-      });
-      fireEvent.click(radio);
-      expect(radio).toBeChecked();
-      const quantity = screen.getByRole('spinbutton', {
-        name: 'Количество товара',
-      });
-      expect(quantity).toHaveAttribute('max', '5');
-      fireEvent.change(quantity, { target: { value: '8' } });
-      expect(quantity).toHaveValue(5);
-      fireEvent.click(
-        screen.getByRole('button', { name: 'Добавить в корзину' })
-      );
-      expect(useCartStore.getState().items[0]).toMatchObject({
-        id: 2,
-        price,
-        stock: 5,
-        quantity: 5,
-        sku: 'YU-2',
-      });
-      expect(useCartStore.getState().items[0]).not.toHaveProperty('offers');
-      const onQuote = vi.fn();
-      window.addEventListener('open-cart-quote-modal', onQuote);
-      fireEvent.click(
-        screen.getByRole('button', { name: 'Запросить КП по этой позиции' })
-      );
-      expect(onQuote.mock.calls[0][0].detail.items[0]).toMatchObject({
-        id: 2,
-        price,
-        quantity: 5,
-      });
-      window.removeEventListener('open-cart-quote-modal', onQuote);
-      fireEvent.click(
-        screen.getByRole('radio', { name: 'Выбрать остаток YU-1' })
-      );
-      fireEvent.click(
-        screen.getByRole('button', { name: 'Добавить в корзину' })
-      );
-      expect(useCartStore.getState().items.map((item) => item.id)).toEqual([
-        2, 1,
-      ]);
-    }
-  );
+  it('сохраняет метраж и выбирает цельный остаток, а при необходимости показывает отрезки', async () => {
+    mockProductResponse({
+      ...product,
+      stock: 544,
+      selectedOfferId: 2,
+      offers: [
+        { id: 1, slug: product.slug, sku: 'YU-1', price: 113.8, stock: 406, unit: 'м' },
+        { id: 2, slug: 'second-balance', sku: 'YU-2', price: 127.1, stock: 138, unit: 'м' },
+      ],
+    });
+    setup();
+    const quantity = await screen.findByRole('spinbutton', { name: 'Количество товара' });
+    const add = screen.getByRole('button', { name: 'Добавить в корзину' });
+    fireEvent.change(quantity, { target: { value: '200' } });
+    expect(quantity).toHaveValue(200);
+    expect(screen.getByRole('radio', { name: 'Выбрать остаток YU-1' })).toBeChecked();
+    fireEvent.click(add);
+    expect(quoteCutItems(useCartStore.getState().items[0])).toMatchObject([
+      { id: 1, sku: 'YU-1', quantity: 200, price: 113.8 },
+    ]);
+
+    useCartStore.getState().clearCart();
+    fireEvent.change(quantity, { target: { value: '500' } });
+    expect(screen.getByText(/доступно отдельными отрезками: 406 м \+ 94 м/i))
+      .toHaveTextContent('Самый длинный остаток — 406 м.');
+    fireEvent.click(add);
+    expect(quoteCutItems(useCartStore.getState().items[0])).toMatchObject([
+      { id: 1, quantity: 406, comment: expect.stringContaining('Отрезок 1 из 2') },
+      { id: 2, quantity: 94, comment: expect.stringContaining('Отрезок 2 из 2') },
+    ]);
+  });
 
   it('preselects the source balance when an existing product URL is opened', async () => {
     mockProductResponse({
@@ -143,7 +105,7 @@ describe('ProductPage purchase and variants', () => {
     ).toBeChecked();
     expect(
       screen.getByRole('spinbutton', { name: 'Количество товара' })
-    ).toHaveAttribute('max', '5');
+    ).not.toHaveAttribute('max');
   });
 
   it('пересчитывает сумму и передаёт округлённый вверх метраж в корзину и КП', async () => {
@@ -156,7 +118,7 @@ describe('ProductPage purchase and variants', () => {
       document
         .querySelector('.product-page__total strong')
         .textContent.replace(/\s/g, '')
-    ).toBe('1566,5₽');
+    ).toBe('1566,50₽');
     fireEvent.click(screen.getByRole('button', { name: 'Добавить в корзину' }));
     expect(useCartStore.getState().items[0]).toMatchObject({
       id: 1,
@@ -174,6 +136,24 @@ describe('ProductPage purchase and variants', () => {
     });
     window.removeEventListener('open-cart-quote-modal', onQuote);
   });
+  it('отправляет необходимый метраж на расчёт, когда товар отсутствует', async () => {
+    mockProductResponse({ ...product, stock: 0 });
+    const onQuote = vi.fn();
+    window.addEventListener('open-cart-quote-modal', onQuote);
+    try {
+      setup();
+      const length = await screen.findByRole('spinbutton', { name: 'Количество товара' });
+      fireEvent.change(length, { target: { value: '200' } });
+      expect(screen.getByText(/200 м сейчас нет в наличии/i)).toBeVisible();
+      fireEvent.click(screen.getByRole('button', { name: 'Запросить КП по этой позиции' }));
+      expect(quoteCutItems(onQuote.mock.calls[0][0].detail.items[0])).toMatchObject([
+        { sku: 'YU-1', manual: true, quantity: 200, price: 0 },
+      ]);
+    } finally {
+      window.removeEventListener('open-cart-quote-modal', onQuote);
+    }
+  });
+
   it('не показывает нулевую сумму у товара без цены', async () => {
     mockProductResponse({ ...product, price: 0 });
     setup();

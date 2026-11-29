@@ -68,14 +68,23 @@ export const SITE_OG_IMAGE_PATH = '/og-product.png';
 export const SITE_PHONE = readPublicConfigValue(
   'SITE_PHONE',
   'VITE_SITE_PHONE',
-  '+79043069494'
+  '+79936539010'
 );
 const rawSitePhoneDisplay = readPublicConfigValue(
   'SITE_PHONE_DISPLAY',
   'VITE_SITE_PHONE_DISPLAY',
-  '+7\u00a0904\u00a0306-94-94'
+  ''
 );
-export const SITE_PHONE_DISPLAY = normalizePhoneDisplay(rawSitePhoneDisplay);
+const formattedSitePhone = SITE_PHONE.replace(
+  /^(\+7)(\d{3})(\d{3})(\d{2})(\d{2})$/,
+  '$1\u00a0($2)\u00a0$3-$4-$5'
+);
+export const SITE_PHONE_DISPLAY = normalizePhoneDisplay(
+  rawSitePhoneDisplay &&
+    normalizePhoneDigits(rawSitePhoneDisplay) === normalizePhoneDigits(SITE_PHONE)
+    ? rawSitePhoneDisplay
+    : formattedSitePhone
+);
 export const SITE_PHONE_HREF = `tel:${SITE_PHONE}`;
 export const SITE_EMAIL = readPublicConfigValue(
   'SITE_EMAIL',
@@ -87,14 +96,14 @@ export const SITE_WHATSAPP_PHONE = normalizePhoneDigits(
   readPublicConfigValue(
     'SITE_WHATSAPP_PHONE',
     'VITE_SITE_WHATSAPP_PHONE',
-    '79227230010'
+    SITE_PHONE
   )
 );
 export const SITE_TELEGRAM_USERNAME = normalizeTelegramUsername(
   readPublicConfigValue(
     'SITE_TELEGRAM_USERNAME',
     'VITE_SITE_TELEGRAM_USERNAME',
-    'ocnuz'
+    'yuuek74'
   )
 );
 export const SITE_TELEGRAM_BUSINESS_CHAT_SLUG = String(
@@ -130,7 +139,7 @@ export const SITE_OFFICE_ADDRESS = {
   ),
   addressLocality: 'Челябинск',
   addressRegion: 'Челябинская область',
-  postalCode: '454000',
+  postalCode: '454020',
   addressCountry: 'RU',
 };
 export const SITE_WAREHOUSE_ADDRESS = {
@@ -141,7 +150,7 @@ export const SITE_WAREHOUSE_ADDRESS = {
   ),
   addressLocality: SITE_OFFICE_ADDRESS.addressLocality,
   addressRegion: SITE_OFFICE_ADDRESS.addressRegion,
-  postalCode: SITE_OFFICE_ADDRESS.postalCode,
+  postalCode: '454000',
   addressCountry: SITE_OFFICE_ADDRESS.addressCountry,
 };
 export const SITE_ADDRESS = SITE_OFFICE_ADDRESS;
@@ -150,7 +159,8 @@ export const SITE_WAREHOUSE_ADDRESS_DISPLAY = `г. ${SITE_WAREHOUSE_ADDRESS.addr
 export const SITE_ADDRESS_DISPLAY = SITE_OFFICE_ADDRESS_DISPLAY;
 export const SITE_CITY_DISPLAY = `г. ${SITE_OFFICE_ADDRESS.addressLocality}`;
 export const SITE_OFFICE_MAP_URL = `https://yandex.ru/maps/?text=${encodeURIComponent(SITE_OFFICE_ADDRESS_DISPLAY)}`;
-export const SITE_OFFICE_MAP_EMBED_URL = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent(SITE_OFFICE_ADDRESS_DISPLAY)}&z=16`;
+export const SITE_OFFICE_MAP_EMBED_URL =
+  'https://yandex.ru/map-widget/v1/?um=constructor%3A876b8e09ef81193ab173756549dcdf1df0a3f2a75226a69987a770b8e71699d6&source=constructor&z=17';
 export const SITE_WAREHOUSE_MAP_URL = 'https://yandex.com/maps/-/CPcpVKnV';
 export const SITE_WAREHOUSE_MAP_EMBED_URL =
   'https://yandex.com/map-widget/v1/?um=constructor%3A8172d3d6be8ab83bca46d1d7c24cafb84f99a9d78676cdeed43b2a123670e103&source=constructor&ll=61.356880%2C55.190450&z=17';

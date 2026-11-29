@@ -32,6 +32,8 @@ export default function ServiceLayout({ serviceKey, children }) {
               : [{ label: 'Сервисы' }]),
           ]}
         />
+      </Container>
+      <Container>
         <header className="services-heading">
           <h1>{service?.title || 'Сервисы для работы с кабелем'}</h1>
           {service && <p>{service.description}</p>}

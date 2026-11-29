@@ -10,7 +10,7 @@ main > .catalog-section:first-child:has(.breadcrumbs) {
 
 .breadcrumbs {
   margin: -4px 0 4px;
-  color: #92969c;
+  color: #5a6675;
   font-size: var(--text-caption);
   font-weight: 400;
   line-height: 1.35;
@@ -39,7 +39,7 @@ main > .catalog-section:first-child:has(.breadcrumbs) {
 /* Цвет навигации одинаков на всех страницах, независимо от оформления ссылок раздела. */
 :root .breadcrumbs a,
 :root .breadcrumbs [aria-current='page'] {
-  color: #92969c !important;
+  color: #5a6675 !important;
   text-decoration: none;
 }
 :root .breadcrumbs a:hover {
@@ -69,5 +69,35 @@ main > .catalog-section:first-child:has(.breadcrumbs) {
   .breadcrumbs {
     margin-bottom: 2px;
     font-size: var(--text-caption);
+  }
+}
+
+@media (max-width: 640px) {
+  :is(.catalog-page, .product-detail-page) .breadcrumbs ol:has(li:nth-last-child(2) > a) > li:not(:nth-last-child(2)),
+  :is(.catalog-page, .product-detail-page) .breadcrumbs__separator {
+    display: none;
+  }
+
+  :is(.catalog-page, .product-detail-page) .breadcrumbs li:nth-last-child(2) > a {
+    position: relative;
+    display: block;
+    min-height: 36px;
+    padding: 8px 0 8px 16px;
+  }
+
+  :root :is(.catalog-page, .product-detail-page) .breadcrumbs a {
+    color: var(--primary-dark) !important;
+  }
+
+  :is(.catalog-page, .product-detail-page) .breadcrumbs li:nth-last-child(2) > a::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 2px;
+    inset-block-start: 14px;
+    width: 7px;
+    height: 7px;
+    border-inline-start: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
   }
 }

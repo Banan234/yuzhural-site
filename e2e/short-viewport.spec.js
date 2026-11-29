@@ -26,7 +26,7 @@ test('short mobile menu scrolls from catalog links to footer actions', async ({
   await page.getByRole('button', { name: 'Открыть меню' }).click();
   const menu = page.getByRole('dialog', { name: 'Мобильное меню' });
   await expect(menu.locator('.mobile-nav__body')).toBeInViewport();
-  const action = menu.getByRole('button', { name: 'Запросить КП' });
+  const action = menu.getByRole('button', { name: 'Заказать звонок' });
   await action.scrollIntoViewIfNeeded();
   await expectInsideViewport(action);
   expect(
@@ -69,19 +69,45 @@ test('keyboard navigation scrolls search suggestions without moving the page', a
   expect(await page.evaluate(() => window.scrollY)).toBe(initialScroll);
 });
 
-test('chat input stays reachable above the cookie banner in a short window', async ({
+test('cookie banner overlays the chat without shifting it in a short window', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 280 });
   await page.goto('/');
-  await expect(page.locator('.cookie-consent')).toBeVisible();
-  await page.getByRole('button', { name: 'Чат с менеджером' }).click();
+  const banner = page.locator('.cookie-consent');
+  const widget = page.locator('.floating-lead-widget');
+  const launcher = page.getByRole('button', { name: 'Чат с менеджером' });
+  await expect(banner).toBeVisible();
+  await expect(widget).toHaveCSS('bottom', '0px');
+  expect(
+    await launcher.evaluate((button) => {
+      const { x, y, width, height } = button.getBoundingClientRect();
+      const topElement = document.elementFromPoint(x + width / 2, y + height / 2);
+      return Boolean(topElement?.closest('.cookie-consent'));
+    })
+  ).toBe(true);
+
+  await page.getByRole('button', { name: 'Принять необходимые' }).click();
+  await expect(banner).toBeHidden();
+  await expect(widget).toHaveCSS('bottom', '0px');
+  await launcher.click();
   const input = page.locator('.floating-lead-widget__composer textarea');
   await input.scrollIntoViewIfNeeded();
   await expect(input).toBeInViewport({ ratio: 0.98 });
-  const bottom = await input.evaluate(
-    (element) => element.getBoundingClientRect().bottom
+});
+
+test('catalog search has a visible keyboard focus outline', async ({ page }) => {
+  await page.goto('/');
+  const search = page.getByRole('combobox', { name: 'Поиск по каталогу' });
+  for (let i = 0; i < 12; i += 1) {
+    if (await search.evaluate((input) => input === document.activeElement)) break;
+    await page.keyboard.press('Tab');
+  }
+  await expect(search).toBeFocused();
+  await expect(search).toHaveCSS('outline-style', 'solid');
+  await expect(search).toHaveCSS('outline-width', '2px');
+  const placeholderColor = await search.evaluate(
+    (input) => getComputedStyle(input, '::placeholder').color
   );
-  const banner = await page.locator('.cookie-consent').boundingBox();
-  expect(bottom).toBeLessThan(banner.y);
+  expect(placeholderColor).toBe('rgb(98, 104, 113)');
 });

@@ -1,4 +1,5 @@
-import { SearchableSiteSelect as SiteSelect } from '../components/ui/SiteSelect';
+import { trackEvent } from '../lib/analytics.js';
+import FixedSiteSelect, { SearchableSiteSelect as SiteSelect } from '../components/ui/SiteSelect';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ServiceLayout from '../components/services/ServiceLayout';
@@ -66,6 +67,14 @@ export default function CableSectionPage() {
       <label key={key}>
         {label}
         <input
+          onBlur={(event) => {
+            if (event.target.value !== String(DEFAULT[key] ?? '')) {
+              trackEvent('service-action', {
+                operation: 'section-calculate',
+                outcome: !valid ? 'invalid' : result.selected ? 'success' : 'no-match',
+              });
+            }
+          }}
           type="text"
           inputMode="decimal"
           value={input[key]}
@@ -98,13 +107,13 @@ export default function CableSectionPage() {
           <div className="service-fields">
             <label>
               Сеть
-              <SiteSelect
+              <FixedSiteSelect
                 value={input.phases}
                 onChange={(e) => change('phases', e.target.value)}
               >
-                <option value="1">Однофазная, 2 нагруженные жилы</option>
-                <option value="3">Трёхфазная, 3 нагруженные жилы</option>
-              </SiteSelect>
+                <option value="1">1 фаза, 2 нагруженные жилы</option>
+                <option value="3">3 фазы, 3 нагруженные жилы</option>
+              </FixedSiteSelect>
             </label>
             <label>
               Нагрузка задана

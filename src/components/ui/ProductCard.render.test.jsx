@@ -170,21 +170,22 @@ describe('Производитель в названии карточки', () =
 });
 
 describe('Остаток в счётчике', () => {
-  it('останавливает добавление на доступном остатке', () => {
+  it('оставляет запрошенный метраж и предупреждает о нехватке', () => {
     renderCard({ ...baseProduct, stock: 2 });
     fireEvent.click(screen.getByRole('button', { name: 'В корзину' }));
     const plus = screen.getByRole('button', {
       name: `Увеличить количество ${baseProduct.title}`,
     });
     fireEvent.click(plus);
-    expect(plus).toBeDisabled();
+    expect(plus).toBeEnabled();
     expect(useCartStore.getState().items[0].quantity).toBe(2);
     fireEvent.click(plus);
-    expect(useCartStore.getState().items[0].quantity).toBe(2);
+    expect(useCartStore.getState().items[0].quantity).toBe(3);
+    expect(screen.getByText(/3 м сейчас нет в наличии/i)).toBeVisible();
   });
 });
 
-it('позволяет вводить метраж вручную, с запятой и ограничением остатком', () => {
+it('позволяет вводить метраж вручную, с запятой и без обрезки до остатка', () => {
   renderCard({ ...baseProduct, stock: 10 });
   fireEvent.click(screen.getByRole('button', { name: 'В корзину' }));
   const input = screen.getByRole('textbox', {
@@ -197,14 +198,44 @@ it('позволяет вводить метраж вручную, с запят
   expect(useCartStore.getState().items[0].quantity).toBe(6);
   fireEvent.change(input, { target: { value: '99' } });
   fireEvent.blur(input);
-  expect(input).toHaveValue('10');
-  expect(useCartStore.getState().items[0].quantity).toBe(10);
+  expect(input).toHaveValue('99');
+  expect(useCartStore.getState().items[0].quantity).toBe(99);
   fireEvent.change(input, { target: { value: 'ошибка' } });
   fireEvent.blur(input);
-  expect(input).toHaveValue('10');
+  expect(input).toHaveValue('99');
 });
 
 describe('Метраж в каталоге', () => {
+  it('объясняет разбивку по отрезкам рядом с количеством', () => {
+    render(
+      <MemoryRouter>
+        <ProductCard
+          variant="catalog-tile"
+          product={{
+            ...baseProduct,
+            stock: 544,
+            offers: [
+              { id: 10, stock: 138, price: 100 },
+              { id: 11, stock: 406, price: 120 },
+            ],
+          }}
+        />
+      </MemoryRouter>
+    );
+    const length = screen.getByRole('textbox', { name: /Количество/ });
+    fireEvent.change(length, { target: { value: '500' } });
+    fireEvent.blur(length);
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Цельного отрезка на 500 м нет. Самый длинный остаток — 406 м.'
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('406 м + 94 м');
+
+    fireEvent.change(length, { target: { value: '200' } });
+    fireEvent.blur(length);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
   it('добавляет введённый метраж с десятичной запятой', () => {
     render(
       <MemoryRouter>

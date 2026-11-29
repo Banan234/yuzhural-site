@@ -98,8 +98,18 @@ export default function SiteFooter({ onOpenQuote, onManageCookies }) {
             className="site-footer__brand"
             aria-label={`${SITE_NAME} — главная`}
           >
-            <strong>ЮУЭК</strong>
-            <span>{SITE_NAME}</span>
+            <picture>
+              <source srcSet="/logo.webp" type="image/webp" />
+              <img
+                src="/logo.png"
+                alt=""
+                className="site-logo-image"
+                width="600"
+                height="160"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </Link>
           <div className="site-footer__top">
             <div className="site-footer__column">

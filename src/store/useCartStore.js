@@ -3,9 +3,13 @@
 import { createItemsStore } from './createItemsStore.js';
 import { MAX_QUOTE_ITEMS } from '../../shared/quoteValidation.js';
 import { PRODUCT_IMAGE_FALLBACKS } from '../../shared/productImageFallbacks.js';
+import { isGeneratedCableImage } from '../../shared/generatedCableImagePath.js';
 import { clampCartQuantity } from '../lib/cartQuantity.js';
 
 export const MAX_CART_ITEMS = MAX_QUOTE_ITEMS;
+
+// JSON persistence drops this marker. Restored images still require catalog lookup.
+export const LIVE_CART_IMAGE = Symbol('liveCartImage');
 
 // Date.now() даёт коллизию при быстрых кликах (двойной клик «Добавить»
 // на одной миллисекунде → одинаковый id, и updateItemQuantity дёргает обе строки).
@@ -31,13 +35,28 @@ export const useCartStore = createItemsStore({
   }),
   prepareItem: (product) => ({
     ...product,
+    ...(!product.manual && isGeneratedCableImage(product.image)
+      ? { [LIVE_CART_IMAGE]: product.image }
+      : {}),
     quantity: clampCartQuantity(product, product.quantity || 1),
   }),
   mergeItem: (existingItem, product) => ({
     ...existingItem,
+    ...(product.image
+      ? { image: product.image, [LIVE_CART_IMAGE]: product[LIVE_CART_IMAGE] }
+      : {}),
+    ...(product.cutToLength ? {
+      cutToLength: true,
+      cutOffers: product.cutOffers,
+      preferredCutOfferId: product.preferredCutOfferId,
+    } : {}),
     stock: product.stock ?? existingItem.stock,
     quantity: clampCartQuantity(
-      { ...existingItem, stock: product.stock ?? existingItem.stock },
+      {
+        ...existingItem,
+        cutToLength: product.cutToLength || existingItem.cutToLength,
+        stock: product.stock ?? existingItem.stock,
+      },
       existingItem.quantity + (product.quantity || 1)
     ),
   }),
@@ -74,6 +93,7 @@ export const useCartStore = createItemsStore({
         removed: [],
         pending: [],
         priceChanged: [],
+        quantityChanged: [],
         slugChanged: 0,
       };
 
@@ -82,6 +102,29 @@ export const useCartStore = createItemsStore({
         for (const cartItem of state.items) {
           if (cartItem.manual) {
             nextItems.push(cartItem);
+            continue;
+          }
+          if (cartItem.cutToLength) {
+            const freshGroup = cartItem.cutOffers
+              .map((offer) => foundById.get(Number(offer.id))?.cutOffers)
+              .find((offers) => offers?.length);
+            const cutOffers = (freshGroup || cartItem.cutOffers).map((offer) => {
+              const fresh = foundById.get(Number(offer.id));
+              if (fresh) {
+                const { id, sku, slug, stock, price } = fresh;
+                return { id, sku, slug, stock, price };
+              }
+              if (missingSet.has(Number(offer.id)) || pendingSet.has(Number(offer.id))) {
+                return { ...offer, stock: 0 };
+              }
+              return offer;
+            });
+            const current = cutOffers.find((offer) => offer.stock > 0);
+            nextItems.push({
+              ...cartItem,
+              cutOffers,
+              slug: current?.slug || cartItem.slug,
+            });
             continue;
           }
           const id = Number(cartItem.id);
@@ -126,6 +169,19 @@ export const useCartStore = createItemsStore({
           if (cartItem.slug && fresh.slug && cartItem.slug !== fresh.slug) {
             summary.slugChanged += 1;
           }
+          const quantity = clampCartQuantity(
+            { ...cartItem, unit: fresh.unit || cartItem.unit, stock: fresh.stock },
+            cartItem.quantity
+          );
+          if (quantity !== cartItem.quantity) {
+            summary.quantityChanged.push({
+              id,
+              title: fresh.title || cartItem.title,
+              before: cartItem.quantity,
+              after: quantity,
+              unit: fresh.unit || cartItem.unit,
+            });
+          }
           nextItems.push({
             ...cartItem,
             slug: fresh.slug || cartItem.slug,
@@ -135,15 +191,11 @@ export const useCartStore = createItemsStore({
             price: Number(fresh.price) || 0,
             unit: fresh.unit || cartItem.unit,
             stock: fresh.stock,
-            quantity: clampCartQuantity(
-              {
-                ...cartItem,
-                unit: fresh.unit || cartItem.unit,
-                stock: fresh.stock,
-              },
-              cartItem.quantity
-            ),
+            quantity,
             image: fresh.image || cartItem.image,
+            ...(isGeneratedCableImage(fresh.image || cartItem.image)
+              ? { [LIVE_CART_IMAGE]: fresh.image }
+              : {}),
           });
         }
         return { items: nextItems.filter((item) => item.quantity > 0) };

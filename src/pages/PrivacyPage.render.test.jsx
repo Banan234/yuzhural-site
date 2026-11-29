@@ -51,7 +51,8 @@ describe('PrivacyPage', () => {
     expect(
       screen.getByRole('heading', { name: /3.1. Обращения/ })
     ).toBeInTheDocument();
-    expect(screen.getByText(/Редакция от 25 октября/)).toBeInTheDocument();
+    expect(screen.getByText(/Если включён Вебвизор/)).toBeInTheDocument();
+    expect(screen.queryByText(/Редакция от 25 октября/)).not.toBeInTheDocument();
     expect(
       screen.getAllByText(/ОГРН 1237400004445, ИНН 7453351320/).length
     ).toBeGreaterThan(0);

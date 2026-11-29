@@ -1,3 +1,4 @@
+import { pauseReplayOnPrivateRoute } from '../lib/analytics.js';
 import { readAdminResponse } from '../lib/adminApi';
 import { useEffect, useRef, useState } from 'react';
 import { useSEO } from '../hooks/useSEO';
@@ -7,6 +8,7 @@ const tabs = [
   ['requests', 'Заявки'],
   ['products', 'Товары'],
   ['imports', 'Импорт прайса'],
+  ['analytics', 'Аналитика'],
 ];
 const statuses = {
   new: 'Новая',
@@ -52,6 +54,7 @@ function Field({ label, ...props }) {
 }
 export default function AdminPage() {
   useSEO({ title: 'Панель управления — ЮУЭК', noindex: true });
+  useEffect(pauseReplayOnPrivateRoute, []);
   const [session, setSession] = useState(null);
   const [checking, setChecking] = useState(true);
   const [password, setPassword] = useState('');
@@ -62,7 +65,10 @@ export default function AdminPage() {
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
+  const [requestSearch, setRequestSearch] = useState('');
+  const [requestStatus, setRequestStatus] = useState('');
   const [page, setPage] = useState(1);
+  const [analyticsDays, setAnalyticsDays] = useState(7);
   const [selected, setSelected] = useState(null);
   const generation = useRef(0);
   async function api(endpoint, options = {}) {
@@ -94,7 +100,7 @@ export default function AdminPage() {
       const result = await api(
         tab === 'products'
           ? `products?search=${encodeURIComponent(search)}&page=${page}`
-          : tab
+          : tab === 'analytics' ? `analytics?days=${analyticsDays}` : tab
       );
       if (generation.current !== id) return;
       setData(result);
@@ -109,7 +115,7 @@ export default function AdminPage() {
     return () => {
       generation.current++;
     };
-  }, [session, tab, search, page]);
+  }, [session, tab, search, page, analyticsDays]);
   async function perform(action) {
     setBusy(true);
     setError('');
@@ -135,6 +141,8 @@ export default function AdminPage() {
     setSelected(null);
     setNotice('');
     setSearch('');
+    setRequestSearch('');
+    setRequestStatus('');
     setPage(1);
   }
   const updateSelected = (key, value) =>
@@ -151,15 +159,33 @@ export default function AdminPage() {
       setNotice('Товар сохранён. Изменения доступны в каталоге.');
     });
   }
+  const requests = tab === 'requests' ? data?.items ?? [] : [];
+  const requestQuery = requestSearch.trim().toLocaleLowerCase('ru');
+  const phoneQuery = /^[+0-9 ()-]+$/.test(requestQuery)
+    ? requestQuery.replace(/[^0-9]/g, '')
+    : '';
+  const visibleRequests = requests.filter((request) => {
+    if (requestStatus && request.status !== requestStatus) return false;
+    const fields = [
+      request.name, request.phone, request.email, request.requestId,
+    ];
+    return (
+      fields.some((value) =>
+        String(value ?? '').toLocaleLowerCase('ru').includes(requestQuery)
+      ) ||
+      (phoneQuery.length >= 3 &&
+        String(request.phone ?? '').replace(/[^0-9]/g, '').includes(phoneQuery))
+    );
+  });
   if (checking)
     return (
-      <main className="admin-login">
+      <main className="admin-login ym-hide-content">
         <p role="status">Проверяем доступ…</p>
       </main>
     );
   if (!session)
     return (
-      <main className="admin-login">
+      <main className="admin-login ym-hide-content">
         <form
           className="admin-login-form"
           onSubmit={(e) => {
@@ -209,10 +235,11 @@ export default function AdminPage() {
       </main>
     );
   return (
-    <div className="admin-shell">
+    <div className="admin-shell ym-hide-content">
       <aside className="admin-sidebar">
         <a className="admin-brand" href="/">
-          ЮУЭК<span>Управление сайтом</span>
+          <img src="/logo.webp" width="600" height="160" alt="ЮУЭК" />
+          <span>Управление сайтом</span>
         </a>
         <nav aria-label="Разделы управления">
           {tabs.map(([key, label], i) => (
@@ -221,7 +248,7 @@ export default function AdminPage() {
               aria-current={tab === key ? 'page' : undefined}
               onClick={() => changeTab(key)}
             >
-              <span aria-hidden="true">{['◫', '☷', '▦', '↻'][i]}</span>
+              <span aria-hidden="true">{['◫', '☷', '▦', '↻', '▤'][i]}</span>
               {label}
             </button>
           ))}
@@ -248,7 +275,6 @@ export default function AdminPage() {
       <main className="admin-main">
         <header className="admin-header">
           <div>
-            <p className="admin-eyebrow">ЮжУралЭлектроКабель</p>
             <h1>{tabs.find(([key]) => key === tab)[1]}</h1>
           </div>
           <button
@@ -327,7 +353,7 @@ export default function AdminPage() {
             <section className="admin-panel">
               <h2>Рабочие разделы</h2>
               <div className="admin-shortcuts">
-                {tabs.slice(1, 4).map(([key, label]) => (
+                {tabs.slice(1).map(([key, label]) => (
                   <button key={key} onClick={() => changeTab(key)}>
                     {label} →
                   </button>
@@ -340,19 +366,46 @@ export default function AdminPage() {
           <div className={selected ? 'admin-split' : ''}>
             <section className="admin-panel">
               <h2>
-                Входящие обращения <small>{data.items.length}</small>
+                Входящие обращения <small>{visibleRequests.length} из {requests.length}</small>
               </h2>
-              {!data.items.length && (
+              <div className="admin-request-controls">
+                <Field
+                  label="Поиск по имени, телефону, почте или номеру"
+                  type="search"
+                  value={requestSearch}
+                  onChange={(event) => setRequestSearch(event.target.value)}
+                />
+                <label className="admin-field">
+                  <span>Статус</span>
+                  <select
+                    value={requestStatus}
+                    onChange={(event) => setRequestStatus(event.target.value)}
+                  >
+                    <option value="">Все статусы</option>
+                    {Object.entries(statuses).map(([value, label]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              {!requests.length && (
                 <p className="admin-empty">
                   Новых обращений пока нет. Здесь появятся заявки, полученные
                   после подключения панели.
                 </p>
               )}
+              {requests.length > 0 && visibleRequests.length === 0 && (
+                <p className="admin-empty" role="status">
+                  Заявки не найдены. Измените запрос или выберите другой статус.
+                </p>
+              )}
               <div className="admin-list">
-                {data.items.map((r) => (
+                {visibleRequests.map((r) => (
                   <button
                     className="admin-list-row"
                     key={r.requestId}
+                    aria-expanded={selected?.requestId === r.requestId}
+                    disabled={busy}
                     onClick={() =>
                       perform(async () =>
                         setSelected(await api(`requests/${r.requestId}`))
@@ -364,7 +417,7 @@ export default function AdminPage() {
                         {r.name || r.phone || r.email || r.requestId}
                       </strong>
                       <small>
-                        {r.phone || r.email} · {date(r.createdAt)}
+                        {[r.phone || r.email, date(r.createdAt)].filter(Boolean).join(' · ')}
                       </small>
                     </span>
                     <span className={`admin-badge admin-badge--${r.status}`}>
@@ -395,13 +448,13 @@ export default function AdminPage() {
                 }}
               >
                 <div className="admin-toolbar">
-                  <h2>{selected.requestId}</h2>
+                  <h2>{selected.name || 'Заявка'}</h2>
                   <button type="button" onClick={() => setSelected(null)}>
                     Закрыть
                   </button>
                 </div>
                 <p>
-                  {date(selected.createdAt)} ·{' '}
+                  {selected.requestId} · {date(selected.createdAt)} ·{' '}
                   {selected.kind === 'quote' ? 'Запрос КП' : 'Обращение'}
                 </p>
                 <dl className="admin-details">
@@ -467,6 +520,14 @@ export default function AdminPage() {
                       </table>
                     </div>
                   </>
+                )}
+                {selected.cutConfirmation && (
+                  <p className="admin-muted">
+                    Длины отдельных отрезков подтверждены{' '}
+                    {date(selected.cutConfirmation.confirmedAt)}. Укажите их в
+                    счёте или спецификации. Если длины изменились, согласуйте их
+                    с покупателем до оплаты.
+                  </p>
                 )}
                 {selected.consent && (
                   <p className="admin-muted">
@@ -759,6 +820,96 @@ export default function AdminPage() {
                 </form>
               )}
             </div>
+          </>
+        )}
+        {tab === 'analytics' && (
+          <>
+            <section className="admin-panel">
+              <div className="admin-toolbar">
+                <h2>Посещения и заявки</h2>
+                <label className="admin-field">
+                  <span>Период</span>
+                  <select value={analyticsDays} onChange={(event) => {
+                    setData(null);
+                    setAnalyticsDays(Number(event.target.value));
+                  }}>
+                    <option value={7}>7 дней</option>
+                    <option value={30}>30 дней</option>
+                  </select>
+                </label>
+              </div>
+              {data?.status === 'unconfigured' && <p>Отчёты Метрики ещё не настроены.</p>}
+              {data?.status === 'unavailable' && <p>Метрика временно недоступна. Попробуйте обновить отчёт позже.</p>}
+              {data?.status === 'empty' && <p>За этот период Метрика не зарегистрировала визитов.</p>}
+              {['ready', 'empty'].includes(data?.status) && (
+                <>
+                  <dl className="admin-details">
+                    {[
+                      ['Визиты', data.visits],
+                      ['Просмотры карточек', data.counts['product-view']],
+                      ['Добавления в корзину', data.counts['cart-add']],
+                      ['Попытки отправки', data.counts['form-attempt']],
+                      ['Успешные отправки', data.counts['form-success']],
+                      ['Поиск без результатов', data.emptySearchShare == null ? '—' :
+                        data.emptySearchShare.toLocaleString('ru-RU', { style: 'percent', maximumFractionDigits: 1 })],
+                    ].map(([label, value]) => (
+                      <div key={label}><dt>{label}</dt><dd>{value ?? 'Цель не настроена'}</dd></div>
+                    ))}
+                  </dl>
+                  <p className="admin-muted">Обновлено {date(data.updatedAt)}</p>
+                </>
+              )}
+              {data?.metrikaUrl && <a href={data.metrikaUrl} target="_blank" rel="noreferrer">Открыть Яндекс Метрику ↗</a>}
+            </section>
+            {data && (
+              <section className="admin-panel">
+                <h2>Ошибки API</h2>
+                {!data.failures && <p>Данные мониторинга недоступны.</p>}
+                {data.failures && (
+                  <>
+                    <p className="admin-muted">Сбор ошибок доступен с {date(data.failures.observedSince)}. Учтены ответы 5xx.</p>
+                    {Object.keys(data.failures.counts).length ? (
+                      <dl className="admin-details">
+                        {Object.entries(data.failures.counts).map(([operation, count]) => (
+                          <div key={operation}><dt>{operation}</dt><dd>{count}</dd></div>
+                        ))}
+                      </dl>
+                    ) : <p>За доступный период ошибок API не зарегистрировано.</p>}
+                  </>
+                )}
+                {data.sentryUrl && <a href={data.sentryUrl} target="_blank" rel="noreferrer">Ошибки браузера в Sentry ↗</a>}
+              </section>
+            )}
+            {data && (
+              <section className="admin-panel">
+                <h2>Последние действия в админке</h2>
+                {data.audit == null ? <p>Журнал временно недоступен.</p> : data.audit.length === 0 ? (
+                  <p>Записей пока нет.</p>
+                ) : (
+                  <div className="admin-table-wrap">
+                    <table>
+                      <thead><tr><th>Время</th><th>Действие</th><th>Запись</th><th>Ответ</th><th>ID запроса</th></tr></thead>
+                      <tbody>
+                        {data.audit.map((entry, index) => (
+                          <tr key={entry.request_id ?? index}>
+                            <td>{date(entry.at)}</td>
+                            <td>{({
+                              login: 'Вход', logout: 'Выход',
+                              'request.update': 'Обновление заявки',
+                              'request.delete': 'Удаление заявки',
+                              'product.create': 'Создание товара',
+                              'product.update': 'Обновление товара',
+                              'product.reset': 'Сброс правок товара',
+                            })[entry.action] || entry.action}</td>
+                            <td>{entry.entity || '—'}</td><td>{entry.status}</td><td>{entry.request_id || '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            )}
           </>
         )}
         {data && tab === 'imports' && (

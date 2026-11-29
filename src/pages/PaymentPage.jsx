@@ -89,6 +89,8 @@ export default function PaymentPage() {
     <section className="section payment-page">
       <Container>
         <Breadcrumbs current="Оплата" />
+      </Container>
+      <Container>
         <header className="payment-intro">
           <h1 className="page-title">Оплата заказа</h1>
           <p className="page-subtitle">
@@ -175,7 +177,7 @@ export default function PaymentPage() {
           </p>
           <p>
             Для розничных покупок действуют{' '}
-            <Link to="/oferta/">публичная оферта</Link> и согласованные условия
+            <Link to="/oferta/" style={{ textDecoration: 'underline' }}>публичная оферта</Link> и согласованные условия
             заказа.
           </p>
         </section>

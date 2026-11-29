@@ -357,9 +357,51 @@
   }
 }
 
+@media (max-width: 640px) {
+  .modal-window.modal-window--callback {
+    border-radius: 12px;
+    scroll-padding-block: 60px 16px;
+  }
+
+  .modal-window--callback .modal-close {
+    top: 8px;
+    margin: 8px 8px -44px auto;
+    width: 44px;
+    height: 44px;
+    background: var(--bg-soft);
+  }
+
+  .modal-window--callback .hero-lead-card {
+    padding: 18px 16px 20px;
+  }
+
+  .modal-window--callback .hero-lead-card__head {
+    margin-bottom: 18px;
+  }
+
+  .modal-window--callback .hero-lead-card__title {
+    padding-inline-end: 44px;
+    font-size: 26px;
+  }
+
+  .modal-window--callback .hero-lead-card__subtitle {
+    margin-top: 8px;
+  }
+
+  .modal-window--callback .hero-lead-form {
+    gap: 16px;
+  }
+
+  .modal-window--callback .hero-lead-form__privacy {
+    margin-top: 0;
+  }
+}
+
 /* FLOATING LEAD WIDGET */
+/* Баннер cookie может перекрывать чат. Не добавлять отступ от баннера. */
 .floating-lead-widget {
   position: fixed;
+  bottom: 0;
   right: 40px;
   z-index: 160;
   --contact-accent: #d5edf3;
@@ -375,11 +417,6 @@
 
 .floating-lead-widget--open {
   right: 30px;
-  bottom: 0;
-}
-
-.floating-lead-widget--closed {
-  bottom: 0;
 }
 
 .floating-lead-widget__panel {
@@ -756,11 +793,14 @@
 
   .floating-lead-widget--open {
     right: 16px;
-    bottom: 0;
   }
 }
 
 @media (max-width: 640px) {
+  body:has(.cart-summary__quote) .floating-lead-widget--closed {
+    display: none;
+  }
+
   .floating-lead-widget {
     --floating-lead-widget-panel-width: 286px;
     --floating-lead-widget-panel-height: 410px;

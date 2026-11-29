@@ -1,3 +1,4 @@
+import { logger } from '../lib/logger.js';
 import { setImportStage, telemetrySnapshot } from './lib/importTelemetry.js';
 import { collectImportSleepEvidence } from './lib/importSleepEvidence.js';
 import {
@@ -1384,9 +1385,18 @@ if (isMainModule && process.env.PRICE_IMPORT_WATCHDOG_CHILD !== '1') {
         : 15 * 60 * 1000,
   })
     .then((code) => {
+      logger.info('import.audit', {
+        action: isDryRun ? 'dry-run' : 'publish',
+        outcome: code === 0 ? 'completed' : 'failed',
+        exitCode: code,
+      });
       process.exitCode = code;
     })
     .catch(async (error) => {
+      logger.error('import.audit', {
+        action: isDryRun ? 'dry-run' : 'publish',
+        outcome: 'failed',
+      });
       process.exitCode = 1;
       console.error('Ошибка импорта прайса:', error.message);
       if (error.code === 'IMPORT_TIMEOUT' && !isDryRun) {

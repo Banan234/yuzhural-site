@@ -2,8 +2,11 @@
 
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CATALOG_PAGE_SIZE_OPTIONS } from '../../shared/catalogPagination.js';
-export { CATALOG_PAGE_SIZE_OPTIONS } from '../../shared/catalogPagination.js';
+import {
+  CATALOG_PAGE_SIZE_OPTIONS,
+  FOUR_COLUMN_CATALOG_PAGE_SIZES,
+  SIX_COLUMN_CATALOG_PAGE_SIZES,
+} from '../../shared/catalogPagination.js';
 import {
   normalizeCatalogFilterQuery,
   parseCsvParam,
@@ -102,7 +105,11 @@ export function buildCatalogProductQueryOptions(
 ) {
   const options = {};
   const requestedLimit = Number(searchParams.get('limit'));
-  if (CATALOG_PAGE_SIZE_OPTIONS.includes(requestedLimit)) {
+  if (
+    CATALOG_PAGE_SIZE_OPTIONS.includes(requestedLimit) ||
+    FOUR_COLUMN_CATALOG_PAGE_SIZES.includes(requestedLimit) ||
+    SIX_COLUMN_CATALOG_PAGE_SIZES.includes(requestedLimit)
+  ) {
     options.limit = requestedLimit;
   } else if (limit) {
     options.limit = limit;

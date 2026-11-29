@@ -1,6 +1,13 @@
+import { trackEvent } from '../lib/analytics.js';
 // Файл рендерит страницу каталога с фильтрами, поиском, категориями и списком товаров.
 
-import { useEffect, useMemo, useState } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import {
   Link,
   useLocation,
@@ -10,13 +17,21 @@ import {
 import Container from '../components/ui/Container';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import ProductListingView from '../components/catalog/ProductListingView';
+import categoryCardImages from '../components/catalog/categoryCardImages.json';
+import { CATALOG_MENU } from '../components/layout/catalogMenuData.js';
 import { fetchProducts } from '../lib/productsApi';
 import { captureException } from '../lib/errorTracking';
 import { useSEO } from '../hooks/useSEO';
 import { useCatalogFilters } from '../hooks/useCatalogFilters';
 import { usePrerenderData } from '../lib/prerenderData';
 import { catalogSeoPolicy } from '../../shared/catalogSeoPolicy.js';
-import { DEFAULT_CATALOG_PAGE_SIZE as CATALOG_PAGE_SIZE } from '../../shared/catalogPagination.js';
+import {
+  CATALOG_PAGE_SIZE_OPTIONS,
+  DEFAULT_CATALOG_PAGE_SIZE as CATALOG_PAGE_SIZE,
+  FOUR_COLUMN_CATALOG_PAGE_SIZES,
+  SIX_COLUMN_CATALOG_PAGE_SIZES,
+} from '../../shared/catalogPagination.js';
+import { requestServiceHelp } from '../lib/cableServices.js';
 import { russianCountNoun } from '../lib/russianCount.js';
 import { messages } from '../../shared/messages.js';
 import { NOT_FOUND_SEO, NotFoundPageContent } from './NotFoundPage.jsx';
@@ -118,7 +133,38 @@ export function doesCatalogPrerenderDataMatchQuery({
   );
 }
 
+// Keep in sync with the tile grid in catalog.css.
+const CATALOG_PAGE_SIZES_BY_WIDTH = [
+  ['(1200px < width < 1800px)', FOUR_COLUMN_CATALOG_PAGE_SIZES],
+  ['(min-width: 3200px)', SIX_COLUMN_CATALOG_PAGE_SIZES],
+];
+
+function subscribeToCatalogWidth(onChange) {
+  const queries = CATALOG_PAGE_SIZES_BY_WIDTH.map(([query]) =>
+    window.matchMedia?.(query)
+  );
+  queries.forEach((media) => media?.addEventListener?.('change', onChange));
+  return () =>
+    queries.forEach((media) => media?.removeEventListener?.('change', onChange));
+}
+
+function getCatalogPageSizeOptions() {
+  return (
+    CATALOG_PAGE_SIZES_BY_WIDTH.find(([query]) => window.matchMedia?.(query).matches)?.[1] ??
+    CATALOG_PAGE_SIZE_OPTIONS
+  );
+}
+
+function getServerCatalogPageSizeOptions() {
+  return CATALOG_PAGE_SIZE_OPTIONS;
+}
+
 export default function CatalogPage() {
+  const pageSizeOptions = useSyncExternalStore(
+    subscribeToCatalogWidth,
+    getCatalogPageSizeOptions,
+    getServerCatalogPageSizeOptions
+  );
   const { slug } = useParams();
   const location = useLocation();
   const [catalogSearchParams] = useSearchParams();
@@ -135,7 +181,7 @@ export default function CatalogPage() {
       ? prerenderData.catalog
       : null;
   const { filters, productQueryOptions, updateParam } = useCatalogFilters({
-    limit: CATALOG_PAGE_SIZE,
+    limit: pageSizeOptions[0],
     includeAdvancedFilters: shouldIncludeAdvancedFilters,
   });
   const routeCategory = isCategoryRoute ? routeEntryBySlug[slug] : null;
@@ -172,6 +218,7 @@ export default function CatalogPage() {
     activeCategoryParam,
     productQueryOptions,
   ]);
+  const trackedSearch = useRef(null);
   const [retryAttempt, setRetryAttempt] = useState(0);
   const [catalogResult, setCatalogResult] = useState(() => ({
     queryKey,
@@ -230,6 +277,12 @@ export default function CatalogPage() {
           category: activeCategoryParam,
         });
         if (controller.signal.aborted) return;
+        if (productQueryOptions.search && trackedSearch.current !== productQueryOptions.search) {
+          const count = result.meta?.pagination?.total ?? result.meta?.total ?? result.items.length;
+          trackEvent('search-results', { count, outcome: count ? 'found' : 'empty' });
+          if (!count) trackEvent('search-empty');
+        }
+        trackedSearch.current = productQueryOptions.search || null;
         setCatalogResult({
           queryKey,
           products: result.items,
@@ -242,6 +295,7 @@ export default function CatalogPage() {
       } catch (requestError) {
         if (controller.signal.aborted || requestError.name === 'AbortError')
           return;
+        trackEvent('catalog-load', { outcome: 'failure' });
         captureException(requestError, { source: 'CatalogPage.loadProducts' });
         setCatalogResult({
           queryKey,
@@ -330,6 +384,13 @@ export default function CatalogPage() {
   const isPowerCableCategory =
     activeCategoryParam === POWER_CABLE_CATEGORY_SLUG ||
     activeCategory?.slug === POWER_CABLE_CATEGORY_SLUG;
+  const categoryCards = filters.search || filters.mark
+    ? []
+    : routeCategory?.slug === 'specialnye-kabeli'
+      ? CATALOG_MENU.find((group) => group.slug === routeCategory.slug).subcategories
+      : !selectedCategory
+        ? CATALOG_MENU.map(({ title, to }) => ({ label: title, to }))
+        : [];
   const listingExtraFilters =
     isCategoryRoute || isPowerCableCategory
       ? {
@@ -403,7 +464,7 @@ export default function CatalogPage() {
           </div>
 
           {!isLoading && !error && filters.search && (
-            <div className="catalog-search-feedback" role="status">
+            <div className="catalog-search-feedback ym-hide-content" role="status">
               <p>Поиск: «{filters.search}»</p>
               {visibleCount === 0 &&
                 productsMeta.search?.matchedBeforeFilters > 0 && (
@@ -416,6 +477,35 @@ export default function CatalogPage() {
                     </Link>
                   </p>
                 )}
+              {productsMeta.search?.task && (
+                <>
+                  <p><strong>Задача поиска — {productsMeta.search.task.label}</strong></p>
+                  {visibleCount > 0 && <p>Перед заказом проверьте, подходит ли кабель для вашей линии.</p>}
+                  {productsMeta.search.task.questions.map((question) => (
+                    <p key={question}>{question}</p>
+                  ))}
+                </>
+              )}
+              {(productsMeta.search?.task || visibleCount === 0) && (
+                <div className="catalog-search-feedback__actions">
+                  {visibleCount === 0 && productsMeta.search?.task?.categories.map(({ slug, title }) => (
+                    <Link key={slug} className="button-secondary" to={`/catalog/${slug}/`}>
+                      Смотреть раздел «{title}»
+                    </Link>
+                  ))}
+                  <button
+                    type="button"
+                    className="button-secondary"
+                    aria-haspopup="dialog"
+                    onClick={() => requestServiceHelp(
+                      'Подбор кабеля по задаче',
+                      `Поисковый запрос: ${filters.search.slice(0, 256)}`
+                    )}
+                  >
+                    Помогите подобрать кабель
+                  </button>
+                </div>
+              )}
               {productsMeta.search?.corrections?.length > 0 && (
                 <p>
                   Возможно, вы искали:{' '}
@@ -432,6 +522,24 @@ export default function CatalogPage() {
                 </p>
               )}
             </div>
+          )}
+
+          {categoryCards.length > 0 && (
+            <nav className="subcategories-grid catalog-category-grid" aria-label="Категории каталога">
+              {categoryCards.map(({ label, to }) => (
+                <Link key={to} to={to} className="subcategory-card">
+                  <img
+                    className="catalog-category-grid__image"
+                    src={categoryCardImages[to.split('/').pop()]}
+                    alt=""
+                    decoding="async"
+                    loading="lazy"
+                  />
+                  <span className="subcategory-card__name">{label}</span>
+                  <span className="subcategory-card__arrow" aria-hidden="true">›</span>
+                </Link>
+              ))}
+            </nav>
           )}
 
           <div className="catalog-layout">
@@ -482,10 +590,14 @@ export default function CatalogPage() {
                   products={products}
                   isLoading={isLoading}
                   error={error}
-                  onRetry={() => setRetryAttempt((attempt) => attempt + 1)}
+                  onRetry={() => {
+                    trackEvent('catalog-load', { outcome: 'retry' });
+                    setRetryAttempt((attempt) => attempt + 1);
+                  }}
                   scopeKey={activeCategoryParam || 'all'}
                   extraFilters={listingExtraFilters}
                   pagination={productsMeta.pagination}
+                  pageSizeOptions={pageSizeOptions}
                   filterOptions={productsMeta.facets}
                 />
               )}

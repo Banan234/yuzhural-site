@@ -87,10 +87,15 @@ export default function HomeHeroCarousel() {
   const [touching, setTouching] = useState(false);
   const [available, setAvailable] = useState(false);
   useEffect(() => {
-    const update = () => setAvailable(!document.hidden);
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const update = () => setAvailable(!document.hidden && !reducedMotion?.matches);
     update();
     document.addEventListener('visibilitychange', update);
-    return () => document.removeEventListener('visibilitychange', update);
+    reducedMotion?.addEventListener('change', update);
+    return () => {
+      document.removeEventListener('visibilitychange', update);
+      reducedMotion?.removeEventListener('change', update);
+    };
   }, []);
   useEffect(() => {
     if (!available || focused || touching) return;
@@ -275,7 +280,7 @@ export default function HomeHeroCarousel() {
                 <button
                   key={slide.id}
                   type="button"
-                  aria-label={`Показать слайд ${index + 1}: ${slide.label}`}
+                  aria-label={slide.caption}
                   aria-current={index === active ? 'true' : undefined}
                   aria-controls="home-hero-slides"
                   onClick={() => setActive(index)}

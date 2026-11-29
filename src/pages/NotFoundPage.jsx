@@ -21,6 +21,8 @@ export function NotFoundPageContent() {
     <section className="section">
       <Container>
         <Breadcrumbs current="Страница не найдена" />
+      </Container>
+      <Container>
         <div className="content-page">
           <h1 className="page-title">Страница не найдена</h1>
           <p className="page-subtitle">

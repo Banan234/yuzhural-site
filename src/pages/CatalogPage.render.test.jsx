@@ -72,6 +72,38 @@ it('explains when filters hide existing search matches', async () => {
   );
 });
 
+it('explains an empty task search and carries the original query into the request', async () => {
+  const query = 'кабель для розеток 3×1,5';
+  fetchProducts.mockResolvedValue({
+    items: [],
+    meta: {
+      total: 0,
+      search: {
+        query,
+        matchedBeforeFilters: 0,
+        task: {
+          label: 'Розетки',
+          questions: ['Уточните нагрузку.'],
+          categories: [{ slug: 'silovoy-kabel', title: 'Силовой кабель' }],
+        },
+      },
+    },
+  });
+  renderCatalogPage(`/catalog/?${new URLSearchParams({ search: query })}`);
+  expect(await screen.findByText('Задача поиска — Розетки')).toBeVisible();
+  expect(screen.getByText('Уточните нагрузку.')).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Смотреть раздел «Силовой кабель»' }))
+    .toHaveAttribute('href', '/catalog/silovoy-kabel/');
+  const listener = vi.fn();
+  window.addEventListener('open-lead-modal', listener, { once: true });
+  try {
+    screen.getByRole('button', { name: 'Помогите подобрать кабель' }).click();
+    expect(listener.mock.calls[0][0].detail.comment).toContain(query);
+  } finally {
+    window.removeEventListener('open-lead-modal', listener);
+  }
+});
+
 beforeEach(() => {
   fetchProducts.mockReset();
   fetchProducts.mockResolvedValue({
@@ -152,7 +184,7 @@ describe('CatalogPage', () => {
       ],
       meta: {
         total: 1,
-        pagination: { page: 1, limit: 28, total: 1, totalPages: 1 },
+        pagination: { page: 1, limit: 30, total: 1, totalPages: 1 },
         catalogSections: [],
       },
     });
@@ -202,7 +234,7 @@ describe('CatalogPage', () => {
       ],
       meta: {
         total: 1,
-        pagination: { page: 1, limit: 28, total: 1, totalPages: 1 },
+        pagination: { page: 1, limit: 30, total: 1, totalPages: 1 },
         catalogSections: [
           {
             slug: 'kabel-i-provod',
@@ -239,7 +271,7 @@ describe('CatalogPage', () => {
       ],
       meta: {
         total: 1,
-        pagination: { page: 1, limit: 28, total: 1, totalPages: 1 },
+        pagination: { page: 1, limit: 30, total: 1, totalPages: 1 },
         catalogSections: [
           {
             slug: 'kabel-i-provod',
@@ -321,7 +353,7 @@ describe('CatalogPage', () => {
         meta: {
           total: 1,
           catalogCount: 1,
-          pagination: { page: 1, limit: 28, total: 1, totalPages: 1 },
+          pagination: { page: 1, limit: 30, total: 1, totalPages: 1 },
         },
       },
     };
@@ -351,7 +383,7 @@ describe('CatalogPage', () => {
         meta: {
           total: 1,
           catalogCount: 1,
-          pagination: { page: 1, limit: 28, total: 1, totalPages: 1 },
+          pagination: { page: 1, limit: 30, total: 1, totalPages: 1 },
         },
       },
     };
@@ -369,7 +401,7 @@ describe('CatalogPage', () => {
     const prerenderData = {
       path: '/catalog',
       meta: {
-        pagination: { page: 1, limit: 28 },
+        pagination: { page: 1, limit: 30 },
       },
     };
 
@@ -377,28 +409,28 @@ describe('CatalogPage', () => {
       doesCatalogPrerenderDataMatchQuery({
         activeCategoryParam: '',
         prerenderData,
-        productQueryOptions: { limit: 28 },
+        productQueryOptions: { limit: 30 },
       })
     ).toBe(true);
     expect(
       doesCatalogPrerenderDataMatchQuery({
         activeCategoryParam: '',
         prerenderData,
-        productQueryOptions: { limit: 28, page: 2 },
+        productQueryOptions: { limit: 30, page: 2 },
       })
     ).toBe(false);
     expect(
       doesCatalogPrerenderDataMatchQuery({
         activeCategoryParam: '',
         prerenderData,
-        productQueryOptions: { limit: 28, search: 'ввг' },
+        productQueryOptions: { limit: 30, search: 'ввг' },
       })
     ).toBe(false);
     expect(
       doesCatalogPrerenderDataMatchQuery({
         activeCategoryParam: '',
         prerenderData,
-        productQueryOptions: { limit: 28, mark: 'ВВГ' },
+        productQueryOptions: { limit: 30, mark: 'ВВГ' },
       })
     ).toBe(false);
   });
@@ -468,7 +500,7 @@ it.each(['appType', 'spe'])(
             stock: 1,
           },
         ],
-        meta: { pagination: { page: 1, limit: 28 } },
+        meta: { pagination: { page: 1, limit: 30 } },
       },
     });
     expect(screen.queryByText('Wrong old row')).not.toBeInTheDocument();
@@ -493,7 +525,7 @@ it('binds each result to its URL and ignores a late response even if transport i
   render(<RouterProvider router={router} />);
   const result = (title) => ({
     items: [{ id: 1, slug: title, title, mark: title, price: 100, stock: 3 }],
-    meta: { pagination: { page: 1, limit: 28, total: 1, totalPages: 1 } },
+    meta: { pagination: { page: 1, limit: 30, total: 1, totalPages: 1 } },
   });
   try {
     await waitFor(() => expect(pending.has('seed')).toBe(true));

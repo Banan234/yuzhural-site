@@ -17,6 +17,9 @@ export function isValidOrderQuantity(item) {
       Number.isSafeInteger(value) ||
       (!item.manual &&
         Number.isFinite(Number(item.stock)) &&
-        value === Number(item.stock)))
+        (value === Number(item.stock) ||
+          (item.cutFromStock === true &&
+            String(item.unit).trim().toLowerCase() === 'м' &&
+            value < Number(item.stock)))))
   );
 }

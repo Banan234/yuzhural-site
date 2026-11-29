@@ -18,22 +18,18 @@
   border-top: 1px solid rgba(185, 222, 250, 0.14);
   padding-block: 32px 24px;
 }
+/* The footer container has its own stacking context. Give the logo the same
+   backdrop inside it so the inverted white background blends away. */
+.site-footer__bottom > .container {
+  background: inherit;
+}
 .site-footer__brand {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 4px;
+  display: inline-block;
   margin-bottom: 32px;
-  color: #fff;
-  text-decoration: none;
+  mix-blend-mode: screen;
 }
-.site-footer__brand strong {
-  font-size: 34px;
-  font-weight: var(--font-weight-medium);
-  line-height: 1.1;
-}
-.site-footer__brand span {
-  color: #cbd9e5;
-  font-size: var(--text-ui);
+.site-footer__brand .site-logo-image {
+  filter: grayscale(1) invert(1) brightness(1.4);
 }
 .site-footer__brand:focus-visible {
   outline: 2px solid #b9defa;
@@ -225,12 +221,8 @@
 
 @media (max-width: 1180px) {
   .site-footer__cta-block {
-    grid-template-columns: 1fr;
     gap: 28px;
     padding: 64px 0 56px;
-  }
-  .site-footer__cta-side {
-    align-items: flex-start;
   }
 }
 
@@ -255,10 +247,48 @@
 }
 
 @media (max-width: 768px) {
+  .site-footer__bottom {
+    padding-block: 24px 20px;
+  }
+  .site-footer__brand {
+    margin-bottom: 16px;
+  }
   .site-footer__top {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px 12px;
+  }
+  .site-footer__title {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  .site-footer__links {
+    gap: 0;
+  }
+  .site-footer__links :is(a, button) {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding-block: 4px;
+    font-size: 14px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .site-footer__contacts {
+    gap: 6px;
+    overflow-wrap: anywhere;
+  }
+  .site-footer__contacts .site-footer__title {
+    margin-bottom: 2px;
+  }
+  .site-footer__contacts .site-footer__phone {
+    font-size: clamp(15px, 4vw, 24px);
+  }
+  .site-footer__contacts :is(.site-footer__mail, .site-footer__text, .site-footer__link-button) {
+    font-size: 14px;
   }
   .site-footer__cta-block {
+    grid-template-columns: minmax(0, 1fr);
     padding: 48px 0 42px;
   }
   .site-footer__cta-title {
@@ -300,6 +330,20 @@
 }
 
 @media (max-width: 640px) {
+  .site-footer__cta-block {
+    gap: 20px;
+    padding-block: 32px;
+  }
+  .site-footer__cta-title {
+    margin-bottom: 10px;
+    font-size: var(--text-section-title);
+  }
+  .site-footer__cta-side {
+    gap: 14px;
+  }
+  .site-footer__hero-cta {
+    min-height: 48px;
+  }
   .site-footer__hero-cta,
   .site-footer__cta {
     border-radius: 18px;

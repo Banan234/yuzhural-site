@@ -1,9 +1,11 @@
 // Файл рендерит страницу контактов с адресом, реквизитами, картой, формой и structured data.
 
+import { Link } from 'react-router-dom';
 import Container from '../components/ui/Container';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import HeroLeadForm from '../components/home/HeroLeadForm';
 import CallbackButton from '../components/forms/CallbackButton';
+import QuoteAction from '../components/forms/QuoteAction';
 import ConsentGatedMap from '../components/layout/ConsentGatedMap';
 import { useSEO } from '../hooks/useSEO';
 import {
@@ -19,15 +21,18 @@ import {
   SITE_PUBLIC_DOCUMENTS,
   SITE_REQUEST_DOCUMENTS,
   SITE_REQUISITES,
+  SITE_TELEGRAM_URL,
   SITE_WAREHOUSE_ADDRESS_DISPLAY,
   SITE_WAREHOUSE_MAP_URL,
+  SITE_WHATSAPP_URL,
   SITE_WORKING_HOURS_DISPLAY,
 } from '../lib/siteConfig';
-import { toCanonicalSitePath } from '../lib/canonicalPaths.js';
+import {
+  CONTACTS_CANONICAL_PATH,
+  DELIVERY_CANONICAL_PATH,
+} from '../lib/canonicalPaths.js';
 import '../styles/pages/content.css';
 import '../styles/pages/contacts.css';
-
-const CONTACTS_CANONICAL_PATH = toCanonicalSitePath('/contacts');
 
 export default function ContactsPage() {
   useSEO({
@@ -41,35 +46,39 @@ export default function ContactsPage() {
       <section className="section">
         <Container>
           <Breadcrumbs current="Контакты" />
-          <div className="contacts-page__hero">
-            <div>
-              <h1 className="page-title">Контакты</h1>
-              <p className="page-subtitle">
-                Свяжитесь с нами по вопросам подбора кабеля, расчета поставки,
-                коммерческих предложений и сотрудничества.
-              </p>
-            </div>
-
-            <div className="contacts-page__hero-card">
-              <div className="contacts-page__hero-label">Основной телефон</div>
-              <a href={SITE_PHONE_HREF} className="contacts-page__hero-phone">
-                {SITE_PHONE_DISPLAY}
-              </a>
-
-              <div className="contacts-page__hero-meta">
-                <a href={SITE_EMAIL_HREF} className="contacts-page__hero-mail">
-                  {SITE_EMAIL}
-                </a>
-                <span>{SITE_WORKING_HOURS_DISPLAY}</span>
-                <span>{SITE_OFFICE_ADDRESS.addressLocality}</span>
-              </div>
-              <CallbackButton
-                className="button-primary contacts-page__callback"
-                source="Заказ звонка: страница контактов"
-              />
-            </div>
-          </div>
         </Container>
+        <div className="contacts-page__hero-background">
+          <Container>
+            <div className="contacts-page__hero">
+              <div>
+                <h1 className="page-title">Контакты</h1>
+                <p className="page-subtitle">
+                  Свяжитесь с нами по вопросам подбора кабеля, расчета поставки,
+                  коммерческих предложений и сотрудничества.
+                </p>
+              </div>
+
+              <div className="contacts-page__hero-card">
+                <div className="contacts-page__hero-label">Основной телефон</div>
+                <a href={SITE_PHONE_HREF} className="contacts-page__hero-phone">
+                  {SITE_PHONE_DISPLAY}
+                </a>
+
+                <div className="contacts-page__hero-meta">
+                  <a href={SITE_EMAIL_HREF} className="contacts-page__hero-mail">
+                    {SITE_EMAIL}
+                  </a>
+                  <span>{SITE_WORKING_HOURS_DISPLAY}</span>
+                  <span>{SITE_OFFICE_ADDRESS.addressLocality}</span>
+                </div>
+                <CallbackButton
+                  className="button-primary contacts-page__callback"
+                  source="Заказ звонка: страница контактов"
+                />
+              </div>
+            </div>
+          </Container>
+        </div>
       </section>
 
       <section className="section section--soft">
@@ -92,6 +101,29 @@ export default function ContactsPage() {
               <a href={SITE_EMAIL_HREF} className="contact-card__link">
                 {SITE_EMAIL}
               </a>
+              <a
+                href={SITE_TELEGRAM_URL}
+                className="contact-card__link"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Написать в Telegram
+              </a>
+              <a
+                href={SITE_WHATSAPP_URL}
+                className="contact-card__link"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Написать в WhatsApp
+              </a>
+              <QuoteAction
+                to="/specification/"
+                className="button-secondary"
+                source="Заявка по спецификации: страница контактов"
+              >
+                Заявка по спецификации
+              </QuoteAction>
             </article>
 
             <article className="contact-card">
@@ -176,8 +208,14 @@ export default function ContactsPage() {
                 </div>
 
                 <p className="contact-card__text">
-                  В офисе оформляем оплату и договоры. Самовывоз и отгрузка
-                  выполняются со склада.
+                  В офисе оформляем оплату и договоры. Заказы выдаём со склада
+                  после подтверждения готовности. Въезд без пропуска.
+                  <Link
+                    to={DELIVERY_CANONICAL_PATH}
+                    className="contact-card__link"
+                  >
+                    Схема проезда к складу и условия самовывоза
+                  </Link>
                 </p>
 
                 <div className="contacts-doc-links">
@@ -195,7 +233,7 @@ export default function ContactsPage() {
               </div>
 
               <div className="contacts-map-card">
-                <div className="contacts-map-card__title">Офис</div>
+                <div className="contacts-map-card__title">Схема проезда в офис с улицы Курчатова</div>
                 <div className="contacts-map-frame">
                   <ConsentGatedMap
                     title={`Карта: ${SITE_OFFICE_ADDRESS_DISPLAY}`}

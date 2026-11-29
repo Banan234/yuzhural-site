@@ -29,7 +29,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #287ddd;
+  color: #1968be;
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
@@ -45,7 +45,7 @@
 .cookie-consent__button {
   min-height: 38px;
   padding: 7px 12px;
-  border: 1px solid #287ddd;
+  border: 1px solid #1968be;
   border-radius: 4px;
   font: inherit;
   font-weight: var(--font-weight-medium);
@@ -54,13 +54,13 @@
 }
 
 .cookie-consent__button--primary {
-  background: #287ddd;
+  background: #1968be;
   color: #fff;
 }
 
 .cookie-consent__button--secondary {
   background: #fff;
-  color: #287ddd;
+  color: #1968be;
 }
 
 .cookie-consent__button:hover {
@@ -135,7 +135,7 @@
 .cookie-settings__option input {
   width: 18px;
   height: 18px;
-  accent-color: #287ddd;
+  accent-color: #1968be;
 }
 
 .cookie-settings__option span {
@@ -203,10 +203,10 @@
 
 .consent-gated-map button {
   padding: 9px 14px;
-  border: 1px solid #287ddd;
+  border: 1px solid #1968be;
   border-radius: 7px;
   background: white;
-  color: #287ddd;
+  color: #1968be;
   font: inherit;
   font-weight: var(--font-weight-medium);
   cursor: pointer;

@@ -264,6 +264,8 @@ export default function InternalRuntimePage() {
       <section className="section">
         <Container>
           <Breadcrumbs current="Internal Runtime" />
+        </Container>
+        <Container>
           <div className="internal-runtime__hero">
             <div>
               <h1 className="page-title">Internal Runtime</h1>

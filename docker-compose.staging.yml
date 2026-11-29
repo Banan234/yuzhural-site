@@ -26,6 +26,7 @@ services:
       CATALOG_PRODUCTS_FILE: /app/data/catalog-current/products.json
       PUBLIC_ARTIFACTS_DIR: /app/data/catalog-current/public
       VITE_SENTRY_ENVIRONMENT: staging
+      VITE_YANDEX_METRIKA_ID: ${STAGING_YANDEX_METRIKA_ID:-}
     expose:
       - '3001'
     volumes:
@@ -34,7 +35,7 @@ services:
       test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:3001/api/health']
       interval: 30s
       timeout: 5s
-      start_period: 10s
+      start_period: 120s
       retries: 3
     networks:
       yuzhural-staging-net:
@@ -49,6 +50,7 @@ services:
         SITE_URL: ${STAGING_SITE_URL:-http://localhost:8080}
         VITE_SITE_URL: ${STAGING_SITE_URL:-http://localhost:8080}
         VITE_YANDEX_METRIKA_ID: ${STAGING_YANDEX_METRIKA_ID:-}
+        VITE_YANDEX_WEBVISOR: ${STAGING_YANDEX_WEBVISOR:-false}
         VITE_SENTRY_DSN: ${STAGING_SENTRY_DSN:-}
         VITE_SENTRY_ENVIRONMENT: staging
         VITE_SENTRY_RELEASE: ${STAGING_DEPLOY_TAG:-staging}

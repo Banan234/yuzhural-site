@@ -92,7 +92,7 @@ export function CardPrice({ isStockVariant, priceValue, priceUnitLabel }) {
   );
 }
 
-function CartIcon() {
+export function CartIcon({ status } = {}) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -103,9 +103,14 @@ function CartIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle cx="9" cy="21" r="1" />
-      <circle cx="20" cy="21" r="1" />
-      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+      <g transform={status ? 'translate(1 5) scale(.8)' : undefined}>
+        <circle cx="9" cy="21" r="1" />
+        <circle cx="20" cy="21" r="1" />
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+      </g>
+      {status === 'add' && <path d="M18 1v6m-3-3h6" />}
+      {status === 'added' && <path d="m14.5 4 2.5 2.5 4.5-5" />}
+      {status === 'unavailable' && <path d="M15 4h6" />}
     </svg>
   );
 }

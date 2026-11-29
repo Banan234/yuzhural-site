@@ -1,10 +1,12 @@
+import { trackEvent } from '../../lib/analytics.js';
 import SiteSelect from '../ui/SiteSelect';
-import { DEFAULT_CATALOG_PAGE_SIZE as PAGE_SIZE } from '../../../shared/catalogPagination.js';
+import { CATALOG_PAGE_SIZE_OPTIONS } from '../../../shared/catalogPagination.js';
 // Файл рендерит список товаров каталога, состояния загрузки, пустые результаты и управление выдачей.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import CatalogFacet from './CatalogFacet';
+import QuoteAction from '../forms/QuoteAction';
 import CatalogSort from './CatalogSort';
 import ProductCard from '../ui/ProductCard';
 import { formatVoltage } from '../../lib/catalogFilters';
@@ -14,10 +16,7 @@ import {
   filterProductsBySearch,
   normalizeCatalogFilterQuery,
 } from '../../../shared/catalogQuery.js';
-import {
-  CATALOG_PAGE_SIZE_OPTIONS,
-  useCatalogFilters,
-} from '../../hooks/useCatalogFilters';
+import { useCatalogFilters } from '../../hooks/useCatalogFilters';
 
 const PRICE_MIN_ID = 'price-min';
 const PRICE_MAX_ID = 'price-max';
@@ -25,7 +24,7 @@ const VIEW_MODE_STORAGE_KEY = 'yuzhural:catalog-view-mode';
 
 function getPageNumbers(currentPage, totalPages) {
   if (totalPages <= 7) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
+    return Array.from({ length: totalPages }, (_, i) => ({ number: i + 1 }));
   }
   const pages = new Set([1, totalPages]);
   for (
@@ -38,9 +37,15 @@ function getPageNumbers(currentPage, totalPages) {
   const sorted = [...pages].sort((a, b) => a - b);
   const result = [];
   for (let i = 0; i < sorted.length; i++) {
-    result.push(sorted[i]);
-    if (i < sorted.length - 1 && sorted[i + 1] - sorted[i] > 1)
-      result.push('...');
+    const number = sorted[i];
+    const nextNumber = sorted[i + 1];
+    result.push({ number });
+    if (nextNumber !== undefined && nextNumber - number > 1) {
+      result.push({
+        number: Math.floor((number + nextNumber) / 2),
+        isGap: true,
+      });
+    }
   }
   return result;
 }
@@ -74,6 +79,7 @@ export default function ProductListingView({
   extraFilters = {},
   scopeKey,
   pagination = null,
+  pageSizeOptions = CATALOG_PAGE_SIZE_OPTIONS,
   filterOptions: serverFilterOptions = null,
 }) {
   const {
@@ -84,6 +90,7 @@ export default function ProductListingView({
   const {
     filters,
     filtersKey: catalogFiltersKey,
+    productQueryOptions,
     searchParams,
     updateParam,
     updateParams,
@@ -173,6 +180,7 @@ export default function ProductListingView({
   }, []);
 
   function selectViewMode(mode) {
+    if (mode !== viewMode) trackEvent('catalog-view', { operation: mode });
     setViewMode(mode);
     try {
       window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode);
@@ -182,12 +190,12 @@ export default function ProductListingView({
   }
 
   const isServerPaged = Boolean(pagination);
-  const requestedPageSize = Number(searchParams.get('limit'));
-  const pageSize = CATALOG_PAGE_SIZE_OPTIONS.includes(pagination?.limit)
-    ? pagination.limit
-    : CATALOG_PAGE_SIZE_OPTIONS.includes(requestedPageSize)
-      ? requestedPageSize
-      : PAGE_SIZE;
+  const pageSize =
+    pagination?.limit ?? productQueryOptions.limit ?? pageSizeOptions[0];
+  // Keep explicit page sizes in shared links selectable after resizing.
+  const visiblePageSizes = pageSizeOptions.includes(pageSize)
+    ? pageSizeOptions
+    : [pageSize, ...pageSizeOptions];
 
   useEffect(() => {
     setPriceMinInput(normalizePriceInput(priceMin));
@@ -214,6 +222,9 @@ export default function ProductListingView({
   function commitPriceRange() {
     const minVal = normalizePriceInput(priceMinInput);
     const maxVal = normalizePriceInput(priceMaxInput);
+    if (minVal !== priceMin || maxVal !== priceMax) {
+      trackEvent('catalog-filter', { operation: 'price', outcome: minVal || maxVal ? 'apply' : 'remove' });
+    }
     setPriceMinInput(minVal);
     setPriceMaxInput(maxVal);
     updateParams({
@@ -223,8 +234,8 @@ export default function ProductListingView({
   }
 
   const searchedProducts = useMemo(() => {
-    return filterProductsBySearch(products, search);
-  }, [products, search]);
+    return isServerPaged ? products : filterProductsBySearch(products, search);
+  }, [isServerPaged, products, search]);
 
   const clientFilterQuery = useMemo(() => {
     return normalizeCatalogFilterQuery({
@@ -339,20 +350,77 @@ export default function ProductListingView({
     return () => animation.cancel();
   }, [resultsKey, isLoading, error, viewMode]);
 
-  const hasActiveFilters =
-    selectedMaterials.length > 0 ||
-    selectedFlat.length > 0 ||
-    selectedConstructions.length > 0 ||
-    selectedCores.length > 0 ||
-    selectedSections.length > 0 ||
-    selectedVoltages.length > 0 ||
-    (showPowerGroups && selectedPowerGroups.length > 0) ||
-    (showAppType && selectedAppTypes.length > 0) ||
-    (showSPE && onlySPE) ||
-    !!priceMin ||
-    !!priceMax ||
-    !!search;
+  const facets = [
+    {
+      key: 'materials',
+      param: 'material',
+      label: 'Материал жилы',
+      selected: selectedMaterials,
+    },
+    {
+      key: 'constructions',
+      param: 'construction',
+      label: 'Исполнение жилы',
+      selected: selectedConstructions,
+    },
+    {
+      key: 'flat',
+      param: 'flat',
+      label: 'Плоский',
+      selected: selectedFlat,
+      format: (value) => (value === 'yes' ? 'Да' : 'Нет'),
+    },
+    {
+      key: 'cores',
+      param: 'cores',
+      label: 'Кол-во жил',
+      selected: selectedCores,
+    },
+    {
+      key: 'sections',
+      param: 'section',
+      label: 'Сечение, мм²',
+      selected: selectedSections,
+      format: (value) => Number(value).toLocaleString('ru-RU'),
+    },
+    {
+      key: 'voltages',
+      param: 'voltage',
+      label: 'Напряжение, кВ',
+      selected: selectedVoltages,
+      format: formatVoltage,
+    },
+  ];
+  const activeFilters = [
+    ...[
+      ...facets,
+      { param: 'appType', selected: showAppType ? selectedAppTypes : [] },
+      { param: 'powerGroup', selected: showPowerGroups ? selectedPowerGroups : [] },
+    ].flatMap(({ param, label, selected, format }) =>
+      selected.map((value) => {
+        const formatted = format ? format(value) : value;
+        let text = label ? `${label}: ${formatted}` : formatted;
+        if (param === 'cores') text = `Жил: ${value}`;
+        if (param === 'flat' && value === 'yes') text = 'Плоский';
+        return {
+          param,
+          value,
+          text,
+          remaining: selected.filter((item) => item !== value).join(','),
+        };
+      })
+    ),
+    ...(showSPE && onlySPE ? [{ param: 'spe', text: 'Только СПЭ' }] : []),
+    ...(priceMin ? [{ param: 'priceMin', text: `Цена от ${priceMin} ₽` }] : []),
+    ...(priceMax ? [{ param: 'priceMax', text: `Цена до ${priceMax} ₽` }] : []),
+    ...(search ? [{ param: 'search', text: `Поиск: ${search}` }] : []),
+  ];
+  const hasActiveFilters = activeFilters.length > 0;
   const location = useLocation();
+  function toggleTrackedFilter(param, value, selected) {
+    trackEvent('catalog-filter', { operation: param, outcome: selected ? 'remove' : 'apply' });
+    toggleCsvParam(param, value);
+  }
   function pageHref(nextPage) {
     const params = new URLSearchParams(searchParams);
     if (nextPage > 1) params.set('page', String(nextPage));
@@ -360,7 +428,8 @@ export default function ProductListingView({
     const query = params.toString();
     return location.pathname + (query ? `?${query}` : '');
   }
-  function handlePageNavigation(event, nextPage) {
+  function handlePageNavigation(event, nextPage, source = 'number') {
+    trackEvent('catalog-page', { source, count: nextPage });
     // Native modified clicks must retain their browser behavior.
     if (
       event.button !== 0 ||
@@ -390,15 +459,6 @@ export default function ProductListingView({
             <span className="catalog-filter-panel__title">Фильтры</span>
             <button
               type="button"
-              className="catalog-filter-panel__reset"
-              onClick={resetFilters}
-              disabled={!hasActiveFilters}
-              aria-label="Сбросить фильтры"
-            >
-              Сбросить
-            </button>
-            <button
-              type="button"
               className="catalog-filters-toggle"
               aria-expanded={filtersExpanded}
               aria-controls="catalog-filters-body"
@@ -409,6 +469,18 @@ export default function ProductListingView({
                 : hasActiveFilters
                   ? 'Изменить фильтры'
                   : 'Открыть фильтры'}
+            </button>
+            <button
+              type="button"
+              className="catalog-filter-panel__reset"
+              onClick={() => {
+                trackEvent('catalog-filter', { operation: 'all', outcome: 'reset' });
+                resetFilters();
+              }}
+              disabled={!hasActiveFilters}
+              aria-label="Сбросить фильтры"
+            >
+              Сбросить
             </button>
           </div>
 
@@ -526,47 +598,7 @@ export default function ProductListingView({
               </div>
             </form>
 
-            {[
-              {
-                key: 'materials',
-                param: 'material',
-                label: 'Материал жилы',
-                selected: selectedMaterials,
-              },
-              {
-                key: 'constructions',
-                param: 'construction',
-                label: 'Исполнение жилы',
-                selected: selectedConstructions,
-              },
-              {
-                key: 'flat',
-                param: 'flat',
-                label: 'Плоский',
-                selected: selectedFlat,
-                format: (value) => (value === 'yes' ? 'Да' : 'Нет'),
-              },
-              {
-                key: 'cores',
-                param: 'cores',
-                label: 'Кол-во жил',
-                selected: selectedCores,
-              },
-              {
-                key: 'sections',
-                param: 'section',
-                label: 'Сечение, мм²',
-                selected: selectedSections,
-                format: (value) => Number(value).toLocaleString('ru-RU'),
-              },
-              {
-                key: 'voltages',
-                param: 'voltage',
-                label: 'Напряжение, кВ',
-                selected: selectedVoltages,
-                format: formatVoltage,
-              },
-            ].map((facet) => (
+            {facets.map((facet) => (
               <CatalogFacet
                 key={facet.key}
                 label={facet.label}
@@ -574,7 +606,7 @@ export default function ProductListingView({
                 selected={facet.selected}
                 counts={filterOptions.facetCounts?.[facet.key]}
                 format={facet.format}
-                onToggle={(value) => toggleCsvParam(facet.param, value)}
+                onToggle={(value) => toggleTrackedFilter(facet.param, value, facet.selected.includes(value))}
               />
             ))}
 
@@ -592,7 +624,7 @@ export default function ProductListingView({
                           ? ' catalog-filter-tag--active'
                           : ''
                       }`}
-                      onClick={() => toggleCsvParam('appType', t)}
+                      onClick={() => toggleTrackedFilter('appType', t, selectedAppTypes.includes(t))}
                     >
                       {t}
                     </button>
@@ -617,7 +649,7 @@ export default function ProductListingView({
                           ? ' catalog-filter-tag--active'
                           : ''
                       }`}
-                      onClick={() => toggleCsvParam('powerGroup', group)}
+                      onClick={() => toggleTrackedFilter('powerGroup', group, selectedPowerGroups.includes(group))}
                     >
                       {group}
                     </button>
@@ -636,7 +668,10 @@ export default function ProductListingView({
                     className={`catalog-filter-tag${
                       onlySPE ? ' catalog-filter-tag--active' : ''
                     }`}
-                    onClick={() => updateParam('spe', onlySPE ? '' : '1')}
+                    onClick={() => {
+                      trackEvent('catalog-filter', { operation: 'spe', outcome: onlySPE ? 'remove' : 'apply' });
+                      updateParam('spe', onlySPE ? '' : '1');
+                    }}
                   >
                     Только СПЭ
                   </button>
@@ -653,7 +688,10 @@ export default function ProductListingView({
             <div className="catalog-sort-row" aria-label="Сортировать товары">
               <CatalogSort
                 value={sortBy}
-                onChange={(value) => updateParam('sort', value)}
+                onChange={(value) => {
+                  trackEvent('catalog-sort', { operation: value });
+                  updateParam('sort', value);
+                }}
               />
               <label className="catalog-page-size">
                 <span>Выводить по:</span>
@@ -663,7 +701,7 @@ export default function ProductListingView({
                   value={pageSize}
                   onChange={(event) => updateParam('limit', event.target.value)}
                 >
-                  {CATALOG_PAGE_SIZE_OPTIONS.map((size) => (
+                  {visiblePageSizes.map((size) => (
                     <option key={size} value={size}>
                       {size}
                     </option>
@@ -715,6 +753,35 @@ export default function ProductListingView({
               </div>
             </div>
           </div>
+        )}
+
+        {hasActiveFilters && (
+          <ul className="catalog-active-filters ym-hide-content" aria-label="Выбранные фильтры">
+            {activeFilters.map(({ param, value, text, remaining = '' }) => (
+              <li key={`${param}:${value ?? ''}`}>
+                <button
+                  type="button"
+                  className="catalog-filter-tag catalog-active-filters__remove"
+                  aria-label={`Снять фильтр «${text}»`}
+                  onClick={() => {
+                    trackEvent('catalog-filter', { operation: param, outcome: 'remove' });
+                    updateParam(param, remaining);
+                  }}
+                >
+                  <span>{text}</span>
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                    <path
+                      d="m4 4 8 8m0-8-8 8"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
 
         <div ref={resultsRef}>
@@ -783,23 +850,19 @@ export default function ProductListingView({
                       ← Назад
                     </Link>
                   )}
-                  {getPageNumbers(page, totalPages).map((p, i) =>
-                    p === '...' ? (
-                      <span
-                        key={`dots-${i}`}
-                        className="catalog-pagination__dots"
-                      >
-                        …
-                      </span>
-                    ) : (
+                  {getPageNumbers(page, totalPages).map(
+                    ({ number: p, isGap }) => (
                       <Link
                         key={p}
                         to={pageHref(p)}
+                        aria-label={
+                          isGap ? `Перейти на страницу ${p}` : undefined
+                        }
                         aria-current={p === page ? 'page' : undefined}
-                        className={`catalog-pagination__page${p === page ? ' catalog-pagination__page--active' : ''}`}
-                        onClick={(event) => handlePageNavigation(event, p)}
+                        className={`catalog-pagination__page${p === page ? ' catalog-pagination__page--active' : ''}${isGap ? ' catalog-pagination__page--gap' : ''}`}
+                        onClick={(event) => handlePageNavigation(event, p, isGap ? 'gap' : 'number')}
                       >
-                        {p}
+                        {isGap ? '…' : p}
                       </Link>
                     )
                   )}
@@ -825,7 +888,15 @@ export default function ProductListingView({
             </>
           ) : (
             <div className="catalog-empty">
-              По вашему запросу товары не найдены.
+              <p>По вашему запросу товары не найдены.</p>
+              {search && (
+                <QuoteAction
+                  className="button-secondary"
+                  to={`/specification/?${new URLSearchParams({ request: `Помогите подобрать: ${search}` })}`}
+                >
+                  Нужен подбор
+                </QuoteAction>
+              )}
             </div>
           )}
         </div>

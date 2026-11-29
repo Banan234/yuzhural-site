@@ -94,6 +94,7 @@ export default function FloatingLeadWidget({
   const [conversationMessages, setConversationMessages] =
     useState(INITIAL_MESSAGES);
   const [isConversationLoading, setIsConversationLoading] = useState(false);
+  const submittingRef = useRef(false);
   const renderedAtRef = useRef(Date.now());
   const autoOpenTrackedRef = useRef(false);
   const sessionRef = useRef(session);
@@ -256,8 +257,10 @@ export default function FloatingLeadWidget({
   async function handleSubmit(event) {
     event.preventDefault();
 
+    if (submittingRef.current || isSessionRestoring) return;
     const trimmedComment = form.comment.trim();
     if (!trimmedComment) {
+      trackEvent('form-invalid', { operation: 'chat' });
       setStatus({
         kind: 'error',
         text: messages.errors.chat.messageRequired,
@@ -266,24 +269,19 @@ export default function FloatingLeadWidget({
     }
 
     if (!session && !consent) {
+      trackEvent('form-invalid', { operation: 'chat' });
       setConsentError(messages.errors.leadForm.consentRequired);
       setStatus({ kind: '', text: '' });
       return;
     }
 
+    submittingRef.current = true;
     try {
       setIsSubmitting(true);
       setStatus({ kind: '', text: '' });
       setConsentError('');
 
-      if (isSessionRestoring) {
-        setStatus({
-          kind: 'error',
-          text: 'Подождите, загружаем текущий диалог.',
-        });
-        return;
-      }
-
+      trackEvent('form-attempt', { operation: 'chat' });
       if (!session) {
         const response = await fetch('/api/chat/conversations', {
           method: 'POST',
@@ -307,6 +305,7 @@ export default function FloatingLeadWidget({
           messages.errors.api.chatSendFailed
         );
 
+        trackEvent('form-success', { operation: 'chat' });
         const nextSession = {
           conversationId: result.conversationId,
           customerToken: result.customerToken,
@@ -344,6 +343,7 @@ export default function FloatingLeadWidget({
         messages.errors.api.chatSendFailed
       );
 
+      trackEvent('form-success', { operation: 'chat' });
       setConversation(result.conversation);
       setConversationMessages(getConversationMessages(result.conversation));
       setForm((prev) => ({
@@ -351,12 +351,14 @@ export default function FloatingLeadWidget({
         comment: '',
       }));
     } catch (error) {
+      trackEvent('form-failure', { operation: 'chat', outcome: error.status ? String(error.status) : 'network' });
       captureException(error, { source: 'FloatingLeadWidget.submit' });
       setStatus({
         kind: 'error',
         text: error.message || messages.errors.api.chatSendFailed,
       });
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   }
@@ -378,7 +380,7 @@ export default function FloatingLeadWidget({
         <section
           ref={panelRef}
           tabIndex={-1}
-          className="floating-lead-widget__panel"
+          className="floating-lead-widget__panel ym-hide-content"
           aria-label="Чат с менеджером"
         >
           <div className="floating-lead-widget__header">

@@ -1,3 +1,4 @@
+import { trackEvent } from '../../lib/analytics.js';
 import { useState } from 'react';
 import { requestServiceHelp } from '../../lib/cableServices';
 
@@ -30,7 +31,9 @@ export default function ReportActions({
       const { downloadCalculationPdf } =
         await import('../../lib/calculationPdf');
       await downloadCalculationPdf(title, text);
+      trackEvent('service-action', { operation: 'report-pdf', outcome: 'success' });
     } catch {
+      trackEvent('service-action', { operation: 'report-pdf', outcome: 'failure' });
       setMessage('Не удалось сохранить PDF. Скачайте текст расчёта.');
     } finally {
       setBusy(false);
@@ -59,9 +62,10 @@ export default function ReportActions({
           type="button"
           className="button-secondary"
           disabled={disabled}
-          onClick={() =>
-            downloadTextFile('cable-calculation.txt', `${title}\n\n${text}`)
-          }
+          onClick={() => {
+            downloadTextFile('cable-calculation.txt', `${title}\n\n${text}`);
+            trackEvent('service-action', { operation: 'report-text' });
+          }}
         >
           Скачать текст
         </button>
@@ -70,13 +74,14 @@ export default function ReportActions({
             type="button"
             className="button-secondary"
             disabled={disabled}
-            onClick={() =>
+            onClick={() => {
               downloadTextFile(
                 'cable-calculation.csv',
                 `\uFEFF${csv}`,
                 'text/csv;charset=utf-8'
-              )
-            }
+              );
+              trackEvent('service-action', { operation: 'report-csv' });
+            }}
           >
             Скачать CSV
           </button>

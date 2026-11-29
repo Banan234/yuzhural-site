@@ -1,3 +1,4 @@
+import { trackEvent } from '../../lib/analytics.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchProducts } from '../../lib/productsApi';
@@ -77,6 +78,9 @@ export default function ProductVariantPicker({ product }) {
                   key={value}
                   to={`/product/${slug}`}
                   title={title}
+                  onClick={() => {
+                    if (slug !== product.slug) trackEvent('product-variant', { sku: product.sku });
+                  }}
                   aria-label={`${label}: ${value}`}
                   aria-current={slug === product.slug ? 'page' : undefined}
                 >

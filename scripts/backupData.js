@@ -219,6 +219,13 @@ async function createBackupUnlocked({
 
   await fs.mkdir(backupPath, { recursive: true, mode: 0o700 });
   try {
+    const backupPngs = new Map();
+    for (const backup of (await listBackups({ env, projectPath })).reverse()) {
+      for (const file of backup.files) {
+        if (file.path.startsWith('cable-system/') && /[.]png$/i.test(file.path))
+          backupPngs.set(file.sha256, path.join(backup.backupPath, file.path));
+      }
+    }
     const filesToBackup = config.includePublicArtifacts
       ? BACKUP_FILES
       : BACKUP_FILES.filter((relative) => relative !== BACKUP_PUBLIC_ARTIFACTS);
@@ -277,7 +284,21 @@ async function createBackupUnlocked({
       const entries = await collectFiles(source, relative);
       for (const entry of entries) {
         const target = path.join(backupPath, entry.relative);
-        await copyEntry(entry.source, target);
+        // Backup PNGs are immutable. Restore copies them to independent files.
+        let linked = false;
+        if (entry.relative.startsWith('cable-system/') && /[.]png$/i.test(entry.relative)) {
+          const sha = await hashFile(entry.source);
+          const previous = backupPngs.get(sha);
+          if (previous && await fs.lstat(previous).then(stat => stat.isFile(), () => false)
+              && await hashFile(previous).catch(() => null) === sha) {
+            await fs.mkdir(path.dirname(target), { recursive: true });
+            linked = await fs.link(previous, target).then(() => true, () => false);
+          }
+          if (!linked) await copyEntry(entry.source, target);
+          backupPngs.set(sha, target);
+        } else {
+          await copyEntry(entry.source, target);
+        }
         manifest.files.push({
           path: entry.relative,
           bytes: (await fs.stat(target)).size,
@@ -590,8 +611,18 @@ export async function listBackups({
 async function pruneBackups(backupDir, retention, { keep } = {}) {
   if (!(await exists(backupDir))) return;
   const backups = await listBackups({ env: { BACKUP_DIR: backupDir } });
-  for (const backup of backups.slice(retention)) {
-    if (backup.id === keep) continue;
+  if (backups.length <= retention) return;
+  const newest = backups.find(backup => backup.id === keep) ?? backups[0];
+  const recent = [newest, ...backups.filter(backup => backup !== newest)];
+  const retained = new Set(recent.slice(0, retention === 3 ? 2 : retention));
+  if (retention === 3) {
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Yekaterinburg", year: "numeric", month: "2-digit", day: "2-digit" });
+    const currentDay = day.format(new Date(newest.createdAt));
+    const older = recent.slice(2);
+    retained.add(older.find(backup => day.format(new Date(backup.createdAt)) !== currentDay) ?? older.at(-1));
+  }
+  for (const backup of backups) {
+    if (retained.has(backup)) continue;
     await fs.rm(backup.backupPath, { recursive: true, force: true });
   }
 }

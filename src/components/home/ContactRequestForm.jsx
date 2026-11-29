@@ -50,6 +50,7 @@ export default function ContactRequestForm() {
     setErrors(nextErrors);
     setStatus('');
     if (Object.keys(nextErrors).length) {
+      trackEvent('form-invalid', { operation: 'contact' });
       (nextErrors.name
         ? nameRef
         : nextErrors.contact
@@ -81,7 +82,7 @@ export default function ContactRequestForm() {
         payload,
         file ? [file] : []
       );
-      const result = await submitLeadRequest(payload, file);
+      const result = await submitLeadRequest(payload, file, { operation: 'contact' });
       setSuccess(true);
       const receipt = result.requestId ? `Заявка № ${result.requestId}. ` : '';
       setStatus(
@@ -112,7 +113,7 @@ export default function ContactRequestForm() {
   if (success)
     return (
       <p
-        className="home-contact-form__success"
+        className="home-contact-form__success ym-hide-content"
         role="status"
         tabIndex={-1}
         ref={statusRef}
@@ -123,7 +124,7 @@ export default function ContactRequestForm() {
 
   return (
     <form
-      className="home-contact-form"
+      className="home-contact-form ym-hide-content"
       onSubmit={submit}
       noValidate
       aria-label="Заявка на связь"

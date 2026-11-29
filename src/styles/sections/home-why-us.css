@@ -60,7 +60,7 @@
   color: var(--primary-dark);
 }
 .home-why__icon-label {
-  width: min(1400px, calc(100% - 90px));
+  width: min(var(--content-max-width), calc(100% - 2 * max(45px, var(--content-gutter))));
   margin: 0 auto 12px;
 }
 .home-why__icon-heading {
@@ -141,7 +141,7 @@
     padding: 16px 0 28px;
   }
   .home-why__icon-label {
-    width: calc(100% - 24px);
+    width: calc(100% - 2 * var(--content-gutter));
   }
   .home-why__icon-heading h2 {
     font-size: var(--text-card-title);

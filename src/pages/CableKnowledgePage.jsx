@@ -1,3 +1,4 @@
+import { trackEvent } from '../lib/analytics.js';
 import { SearchableSiteSelect as SiteSelect } from '../components/ui/SiteSelect';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -120,6 +121,7 @@ export default function CableKnowledgePage({
                   : 'Исходная марка кабеля'
           }
           onChange={(value) => {
+            if (mode === 'analogs') trackEvent('service-action', { operation: 'analog-search' });
             setInput(value);
             setLimit(24);
           }}
@@ -429,7 +431,6 @@ export default function CableKnowledgePage({
                       <tr>
                         <th>Марка</th>
                         <th>Конструкция и назначение</th>
-                        <th>Документ</th>
                         <th>Каталог</th>
                       </tr>
                     </thead>
@@ -448,16 +449,7 @@ export default function CableKnowledgePage({
                             </td>
                             <td>{entry.description}</td>
                             <td>
-                              <a
-                                href={entry.source}
-                                target="_blank"
-                                rel="noreferrer"
-                              >
-                                Изготовитель ↗
-                              </a>
-                            </td>
-                            <td>
-                              <Link to={catalogSearchUrl(mark)}>
+                              <Link to={catalogSearchUrl(mark)} onClick={() => trackEvent('service-action', { operation: 'analog-catalog' })}>
                                 Найти позиции
                               </Link>
                             </td>
