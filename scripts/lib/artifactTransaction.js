@@ -2,6 +2,7 @@
 // версий, если любой шаг замены завершился ошибкой.
 
 import fs from 'fs/promises';
+import { randomUUID } from 'node:crypto';
 import path from 'path';
 
 async function installAtomicDirectory(stagedPath, targetPath, transactionId, releaseName) {
@@ -24,14 +25,24 @@ async function installAtomicDirectory(stagedPath, targetPath, transactionId, rel
     await fs.chmod(stagedPath, 0o711);
   }
   await fs.rename(stagedPath, releasePath);
-  await fs.symlink(
-    path.relative(path.dirname(targetPath), releasePath),
-    temporaryLink
-  );
+  let linkCreated = false;
   try {
+    await fs.symlink(
+      path.relative(path.dirname(targetPath), releasePath),
+      temporaryLink
+    );
+    linkCreated = true;
     await fs.rename(temporaryLink, targetPath);
   } catch (error) {
-    await fs.rm(temporaryLink, { force: true }).catch(() => {});
+    if (linkCreated) await fs.rm(temporaryLink, { force: true }).catch(() => {});
+    try {
+      await fs.rename(releasePath, stagedPath);
+    } catch (cleanupError) {
+      throw new AggregateError(
+        [error, cleanupError],
+        `Не удалось опубликовать и вернуть в staging выпуск ${releasePath}.`
+      );
+    }
     throw error;
   }
   return { releasePath };
@@ -111,7 +122,7 @@ async function installStagedPath(stagedPath, targetPath, mode) {
 }
 
 export async function commitArtifactBatch(artifacts = []) {
-  const transactionId = `${process.pid}-${Date.now()}`;
+  const transactionId = randomUUID();
   const records = [];
 
   for (const artifact of artifacts) {

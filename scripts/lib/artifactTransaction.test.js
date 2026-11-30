@@ -1,6 +1,6 @@
 // Проверки безопасной замены набора артефактов импорта.
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
@@ -121,6 +121,27 @@ describe('commitArtifactBatch', () => {
       fs.readFile(path.join(targetDir, 'sitemap.xml'), 'utf8')
     ).resolves.toBe(firstRelease);
     expect((await fs.lstat(targetDir)).isSymbolicLink()).toBe(true);
+  });
+
+  it('returns an unpublished release to staging when creating its pointer fails', async () => {
+    const root = await createTempDir();
+    const stagedPath = path.join(root, 'staging');
+    const targetPath = path.join(root, 'catalog-current');
+    await fs.mkdir(stagedPath);
+    await fs.writeFile(path.join(stagedPath, 'products.json'), '[]');
+    const symlink = vi.spyOn(fs, 'symlink')
+      .mockRejectedValueOnce(new Error('Synthetic pointer failure'));
+    try {
+      await expect(
+        commitArtifactBatch([{ stagedPath, targetPath, atomicDirectory: true }])
+      ).rejects.toThrow('Synthetic pointer failure');
+    } finally {
+      symlink.mockRestore();
+    }
+
+    await expect(fs.readFile(path.join(stagedPath, 'products.json'), 'utf8')).resolves.toBe('[]');
+    await expect(fs.readdir(path.join(root, '.catalog-current-releases'))).resolves.toEqual([]);
+    await expect(fs.lstat(targetPath)).rejects.toMatchObject({ code: 'ENOENT' });
   });
 
   it('проверяет наличие всех staged файлов до замены', async () => {
