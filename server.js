@@ -2172,28 +2172,32 @@ export function createApp({
           );
         }
 
-        const exceedsStock = catalogItems.find((item) => {
-          const product = byId.get(Number(item.id));
-          return (
+        const quantitiesById = new Map();
+        for (const { id, quantity } of catalogItems) {
+          const productId = Number(id);
+          quantitiesById.set(productId, (quantitiesById.get(productId) ?? 0) + Number(quantity));
+        }
+
+        for (const [id, quantity] of quantitiesById) {
+          const product = byId.get(id);
+          if (
             product?.stock != null &&
             Number.isFinite(Number(product.stock)) &&
-            Number(item.quantity) > Number(product.stock)
-          );
-        });
-        if (exceedsStock) {
-          const product = byId.get(Number(exceedsStock.id));
-          return sendFormErrorResponse(
-            res,
-            formResponseStartedAt,
-            formResponseDelayMs,
-            `Изменился остаток: ${product.title || exceedsStock.title}. Доступно ${product.stock} ${product.unit || exceedsStock.unit}. Обновите корзину и проверьте количество.`,
-            400
-          );
+            quantity - Number(product.stock) > Number.EPSILON * quantity
+          ) {
+            const item = catalogItems.find((entry) => Number(entry.id) === id);
+            return sendFormErrorResponse(
+              res,
+              formResponseStartedAt,
+              formResponseDelayMs,
+              `Изменился остаток: ${product.title || item.title}. Доступно ${product.stock} ${product.unit || item.unit}. Обновите корзину и проверьте количество.`,
+              400
+            );
+          }
         }
 
         const quoteItems = rawItems.map((item) => {
-          if (item.manual || !(Number(item.id) > 0)) return item;
-          const product = byId.get(Number(item.id));
+          const product = item.manual ? undefined : byId.get(Number(item.id));
           return {
             ...item,
             price: product?.price ?? 0,
