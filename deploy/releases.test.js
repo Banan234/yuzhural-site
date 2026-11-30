@@ -159,3 +159,35 @@ it('wrapper loads the requested environment, passes names without secret values,
   expect(calls).not.toContain('synthetic-only');
   expect(calls).toContain('node scripts/monitorHealth.js');
 });
+
+it('validates a staged Caddyfile before replacing the service configuration', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'caddy-install-test-'));
+  roots.push(root);
+  const calls = path.join(root, 'sudo-calls');
+  await fs.writeFile(
+    path.join(root, 'sudo'),
+    `#!/bin/bash
+printf '%s\\n' "$*" >> "$FAKE_CALLS"
+case "$1:$2" in
+  mktemp:*) printf '/etc/caddy/Caddyfile.new.synthetic\\n';;
+  caddy:validate) exit 1;;
+esac
+`,
+    { mode: 0o755 }
+  );
+
+  const result = spawnSync(
+    'bash',
+    [path.join(source, 'install-caddy-config.sh'), root],
+    {
+      env: { ...process.env, PATH: root + ':' + process.env.PATH, FAKE_CALLS: calls },
+      encoding: 'utf8',
+    }
+  );
+  expect(result.status).toBe(1);
+  const commands = await fs.readFile(calls, 'utf8');
+  expect(commands).toContain(
+    'caddy validate --config /etc/caddy/Caddyfile.new.synthetic --adapter caddyfile'
+  );
+  expect(commands).not.toMatch(/^(mv|systemctl) /m);
+});
