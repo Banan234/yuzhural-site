@@ -62,7 +62,9 @@ jobs:
 
       - name: Validate operational scripts
         run: |
-          bash -n deploy/*.sh
+          for script in deploy/*.sh; do
+            bash -n "$script"
+          done
           npm run monitor:health -- --help
 
       - name: Install Playwright browsers
