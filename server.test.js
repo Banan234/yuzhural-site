@@ -2642,6 +2642,21 @@ describe('POST /api/quote', () => {
     expect(sendMailMock).not.toHaveBeenCalled();
   });
 
+  it('returns a generic JSON error when a request body cannot be parsed', async () => {
+    const res = await postJsonTo(
+      baseUrl,
+      '/api/quote',
+      '{"comment": "private-test-value",'
+    );
+
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({
+      ok: false,
+      message: 'Не удалось прочитать JSON запроса.',
+    });
+    expect(sendMailMock).not.toHaveBeenCalled();
+  });
+
   it('413 при превышении транспортного лимита JSON body', async () => {
     const res = await postJson('/api/quote', {
       ...validPayload,

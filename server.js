@@ -1368,10 +1368,15 @@ export function createApp({
   app.use('/api/marks', compression());
   app.use(express.json({ limit: MAX_QUOTE_PAYLOAD_BYTES }));
   app.use((err, req, res, next) => {
-    if (err && err.type === 'entity.too.large') {
+    if (err?.type === 'entity.too.large') {
       return res
         .status(413)
         .json({ ok: false, message: messages.errors.api.payloadTooLarge });
+    }
+    if (err?.type === 'entity.parse.failed') {
+      return res
+        .status(400)
+        .json({ ok: false, message: 'Не удалось прочитать JSON запроса.' });
     }
     return next(err);
   });
