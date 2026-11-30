@@ -3,7 +3,7 @@
 import { createHash } from 'crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { constants, promises as fs } from 'fs';
+import { constants, createReadStream, promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 
@@ -67,7 +67,7 @@ const isCableProjectFile = relative => cableProjectPaths.some(name =>
 function parseRetention(value) {
   const parsed = Number(value);
   return Number.isFinite(parsed) && parsed > 0
-    ? Math.min(Math.floor(parsed), 365)
+    ? Math.max(1, Math.min(Math.floor(parsed), 365))
     : DEFAULT_RETENTION;
 }
 
@@ -99,8 +99,9 @@ async function exists(target) {
 }
 
 async function hashFile(filePath) {
-  const contents = await fs.readFile(filePath);
-  return createHash('sha256').update(contents).digest('hex');
+  const hash = createHash('sha256');
+  for await (const chunk of createReadStream(filePath)) hash.update(chunk);
+  return hash.digest('hex');
 }
 
 async function collectFiles(source, relative = '') {
@@ -126,21 +127,10 @@ async function collectFiles(source, relative = '') {
   return files;
 }
 
-async function copyEntry(source, target) {
+async function copyBackupFile(source, target) {
   const stat = await fs.lstat(source);
-  if (stat.isSymbolicLink() || (!stat.isFile() && !stat.isDirectory())) {
+  if (!stat.isFile()) {
     throw new Error(`Недопустимый тип файла backup: ${source}`);
-  }
-  if (stat.isDirectory()) {
-    await fs.mkdir(target, { recursive: true });
-    const entries = await fs.readdir(source, { withFileTypes: true });
-    for (const entry of entries) {
-      await copyEntry(
-        path.join(source, entry.name),
-        path.join(target, entry.name)
-      );
-    }
-    return;
   }
 
   await fs.mkdir(path.dirname(target), { recursive: true });
@@ -205,9 +195,6 @@ async function createBackupUnlocked({
       .replace(/\.\d{3}Z$/, '')}-${process.pid}`;
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw new Error('Некорректный id backup.');
   const backupPath = path.join(config.backupDir, id);
-  if (await exists(backupPath)) {
-    throw new Error(`Резервная копия уже существует: ${backupPath}`);
-  }
 
   const manifest = {
     version: 2,
@@ -217,7 +204,15 @@ async function createBackupUnlocked({
     missing: [],
   };
 
-  await fs.mkdir(backupPath, { recursive: true, mode: 0o700 });
+  await fs.mkdir(config.backupDir, { recursive: true, mode: 0o700 });
+  try {
+    await fs.mkdir(backupPath, { mode: 0o700 });
+  } catch (error) {
+    if (error.code === 'EEXIST')
+      throw new Error(`Резервная копия уже существует: ${backupPath}`, { cause: error });
+    throw error;
+  }
+
   try {
     const backupPngs = new Map();
     for (const backup of (await listBackups({ env, projectPath })).reverse()) {
@@ -294,10 +289,10 @@ async function createBackupUnlocked({
             await fs.mkdir(path.dirname(target), { recursive: true });
             linked = await fs.link(previous, target).then(() => true, () => false);
           }
-          if (!linked) await copyEntry(entry.source, target);
+          if (!linked) await copyBackupFile(entry.source, target);
           backupPngs.set(sha, target);
         } else {
-          await copyEntry(entry.source, target);
+          await copyBackupFile(entry.source, target);
         }
         manifest.files.push({
           path: entry.relative,
@@ -361,12 +356,12 @@ export async function readBackupManifest(backupPath) {
 
 export async function verifyBackup(backupPath) {
   const manifest = await readBackupManifest(backupPath);
+  const root = await fs.realpath(backupPath);
   const errors = [];
   for (const entry of manifest.files) {
-    const filePath = path.join(backupPath, entry.path);
+    const filePath = path.join(root, entry.path);
     try {
       const real = await fs.realpath(filePath);
-      const root = await fs.realpath(backupPath);
       if (!real.startsWith(root + path.sep)) throw new Error('Путь вне backup');
       const stat = await fs.lstat(filePath);
       if (!stat.isFile()) throw new Error('Необычный файл');
@@ -445,7 +440,7 @@ export async function restoreBackup(
     // Only listed, verified files are copied; no unlisted payload is installed.
     for (const entry of manifest.files) {
       const target = path.join(stage, entry.path);
-      await copyEntry(path.join(backupPath, entry.path), target);
+      await copyBackupFile(path.join(backupPath, entry.path), target);
       if (
         (await fs.stat(target)).size !== entry.bytes ||
         (await hashFile(target)) !== entry.sha256
@@ -461,7 +456,7 @@ export async function restoreBackup(
         const from = path.join(stage, 'catalog-release', source);
         if (await exists(from)) {
           await fs.rm(path.join(stage, target), { force: true });
-          await copyEntry(from, path.join(stage, target));
+          await copyBackupFile(from, path.join(stage, target));
         }
       }
     }
@@ -534,7 +529,7 @@ export async function restoreBackup(
           ]);
         const cableRoot = path.join(stage, cablePrefix);
         for (const { path: relative } of manifest.files.filter(entry => isCableClaim(entry.path)))
-          await copyEntry(path.join(stage, relative), path.join(cableRoot, 'data', relative));
+          await copyBackupFile(path.join(stage, relative), path.join(cableRoot, 'data', relative));
         const products = JSON.parse(await fs.readFile(path.join(stagedRelease, 'products.json'), 'utf8'));
         const { profiles } = await loadCableApprovalProfiles(cableRoot, policy.registry);
         await migrateCablePaymentAliases(cableRoot, products, readCableCatalogProfile, profiles,

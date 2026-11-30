@@ -38,6 +38,21 @@ describe('backupData', () => {
     await rm(projectPath, { recursive: true, force: true });
   });
 
+  it('retains at least the newly verified backup for a positive fractional retention', async () => {
+    const projectPath = await mkdtemp(path.join(os.tmpdir(), 'yuzhural-backup-'));
+    try {
+      await mkdir(path.join(projectPath, 'data'));
+      await writeFile(path.join(projectPath, 'data', 'products.json'), '[1]');
+      const options = { projectPath, env: { BACKUP_RETENTION: '0.5' } };
+
+      const result = await createBackup({ ...options, backupId: 'current' });
+      expect((await verifyBackup(result.backupPath)).ok).toBe(true);
+      expect((await listBackups(options)).map(({ id }) => id)).toEqual(['current']);
+    } finally {
+      await rm(projectPath, { recursive: true, force: true });
+    }
+  });
+
   it('восстанавливает кабельные файлы на чистой копии и сохраняет отличающиеся действующие файлы', async () => {
     const temp = await mkdtemp(path.join(os.tmpdir(), 'yuzhural-cable-backup-'));
     const source = path.join(temp, 'source');
