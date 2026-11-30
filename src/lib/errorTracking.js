@@ -30,7 +30,7 @@ const EMAIL_RE =
 const PHONE_RE =
   /(^|[^\dA-Za-z])((?:\+?7|8)?[\s(.-]*[3-9]\d{2}[\s).(-]*\d{3}[\s.-]*\d{2}[\s.-]*\d{2})(?!\d)/g;
 const SENSITIVE_QUERY_PARAM_RE =
-  /([?&;])([^=&#;\s]*(?:email|e-?mail|phone|tel|telephone|mobile|whatsapp|telegram)[^=&#;\s]*=)([^&#;\s]*)/gi;
+  /([?&;])([^=&#;\s]*(?:email|e-?mail|phone|tel|telephone|mobile|whatsapp|telegram|token|secret|password|submissionid)[^=&#;\s]*=)([^&#;\s]*)/gi;
 const SENSITIVE_KEYS = new Set([
   'attachment',
   'attachments',
@@ -40,6 +40,8 @@ const SENSITIVE_KEYS = new Set([
   'contactemail',
   'contactphone',
   'cookie',
+  'contactname',
+  'customername',
   'dsn',
   'email',
   'mail',
@@ -50,6 +52,8 @@ const SENSITIVE_KEYS = new Set([
   'phone',
   'phonenumber',
   'secret',
+  'submissionid',
+  'previoussubmissionid',
   'tel',
   'telegram',
   'telephone',
@@ -92,6 +96,7 @@ function isSensitiveSentryKey(key) {
 export function redactSentryString(value) {
   return String(value)
     .replace(SENSITIVE_QUERY_PARAM_RE, `$1$2${REDACTED}`)
+    .replace(/\bBearer[ \t]+[A-Za-z0-9._~+\/-]+=*/gi, `Bearer ${REDACTED}`)
     .replace(EMAIL_RE, REDACTED)
     .replace(PHONE_RE, `$1${REDACTED}`);
 }
@@ -137,14 +142,14 @@ export function sanitizeSentryValue(value, depth = 0, seen = new WeakSet()) {
       .map((item) => sanitizeSentryValue(item, depth + 1, seen));
   }
 
-  const result = {};
-  for (const [key, item] of Object.entries(value)) {
-    const safeKey = redactSentryString(key);
-    result[safeKey] = isSensitiveSentryKey(key)
-      ? REDACTED
-      : sanitizeSentryValue(item, depth + 1, seen);
-  }
-  return result;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, item]) => [
+      redactSentryString(key),
+      isSensitiveSentryKey(key)
+        ? REDACTED
+        : sanitizeSentryValue(item, depth + 1, seen),
+    ])
+  );
 }
 
 export function sanitizeSentryEvent(event) {

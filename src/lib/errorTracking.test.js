@@ -59,6 +59,8 @@ describe('errorTracking Sentry sanitizers', () => {
           Authorization: 'Bearer secret',
         },
         source: 'QuoteForm.submit',
+        previousSubmissionId: 'original-request-proof',
+        message: 'Authorization: Bearer invalid-example-proof',
       },
     });
 
@@ -66,6 +68,8 @@ describe('errorTracking Sentry sanitizers', () => {
     expect(sanitized.extra.contactPhone).toBe('[redacted]');
     expect(sanitized.extra.headers.Authorization).toBe('[redacted]');
     expect(sanitized.extra.source).toBe('QuoteForm.submit');
+    expect(sanitized.extra.previousSubmissionId).toBe('[redacted]');
+    expect(sanitized.extra.message).toBe('Authorization: Bearer [redacted]');
   });
 
   it('редактирует PII внутри обычных строк', () => {
