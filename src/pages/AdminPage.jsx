@@ -6,6 +6,7 @@ import '../styles/admin.css';
 const tabs = [
   ['overview', 'Обзор'],
   ['requests', 'Заявки'],
+  ['chats', 'Чаты'],
   ['products', 'Товары'],
   ['imports', 'Импорт прайса'],
   ['analytics', 'Аналитика'],
@@ -52,6 +53,147 @@ function Field({ label, ...props }) {
     </label>
   );
 }
+const chatLabel = (chat) =>
+  chat.customerName || chat.customerPhone || 'Посетитель';
+
+function ChatThread({ id, api, list, onReply }) {
+  const [thread, setThread] = useState(null);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setError('');
+    api(`chats/${id}`, { signal: controller.signal })
+      .then(setThread)
+      .catch((error) => {
+        if (!controller.signal.aborted) setError(error.message);
+      });
+    return () => controller.abort();
+  }, [id, list]);
+
+  async function reply(event) {
+    event.preventDefault();
+    if (sending || !message.trim()) return;
+    setSending(true);
+    setError('');
+    try {
+      const result = await api(`chats/${id}/reply`, {
+        method: 'POST',
+        body: JSON.stringify({ message: message.trim() }),
+      });
+      setMessage('');
+      setThread((current) => ({ ...current, ...result }));
+      onReply(id, result);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <section className="admin-panel" aria-label="История диалога">
+      {error && (
+        <p className="admin-error" role="alert">
+          {error}
+        </p>
+      )}
+      {!thread && !error && <p role="status">Загружаем переписку…</p>}
+      {thread && (
+        <>
+          <h2>{chatLabel(thread)}</h2>
+          {thread.customerName && thread.customerPhone && (
+            <p>
+              <a href={`tel:${thread.customerPhone}`}>{thread.customerPhone}</a>
+            </p>
+          )}
+          <ol className="admin-chat-messages">
+            {thread.messages.map((item) => (
+              <li key={item.id} data-role={item.role}>
+                <strong>
+                  {item.role === 'customer'
+                    ? 'Клиент'
+                    : item.role === 'manager'
+                      ? 'Менеджер'
+                      : 'Автоответ'}
+                </strong>
+                <time dateTime={item.createdAt}>{date(item.createdAt)}</time>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <form onSubmit={reply}>
+            <Field
+              label="Ответ клиенту"
+              multiline="true"
+              rows={3}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              maxLength={list.maxMessageLength}
+              disabled={sending}
+              required
+            />
+            <button disabled={sending || !message.trim()}>
+              {sending ? 'Отправляем…' : 'Отправить ответ'}
+            </button>
+          </form>
+        </>
+      )}
+    </section>
+  );
+}
+
+function AdminChats({ data, api }) {
+  const [chatId, setChatId] = useState(null);
+  const [recentReplies, setRecentReplies] = useState({});
+  function markReplied(id, result) {
+    const latest = result.messages.at(-1);
+    setRecentReplies((replies) => ({ ...replies, [id]: latest }));
+  }
+  return (
+    <div className="admin-split">
+      <section className="admin-panel" aria-label="Список диалогов">
+        {data.items.length === 0 && <p>Обращений пока нет.</p>}
+        {data.items.map((chat) => {
+          const reply = recentReplies[chat.id];
+          const recentlyAnswered = reply && reply.createdAt >= chat.updatedAt;
+          return (
+            <button
+              type="button"
+              key={chat.id}
+              className="admin-list-row"
+              aria-expanded={chatId === chat.id}
+              onClick={() => setChatId(chat.id)}
+            >
+              <span>
+                <strong>{chatLabel(chat)}</strong>
+                {recentlyAnswered ? reply.text.slice(0, 160) : chat.lastMessage}
+              </span>
+              <span>
+                {chat.awaitingReply && !recentlyAnswered && (
+                  <span className="admin-badge">Ждёт ответа</span>
+                )}
+                <time dateTime={chat.updatedAt}>{date(chat.updatedAt)}</time>
+              </span>
+            </button>
+          );
+        })}
+      </section>
+      {chatId && (
+        <ChatThread
+          key={chatId}
+          id={chatId}
+          api={api}
+          list={data}
+          onReply={markReplied}
+        />
+      )}
+    </div>
+  );
+}
+
 export default function AdminPage() {
   useSEO({ title: 'Панель управления — ЮУЭК', noindex: true });
   useEffect(pauseReplayOnPrivateRoute, []);
@@ -248,7 +390,7 @@ export default function AdminPage() {
               aria-current={tab === key ? 'page' : undefined}
               onClick={() => changeTab(key)}
             >
-              <span aria-hidden="true">{['◫', '☷', '▦', '↻', '▤'][i]}</span>
+              <span aria-hidden="true">{['◫', '☷', '◌', '▦', '↻', '▤'][i]}</span>
               {label}
             </button>
           ))}
@@ -362,6 +504,7 @@ export default function AdminPage() {
             </section>
           </>
         )}
+        {data && tab === 'chats' && <AdminChats data={data} api={api} />}
         {data && tab === 'requests' && (
           <div className={selected ? 'admin-split' : ''}>
             <section className="admin-panel">

@@ -1372,6 +1372,8 @@ export function createApp({
   app.use('/api/admin', createAdminRouter({
     env,
     store: adminStore,
+    chatStore,
+    maxChatMessageLength: MAX_CHAT_MESSAGE_LENGTH,
     readFailures: (since) => adminStore.readApiFailures(since, analyticsStartedAt)
       .catch(() => null),
   }));

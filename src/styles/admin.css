@@ -580,3 +580,34 @@
   width: 100%;
   height: auto;
 }
+
+.admin-chat-messages {
+  display: grid;
+  gap: 10px;
+  max-height: 50vh;
+  overflow: auto;
+  list-style: none;
+  padding: 0;
+}
+
+.admin-chat-messages li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  overflow-wrap: anywhere;
+}
+
+.admin-chat-messages li[data-role='manager'] {
+  background: #e3f2fc;
+}
+
+.admin-chat-messages time,
+.admin-list-row time {
+  display: block;
+  font-size: 12px;
+}
+
+.admin-chat-messages p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
