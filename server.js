@@ -99,11 +99,13 @@ const MAX_VK_CALLBACK_PUBLIC_PROBE_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const QUOTE_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 const LEAD_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 const CHAT_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
+const CHAT_READ_RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const BOT_FORM_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const PRODUCT_API_RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
 const QUOTE_RATE_LIMIT = 12;
 const LEAD_RATE_LIMIT = 30;
 const CHAT_RATE_LIMIT = 60;
+const CHAT_READ_RATE_LIMIT = 300;
 const BOT_FORM_RATE_LIMIT = 5;
 const PRODUCT_API_RATE_LIMIT = 3_000;
 const MAX_LEAD_NAME_LENGTH = 120;
@@ -268,21 +270,16 @@ async function flushPendingManagerNotificationsUnlocked({
   vkBridge,
   loggerImpl = logger,
 }) {
-  if (!conversationId || !chatStore || !vkBridge?.isConfigured?.()) {
-    return 0;
-  }
-
   const pendingMessages =
     await chatStore.getPendingCustomerMessages(conversationId);
   let deliveredCount = 0;
 
   for (const { conversation, message } of pendingMessages) {
     try {
-      const customerMessages = conversation.messages.filter(
+      const firstCustomerMessage = conversation.messages.find(
         (entry) => entry.role === 'customer'
       );
-      const isConversationStart =
-        customerMessages.length > 0 && customerMessages[0].id === message.id;
+      const isConversationStart = firstCustomerMessage?.id === message.id;
       const notification = isConversationStart
         ? await vkBridge.notifyConversationCreated(conversation)
         : await vkBridge.notifyCustomerMessage(conversation, message);
@@ -1137,6 +1134,7 @@ export function createApp({
   quoteRateLimitOptions,
   leadRateLimitOptions,
   chatRateLimitOptions,
+  chatReadRateLimitOptions,
   botRateLimitOptions,
   productApiRateLimitOptions,
   env = process.env,
@@ -1285,6 +1283,14 @@ export function createApp({
     ...sharedFormRateLimitOptions,
     ...chatRateLimitOptions,
   });
+  const chatReadRateLimiter = rateLimit({
+    windowMs: CHAT_READ_RATE_LIMIT_WINDOW_MS,
+    // An open widget polls 30 times a minute. Keep polling separate from writes.
+    limit: CHAT_READ_RATE_LIMIT,
+    message: chatRateLimitMessage,
+    ...sharedFormRateLimitOptions,
+    ...chatReadRateLimitOptions,
+  });
   const productApiRateLimiter = rateLimit({
     windowMs: PRODUCT_API_RATE_LIMIT_WINDOW_MS,
     limit: PRODUCT_API_RATE_LIMIT,
@@ -1352,6 +1358,10 @@ export function createApp({
   );
   app.use((req, res, next) => {
     res.setHeader('Permissions-Policy', API_PERMISSIONS_POLICY);
+    next();
+  });
+  app.use('/api/chat', (req, res, next) => {
+    res.set('Cache-Control', 'no-store');
     next();
   });
   app.use('/api/products', compression());
@@ -1529,57 +1539,61 @@ export function createApp({
     }
   });
 
-  app.get('/api/chat/conversations/:conversationId', async (req, res) => {
-    try {
-      const { conversationId } = req.params;
-      const token = getChatTokenFromRequest(req);
+  app.get(
+    '/api/chat/conversations/:conversationId',
+    chatReadRateLimiter,
+    async (req, res) => {
+      try {
+        const { conversationId } = req.params;
+        const token = getChatTokenFromRequest(req);
 
-      if (!token) {
-        return res.status(404).json({
-          ok: false,
-          message: messages.errors.api.chatNotFound,
-        });
-      }
+        if (!token) {
+          return res.status(404).json({
+            ok: false,
+            message: messages.errors.api.chatNotFound,
+          });
+        }
 
-      const conversation =
-        await app.locals.chatStore.getConversationForCustomer(
+        const conversation =
+          await app.locals.chatStore.getConversationForCustomer(
+            conversationId,
+            token
+          );
+
+        if (!conversation) {
+          return res.status(404).json({
+            ok: false,
+            message: messages.errors.api.chatNotFound,
+          });
+        }
+
+        await flushPendingManagerNotifications({
           conversationId,
-          token
-        );
-
-      if (!conversation) {
-        return res.status(404).json({
-          ok: false,
-          message: messages.errors.api.chatNotFound,
+          chatStore: app.locals.chatStore,
+          vkBridge: app.locals.vkBridge,
         });
-      }
 
-      await flushPendingManagerNotifications({
-        conversationId,
-        chatStore: app.locals.chatStore,
-        vkBridge: app.locals.vkBridge,
-      });
+        const refreshedConversation =
+          await app.locals.chatStore.getConversationForCustomer(
+            conversationId,
+            token
+          );
 
-      const refreshedConversation =
-        await app.locals.chatStore.getConversationForCustomer(
-          conversationId,
-          token
+        return res.json({
+          ok: true,
+          role: 'customer',
+          conversation: refreshedConversation || conversation,
+        });
+      } catch (error) {
+        logger.error('chat.conversation.read_failed', { err: error });
+        return createChatErrorResponse(
+          res,
+          messages.errors.api.chatLoadFailed,
+          error
         );
-
-      return res.json({
-        ok: true,
-        role: 'customer',
-        conversation: refreshedConversation || conversation,
-      });
-    } catch (error) {
-      logger.error('chat.conversation.read_failed', { err: error });
-      return createChatErrorResponse(
-        res,
-        messages.errors.api.chatLoadFailed,
-        error
-      );
+      }
     }
-  });
+  );
 
   app.post(
     '/api/chat/conversations',

@@ -3143,6 +3143,7 @@ describe('chat conversations API', () => {
         '/api/chat/conversations',
         validChatPayload
       );
+      expect(createRes.headers.get('cache-control')).toBe('no-store');
       const created = await createRes.json();
 
       const customerRes = await fetch(
@@ -3153,6 +3154,7 @@ describe('chat conversations API', () => {
           },
         }
       );
+      expect(customerRes.headers.get('cache-control')).toBe('no-store');
       const customerData = await customerRes.json();
 
       expect(customerRes.status).toBe(200);
@@ -3188,6 +3190,39 @@ describe('chat conversations API', () => {
           conversationMessageId: 702,
         })
       );
+    });
+  });
+
+  it('limits chat polling before reading storage and preserves the write quota', async () => {
+    const chatStore = createInMemoryChatStore();
+    const readConversation = vi.spyOn(chatStore, 'getConversationForCustomer');
+    const app = createTestApp({
+      chatStore,
+      chatReadRateLimitOptions: { limit: 1 },
+      chatRateLimitOptions: { limit: 1 },
+    });
+    const created = await chatStore.createConversation({
+      initialMessage: 'Есть ли кабель?',
+    });
+
+    await withTestServer(app, async (localBaseUrl) => {
+      const route = `/api/chat/conversations/${created.conversation.id}`;
+      const headers = { Authorization: `Bearer ${created.customerToken}` };
+
+      expect((await fetch(localBaseUrl + route, { headers })).status).toBe(200);
+      const readsBeforeLimit = readConversation.mock.calls.length;
+      const limited = await fetch(localBaseUrl + route, { headers });
+      expect(limited.status).toBe(429);
+      expect(limited.headers.get('cache-control')).toBe('no-store');
+      expect(readConversation).toHaveBeenCalledTimes(readsBeforeLimit);
+
+      const posted = await postJsonTo(
+        localBaseUrl,
+        `${route}/messages`,
+        { message: 'Нужно 400 метров' },
+        { headers }
+      );
+      expect(posted.status).toBe(200);
     });
   });
 
