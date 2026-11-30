@@ -4,7 +4,8 @@
 # ---------- 1. Зависимости (всё, включая dev) ----------
 # Отдельный слой ускоряет повторные сборки: при правке кода без изменения
 # package*.json npm ci не перезапускается.
-ARG NODE_VERSION=24.22.1
+ARG NODE_VERSION=24.22.3
+ARG NGINX_BASE_VERSION=1.30.8
 FROM node:${NODE_VERSION}-slim AS deps
 USER node
 WORKDIR /home/node
@@ -95,7 +96,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
 CMD ["node", "server.js"]
 
 # ---------- 5. Brotli и headers-more модули под точную версию nginx ----------
-FROM nginx:1.30.6-alpine AS brotli-builder
+FROM nginx:${NGINX_BASE_VERSION}-alpine AS brotli-builder
 RUN apk add --no-cache --virtual .brotli-build-deps \
     build-base \
     cmake \
@@ -134,7 +135,7 @@ RUN set -eux; \
     cp objs/ngx_http_brotli_filter_module.so objs/ngx_http_brotli_static_module.so objs/ngx_http_headers_more_filter_module.so /tmp/nginx-modules/
 
 # ---------- 6. Nginx со статикой и прокси на API ----------
-FROM nginx:1.30.6-alpine AS web
+FROM nginx:${NGINX_BASE_VERSION}-alpine AS web
 RUN apk add --no-cache curl \
     && apk upgrade --no-cache libxslt zlib
 COPY --from=brotli-builder /tmp/nginx-modules/ /etc/nginx/modules/

@@ -97,9 +97,10 @@ describe('Dockerfile', () => {
   it('uses an installed HTTP client for web healthcheck', () => {
     const source = readFileSync('Dockerfile', 'utf8');
     const webStage = source.slice(
-      source.indexOf('FROM nginx:1.30.6-alpine AS web')
+      source.indexOf('FROM nginx:${NGINX_BASE_VERSION}-alpine AS web')
     );
 
+    expect(source).toContain('FROM nginx:${NGINX_BASE_VERSION}-alpine AS web');
     expect(webStage).toContain('RUN apk add --no-cache curl');
     expect(webStage).toContain(
       'CMD curl -fsS http://127.0.0.1/healthz || exit 1'
@@ -110,7 +111,7 @@ describe('Dockerfile', () => {
   it('builds and loads nginx hardening and brotli dynamic modules', () => {
     const source = readFileSync('Dockerfile', 'utf8');
 
-    expect(source).toContain('FROM nginx:1.30.6-alpine AS brotli-builder');
+    expect(source).toContain('FROM nginx:${NGINX_BASE_VERSION}-alpine AS brotli-builder');
     expect(source).toContain(
       'curl -fsSL -o nginx.tar.gz "https://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz"'
     );
