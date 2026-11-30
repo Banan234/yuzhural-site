@@ -68,8 +68,12 @@ ENV NODE_ENV=production \
 # Disable retry-based package download reuse until the APT security update is installed.
 RUN apt-get -o Acquire::Retries=0 update \
     && apt-get -o Acquire::Retries=0 install -y --no-install-recommends --only-upgrade apt libapt-pkg6.0 \
+    && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
+# Runtime operational commands use npm. Update its bundled dependencies as well.
+RUN npm install --global --ignore-scripts --no-audit --no-fund npm@11.21.3 \
+    && npm cache clean --force
 
 COPY package.json package-lock.json ./
 COPY --from=prod-deps /home/node/app/node_modules ./node_modules
@@ -137,7 +141,7 @@ RUN set -eux; \
 # ---------- 6. Nginx со статикой и прокси на API ----------
 FROM nginx:${NGINX_BASE_VERSION}-alpine AS web
 RUN apk add --no-cache curl \
-    && apk upgrade --no-cache libxslt zlib
+    && apk upgrade --no-cache libxml2 libxslt zlib
 COPY --from=brotli-builder /tmp/nginx-modules/ /etc/nginx/modules/
 RUN { \
       echo 'load_module modules/ngx_http_brotli_filter_module.so;'; \
