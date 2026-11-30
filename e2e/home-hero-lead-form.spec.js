@@ -5,9 +5,12 @@ import { expectFieldError } from './helpers/assertions.js';
 const PHONE_INPUT = '+7 (900) 123-45-67';
 const PHONE_PAYLOAD = '+79001234567';
 
+const contactSection = (page) =>
+  page.getByRole('region', { name: 'Не тратьте время на поиски' });
+
 async function openContactForm(page) {
   await page.goto('/');
-  const form = page.getByRole('form', { name: /заявка на связь/i });
+  const form = contactSection(page).getByRole('form', { name: /заявка на связь/i });
   await expect(form).toBeVisible();
   await expect(form.locator('button[type="submit"]')).toHaveAccessibleName(
     /\S/
@@ -78,7 +81,7 @@ for (const channel of ['phone', 'email']) {
       await form.getByRole('textbox', { name: /email/i }).fill(contact);
     }
     await form.locator('button[type="submit"]').click();
-    await expect(page.getByRole('status')).toContainText(contact);
+    await expect(contactSection(page).getByRole('status')).toContainText(contact);
     expect(payload).toMatchObject({
       name: 'Иван Петров',
       contactChannel: channel,
@@ -119,6 +122,6 @@ test('home contact form preserves fields and allows retry after backend failure'
     PHONE_INPUT
   );
   await expect(form.getByRole('checkbox', { name: /согласи/i })).toBeChecked();
-  await expect(page.getByRole('status')).toHaveCount(0);
+  await expect(contactSection(page).getByRole('status')).toHaveCount(0);
   await expect(submit).toBeEnabled();
 });
