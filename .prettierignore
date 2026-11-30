@@ -4,3 +4,22 @@ dist
 node_modules
 index.html
 public/product
+
+# Не переписывать утверждённые входы и журналы, содержание которых сверяется по SHA-256.
+/cable-image-style.json
+/assets/cable-style-reference/
+/data/cable-approved-results/
+/data/product-image-metadata/
+/shared/generatedProductImages.json
+
+# Локальные отчёты и сформированные файлы каталога.
+/outputs/
+/output/
+/data/catalog-current
+/data/.catalog-current-releases/
+/data/public/
+/data/public-current
+/data/.public-current-releases/
+/data/.runtime-public-stage-*/
+/data/products.json
+/data/productRegistry.json
