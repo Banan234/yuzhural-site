@@ -1,3 +1,5 @@
+throw new Error('Исторический сценарий генерации отключён. Используйте images:cables:sku или рабочую галерею.');
+
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

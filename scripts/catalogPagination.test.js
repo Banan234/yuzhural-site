@@ -8,7 +8,7 @@ it('writes finite SSR pages, isolates pending/query URLs, and removes obsolete p
   const outputDir = await fs.mkdtemp(
     path.join(os.tmpdir(), 'catalog-pagination-')
   );
-  const products = Array.from({ length: 57 }, (_, i) => ({
+  const products = Array.from({ length: 61 }, (_, i) => ({
     id: i + 1,
     slug: `fixture-${i + 1}`,
     title: `Fixture ${i + 1}`,
@@ -16,7 +16,7 @@ it('writes finite SSR pages, isolates pending/query URLs, and removes obsolete p
     stock: 20,
     unit: 'м',
   }));
-  const pending = { id: 58, slug: 'pending-fixture', dataStatus: 'pending' };
+  const pending = { id: 62, slug: 'pending-fixture', dataStatus: 'pending' };
   const template =
     '<html><head><script type="module" src="/assets/app.js"></script></head><body><div id="root"></div></body></html>';
   const options = {
@@ -33,16 +33,16 @@ it('writes finite SSR pages, isolates pending/query URLs, and removes obsolete p
       options
     );
     expect(pages.map((p) => p.ids)).toEqual([
-      products.slice(0, 28).map((p) => p.id),
-      products.slice(28, 56).map((p) => p.id),
-      [57],
+      products.slice(0, 30).map((p) => p.id),
+      products.slice(30, 60).map((p) => p.id),
+      [61],
     ]);
     const page2 = await fs.readFile(
       path.join(outputDir, 'catalog/page-2.html'),
       'utf8'
     );
     expect(page2).toContain('/catalog/?page=2');
-    expect(page2).toContain('href="/product/fixture-29"');
+    expect(page2).toContain('href="/product/fixture-31"');
     expect(page2).not.toContain('href="/product/fixture-1"');
     expect(page2).not.toContain('data-client-render="true"');
     expect(page2).not.toContain('pending-fixture');
@@ -53,7 +53,7 @@ it('writes finite SSR pages, isolates pending/query URLs, and removes obsolete p
     expect(query).toContain('noindex,follow');
     expect(query).toContain('data-client-render="true"');
     expect(query).not.toContain('rel="canonical"');
-    await prerenderCatalogRelease(template, products.slice(0, 28), options);
+    await prerenderCatalogRelease(template, products.slice(0, 30), options);
     await expect(
       fs.access(path.join(outputDir, 'catalog/page-2.html'))
     ).rejects.toThrow();

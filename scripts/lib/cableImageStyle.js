@@ -487,7 +487,7 @@ export async function generateCableStyleDraft({
   const { style = await loadCableImageStyle(root), bindings, registry: snapshotRegistry, approvals: cachedApprovals } =
     previewSnapshot ?? {};
   if (!Object.values(requestOptions ?? {}).some(Boolean) && !profile && !visualKey) {
-    const existing = await findExistingCatalogCable({ root, catalog, style, bindings, registry: cachedApprovals?.registry ?? snapshotRegistry });
+    const existing = await findExistingCatalogCable({ root, catalog, bindings, registry: cachedApprovals?.registry ?? snapshotRegistry });
     if (existing) {
       if (approvedSha && approvedSha !== existing.sha256)
         throw cableReviewError('NEEDS_REVIEW: existing binding requires reconciliation: ' + sku);

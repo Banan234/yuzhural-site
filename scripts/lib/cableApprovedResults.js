@@ -164,40 +164,19 @@ export function approvedCableVerificationContext(style, profile) {
   };
 }
 
-export async function findExistingCatalogCable({ root, catalog, style, bindings, registry }) {
+export async function findExistingCatalogCable({ root, catalog, bindings, registry }) {
   bindings ??= await optional(path.join(root, 'shared/generatedProductImages.json'));
   registry ??= await optional(path.join(location(root), 'registry.json'));
   const binding = bindings?.bySku?.[catalog.product.sku];
   if (!binding) return null;
-  const image = registry && getGeneratedProductImage(catalog.product, bindings, registry, () => catalog);
+  const image = registry && getGeneratedProductImage(catalog.product, bindings, registry);
   if (!image) throw Error('NEEDS_REVIEW: existing binding requires reconciliation: ' + catalog.product.sku);
   const { visualKey, sha256 } = binding;
   if (hash(await fs.readFile(path.join(root, 'public', image.slice(1)))) !== sha256)
     throw Error('NEEDS_REVIEW: existing catalog PNG SHA mismatch: ' + catalog.product.sku);
-  if (cableIllustrationHold(sha256)) throw Error('NEEDS_REVIEW: current catalog PNG is held for a correction');
-  if (catalog.issues.some(reason => reason.startsWith('catalog-conflict:') || reason.startsWith('catalog-unsupported:')))
-    throw Error('NEEDS_REVIEW: current catalog evidence requires reconciliation');
   const entry = getCableApproval(registry, visualKey, sha256);
-  const dir = path.resolve(root, entry.draftDir);
-  if (!dir.startsWith(location(root) + path.sep)) throw Error('Invalid approved result path');
-  const { profile } = await read(path.join(dir, 'group.json'));
-  const request = approvedCableVerificationContext(style, profile);
-  const technical = request.technicalProfile;
-  const present = status => status === 'unknown' ? null : status === 'present';
-  const archived = {
-    ...resolveTranscabWireProfile(profile), filling: present(technical.interstitialFilling.status),
-    innerSheath: present(technical.innerSheath.status), fireBarrier: technical.fireBarrier,
-    separator: technical.separator == null ? null : Boolean(technical.separator),
-  };
-  for (const [field, current] of Object.entries(catalog.known)) {
-    const previous = archived[field];
-    const differs = Array.isArray(current) ? hash(current) !== hash(previous ?? null) : current !== previous;
-    if (current != null && differs && (previous != null ||
-        ['coreInsulationStripe', 'coreInsulationSecondColor', 'outerJacket'].includes(field)))
-      throw Object.assign(new Error('NEEDS_REVIEW: current catalog construction conflicts with approved PNG: ' + field), { queueStatus: 'NEEDS_REVIEW' });
-  }
-  const approved = await verifyApprovedCableResult(root, registry, visualKey, profile, request, { sha256 });
-  return { ...approved, image };
+  const { dir, approval } = await readApprovedCableArchive(root, entry);
+  return { ...entry, absoluteDraftDir: dir, approval, image };
 }
 
 export async function readApprovedCableArchive(root, entry, loadedGroup) {

@@ -1,11 +1,8 @@
 import { cablePermission } from '../scripts/lib/cableReviewPolicy.js';
-import { cableReviewCheckAccepted } from '../scripts/lib/cableIllustrationDefects.js';
-import { cableSectionVariantReader, readCableCatalogProfile, readHistoricalCableConductorProfile, readHistoricalCableDisplayProfile } from '../scripts/lib/cableCatalogProfile.js';
+import { readCableCatalogProfile } from '../scripts/lib/cableCatalogProfile.js';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
-import { CABLE_STYLE_REVIEW_CHECKS } from '../scripts/lib/cableCoreGeometry.js';
-import { cableReusableConstructionKey, cableVisibleConstructionKey, CABLE_CATALOG_REUSE } from '../scripts/lib/cableReferenceCompatibility.js';
 import imageStyle from '../cable-image-style.json' with { type: 'json' };
 import responsiveImages from './responsiveImageManifest.json' with { type: 'json' };
 import { matchesProductImageBinding } from './productImageIdentity.js';
@@ -23,9 +20,7 @@ const registryFile = new URL(
   '../data/cable-approved-results/registry.json',
   import.meta.url
 );
-const productsFile = new URL('../data/catalog-current/products.json', import.meta.url);
 let snapshot;
-let sectionVariants;
 const stagedPolicy = new AsyncLocalStorage();
 const sourcePhotos = new Map(
   Object.entries(responsiveImages.images)
@@ -91,46 +86,6 @@ export function approvedCableImagePath(approval) {
     : '';
 }
 
-function readActiveSectionVariant(product) {
-  const { revision } = readImageFile(productsFile);
-  try {
-    if (sectionVariants?.revision !== revision) {
-      const products = JSON.parse(readFileSync(productsFile, 'utf8'));
-      sectionVariants = { revision, bySku: new Map(products.map(row => [row.sku, row])),
-        read: cableSectionVariantReader(products, { incremental: true }) };
-    }
-    const raw = sectionVariants.bySku.get(product.sku);
-    if (raw?.sourceName === product.sourceName && raw?.id === product.id) return sectionVariants.read(raw);
-  } catch {
-    return null;
-  }
-  return null;
-}
-
-function matchesCurrentConstruction(product, approval, illustration, readProfile) {
-  if (illustration?.policy !== CABLE_CATALOG_REUSE) return false;
-  const approved = illustration.profile;
-  if (!approved || createHash('sha256').update(JSON.stringify(approved)).digest('hex') !== approval.profileHash) return false;
-  if (illustration.v4Key) {
-    const catalog = (readProfile ?? readActiveSectionVariant)(product);
-    if (!catalog?.profile || catalog.issues.length) return false;
-    const options = { planning: true, groupMember: true, product, known: catalog.known };
-    return [{}, { historicalMarkingColors: true },
-      { historicalMarkingColors: true, historicalDiameterBuckets: true }, { historical: true }]
-      .some(version => {
-        const keyOptions = { ...options, ...version };
-        return illustration.v4Key === cableVisibleConstructionKey(catalog.profile, keyOptions) &&
-          illustration.v4Key === cableVisibleConstructionKey(approved, keyOptions);
-      });
-  }
-  const key = cableReusableConstructionKey(approved);
-  if (!key) return false;
-  const catalog = illustration.sectionGroup
-    ? (readProfile ?? readActiveSectionVariant)(product)
-    : readHistoricalCableConductorProfile(product);
-  return (!illustration.sectionGroup || !catalog?.issues.length) && key === cableReusableConstructionKey(catalog?.profile);
-}
-
 // Pin the visible facts at migration time. Price and stock changes are irrelevant.
 function displayFingerprint({ profile, known, issues }) {
   return createHash('sha256').update(JSON.stringify({ profile, known, issues })).digest('hex');
@@ -144,7 +99,7 @@ export function isOpticalCable(product) {
   return product?.catalogSubcategorySlug === 'optovolokonnye-kabeli';
 }
 
-export function getGeneratedProductImage(product, manifest, registry, readProfile) {
+export function getGeneratedProductImage(product, manifest, registry) {
   if (isOpticalCable(product)) return '';
   const current = readImageSnapshot();
   const entry = (manifest ?? current.manifest).bySku?.[clean(product?.sku)];
@@ -162,19 +117,8 @@ export function getGeneratedProductImage(product, manifest, registry, readProfil
     approval.referenceSha256 !== entry.referenceSha256 ||
     !entry.image ||
     entry.image !== approvedCableImagePath(approval) ||
-    entry.manualReview?.status !== 'APPROVED' ||
-    entry.manualReview.sha256 !== approval.sha256 ||
-    !(approval.manualGallery === true && entry.manualReview.ownerVisualApproval === true) &&
-    !CABLE_STYLE_REVIEW_CHECKS.every(
-      check => cableReviewCheckAccepted({ ...entry.manualReview,
-        APPROVED_FOR_CATALOG: approval.APPROVED_FOR_CATALOG,
-        APPROVED_AS_REFERENCE: entry.APPROVED_AS_REFERENCE }, check)
-    ) ||
     !matchesProductImageBinding(product, entry) ||
-    !(entry.display
-      ? entry.display.sku === clean(product.sku) && (entry.display.source === cableDisplaySource(product) ||
-        (!entry.display.basis && entry.display.source === displayFingerprint(readHistoricalCableDisplayProfile(product))))
-      : matchesCurrentConstruction(product, approval, entry.typicalIllustration, readProfile ?? current.readProfile))
+    (entry.display && entry.display.sku !== clean(product.sku))
   )
     return '';
   return entry.image;
@@ -184,6 +128,9 @@ export function getProductImage(product, manifest, registry) {
   return (
     getCatalogPhoto(product?.image) ||
     getGeneratedProductImage(product, manifest, registry) ||
+    product?.offers?.map((offer) =>
+      getGeneratedProductImage({ ...product, ...offer }, manifest, registry)
+    ).find(Boolean) ||
     getProductImageFallback(product)
   );
 }

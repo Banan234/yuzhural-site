@@ -11,7 +11,7 @@ import { loadCableApprovalProfiles } from './lib/cableApprovedResults.js';
 
 const read = file => fs.readFile(file, 'utf8').then(JSON.parse);
 
-import { cableSectionVariantReader, readCableCatalogProfile, readHistoricalCableDisplayProfile, CATALOG_CABLE_VERSION } from './lib/cableCatalogProfile.js';
+import { readCableCatalogProfile, readHistoricalCableDisplayProfile, CATALOG_CABLE_VERSION } from './lib/cableCatalogProfile.js';
 import { cableReusableConstructionKey, CABLE_CATALOG_REUSE, cableSharedVisualKey, CABLE_SHARED_VISUAL_REUSE, cableSchematicSignature, CABLE_SCHEMATIC_REUSE, isExactCableImageReuseCompatible } from './lib/cableReferenceCompatibility.js';
 import { classifyPracticalCableVisualProduct } from './lib/familyVisualRules.js';
 import rules from '../data/cableVisualClassificationRules.json' with { type: 'json' };
@@ -98,7 +98,6 @@ export async function normalizeCableDisplayBindings({ products, mapping, registr
   const rows = Map.groupBy(products, product => product.sku);
   if (mapping.displayVersion === 1) {
     const next = { ...mapping, bySku: { ...mapping.bySku } };
-    const readProfile = cableSectionVariantReader(products);
     const archiveKeys = new Map(approvalProfiles.filter(({ key }) => key).map(({ entry, key }) => [entry, key]));
     const rejected = {};
     const hashes = new Map();
@@ -110,7 +109,7 @@ export async function normalizeCableDisplayBindings({ products, mapping, registr
       if (rows.get(sku).length !== 1) throw Error('Ambiguous assigned SKU: ' + sku);
       const source = cableDisplaySource(product);
       if (source === entry.display.source) continue;
-      const image = getGeneratedProductImage(product, mapping, registry, readProfile);
+      const image = getGeneratedProductImage(product, mapping, registry);
       if (!image) continue;
       const oldKey = cableReusableConstructionKey(readHistoricalCableDisplayProfile(product).profile);
       const currentKey = cableReusableConstructionKey(readCableCatalogProfile(product).profile);
@@ -131,7 +130,7 @@ export async function normalizeCableDisplayBindings({ products, mapping, registr
         continue;
       }
       next.bySku[sku] = { ...entry, display: { ...entry.display, source } };
-      if (getGeneratedProductImage(product, next, registry, readProfile) !== image)
+      if (getGeneratedProductImage(product, next, registry) !== image)
         throw Error('Display migration changed assignment: ' + sku);
       migrated++;
     }

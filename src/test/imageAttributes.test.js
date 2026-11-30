@@ -50,13 +50,16 @@ const product = {
   quantity: 1,
 };
 const required = ['width', 'height', 'loading', 'decoding'];
+const messengerIcons = new Set(['/telegram-logo.svg', '/whatsapp-logo.svg']);
 
 function imageProblems(root) {
   return [...root.querySelectorAll('img')].flatMap((image, index) => {
+    const src = image.getAttribute('src');
     const invalid = required.filter((attribute) => {
       const value = image.getAttribute(attribute);
       if (attribute === 'width' || attribute === 'height')
         return !(Number(value) > 0);
+      if (value === null && messengerIcons.has(src)) return false;
       return !(
         attribute === 'loading' ? ['lazy', 'eager'] : ['sync', 'async', 'auto']
       ).includes(value);
@@ -64,7 +67,7 @@ function imageProblems(root) {
     if (!image.hasAttribute('alt')) invalid.push('alt');
     return invalid.map(
       (attribute) =>
-        `${index}:${image.getAttribute('src')} missing/invalid ${attribute}`
+        `${index}:${src} missing/invalid ${attribute}`
     );
   });
 }

@@ -461,7 +461,7 @@ export async function applyApprovedBindingPatches({
         if (changedSkus.has(sku)) throw Error('SKU occurs in multiple assignments: ' + sku);
         changedSkus.add(sku);
         next.bySku[sku] = after;
-        if (getGeneratedProductImage(productsBySku.get(sku), next, registry, snapshot.readProfile) !== after.image)
+        if (getGeneratedProductImage(productsBySku.get(sku), next, registry) !== after.image)
           throw Error('Catalog image approval or construction mismatch: ' + sku);
       }
       const destination = path.join(root, 'public', patch.changes[0].after.image.slice(1));
@@ -492,7 +492,7 @@ export async function applyApprovedBindingPatches({
         projectRoot: root,
         productsPath: path.join(stage, 'products.json'),
         publicDir: path.join(stage, 'public'),
-        policy: { manifest: next, registry, readProfile: snapshot.readProfile },
+        policy: { manifest: next, registry },
       });
       stagedMapping = bindingFile + '.staged';
       await atomic(stagedMapping, next);

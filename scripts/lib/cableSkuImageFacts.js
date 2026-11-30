@@ -77,7 +77,7 @@ export async function loadCableImageCatalog(root) {
     }),
   ]);
   const readProfile = cableSectionVariantReader(products, { incremental: true });
-  const cards = await withCatalogImagePolicy({ manifest: bindings, registry, readProfile }, () =>
+  const cards = await withCatalogImagePolicy({ manifest: bindings, registry }, () =>
     createCatalogStore({
       productsFile,
       overridesFile,
@@ -101,7 +101,7 @@ export async function loadCableImageCatalog(root) {
       const facts = readCableSkuImageFacts(product, card, binding, overrides ?? {});
       item.hasPhoto = facts.hasPhoto;
       item.generatedImage = binding?.kind === 'generated-illustration'
-        ? getGeneratedProductImage(product, bindings, registry, readProfile) : '';
+        ? getGeneratedProductImage(product, bindings, registry) : '';
       item.constructionKey = item.issues.length ? null : cableReusableConstructionKey(item.profile);
       item.disposition = !card ? 'hidden' : facts.protected
         ? 'protected' : binding ? 'assigned' : 'free';
