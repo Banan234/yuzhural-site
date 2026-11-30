@@ -2501,7 +2501,8 @@ export function createApp({
           kind: 'lead',
           consent: consentEvidence,
           submissionId,
-          previousRequestId: req.body.previousRequestId,
+          previousRequestId: previousPhone ? req.body.previousRequestId : undefined,
+          previousSubmissionId: previousPhone ? req.body.previousSubmissionId : undefined,
           payload: {
             phone: normalizedPhone,
             email: contactEmail,

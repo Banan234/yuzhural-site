@@ -78,6 +78,7 @@ export default function HeroLeadForm({
   const [previousPhone, setPreviousPhone] = useState(
     draftRef?.current?.previousPhone || ''
   );
+  const previousSubmissionId = useRef(draftRef?.current?.previousSubmissionId);
   const sentFormRef = useRef(null);
   const [requestId, setRequestId] = useState(
     draftRef?.current?.requestId || ''
@@ -124,6 +125,7 @@ export default function HeroLeadForm({
             file,
             submission: submissionRef.current,
             previousPhone,
+            previousSubmissionId: previousSubmissionId.current,
             requestId,
             renderedAt: renderedAtRef.current,
           };
@@ -151,7 +153,7 @@ export default function HeroLeadForm({
       const result = await promise;
       if (draftRef?.current?.submission === submission) draftRef.current = null;
       if (!mountedRef.current) return;
-      sentFormRef.current = snapshot;
+      sentFormRef.current = { ...snapshot, submissionId: submission?.id };
       setRequestId(result.requestId || '');
       setConfirmedSummary(result.quoteSummary || null);
       setIsSubmitted(true);
@@ -382,6 +384,7 @@ export default function HeroLeadForm({
           payload.previousPhone = previousPhone;
           payload.previousRequestId =
             submissionRef.current.previousRequestId || requestId;
+          payload.previousSubmissionId = previousSubmissionId.current;
         }
         if (draftRef)
           draftRef.current = {
@@ -389,6 +392,7 @@ export default function HeroLeadForm({
             file,
             submission: submissionRef.current,
             previousPhone,
+            previousSubmissionId: previousSubmissionId.current,
             requestId,
             renderedAt: renderedAtRef.current,
           };
@@ -468,6 +472,7 @@ export default function HeroLeadForm({
               className="button-secondary"
               onClick={() => {
                 setPreviousPhone(submittedPhone);
+                previousSubmissionId.current = sentFormRef.current.submissionId;
                 setForm({
                   ...sentFormRef.current.form,
                   phone: submittedPhone,

@@ -233,7 +233,7 @@ test('reopening during upload waits for the existing request and supports number
       await new Promise((resolve) => {
         release = resolve;
       });
-    await route.fulfill({ json: { ok: true } });
+    await route.fulfill({ json: { ok: true, requestId: 'YUEK-123456789ABC' } });
   });
   const dialog = await openHeaderCallback(page);
   await dialog.getByLabel('Ваш телефон').fill(phone);
@@ -253,7 +253,7 @@ test('reopening during upload waits for the existing request and supports number
   expect(payloads).toHaveLength(1);
   release();
   await expect(dialog.getByRole('status')).toContainText(phone);
-  await dialog.getByRole('button', { name: 'Исправить номер' }).click();
+  await dialog.getByRole('button', { name: 'Изменить заявку' }).click();
   await expect(dialog.getByLabel('Ваш телефон')).toBeFocused();
   await dialog.getByLabel('Ваш телефон').fill('+7 (900) 999-88-77');
   await dialog.getByLabel(/Даю согласие/).check();
@@ -264,6 +264,8 @@ test('reopening during upload waits for the existing request and supports number
   expect(payloads).toHaveLength(2);
   expect(payloads[1]).toMatchObject({
     previousPhone: phone,
+    previousRequestId: 'YUEK-123456789ABC',
+    previousSubmissionId: payloads[0].submissionId,
     phone: '+7 (900) 999-88-77',
   });
   expect(payloads[1].submissionId).not.toBe(payloads[0].submissionId);
