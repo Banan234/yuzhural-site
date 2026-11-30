@@ -8,6 +8,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   acquirePriceSource,
   resolvePriceSourceSelection,
+  resolveRemotePriceUrl,
+  fetchPriceWithTimeout,
 } from './priceSource.js';
 
 const temporaryDirectories = [];
@@ -128,5 +130,40 @@ describe('acquirePriceSource', () => {
       sizeBytes: contents.length,
     });
     expect(JSON.stringify(result.metadata)).not.toContain('secret');
+  });
+});
+
+describe('HTTPS transport for the supplier price', () => {
+  it('only selects a secure spreadsheet from a source page upgraded to HTTPS', async () => {
+    const result = await resolveRemotePriceUrl('http://example.test/prices/', 1000, {
+      fetchImpl: async (url) =>
+        new URL(url).protocol === 'http:'
+          ? Response.redirect('https://example.test/prices/', 302)
+          : new Response(
+              '<a href="http://example.test/insecure.xls">Прайс</a>' +
+              '<a href="https://example.test/current.xls">Прайс</a>'
+            ),
+    });
+    expect(result).toBe('https://example.test/current.xls');
+  });
+
+  it('does not follow a redirect that would move an upgraded connection back to HTTP', async () => {
+    const visited = [];
+    await expect(
+      fetchPriceWithTimeout('http://example.test/price.xls', 1000, {
+        fetchImpl: async (url) => {
+          visited.push(url);
+          const secure = new URL(url).protocol === 'https:';
+          return Response.redirect(
+            secure ? 'http://example.test/fallback.xls' : 'https://example.test/price.xls',
+            302
+          );
+        },
+      })
+    ).rejects.toMatchObject({ retryable: false });
+    expect(visited).toEqual([
+      'http://example.test/price.xls',
+      'https://example.test/price.xls',
+    ]);
   });
 });

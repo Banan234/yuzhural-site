@@ -45,7 +45,7 @@ export function parsePriceDownloadMaxBytes(value) {
     return DEFAULT_PRICE_DOWNLOAD_MAX_BYTES;
   }
 
-  return Math.floor(parsed);
+  return Math.max(1, Math.floor(parsed));
 }
 
 function formatBytes(value) {
@@ -121,8 +121,14 @@ function normalizeRemoteUrl(
     );
   }
 
-  const sameHost =
-    url.hostname.toLowerCase() === trusted.hostname.toLowerCase();
+  const sameHost = url.hostname.toLowerCase() === trusted.hostname.toLowerCase();
+  if (sameHost && trusted.protocol === 'https:' && url.protocol !== 'https:') {
+    throw new PriceDownloadError(
+      `Запрещено понижать HTTPS-соединение источника прайса: ${safeRemoteUrlLabel(url.href)}`,
+      { retryable: false }
+    );
+  }
+
   const sameOrigin = url.origin === trusted.origin;
   const upgradesToHttps =
     allowHttpsUpgrade &&
@@ -133,13 +139,6 @@ function normalizeRemoteUrl(
   if (!sameHost || (!sameOrigin && !upgradesToHttps)) {
     throw new PriceDownloadError(
       `Ссылка прайса должна оставаться на исходном хосте (${trusted.host}): ${safeRemoteUrlLabel(url.href)}`,
-      { retryable: false }
-    );
-  }
-
-  if (trusted.protocol === 'https:' && url.protocol !== 'https:') {
-    throw new PriceDownloadError(
-      `Запрещено понижать HTTPS-соединение источника прайса: ${safeRemoteUrlLabel(url.href)}`,
       { retryable: false }
     );
   }
@@ -187,7 +186,7 @@ async function fetchPriceSourceResponse(
     try {
       currentUrl = normalizeRemoteUrl(
         new URL(location, currentUrl).href,
-        trustedSourceUrl
+        currentUrl
       ).href;
     } catch (error) {
       if (error instanceof PriceDownloadError) throw error;
@@ -214,7 +213,8 @@ export function extractSpreadsheetUrlFromHtml(
   trustedSourceUrl = null
 ) {
   const hrefRe = /href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
-  const candidates = [];
+  let bestUrl = '';
+  let bestScore = -Infinity;
   let match;
 
   while ((match = hrefRe.exec(html))) {
@@ -261,14 +261,20 @@ export function extractSpreadsheetUrlFromHtml(
     if (snippet.includes('price')) score += 15;
     if (hrefLower.includes('price') || hrefLower.includes('pric')) score += 10;
 
-    candidates.push({ url: resolvedUrl, score });
+    if (score > bestScore) {
+      bestScore = score;
+      bestUrl = resolvedUrl;
+    }
   }
 
-  candidates.sort((left, right) => right.score - left.score);
-  return candidates[0]?.url || '';
+  return bestUrl;
 }
 
 async function readResponseBodyWithLimit(response, url, maxBytes, controller) {
+  const contentLength = Number(response.headers.get('content-length'));
+  if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+    throw createPriceDownloadLimitError(url, contentLength, maxBytes, 'Content-Length');
+  }
   if (!response.body) {
     return Buffer.alloc(0);
   }
@@ -286,15 +292,11 @@ async function readResponseBodyWithLimit(response, url, maxBytes, controller) {
       totalBytes += value.byteLength;
       recordImportEvent('download-progress', { bytes: totalBytes });
       if (totalBytes > maxBytes) {
-        controller.abort(
-          createPriceDownloadLimitError(url, totalBytes, maxBytes, 'скачано')
+        const error = createPriceDownloadLimitError(
+          url, totalBytes, maxBytes, 'скачано'
         );
-        throw createPriceDownloadLimitError(
-          url,
-          totalBytes,
-          maxBytes,
-          'скачано'
-        );
+        controller.abort(error);
+        throw error;
       }
 
       chunks.push(Buffer.from(value));
@@ -328,21 +330,6 @@ async function fetchRemoteTextWithTimeout(
       );
     }
 
-    const contentLengthHeader = response.headers.get('content-length');
-    const contentLength = Number(contentLengthHeader);
-    if (
-      contentLengthHeader &&
-      Number.isFinite(contentLength) &&
-      contentLength > maxBytes
-    ) {
-      throw createPriceDownloadLimitError(
-        url,
-        contentLength,
-        maxBytes,
-        'Content-Length'
-      );
-    }
-
     const body = await readResponseBodyWithLimit(
       response,
       url,
@@ -362,6 +349,7 @@ async function fetchRemoteTextWithTimeout(
     return { text, finalUrl };
   } finally {
     clearTimeout(timer);
+    controller.abort();
   }
 }
 
@@ -391,19 +379,6 @@ export async function fetchPriceWithTimeout(
       );
     }
 
-    const contentLengthHeader = response.headers.get('content-length');
-    if (contentLengthHeader) {
-      const contentLength = Number(contentLengthHeader);
-      if (Number.isFinite(contentLength) && contentLength > maxBytes) {
-        throw createPriceDownloadLimitError(
-          url,
-          contentLength,
-          maxBytes,
-          'Content-Length'
-        );
-      }
-    }
-
     const buffer = await readResponseBodyWithLimit(
       response,
       url,
@@ -422,6 +397,7 @@ export async function fetchPriceWithTimeout(
     return returnMetadata ? { buffer, downloadUrl: finalUrl } : buffer;
   } finally {
     clearTimeout(timer);
+    controller.abort();
   }
 }
 
@@ -461,7 +437,7 @@ export async function resolveRemotePriceUrl(
   const spreadsheetUrl = extractSpreadsheetUrlFromHtml(
     html,
     pageUrl,
-    sourceUrl
+    pageUrl
   );
   if (!spreadsheetUrl) {
     throw new PriceDownloadError(
