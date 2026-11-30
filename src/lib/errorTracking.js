@@ -1,4 +1,5 @@
 // Файл лениво инициализирует Sentry/GlitchTip и буферизует ошибки до готовности SDK.
+import { deferAfterBootstrap } from './deferAfterBootstrap.js';
 
 // Тонкая обёртка над @sentry/react с тем же контрактом, что и analytics.js:
 // без VITE_SENTRY_DSN всё превращается в no-op и SDK даже не загружается
@@ -186,20 +187,6 @@ function lightweightIntegrations(defaultIntegrations = []) {
           .includes(name)
       )
   );
-}
-
-function deferAfterBootstrap(callback) {
-  const scheduleIdle =
-    window.requestIdleCallback ||
-    ((idleCallback) => window.setTimeout(idleCallback, 1200));
-  const schedule = () => scheduleIdle(callback, { timeout: 3000 });
-
-  if (document.readyState === 'complete') {
-    window.setTimeout(schedule, 0);
-    return;
-  }
-
-  window.addEventListener('load', schedule, { once: true });
 }
 
 // Инициализация. Идемпотентна: повторный вызов отдаёт тот же promise,

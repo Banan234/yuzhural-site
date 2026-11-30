@@ -1,3 +1,4 @@
+import { escapeHtml } from '../shared/escapeHtml.js';
 import { prepareProductDetail } from '../lib/productPresentation.js';
 import { groupProductOffers } from '../shared/productOffers.js';
 import { getImageVariants } from '../lib/responsiveImages.js';
@@ -617,14 +618,7 @@ export function validatePrerenderProducts(
   return products;
 }
 
-export function escapeHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
+export { escapeHtml } from '../shared/escapeHtml.js';
 
 export function buildMetaTags({
   title,

@@ -1,3 +1,4 @@
+import { deferAfterBootstrap } from './deferAfterBootstrap.js';
 import { analyticsPath, safeEventParams } from './analyticsEvents.js';
 import { recordDiagnosticAction, clearDiagnosticActions } from './errorTracking.js';
 // Файл инкапсулирует Яндекс.Метрику и превращает события в no-op без настроенного счётчика.
@@ -86,20 +87,6 @@ function bindConsentListener() {
   window.addEventListener('storage', (event) => {
     if (event.key === COOKIE_CONSENT_COOKIE) sync(event);
   });
-}
-
-function deferAfterBootstrap(callback) {
-  const scheduleIdle =
-    window.requestIdleCallback ||
-    ((idleCallback) => window.setTimeout(idleCallback, 1200));
-  const schedule = () => scheduleIdle(callback, { timeout: 3000 });
-
-  if (document.readyState === 'complete') {
-    window.setTimeout(schedule, 0);
-    return;
-  }
-
-  window.addEventListener('load', schedule, { once: true });
 }
 
 function sendEvent(id, name, params) {

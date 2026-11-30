@@ -1,3 +1,4 @@
+import { escapeHtml } from './shared/escapeHtml.js';
 import { searchCatalogByTask } from './lib/catalogTaskSearch.js';
 import { analyticsDay } from './lib/adminAnalytics.js';
 import { createAdminStore } from './lib/adminStore.js';
@@ -156,15 +157,6 @@ function isBotSubmission(req) {
     typeof body.company_website === 'string' &&
     body.company_website.trim()
   );
-}
-
-function escapeHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 }
 
 // На POST-эндпоинтах принимаем только JSON. Без Content-Type: application/json

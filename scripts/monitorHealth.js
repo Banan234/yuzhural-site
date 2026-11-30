@@ -1,4 +1,5 @@
 // Файл проверяет доступность production-сервиса и уведомляет о переходах состояния.
+import { parseBoolean } from '../shared/parseBoolean.js';
 
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -22,15 +23,6 @@ function parseNonNegativeInteger(value, fallback, max = 10) {
   return Number.isFinite(parsed) && parsed >= 0
     ? Math.min(Math.floor(parsed), max)
     : fallback;
-}
-
-function parseBoolean(value, fallback = false) {
-  if (value == null || value === '') return fallback;
-  if (typeof value === 'boolean') return value;
-  const normalized = String(value).trim().toLowerCase();
-  if (['1', 'true', 'yes', 'on'].includes(normalized)) return true;
-  if (['0', 'false', 'no', 'off'].includes(normalized)) return false;
-  return fallback;
 }
 
 function resolvePath(projectPath, value, fallback) {

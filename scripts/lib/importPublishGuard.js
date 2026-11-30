@@ -1,4 +1,5 @@
 // Файл решает, можно ли публиковать результат импорта прайса без ручного подтверждения.
+import { parseBoolean } from '../../shared/parseBoolean.js';
 
 const DEFAULT_PUBLISH_GUARD = Object.freeze({
   enabled: true,
@@ -23,15 +24,6 @@ function parseNonNegativeNumber(value, fallback) {
 function parseNonNegativeInteger(value, fallback) {
   const parsed = parseNonNegativeNumber(value, fallback);
   return Math.floor(parsed);
-}
-
-function parseBoolean(value, fallback) {
-  if (value == null || value === '') return fallback;
-  if (typeof value === 'boolean') return value;
-  const normalized = String(value).trim().toLowerCase();
-  if (['1', 'true', 'yes', 'on'].includes(normalized)) return true;
-  if (['0', 'false', 'no', 'off'].includes(normalized)) return false;
-  return fallback;
 }
 
 export function normalizePublishGuardConfig(config = {}) {

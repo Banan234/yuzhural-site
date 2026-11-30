@@ -1,4 +1,5 @@
 // Геометрические оценки отделены от условий реальной погрузки и тарифа перевозчика.
+import { decimalParts as dimensionParts } from '../../shared/decimalParts.js';
 export function positiveNumber(value, { zero = false } = {}) {
   if (String(value ?? '').trim() === '') return null;
   const number = Number(String(value).replace(',', '.'));
@@ -84,18 +85,6 @@ export function calculateShipment(packages) {
 }
 // Compare entered decimal dimensions exactly. Binary division can turn
 // 1.2 / 0.4 into 2.9999999999999996 and incorrectly discard an entire row.
-function dimensionParts(value) {
-  const [base, exponent = '0'] = String(value).toLowerCase().split('e');
-  const [whole, fraction = ''] = base.split('.');
-  let digits = BigInt(whole + fraction);
-  let scale = fraction.length - Number(exponent);
-  if (scale < 0) {
-    digits *= 10n ** BigInt(-scale);
-    scale = 0;
-  }
-  return { digits, scale };
-}
-
 function completePlaces(span, size) {
   const a = dimensionParts(span),
     b = dimensionParts(size);
