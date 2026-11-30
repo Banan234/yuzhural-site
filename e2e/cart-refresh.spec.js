@@ -63,7 +63,7 @@ function noHydrationErrors(page) {
   return errors;
 }
 
-test('persisted cart refreshes from the real lookup handler, retains quantity and T05 money', async ({
+test('persisted cart refreshes from the real lookup handler, normalizes a legacy quantity and recalculates the total', async ({
   page,
 }, testInfo) => {
   const errors = noHydrationErrors(page);
@@ -95,8 +95,8 @@ test('persisted cart refreshes from the real lookup handler, retains quantity an
   });
   await page.goto('/cart');
   await expect.poll(async () => (await saved(page))[0]?.price).toBe(120);
-  expect((await saved(page))[0].quantity).toBe(1.25);
-  await expect(page.locator('.cart-summary')).toContainText('150,00 ₽');
+  expect((await saved(page))[0].quantity).toBe(2);
+  await expect(page.locator('.cart-summary')).toContainText('240,00 ₽');
   expect(
     responses.some(
       (r) => r.ok && r.found.some((p) => p.id === 9100001 && p.price === 120)
@@ -155,15 +155,14 @@ test('review updates normally; pending/disappeared are distinguished; manual and
   await expect
     .poll(async () => (await saved(page)).map((p) => p.id))
     .toEqual([9100001, 9100002, 'manual-fixture']);
-  expect((await saved(page)).map((p) => p.quantity)).toEqual([1.25, 2.25, 3]);
+  expect((await saved(page)).map((p) => p.quantity)).toEqual([2, 3, 3]);
   await expect(page.locator('.cart-sync-notice')).toContainText(
     'Данные уточняются: 1'
   );
   await expect(page.locator('.cart-sync-notice')).toContainText(
     'Сняты с поставки и удалены: 1'
   );
-  // 99.99*1.25=124.9875→124.99;123.45*2.25=277.7625→277.76; known total402.75.
-  await expect(page.locator('.cart-summary')).toContainText('402,75 ₽');
+  await expect(page.locator('.cart-summary')).toContainText('570,33 ₽');
   await expect(page.locator('.cart-summary')).toContainText(
     /без цены|по запросу|часть|уточнен/i
   );
@@ -201,8 +200,10 @@ for (const mode of ['network', 'abort', '503'])
       )
       .toBe(true);
     expect(await saved(page)).toEqual([oldItem]);
-    await expect(page.locator('.cart-sync-notice')).toHaveCount(0);
-    await expect(page.locator('.cart-summary')).toContainText('1,25 ₽');
+    const notice = page.locator('.cart-sync-notice');
+    await expect(notice).toHaveText(/Не удалось проверить цены и остатки/);
+    await expect(notice).not.toContainText(/Сняты с поставки|Данные уточняются/);
+    await expect(page.locator('.cart-summary')).toContainText('2,00 ₽');
   });
 
 test('a late cancelled response cannot overwrite a newer refresh after navigation back', async ({
@@ -235,7 +236,7 @@ test('a late cancelled response cannot overwrite a newer refresh after navigatio
   expect((await saved(page))[0]).toMatchObject({
     id: oldItem.id,
     price: 120,
-    quantity: 1.25,
+    quantity: 2,
   });
   await expect(page.locator('.cart-item')).toHaveCount(1);
   await expect(
