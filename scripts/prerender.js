@@ -900,6 +900,19 @@ export function buildCatalogPrerenderData(
   const filteredProducts = routeProducts
     ? groupProductOffers(routeProducts)
     : getCatalogQueryItems(products, categorySlug);
+  return buildCatalogPageData(products, filteredProducts, {
+    path,
+    categorySlug,
+    page,
+    facets,
+  });
+}
+
+function buildCatalogPageData(
+  products,
+  filteredProducts,
+  { path, categorySlug, page, facets }
+) {
   const items = filteredProducts
     .slice(
       (page - 1) * CATALOG_PRERENDER_PAGE_SIZE,
@@ -1475,11 +1488,15 @@ export async function prerenderCatalogRelease(
     { path: '/catalog', name: 'Каталог продукции', slug: '' },
     ...collectCatalogRouteEntries(categoriesData),
   ];
+  const catalogProducts = groupProductOffers(products);
   const records = [];
   for (const route of routes) {
     const routeProducts = getCatalogQueryItems(products, route.slug);
     const facets = buildCatalogFacetsForQuery(routeProducts, {});
-    const totalPages = catalogRouteIsGroup(route.slug, categoriesData)
+    const groupedRouteProducts =
+      routeProducts === products ? catalogProducts : groupProductOffers(routeProducts);
+    const isGroupRoute = catalogRouteIsGroup(route.slug, categoriesData);
+    const totalPages = isGroupRoute
       ? 1
       : Math.max(
           1,
@@ -1488,11 +1505,10 @@ export async function prerenderCatalogRelease(
     for (let page = 1; page <= totalPages; page++) {
       const url =
         toCanonicalSitePath(route.path) + (page > 1 ? `?page=${page}` : '');
-      const catalog = buildCatalogPrerenderData(products, {
+      const catalog = buildCatalogPageData(catalogProducts, groupedRouteProducts, {
         path: route.path,
         categorySlug: route.slug,
         page,
-        routeProducts,
         facets,
       });
       const headExtras = [
@@ -1512,7 +1528,7 @@ export async function prerenderCatalogRelease(
       let clientFallback = false;
       if (
         !bodyShell.includes('<h1') ||
-        (!catalogRouteIsGroup(route.slug, categoriesData) &&
+        (!isGroupRoute &&
           catalog.items.some(
             (p) => !bodyShell.includes(`href="/product/${p.slug}"`)
           ))
