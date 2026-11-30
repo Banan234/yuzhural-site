@@ -1,9 +1,9 @@
-/* О компании: общий стиль информационных страниц. */
+/* О компании: вступление, ключевые факты и направления работы. */
 .about-page {
   color: var(--text);
 }
 .about-page > .section {
-  padding-block: 28px;
+  padding-block: clamp(34px, 3.5vw, 44px);
 }
 .about-page > .section:first-child {
   padding-top: 20px;
@@ -106,4 +106,26 @@
   .about-page .proof-document {
     padding: 20px;
   }
+}
+
+.about-page .page-subtitle,
+.about-page .content-lead {
+  max-inline-size: 65ch;
+}
+.about-page .about-page__facts {
+  border-block: 1px solid var(--line);
+}
+.about-page .about-page__fact,
+.about-page .about-direction,
+.about-page .about-advantage {
+  padding-inline: 0;
+  background: transparent;
+}
+.about-page .section--soft .about-direction {
+  background: transparent;
+}
+.about-page .about-direction,
+.about-page .about-advantage {
+  border-block-start: 1px solid var(--line);
+  border-radius: 0;
 }

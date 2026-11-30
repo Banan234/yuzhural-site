@@ -14,7 +14,7 @@
   display: flex;
   gap: 30px;
   width: 100%;
-  margin: 24px 0 32px;
+  margin: 24px 0 clamp(36px, 4vw, 52px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -187,7 +187,7 @@
 @media (max-width: 600px) {
   .delivery-page__tabs {
     gap: 28px;
-    margin: 24px 0 28px;
+    margin: 24px 0 36px;
   }
 
   .delivery-page .delivery-route-map,
@@ -452,7 +452,7 @@
   line-height: 1.5;
 }
 .pickup-topics {
-  margin-top: 36px;
+  margin-top: clamp(40px, 4vw, 56px);
 }
 .delivery-page .pickup-topics > h2 {
   margin-bottom: 20px;
@@ -466,9 +466,8 @@
   display: flex;
   align-items: flex-start;
   gap: 20px;
-  padding: 28px;
-  border-radius: 4px;
-  background: var(--bg-soft);
+  padding-block: 20px;
+  border-block-start: 1px solid var(--line);
 }
 .pickup-topic > div {
   min-width: 0;
@@ -548,7 +547,6 @@
     gap: 16px;
   }
   .pickup-topic {
-    padding: 20px;
     gap: 16px;
   }
   .pickup-topic h3,
@@ -570,7 +568,7 @@
 }
 
 .delivery-page__panel--shipping {
-  margin-top: 40px;
+  margin-top: clamp(44px, 4vw, 56px);
 }
 
 .warehouse-api-map {

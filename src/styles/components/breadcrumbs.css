@@ -9,7 +9,7 @@ main > .catalog-section:first-child:has(.breadcrumbs) {
 }
 
 .breadcrumbs {
-  margin: -4px 0 4px;
+  margin: -4px 0 16px;
   color: #5a6675;
   font-size: var(--text-caption);
   font-weight: 400;
@@ -64,11 +64,6 @@ main > .catalog-section:first-child:has(.breadcrumbs) {
 
   main > .catalog-section:first-child:has(.breadcrumbs) {
     padding-top: 14px;
-  }
-
-  .breadcrumbs {
-    margin-bottom: 2px;
-    font-size: var(--text-caption);
   }
 }
 

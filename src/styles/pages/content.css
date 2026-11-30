@@ -1116,7 +1116,12 @@
 }
 
 .privacy-doc {
-  color: #233243;
+  max-inline-size: 70ch;
+  margin-inline: auto;
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  color: var(--text);
 }
 
 .privacy-doc__header {
@@ -1167,9 +1172,14 @@
   text-decoration: underline;
 }
 
+.privacy-doc__section,
+.privacy-doc > h2 {
+  margin-top: clamp(44px, 4vw, 56px);
+}
+
 .privacy-doc__section {
-  max-width: none;
-  margin-top: 40px;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--line);
 }
 
 .privacy-doc .privacy-doc__section-title {
@@ -1183,7 +1193,7 @@
   margin: 18px 0 0;
   font-size: var(--text-body);
   line-height: 1.7;
-  color: #536171;
+  color: var(--text);
 }
 
 .privacy-doc__clauses {
@@ -1199,7 +1209,7 @@
   min-width: 0;
   font-size: var(--text-body);
   line-height: 1.7;
-  color: #536171;
+  color: var(--text);
 }
 
 .privacy-doc__contacts {
@@ -1374,10 +1384,6 @@
     justify-self: start;
   }
 
-  .privacy-doc__title {
-    font-size: 34px;
-  }
-
   .privacy-doc__lead,
   .privacy-doc__paragraph,
   .privacy-doc__clause,
@@ -1386,9 +1392,6 @@
     font-size: var(--text-body);
   }
 
-  .privacy-doc__section {
-    margin-top: 38px;
-  }
 }
 .contacts-page__callback {
   margin-top: 18px;
@@ -1432,7 +1435,7 @@
   color: #233243;
 }
 .privacy-doc__purpose dd {
-  color: #536171;
+  color: var(--text);
   overflow-wrap: anywhere;
 }
 @media (max-width: 700px) {
@@ -1461,7 +1464,7 @@
   border-collapse: collapse;
   font-size: var(--text-body);
   line-height: 1.6;
-  color: #536171;
+  color: var(--text);
 }
 .privacy-cookie-table caption {
   text-align: start;
@@ -1505,11 +1508,13 @@
 :is(.privacy-page, .offer-page) .privacy-doc__header {
   padding-bottom: 0;
 }
-:is(.privacy-page, .offer-page) .privacy-doc__title {
-  margin-bottom: 0;
-  font-size: clamp(30px, 3.1vw, 42px);
+.privacy-doc .page-title {
+  font-size: clamp(1.45rem, 3.1vw, 2.625rem);
   line-height: 1.15;
 }
+:is(.privacy-page, .offer-page) .privacy-doc__title {
+  margin-bottom: 0;
+}
 :is(.privacy-page, .offer-page) .privacy-doc__header + .privacy-doc__section {
-  margin-top: 24px;
+  margin-top: clamp(32px, 4vw, 44px);
 }

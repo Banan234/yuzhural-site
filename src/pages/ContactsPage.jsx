@@ -43,42 +43,40 @@ export default function ContactsPage() {
 
   return (
     <div className="contacts-page">
-      <section className="section">
+      <section className="section contacts-page__hero-background">
         <Container>
           <Breadcrumbs current="Контакты" />
         </Container>
-        <div className="contacts-page__hero-background">
-          <Container>
-            <div className="contacts-page__hero">
-              <div>
-                <h1 className="page-title">Контакты</h1>
-                <p className="page-subtitle">
-                  Свяжитесь с нами по вопросам подбора кабеля, расчета поставки,
-                  коммерческих предложений и сотрудничества.
-                </p>
-              </div>
-
-              <div className="contacts-page__hero-card">
-                <div className="contacts-page__hero-label">Основной телефон</div>
-                <a href={SITE_PHONE_HREF} className="contacts-page__hero-phone">
-                  {SITE_PHONE_DISPLAY}
-                </a>
-
-                <div className="contacts-page__hero-meta">
-                  <a href={SITE_EMAIL_HREF} className="contacts-page__hero-mail">
-                    {SITE_EMAIL}
-                  </a>
-                  <span>{SITE_WORKING_HOURS_DISPLAY}</span>
-                  <span>{SITE_OFFICE_ADDRESS.addressLocality}</span>
-                </div>
-                <CallbackButton
-                  className="button-primary contacts-page__callback"
-                  source="Заказ звонка: страница контактов"
-                />
-              </div>
+        <Container>
+          <div className="contacts-page__hero">
+            <div>
+              <h1 className="page-title">Контакты</h1>
+              <p className="page-subtitle">
+                Свяжитесь с нами по вопросам подбора кабеля, расчета поставки,
+                коммерческих предложений и сотрудничества.
+              </p>
             </div>
-          </Container>
-        </div>
+
+            <div className="contacts-page__hero-card">
+              <div className="contacts-page__hero-label">Основной телефон</div>
+              <a href={SITE_PHONE_HREF} className="contacts-page__hero-phone">
+                {SITE_PHONE_DISPLAY}
+              </a>
+
+              <div className="contacts-page__hero-meta">
+                <a href={SITE_EMAIL_HREF} className="contacts-page__hero-mail">
+                  {SITE_EMAIL}
+                </a>
+                <span>{SITE_WORKING_HOURS_DISPLAY}</span>
+                <span>{SITE_OFFICE_ADDRESS.addressLocality}</span>
+              </div>
+              <CallbackButton
+                className="button-primary contacts-page__callback"
+                source="Заказ звонка: страница контактов"
+              />
+            </div>
+          </div>
+        </Container>
       </section>
 
       <section className="section section--soft">
@@ -231,26 +229,6 @@ export default function ContactsPage() {
                   ))}
                 </div>
               </div>
-
-              <div className="contacts-map-card">
-                <div className="contacts-map-card__title">Схема проезда в офис с улицы Курчатова</div>
-                <div className="contacts-map-frame">
-                  <ConsentGatedMap
-                    title={`Карта: ${SITE_OFFICE_ADDRESS_DISPLAY}`}
-                    src={SITE_OFFICE_MAP_EMBED_URL}
-                  />
-                </div>
-                <div className="contacts-map-card__footer">
-                  <span>Офис: {SITE_OFFICE_ADDRESS_DISPLAY}</span>
-                  <a
-                    href={SITE_OFFICE_MAP_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Открыть маршрут в офис
-                  </a>
-                </div>
-              </div>
             </div>
 
             <div className="contacts-layout__side">
@@ -261,6 +239,26 @@ export default function ContactsPage() {
                 source="Страница контактов"
                 idPrefix="contacts-lead"
               />
+            </div>
+
+            <div className="contacts-map-card">
+              <div className="contacts-map-card__title">Схема проезда в офис с улицы Курчатова</div>
+              <div className="contacts-map-frame">
+                <ConsentGatedMap
+                  title={`Карта: ${SITE_OFFICE_ADDRESS_DISPLAY}`}
+                  src={SITE_OFFICE_MAP_EMBED_URL}
+                />
+              </div>
+              <div className="contacts-map-card__footer">
+                <span>Офис: {SITE_OFFICE_ADDRESS_DISPLAY}</span>
+                <a
+                  href={SITE_OFFICE_MAP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Открыть маршрут в офис
+                </a>
+              </div>
             </div>
           </div>
         </Container>

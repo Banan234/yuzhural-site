@@ -13,7 +13,7 @@
 }
 .purchase-heading {
   max-width: 850px;
-  margin-bottom: 28px;
+  margin-bottom: clamp(36px, 4vw, 48px);
 }
 .purchase-heading h1 {
   font-size: clamp(30px, 3.3vw, 46px);
@@ -61,6 +61,9 @@
   gap: 12px;
   align-items: center;
   margin: 20px 0 28px;
+}
+.purchase-page .purchase-actions + .purchase-panel {
+  margin-top: clamp(36px, 4vw, 52px);
 }
 .purchase-fields {
   display: grid;

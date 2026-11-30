@@ -1,12 +1,12 @@
-/* Документы: общий ритм со страницами оплаты и получения заказа. */
+/* Документы: список загрузок и условия выдачи документов на кабель. */
 .quality-page {
   padding: 28px 0 56px;
   background: var(--surface);
   color: var(--text);
 }
 .quality-page .purchase-heading {
-  max-width: 900px;
-  margin-bottom: 32px;
+  max-width: 65ch;
+  margin-bottom: clamp(36px, 4vw, 48px);
 }
 .quality-page .purchase-heading h1 {
   margin-bottom: 12px;
@@ -26,10 +26,11 @@
 }
 .quality-page .purchase-panel {
   margin: 0 0 28px;
-  padding: 28px;
+  padding: 20px 0;
   border: 0;
-  border-radius: 4px;
-  background: var(--bg-soft);
+  border-block-start: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
 }
 .quality-topics > .purchase-panel {
@@ -113,7 +114,7 @@
   margin: 0;
 }
 .quality-page .quality-topics + :is(.purchase-panel, .purchase-actions) {
-  margin-top: 28px;
+  margin-top: clamp(36px, 4vw, 48px);
 }
 @media (max-width: 760px) {
   .quality-topics {
@@ -126,5 +127,25 @@
   .quality-page .purchase-panel h2 {
     font-size: 20px;
     gap: 12px;
+  }
+}
+
+.quality-page .evidence-documents {
+  gap: 0;
+  border-block-start: 1px solid var(--line);
+}
+.quality-page .evidence-documents a {
+  padding-inline: 0;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  border-radius: 0;
+}
+.quality-page .evidence-documents a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .quality-topics {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

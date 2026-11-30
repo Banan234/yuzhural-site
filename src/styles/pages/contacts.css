@@ -3,10 +3,10 @@
   color: var(--text);
 }
 .contacts-page > .section {
-  padding-block: 28px;
+  padding-block: clamp(34px, 3.5vw, 44px);
 }
 .contacts-page > .section:first-child {
-  padding-block: 20px 0;
+  padding-block: 15px clamp(36px, 3.5vw, 52px);
 }
 .contacts-page > .section:last-child {
   padding-bottom: 56px;
@@ -14,6 +14,7 @@
 .contacts-page .page-title {
   margin-bottom: 12px;
   font-size: clamp(30px, 3.1vw, 42px);
+  line-height: 1.15;
 }
 .contacts-page .page-subtitle,
 .contacts-page .content-lead {
@@ -22,11 +23,15 @@
   line-height: 1.65;
   color: var(--muted);
 }
-.contacts-page .section-title,
+.contacts-page .section-title {
+  font-size: var(--text-section-title);
+  line-height: 1.3;
+}
+.contacts-page .contact-card__title,
 .contacts-page .contacts-info-card__title,
 .contacts-page .contacts-map-card__title {
   margin: 0 0 20px;
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: var(--text-card-title);
   line-height: 1.3;
 }
 .contacts-page .contacts-page__hero {
@@ -34,11 +39,23 @@
   gap: 32px;
 }
 .contacts-page__hero-background {
-  padding-block: clamp(24px, 4vw, 64px);
   background:
-    linear-gradient(90deg, rgb(12 28 43 / 86%), rgb(12 28 43 / 22%)),
+    linear-gradient(90deg, rgb(0 0 0 / 72%), rgb(0 0 0 / 56%) 44%, rgb(0 0 0 / 10%)),
     url('/contacts-dispatch-hero.jpg') center 47% / cover no-repeat,
     #172e43;
+}
+.contacts-page__hero-background .breadcrumbs {
+  min-block-size: 1.5em;
+}
+/* Общий стиль хлебных крошек задаёт цвет через !important. */
+.contacts-page__hero-background .breadcrumbs :is(a, [aria-current='page'], .breadcrumbs__separator) {
+  color: #fff !important;
+}
+.contacts-page__hero-background .breadcrumbs a:hover {
+  text-decoration: underline;
+}
+.contacts-page__hero-background .breadcrumbs a:focus-visible {
+  outline-color: #fff;
 }
 .contacts-page__hero .page-title,
 .contacts-page .contacts-page__hero .page-subtitle {
@@ -52,7 +69,7 @@
 .contacts-page .contacts-info-card,
 .contacts-page .contacts-map-card,
 .contacts-page .hero-lead-card {
-  padding: 24px;
+  padding: 28px;
   border: 0;
   border-radius: 4px;
   box-shadow: none;
@@ -62,12 +79,14 @@
   background: var(--surface);
 }
 .contacts-page .contacts-page__hero-phone {
-  font-size: clamp(24px, 2.3vw, 32px);
-  line-height: 1.25;
+  font-size: var(--text-section-title);
+  line-height: 1.3;
 }
 .contacts-page .contacts-page__hero-meta,
 .contacts-page .contact-card__text {
   color: var(--muted);
+  font-size: var(--text-body);
+  line-height: 1.65;
 }
 .contacts-page .contact-card {
   display: flex;
@@ -90,20 +109,24 @@
 .contacts-page .contacts-info-list + p {
   margin-top: 20px;
 }
+.contacts-page .contacts-map-card {
+  grid-column: 1 / -1;
+}
 .contacts-page .contacts-map-frame {
   border-radius: 4px;
 }
-@media (max-width: 600px) {
+@media (min-width: 1181px) {
   .contacts-page__hero-background {
-    background-image:
-      linear-gradient(rgb(12 28 43 / 80%), rgb(12 28 43 / 32%)),
-      url('/contacts-dispatch-hero.jpg');
+    background-position: center, right 47%;
+    background-size: auto, 115% auto;
   }
-  .contacts-page .contacts-page__hero {
-    gap: 20px;
-  }
-  .contacts-page > .section:first-child {
-    padding-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .contacts-page .contact-card__title,
+  .contacts-page .contacts-info-card__title,
+  .contacts-page .contacts-map-card__title {
+    font-size: 20px;
   }
   .contacts-page .contacts-page__hero-card,
   .contacts-page .contact-card,
@@ -111,5 +134,16 @@
   .contacts-page .contacts-map-card,
   .contacts-page .hero-lead-card {
     padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contacts-page__hero-background {
+    background-image:
+      linear-gradient(rgb(0 0 0 / 76%), rgb(0 0 0 / 60%) 42%, rgb(0 0 0 / 16%)),
+      url('/contacts-dispatch-hero.jpg');
+  }
+  .contacts-page .contacts-page__hero {
+    gap: 20px;
   }
 }
