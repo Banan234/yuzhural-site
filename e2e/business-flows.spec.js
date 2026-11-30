@@ -131,34 +131,21 @@ async function openCartQuoteModal(page) {
     .getByRole('button', { name: 'Запросить коммерческое предложение' })
     .click();
 
-  const dialog = page.getByRole('dialog', { name: 'Диалоговое окно' });
-  await expect(
-    dialog.getByRole('heading', { name: 'Запрос коммерческого предложения' })
-  ).toBeVisible();
-
+  const dialog = page.getByRole('dialog', { name: 'Отправить заявку' });
+  await expect(dialog).toBeVisible();
   return dialog;
 }
 
-async function fillRequiredQuoteFields(scope, data = {}) {
-  const {
-    name = 'Иван Петров',
-    phone = '+7 900 123-45-67',
-    comment = 'Подготовьте КП сегодня',
-    preferredChannel = 'Telegram',
-  } = data;
-
-  await scope.getByLabel(/Имя/).fill(name);
-  await scope.getByLabel(/Телефон/).fill(phone);
-  if (comment) {
-    await scope.getByLabel(/Комментарий/).fill(comment);
-  }
-  if (preferredChannel) {
-    await scope.getByLabel(preferredChannel).check();
-  }
-  await scope.getByLabel(/Даю согласие/i).check();
+async function fillRequiredQuoteFields(
+  dialog,
+  comment = 'Подготовьте КП сегодня'
+) {
+  await dialog.getByLabel('Ваш телефон').fill('+7 (900) 123-45-67');
+  await dialog.getByLabel(/О чём хотите узнать/).fill(comment);
+  await dialog.getByLabel(/Даю согласие/i).check();
 }
 
-test('product quote modal submits QuoteForm payload', async ({ page }) => {
+test('product quote modal submits the selected catalog position', async ({ page }) => {
   let quotePayload;
 
   await page.route('**/api/quote', async (route) => {
@@ -175,26 +162,18 @@ test('product quote modal submits QuoteForm payload', async ({ page }) => {
     .getByRole('button', { name: 'Запросить КП по этой позиции' })
     .click();
 
-  const dialog = page.getByRole('dialog', { name: 'Диалоговое окно' });
-  await expect(
-    dialog.getByRole('heading', { name: 'Запрос КП по этой позиции' })
-  ).toBeVisible();
+  const dialog = page.getByRole('dialog', { name: 'Запрос КП по этой позиции' });
+  await fillRequiredQuoteFields(dialog, 'Нужна отгрузка сегодня');
+  await dialog.getByRole('button', { name: 'Отправить заявку' }).click();
 
-  await dialog.getByLabel(/Имя/).fill('Иван Петров');
-  await dialog.getByLabel(/Телефон/).fill('+7 900 123-45-67');
-  await dialog.getByLabel(/Комментарий/).fill('Нужна отгрузка сегодня');
-  await dialog.getByLabel('Telegram').check();
-  await dialog.getByLabel(/Даю согласие/i).check();
-  await dialog.getByRole('button', { name: 'Отправить запрос КП' }).click();
-
-  await expect(dialog.getByText('Заявка принята')).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Заявка принята' })).toBeVisible();
 
   expect(quotePayload.customer).toMatchObject({
-    name: 'Иван Петров',
-    phone: '+7 900 123-45-67',
+    name: '',
+    phone: '+7 (900) 123-45-67',
     email: '',
     comment: 'Нужна отгрузка сегодня',
-    preferredChannel: 'telegram',
+    preferredChannel: 'phone',
     consent: true,
   });
   expect(quotePayload.items).toHaveLength(1);
@@ -319,9 +298,8 @@ test('cart quote modal validates required fields before request', async ({
   await openCartPageWithFixtureProduct(page);
 
   const dialog = await openCartQuoteModal(page);
-  await dialog.getByRole('button', { name: 'Отправить запрос КП' }).click();
+  await dialog.getByRole('button', { name: 'Отправить заявку' }).click();
 
-  await expectFieldError(dialog.getByRole('textbox', { name: /имя/i }));
   await expectFieldError(dialog.getByRole('textbox', { name: /телефон/i }));
   await expectFieldError(dialog.getByRole('checkbox', { name: /согласи/i }));
   expect(quoteRequests).toBe(0);
@@ -345,18 +323,18 @@ test('cart submits catalog and restored manual items and clears cart after succe
 
   const dialog = await openCartQuoteModal(page);
   await fillRequiredQuoteFields(dialog);
-  await dialog.getByRole('button', { name: 'Отправить запрос КП' }).click();
+  await dialog.getByRole('button', { name: 'Отправить заявку' }).click();
 
   await expect(
-    dialog.getByText('КП отправлено. Менеджер свяжется с вами.')
+    dialog.getByRole('heading', { name: 'Заявка принята' })
   ).toBeVisible();
 
   expect(quotePayload.customer).toMatchObject({
-    name: 'Иван Петров',
-    phone: '+7 900 123-45-67',
+    name: '',
+    phone: '+7 (900) 123-45-67',
     email: '',
     comment: 'Подготовьте КП сегодня',
-    preferredChannel: 'telegram',
+    preferredChannel: 'phone',
     consent: true,
   });
   expect(quotePayload.items).toHaveLength(2);
@@ -415,21 +393,21 @@ test('cart quote modal shows backend error without clearing form', async ({
   await openCartPageWithFixtureProduct(page);
 
   const dialog = await openCartQuoteModal(page);
-  await fillRequiredQuoteFields(dialog, {
-    comment: 'Нужна поставка к пятнице',
-  });
-  await dialog.getByRole('button', { name: 'Отправить запрос КП' }).click();
+  await fillRequiredQuoteFields(dialog, 'Нужна поставка к пятнице');
+  await dialog.getByRole('button', { name: 'Отправить заявку' }).click();
 
   await expect(dialog.getByText('Сервис временно недоступен')).toBeVisible();
-  await expect(dialog.getByLabel(/Имя/)).toHaveValue('Иван Петров');
-  await expect(dialog.getByLabel(/Телефон/)).toHaveValue('+7 900 123-45-67');
-  await expect(dialog.getByLabel(/Комментарий/)).toHaveValue(
+  await expect(dialog.getByLabel('Ваш телефон')).toHaveValue('+7 (900) 123-45-67');
+  await expect(dialog.getByLabel(/О чём хотите узнать/)).toHaveValue(
     'Нужна поставка к пятнице'
   );
   await expect(
-    dialog.getByRole('button', { name: 'Отправить запрос КП' })
+    dialog.getByRole('button', { name: 'Отправить заявку' })
   ).toBeEnabled();
-  await expect(page.getByText(/ВВГнг-LS 3[хx]2\.5/i)).toBeVisible();
+  await expect(
+    dialog.getByRole('region', { name: 'Состав заявки' })
+      .getByText(/ВВГнг-LS 3[хx]2\.5/i)
+  ).toBeVisible();
 });
 
 test('internal runtime page renders diagnostics and refresh probe flow', async ({
