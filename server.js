@@ -1147,7 +1147,10 @@ export function createApp({
   const app = express();
   const adminStore = createAdminStore(env.ADMIN_DATA_DIR);
   const deliverForm = createFormDelivery({
-    saveRequest: validAdminHash(env.ADMIN_PASSWORD_HASH) ? adminStore.saveRequest : undefined,
+    ...(validAdminHash(env.ADMIN_PASSWORD_HASH) && {
+      saveRequest: adminStore.saveRequest,
+      updateRequestDelivery: adminStore.updateRequestDelivery,
+    }),
     env,
     sendMail: (mail) =>
       sendMailWithRetry(mailTransporter || resolvedMailTransporter, mail, {

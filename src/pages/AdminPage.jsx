@@ -14,8 +14,16 @@ const tabs = [
 const statuses = {
   new: 'Новая',
   working: 'В работе',
+  replied: 'Ответ отправлен',
   done: 'Завершена',
   spam: 'Спам',
+};
+const deliveryStatuses = {
+  accepted: 'Принято почтовым сервером',
+  retry_required: 'Требуется повтор отправки',
+  uncertain: 'Доставка не подтверждена',
+  pending: 'Подтверждение ещё не получено',
+  unknown: 'Нет сведений о доставке',
 };
 const date = (v) =>
   v
@@ -209,6 +217,7 @@ export default function AdminPage() {
   const [search, setSearch] = useState('');
   const [requestSearch, setRequestSearch] = useState('');
   const [requestStatus, setRequestStatus] = useState('');
+  const [requestDelivery, setRequestDelivery] = useState('');
   const [page, setPage] = useState(1);
   const [analyticsDays, setAnalyticsDays] = useState(7);
   const [selected, setSelected] = useState(null);
@@ -308,6 +317,7 @@ export default function AdminPage() {
     : '';
   const visibleRequests = requests.filter((request) => {
     if (requestStatus && request.status !== requestStatus) return false;
+    if (requestDelivery && (request.deliveryStatus || 'unknown') !== requestDelivery) return false;
     const fields = [
       request.name, request.phone, request.email, request.requestId,
     ];
@@ -530,6 +540,15 @@ export default function AdminPage() {
                     ))}
                   </select>
                 </label>
+                <label className="admin-field">
+                  <span>Доставка менеджеру</span>
+                  <select value={requestDelivery} onChange={(event) => setRequestDelivery(event.target.value)}>
+                    <option value="">Любой статус доставки</option>
+                    {Object.entries(deliveryStatuses).map(([key, label]) => (
+                      <option key={key} value={key}>{label}</option>
+                    ))}
+                  </select>
+                </label>
               </div>
               {!requests.length && (
                 <p className="admin-empty">
@@ -561,6 +580,7 @@ export default function AdminPage() {
                       </strong>
                       <small>
                         {[r.phone || r.email, date(r.createdAt)].filter(Boolean).join(' · ')}
+                        <br />{deliveryStatuses[r.deliveryStatus || 'unknown']}
                       </small>
                     </span>
                     <span className={`admin-badge admin-badge--${r.status}`}>
@@ -600,6 +620,7 @@ export default function AdminPage() {
                   {selected.requestId} · {date(selected.createdAt)} ·{' '}
                   {selected.kind === 'quote' ? 'Запрос КП' : 'Обращение'}
                 </p>
+                <p>Доставка менеджеру · {deliveryStatuses[selected.deliveryStatus || 'unknown']}</p>
                 <dl className="admin-details">
                   {Object.entries(
                     selected.payload?.customer || selected.payload || {}
