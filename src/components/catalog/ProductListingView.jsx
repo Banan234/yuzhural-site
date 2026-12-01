@@ -64,13 +64,6 @@ function normalizePriceInput(value) {
   return Number.isFinite(number) ? String(Math.max(0, Math.round(number))) : '';
 }
 
-function scrollCatalogGridIntoView() {
-  const grid = document.getElementById('catalog-grid');
-  if (!grid) return;
-  const top = grid.getBoundingClientRect().top + window.scrollY;
-  window.scrollTo({ top, behavior: 'smooth' });
-}
-
 export default function ProductListingView({
   products,
   isLoading,
@@ -444,7 +437,6 @@ export default function ProductListingView({
       return;
     }
     if (!isServerPaged) setLocalPage(nextPage);
-    requestAnimationFrame(scrollCatalogGridIntoView);
   }
 
   return (
@@ -845,6 +837,7 @@ export default function ProductListingView({
                     <Link
                       className="catalog-pagination__btn"
                       to={pageHref(page - 1)}
+                      state={{ scrollToTop: true }}
                       onClick={(event) => handlePageNavigation(event, page - 1)}
                     >
                       ← Назад
@@ -855,6 +848,7 @@ export default function ProductListingView({
                       <Link
                         key={p}
                         to={pageHref(p)}
+                        state={{ scrollToTop: true }}
                         aria-label={
                           isGap ? `Перейти на страницу ${p}` : undefined
                         }
@@ -878,6 +872,7 @@ export default function ProductListingView({
                     <Link
                       className="catalog-pagination__btn"
                       to={pageHref(page + 1)}
+                      state={{ scrollToTop: true }}
                       onClick={(event) => handlePageNavigation(event, page + 1)}
                     >
                       Вперёд →
