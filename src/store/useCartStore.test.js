@@ -220,6 +220,22 @@ describe('useCartStore.syncWithCatalog', () => {
   });
 });
 
+it('stores selected cut offers as separate cart rows', async () => {
+  const { cableCutItem, planCartCableCuts, quoteCutItems } = await import('../lib/cableCut.js');
+  const store = await freshStore();
+  const first = { id: 838, sku: 'YU-0000838', price: 127.1, stock: 138 };
+  const second = { id: 8020, sku: 'YU-0008020', price: 113.8, stock: 406 };
+  const product = { id: first.id, offers: [first, second] };
+  const { addItem } = store.getState();
+  addItem(cableCutItem(product, first, 1));
+  addItem(cableCutItem(product, second, 1));
+  const { items } = store.getState();
+  expect(items.map(({ sku, quantity }) => [sku, quantity])).toEqual([[first.sku, 1], [second.sku, 1]]);
+  const plans = planCartCableCuts(items);
+  expect(items.flatMap((item, index) => quoteCutItems(item, plans[index])).map(({ id, price }) => [id, price]))
+    .toEqual([[838, 127.1], [8020, 113.8]]);
+});
+
 describe('ограничение количеством в наличии', () => {
   it('ограничивает первое добавление, повторные клики и ручное количество', async () => {
     const store = await freshStore();

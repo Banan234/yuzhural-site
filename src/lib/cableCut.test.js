@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planCableCut, quoteCutItems } from './cableCut.js';
+import { cableCutItem, planCableCut, planCartCableCuts, quoteCutItems } from './cableCut.js';
 import { isValidOrderQuantity } from '../../shared/orderQuantity.js';
 
 describe('план отмотки кабеля', () => {
@@ -14,6 +14,29 @@ describe('план отмотки кабеля', () => {
       { id: 2, sku: 'B', stock: 406, price: 100 },
     ],
   };
+
+  it('keeps variant rows separate and reserves their selected stock before fallback', () => {
+    const [first, second] = item.cutOffers;
+    const product = { id: first.id, offers: item.cutOffers };
+    const lines = [
+      cableCutItem(product, first, 1),
+      cableCutItem(product, second, 1),
+    ];
+    expect(lines[0].id).not.toBe(lines[1].id);
+    for (const order of [lines, [...lines].reverse()]) {
+      const plans = planCartCableCuts(order);
+      expect(plans.map((plan) => plan.parts[0].id)).toEqual(order.map((line) => line.preferredCutOfferId));
+      expect(plans.reduce((sum, plan) => sum + plan.parts[0].price, 0)).toBe(300);
+    }
+
+    const order = [
+      cableCutItem(product, first, 140),
+      cableCutItem(product, second, 405),
+    ];
+    const plans = planCartCableCuts(order);
+    expect(plans[0].parts).toEqual([]);
+    expect(plans[1].parts).toMatchObject([{ id: second.id, quantity: 405 }]);
+  });
 
   it('выбирает один подходящий остаток даже при выборе меньшего остатка', () => {
     expect(planCableCut(item).parts).toMatchObject([{ id: 2, quantity: 200 }]);

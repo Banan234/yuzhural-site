@@ -2,7 +2,7 @@ import {
   clampCartQuantity,
   getCartQuantityLimit,
 } from '../lib/cartQuantity.js';
-import { planCableCut, quoteCutItems } from '../lib/cableCut.js';
+import { planCartCableCuts, quoteCutItems } from '../lib/cableCut.js';
 import {
   calculateQuote,
   formatQuoteMoney,
@@ -49,7 +49,7 @@ export default function CartPage() {
     syncWithCatalog,
   } = useCartStore();
   const items = storedItems.filter((item) => !isProductPending(item));
-  const cutPlans = items.map((item) => item.cutToLength ? planCableCut(item) : null);
+  const cutPlans = planCartCableCuts(items);
   const quoteItems = items.flatMap((item, index) => quoteCutItems(item, cutPlans[index]));
   const money = calculateQuote(quoteItems);
   const [isPdfBuilding, setIsPdfBuilding] = useState(false);

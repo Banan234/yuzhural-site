@@ -31,6 +31,9 @@ export const useCartStore = createItemsStore({
   normalizeQuantity: clampCartQuantity,
   normalizeStoredItem: (item) => ({
     ...item,
+    ...(item.cutToLength && item.preferredCutOfferId != null
+      ? { id: `cut:${item.preferredCutOfferId}` }
+      : {}),
     quantity: clampCartQuantity(item, item.quantity),
   }),
   prepareItem: (product) => ({
@@ -119,11 +122,11 @@ export const useCartStore = createItemsStore({
               }
               return offer;
             });
-            const current = cutOffers.find((offer) => offer.stock > 0);
+            const current = cutOffers.find((offer) => offer.id === cartItem.preferredCutOfferId);
             nextItems.push({
               ...cartItem,
               cutOffers,
-              slug: current?.slug || cartItem.slug,
+              ...(current ? { sku: current.sku || cartItem.sku, slug: current.slug || cartItem.slug } : {}),
             });
             continue;
           }

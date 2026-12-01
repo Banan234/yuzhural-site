@@ -8,7 +8,7 @@ export function isCutToLength(product) {
 export function cableCutItem(product, preferred, quantity) {
   return {
     ...preferred,
-    id: product.id,
+    id: `cut:${preferred.id}`,
     quantity,
     cutToLength: true,
     preferredCutOfferId: preferred.id,
@@ -18,11 +18,11 @@ export function cableCutItem(product, preferred, quantity) {
   };
 }
 
-export function planCableCut(item) {
+export function planCableCut(item, remainingStock = new Map()) {
   const quantity = Number(item.quantity);
   const offers = item.cutOffers
-    .filter((offer) => Number(offer.stock) > 0)
-    .map((offer) => ({ ...offer, stock: Number(offer.stock) }));
+    .map((offer) => ({ ...offer, stock: remainingStock.get(offer.id) ?? Number(offer.stock) }))
+    .filter((offer) => offer.stock > 0);
   const fits = offers.filter((offer) => offer.stock >= quantity);
   const whole =
     fits.find((offer) => offer.id === item.preferredCutOfferId) ??
@@ -54,6 +54,40 @@ export function planCableCut(item) {
   };
 }
 
+export function planCartCableCuts(items) {
+  const remainingStock = new Map();
+  for (const item of items) {
+    for (const offer of item.cutOffers || []) {
+      remainingStock.set(offer.id, Math.min(
+        remainingStock.get(offer.id) ?? Infinity,
+        Number(offer.stock) || 0
+      ));
+    }
+  }
+  for (const item of items) {
+    if (!item.cutToLength && !item.manual && remainingStock.has(item.id)) {
+      remainingStock.set(item.id, remainingStock.get(item.id) - Number(item.quantity));
+    }
+  }
+  const plans = items.map(() => null);
+  const allocate = (item, index) => {
+    const plan = planCableCut(item, remainingStock);
+    plans[index] = plan;
+    for (const { id, quantity } of plan.parts) {
+      remainingStock.set(id, Number((remainingStock.get(id) - quantity).toPrecision(15)));
+    }
+  };
+  items.forEach((item, index) => {
+    if (item.cutToLength && remainingStock.get(item.preferredCutOfferId) >= item.quantity) {
+      allocate(item, index);
+    }
+  });
+  items.forEach((item, index) => {
+    if (item.cutToLength && !plans[index]) allocate(item, index);
+  });
+  return plans;
+}
+
 export function quoteCutItems(item, plan = item.cutToLength ? planCableCut(item) : null) {
   if (!plan) return [item];
   const base = { title: item.title, category: item.category, unit: item.unit };
@@ -67,14 +101,18 @@ export function quoteCutItems(item, plan = item.cutToLength ? planCableCut(item)
       comment: plan.message,
     }];
   }
-  return plan.parts.map((part, index) => ({
-    ...base,
-    ...part,
-    ...(!Number.isInteger(part.quantity) && part.quantity !== part.stock
-      ? { cutFromStock: true }
-      : {}),
-    ...(plan.parts.length > 1
-      ? { cutGroup: item.id, comment: `Отрезок ${index + 1} из ${plan.parts.length}` }
-      : {}),
-  }));
+  return plan.parts.map((part, index) => {
+    const stock = Number(item.cutOffers.find((offer) => offer.id === part.id)?.stock ?? part.stock);
+    return {
+      ...base,
+      ...part,
+      stock,
+      ...(!Number.isInteger(part.quantity) && part.quantity !== stock
+        ? { cutFromStock: true }
+        : {}),
+      ...(plan.parts.length > 1
+        ? { cutGroup: item.preferredCutOfferId ?? item.id, comment: `Отрезок ${index + 1} из ${plan.parts.length}` }
+        : {}),
+    };
+  });
 }
