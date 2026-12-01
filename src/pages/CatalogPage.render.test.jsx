@@ -550,3 +550,48 @@ it('binds each result to its URL and ignores a late response even if transport i
     router.dispose();
   }
 });
+
+it.each([true, false])(
+  'reuses the next-page request when it finishes before navigation: %s',
+  async (readyBeforeNavigation) => {
+    const result = (page) => ({
+      items: [{
+        id: page,
+        slug: `product-${page}`,
+        title: `Товар ${page}`,
+        mark: 'ВВГ',
+        price: 100,
+        stock: 3,
+      }],
+      meta: { pagination: { page, limit: 32, total: 33, totalPages: 2 } },
+    });
+    let finishPrefetch;
+    fetchProducts.mockResolvedValueOnce(result(1)).mockImplementationOnce(
+      () => new Promise((resolve) => { finishPrefetch = resolve; })
+    );
+    const router = createMemoryRouter(
+      [{ path: '/catalog/:slug', element: <CatalogPage /> }],
+      { initialEntries: ['/catalog/kabel-i-provod?search=ВВГ&limit=32'] }
+    );
+    render(<RouterProvider router={router} />);
+    try {
+      await waitFor(() => expect(fetchProducts).toHaveBeenCalledTimes(2));
+      expect(fetchProducts.mock.calls[1][1]).toMatchObject({
+        category: 'kabel-i-provod',
+        page: '2',
+        search: 'ВВГ',
+        limit: 32,
+      });
+      if (readyBeforeNavigation) await act(async () => finishPrefetch(result(2)));
+      await act(async () => {
+        await router.navigate('/catalog/kabel-i-provod?search=ВВГ&limit=32&page=2');
+      });
+      if (!readyBeforeNavigation) await act(async () => finishPrefetch(result(2)));
+      expect(screen.getByText('Товар 2')).toBeInTheDocument();
+      expect(screen.queryByText('Товар 1')).not.toBeInTheDocument();
+      expect(fetchProducts).toHaveBeenCalledTimes(2);
+    } finally {
+      router.dispose();
+    }
+  }
+);
