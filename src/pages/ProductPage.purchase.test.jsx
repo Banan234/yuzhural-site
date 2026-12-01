@@ -121,7 +121,8 @@ describe('ProductPage purchase and variants', () => {
     ).toBe('1566,50₽');
     fireEvent.click(screen.getByRole('button', { name: 'Добавить в корзину' }));
     expect(useCartStore.getState().items[0]).toMatchObject({
-      id: 1,
+      id: 'cut:1',
+      preferredCutOfferId: 1,
       quantity: 13,
       price: 120.5,
     });

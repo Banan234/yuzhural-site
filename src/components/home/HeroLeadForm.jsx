@@ -4,7 +4,7 @@ import {
   formatQuoteMoney,
 } from '../../../shared/quoteMoney.js';
 import { getQuoteCutKey, getQuoteCutParts } from '../../../shared/quoteCuts.js';
-import { planCableCut, quoteCutItems } from '../../lib/cableCut.js';
+import { planCartCableCuts, quoteCutItems } from '../../lib/cableCut.js';
 import { formatPhone } from '../../lib/formatPhone';
 import { PERSONAL_DATA_CONSENT_VERSION } from '../../../shared/personalDataConsent';
 // Файл реализует лид-форму на главном экране, включая отправку, аналитику и антибот-поля.
@@ -63,9 +63,10 @@ export default function HeroLeadForm({
 }) {
   const isCallback = mode === 'callback';
   const isQuote = quoteItems !== null;
-  const quoteRows = isQuote ? quoteItems.map((item) => ({
+  const cutPlans = isQuote ? planCartCableCuts(quoteItems) : [];
+  const quoteRows = isQuote ? quoteItems.map((item, index) => ({
     item,
-    plan: item.cutToLength ? planCableCut(item) : null,
+    plan: cutPlans[index],
   })) : [];
   const requestItems = quoteRows.flatMap(({ item, plan }) => quoteCutItems(item, plan));
   const cutParts = getQuoteCutParts(requestItems);
