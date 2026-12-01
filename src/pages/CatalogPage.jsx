@@ -213,11 +213,15 @@ export default function CatalogPage() {
     ? catalogPrerenderData
     : null;
 
-  const queryKey = JSON.stringify([
+  const { page: requestedPage, ...queryFilters } = productQueryOptions;
+  const pageNumber = getPositiveQueryNumber(requestedPage, 1);
+  const queryScope = JSON.stringify([
     expectedPrerenderPath,
     activeCategoryParam,
-    productQueryOptions,
+    queryFilters,
   ]);
+  const queryKey = `${queryScope}:${pageNumber}`;
+  const nextPageRequest = useRef(null);
   const trackedSearch = useRef(null);
   const [retryAttempt, setRetryAttempt] = useState(0);
   const [catalogResult, setCatalogResult] = useState(() => ({
@@ -229,12 +233,16 @@ export default function CatalogPage() {
     error: '',
     fromPrerender: Boolean(initialCatalogPrerenderData),
   }));
+  const [prefetchedResult, setPrefetchedResult] = useState(null);
   // URL changes render before effects run. A result belongs only to its own URL,
   // including the first frame of back/forward and an in-flight request race.
   const { products, catalogSections, productsMeta, isLoading, error } =
     catalogResult.queryKey === queryKey
       ? catalogResult
-      : {
+      : prefetchedResult?.queryKey === queryKey &&
+          prefetchedResult.expiresAt > Date.now()
+        ? prefetchedResult
+        : {
           products: [],
           catalogSections: [],
           productsMeta: {},
@@ -261,7 +269,13 @@ export default function CatalogPage() {
       );
       return () => controller.abort();
     }
-    setCatalogResult((previous) => ({
+    const pending = nextPageRequest.current;
+    const canReuse = pending?.key === queryKey && pending.expiresAt > Date.now();
+    if (pending && !canReuse) {
+      pending.controller.abort();
+      nextPageRequest.current = null;
+    }
+    if (!canReuse) setCatalogResult((previous) => ({
       queryKey,
       products: [],
       catalogSections: [],
@@ -271,8 +285,12 @@ export default function CatalogPage() {
       fromPrerender: false,
     }));
     async function loadProducts() {
+      const timeoutSignal = AbortSignal.timeout(12000);
+      const signal = AbortSignal.any([controller.signal, timeoutSignal]);
       try {
-        const result = await fetchProducts(controller.signal, {
+        const prefetched = canReuse ? await pending.promise : null;
+        if (controller.signal.aborted) return;
+        const result = prefetched || await fetchProducts(signal, {
           ...productQueryOptions,
           category: activeCategoryParam,
         });
@@ -318,6 +336,59 @@ export default function CatalogPage() {
     productQueryOptions,
     queryKey,
     retryAttempt,
+  ]);
+
+  useEffect(() => () => nextPageRequest.current?.controller.abort(), []);
+
+  const pagination = productsMeta.pagination;
+  useEffect(() => {
+    if (
+      isMissingCategoryRoute ||
+      isLoading ||
+      catalogResult.queryKey !== queryKey ||
+      pagination?.page !== pageNumber ||
+      pagination.page >= pagination.totalPages ||
+      navigator.connection?.saveData
+    ) return;
+
+    const nextPage = pageNumber + 1;
+    const key = `${queryScope}:${nextPage}`;
+    if (nextPageRequest.current?.key === key &&
+        nextPageRequest.current.expiresAt > Date.now() &&
+        !nextPageRequest.current.controller.signal.aborted) return;
+
+    nextPageRequest.current?.controller.abort();
+    const controller = new AbortController();
+    const expiresAt = Date.now() + 30000;
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]);
+    const promise = fetchProducts(signal, {
+      ...productQueryOptions,
+      category: activeCategoryParam,
+      page: String(nextPage),
+    }).then((result) => {
+      if (signal.aborted) return null;
+      setPrefetchedResult({
+        queryKey: key,
+        expiresAt,
+        products: result.items,
+        catalogSections: result.meta?.catalogSections || [],
+        productsMeta: result.meta || {},
+        isLoading: false,
+        error: '',
+      });
+      return result;
+    }).catch(() => null);
+    nextPageRequest.current = { key, controller, expiresAt, promise };
+  }, [
+    activeCategoryParam,
+    catalogResult.queryKey,
+    isLoading,
+    isMissingCategoryRoute,
+    pageNumber,
+    pagination,
+    productQueryOptions,
+    queryKey,
+    queryScope,
   ]);
 
   const activeCategory = useMemo(() => {
