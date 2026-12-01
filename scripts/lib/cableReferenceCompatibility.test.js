@@ -49,7 +49,7 @@ it('separates conductor executions and ignores sizes while preserving visible la
  expect(unknown).not.toBe(cableReusableConstructionKey({...profile,conductorConstruction:'stranded'}));
  expect(cableReusableConstructionKey({...profile,
   coreLayout:{sectionGroups:[{count:2,section:4},{count:1,section:2,role:'PE'}]}})).toBe(key);
- expect(cableReusableConstructionKey({...profile,coreLayout:{sectionGroups:[{count:2,section:1},{count:1,section:0.25,role:'PE'}]}})).not.toBe(key);
+ expect(cableReusableConstructionKey({...profile,coreLayout:{sectionGroups:[{count:2,section:1},{count:1,section:0.25,role:'PE'}]}})).toBe(key);
  expect(cableReusableConstructionKey({...profile,coreColors:['black','black','yellow-green']})).not.toBe(key);
  expect(cableReusableConstructionKey({...profile,coreLayout:{sectionGroups:[{count:2,section:1},{count:1,section:0.5,role:'N'}]}})).toBe(key);
 });

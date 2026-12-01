@@ -62,6 +62,7 @@ it('reuses the verified historical PUGV geometry without invoking the provider',
       profile,
       visualKey,
       sku: 'YU-0005011',
+      approvedSha: r.geometryReference.sha256,
       outputDir: path.join(root, 'outputs/should-not-generate-pugv'),
       providerFactory: () => {
         calls++;

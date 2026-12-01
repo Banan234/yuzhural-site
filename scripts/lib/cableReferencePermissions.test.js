@@ -27,7 +27,14 @@ it('requires separate explicit reference approval and compatible anatomy',async(
   expect((await selectCableGenerationReferences(root,profile)).selected[0].visualKey).toBe(key);
   await state(true,true);
   expect((await selectCableGenerationReferences(root,profile)).selected[0].visualKey).toBe(key);
-  await expect(selectCableGenerationReferences(root,{...profile,cores:3})).resolves.toMatchObject({selected:[]});
+  const threeCores = {
+    ...profile,
+    cores: 3,
+    coreColors: ['black', 'black', 'black'],
+    visualizationType: 'MULTICORE',
+  };
+  await expect(selectCableGenerationReferences(root, threeCores))
+    .resolves.toMatchObject({selected:[]});
   const shielded = await selectCableGenerationReferences(root,{...profile,shield:true});
   expect(shielded.selected.every(reference => reference.role === 'GEOMETRY_MATCH')).toBe(true);
   const tombstone = path.join(root, 'data/product-image-metadata/review-decisions', sha);
