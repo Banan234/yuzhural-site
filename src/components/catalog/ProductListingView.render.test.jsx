@@ -8,6 +8,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import ProductListingView from './ProductListingView.jsx';
+import NavigationScroll from '../layout/NavigationScroll.jsx';
 
 function makeProduct(overrides) {
   return {
@@ -78,6 +79,7 @@ function renderListing({ initialEntry = '/catalog', viewProps = {} } = {}) {
       future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
     >
       <LocationProbe onChange={handleLocationChange} />
+      <NavigationScroll />
       <ProductListingView
         products={products}
         isLoading={false}
@@ -142,6 +144,29 @@ describe('ProductListingView render flow', () => {
     await user.click(screen.getByRole('link', { name: '1', exact: true }));
     expect(state.getLocationKey()).toBe(before);
   });
+
+  it.each(['2', 'Вперёд →', '← Назад'])(
+    'открывает начало страницы при нажатии %s',
+    (label) => {
+      const currentPage = label === '← Назад' ? 2 : 1;
+      const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+      scroll.mockClear();
+      renderListing({
+        initialEntry: `/catalog/kabel-i-provod?page=${currentPage}`,
+        viewProps: {
+          pagination: { page: currentPage, totalPages: 3, total: 60, limit: 24 },
+        },
+      });
+
+      fireEvent.click(screen.getByRole('link', { name: label, exact: true }));
+      expect(scroll).toHaveBeenCalledExactlyOnceWith({
+        top: 0,
+        left: 0,
+        behavior: 'instant',
+      });
+      scroll.mockRestore();
+    }
+  );
 
   it('применяет поиск из URL', () => {
     const { getSearchParam } = renderListing({
