@@ -83,7 +83,8 @@ describe('ProductCard', () => {
         screen.getByRole('button', { name: /В корзину|Добавить .* в корзину/ })
       );
       expect(useCartStore.getState().items[0]).toMatchObject({
-        id: 10,
+        id: 'cut:10',
+        preferredCutOfferId: 10,
         price: 100,
         stock: 5,
         quantity: 1,
@@ -133,14 +134,14 @@ describe('Счётчик корзины в карточке', () => {
         })
       ).toHaveValue('2');
       act(() =>
-        useCartStore.getState().updateItemQuantity(baseProduct.id, 11.5)
+        useCartStore.getState().updateItemQuantity(`cut:${baseProduct.id}`, 11.5)
       );
       expect(
         screen.getByRole('textbox', {
           name: `Количество ${baseProduct.title}`,
         })
       ).toHaveValue('12');
-      act(() => useCartStore.getState().updateItemQuantity(baseProduct.id, 1));
+      act(() => useCartStore.getState().updateItemQuantity(`cut:${baseProduct.id}`, 1));
       fireEvent.click(
         screen.getByRole('button', { name: /Уменьшить количество/ })
       );
