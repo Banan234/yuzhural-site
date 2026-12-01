@@ -26,9 +26,6 @@ export default function ProductServiceLinks({ product, quantity = 1 }) {
         Расшифровка маркировки
       </Link>
       <Link to={serviceUrl('analogs', { designation })}>Проверить замену</Link>
-      <Link to={serviceUrl('manufacturers', { mark: product.mark })}>
-        Документация изготовителей
-      </Link>
     </nav>
   );
 }

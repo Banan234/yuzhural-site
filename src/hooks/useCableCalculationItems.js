@@ -14,8 +14,6 @@ function validItem(item) {
     item.minKg > 0 &&
     item.maxKg >= item.minKg &&
     (item.voltageKv === null || Number.isFinite(item.voltageKv)) &&
-    Array.isArray(item.sources) &&
-    item.sources.every((source) => typeof source === 'string') &&
     (!item.diameter ||
       (Number.isFinite(item.diameter.minMm) &&
         Number.isFinite(item.diameter.maxMm)))

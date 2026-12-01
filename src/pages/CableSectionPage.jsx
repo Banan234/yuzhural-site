@@ -10,7 +10,6 @@ import {
   SECTION_INSULATIONS,
   SECTION_LOAD_MODES,
   SECTION_METHODS,
-  SECTION_SOURCES,
   calculateCableSection,
   getSectionCircuitOptions,
   getSectionTemperatureFactors,
@@ -60,7 +59,7 @@ export default function CableSectionPage() {
   }
   const valid = Object.keys(result.errors).length === 0;
   const text = valid
-    ? `Предварительный расчёт сечения кабеля\nСеть: ${input.phases === '1' ? 'однофазная' : 'симметричная трёхфазная'}; ${input.voltage} В; cos φ ${input.cosPhi}.\nНагрузка: ${input.load} ${loadMode.unit}${motor ? ` при КПД ${input.efficiencyPercent}%` : ''}; расчётный ток ${fmt(result.current)} А.\nДлина от источника до нагрузки: ${input.length} м. Материал: ${input.material === 'copper' ? 'медь' : 'алюминий'}.\nИзоляция жил: ${SECTION_INSULATIONS[input.insulation]}. Прокладка: ${SECTION_METHODS[input.method]}. Температура среды: ${input.temperature} °C; цепей: ${input.circuits}.${ground ? ` Грунт: ${input.soilResistivity} К·м/Вт.` : ''}${groupedDirectBurial ? ` Зазор: ${DIRECT_BURIAL_GAPS[input.directBurialGap]}. Глубина: 0,7 м.` : ''}\nКоэффициенты: температура ${result.temperatureFactor}, группа ${result.groupingFactor}, грунт ${result.soilFactor}.\nНоминал защиты: ${input.breaker || 'не задан'} А. Допуск падения: ${input.maxDropPercent}%; до линии: ${input.upstreamDropPercent}%.\n${result.selected ? `Минимальное сечение в модели: ${result.selected.section} мм². Допустимый ток с поправками ${fmt(result.selected.ampacity)} А. Падение на линии ${fmt(result.selected.dropVolts)} В (${fmt(result.selected.dropPercent)}%); суммарно ${fmt(result.selected.totalDropPercent)}%.` : 'В пределах 120 мм² подходящего сечения нет. Нужен отдельный расчёт.'}\n\nДопустимый ток: ГОСТ Р 50571.5.52-2011, таблицы В.52.2–В.52.5, В.52.14–В.52.18. Ток нагрузки и падение напряжения: справочник Schneider Electric. Не проверены КЗ, отключение защиты, PE/N, пусковые токи, гармоники, солнечный нагрев и реальные параметры изделия. R при 90 °C; X=0.08 Ω/км. Требуется проверка проектировщиком.\nИсточники:\n${Object.values(SECTION_SOURCES).join('\n')}`
+    ? `Предварительный расчёт сечения кабеля\nСеть: ${input.phases === '1' ? 'однофазная' : 'симметричная трёхфазная'}; ${input.voltage} В; cos φ ${input.cosPhi}.\nНагрузка: ${input.load} ${loadMode.unit}${motor ? ` при КПД ${input.efficiencyPercent}%` : ''}; расчётный ток ${fmt(result.current)} А.\nДлина от источника до нагрузки: ${input.length} м. Материал: ${input.material === 'copper' ? 'медь' : 'алюминий'}.\nИзоляция жил: ${SECTION_INSULATIONS[input.insulation]}. Прокладка: ${SECTION_METHODS[input.method]}. Температура среды: ${input.temperature} °C; цепей: ${input.circuits}.${ground ? ` Грунт: ${input.soilResistivity} К·м/Вт.` : ''}${groupedDirectBurial ? ` Зазор: ${DIRECT_BURIAL_GAPS[input.directBurialGap]}. Глубина: 0,7 м.` : ''}\nКоэффициенты: температура ${result.temperatureFactor}, группа ${result.groupingFactor}, грунт ${result.soilFactor}.\nНоминал защиты: ${input.breaker || 'не задан'} А. Допуск падения: ${input.maxDropPercent}%; до линии: ${input.upstreamDropPercent}%.\n${result.selected ? `Минимальное сечение в модели: ${result.selected.section} мм². Допустимый ток с поправками ${fmt(result.selected.ampacity)} А. Падение на линии ${fmt(result.selected.dropVolts)} В (${fmt(result.selected.dropPercent)}%); суммарно ${fmt(result.selected.totalDropPercent)}%.` : 'В пределах 120 мм² подходящего сечения нет. Нужен отдельный расчёт.'}\n\nДопустимый ток: ГОСТ Р 50571.5.52-2011, таблицы В.52.2–В.52.5, В.52.14–В.52.18. Ток нагрузки и падение напряжения: справочник Schneider Electric. Не проверены КЗ, отключение защиты, PE/N, пусковые токи, гармоники, солнечный нагрев и реальные параметры изделия. R при 90 °C; X=0.08 Ω/км. Требуется проверка проектировщиком.`
     : '';
   function number(key, label, attributes = {}) {
     return (
@@ -99,7 +98,7 @@ export default function CableSectionPage() {
         <strong>Предварительный подбор для заявки.</strong> Поддерживаются
         многожильные кабели с изоляцией ПВХ, СПЭ или ЭПР. Диапазон для меди
         1,5–120 мм², для алюминия 16–120 мм². Итоговый выбор проверяет
-        проектировщик по нормам проекта и документации изделия.
+        проектировщик с учётом норм проекта и характеристик изделия.
       </aside>
       <div className="section-calculator">
         <section className="service-panel">
@@ -284,7 +283,7 @@ export default function CableSectionPage() {
                 ? 'Групповая прокладка D2 рассчитана для глубины 0,7 м и однородного грунта с удельным тепловым сопротивлением 2,5 К·м/Вт.'
                 : 'Для одной цепи в однородном грунте базовая глубина составляет 0,7 м. Поправки на сопротивление грунта применимы до 0,8 м.'}
               {input.method === 'D2' &&
-                ' Проверьте по документации изготовителя, что кабель допускает прямую прокладку в грунте.'}
+                ' Убедитесь, что выбранное исполнение кабеля допускает прямую прокладку в грунте.'}
             </p>
           )}
           {input.insulation === 'xlpeEpr' && (
@@ -532,7 +531,7 @@ export default function CableSectionPage() {
         <p className="service-muted">
           Допустимые токи и коэффициенты приведены в приложении В, таблицы
           В.52.2–В.52.5 и В.52.14–В.52.18.{' '}
-          <a href={SECTION_SOURCES.standard}>ГОСТ Р 50571.5.52-2011</a>
+          ГОСТ Р 50571.5.52-2011
         </p>
         <details className="section-methodology__check">
           <summary>Проверка по всем сечениям</summary>

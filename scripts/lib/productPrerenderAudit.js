@@ -1,5 +1,5 @@
 import { isProductPending } from '../../shared/productAvailability.js';
-import { groupProductOffers } from '../../shared/productOffers.js';
+import { getDefaultProductOfferId, groupProductOffers } from '../../shared/productOffers.js';
 // Файл проверяет, что product URL из sitemap имеют runtime HTML с SEO-данными.
 
 import fs from 'fs/promises';
@@ -167,7 +167,7 @@ export async function assertProductPrerenderCoverage({
               ...group,
               slug: offer.slug,
               sku: offer.sku,
-              selectedOfferId: offer.id,
+              selectedOfferId: getDefaultProductOfferId(group, offer.slug),
             }
           : group
       );

@@ -324,6 +324,20 @@ export async function prepareCatalogWebRelease({
       outputDir: publicDir,
       templateDir: copiedTemplate,
     });
+    const { buildYandexProductFeed } = await import(
+      pathToFileURL(path.join(projectRoot, 'scripts/lib/siteSeo.js'))
+    );
+    // Older rollback images may predate the feed generator.
+    if (buildYandexProductFeed) {
+      const feedPath = path.join(publicDir, 'yandex-products.xml');
+      await fs.writeFile(
+        feedPath,
+        buildYandexProductFeed({ siteUrl: process.env.SITE_URL, products })
+      );
+      await Promise.all(
+        ['.br', '.gz'].map((suffix) => fs.rm(feedPath + suffix, { force: true }))
+      );
+    }
     await assertProductPrerenderCoverage({ publicDir, products });
     const checked = await validatePublishedWebAssets(
       publicDir,

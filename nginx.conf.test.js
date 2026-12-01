@@ -25,12 +25,13 @@ describe('nginx security headers', () => {
     expect(config).toContain("default-src 'self'");
     expect(config).toContain("object-src 'none'");
     expect(config).toContain("frame-ancestors 'none'");
-    expect(config).toContain("script-src 'self' https://mc.yandex.ru");
+    expect(config).toContain("script-src 'self' https://mc.yandex.ru https://mc.yandex.com");
+    expect(config).toMatch(/img-src [^;]+https:\/\/mc\.yandex\.com/);
     expect(config).toMatch(/connect-src [^;]+https:\/\/mc\.webvisor\.com/);
     expect(config).toMatch(/frame-src [^;]+https:\/\/mc\.yandex\.ru blob:/);
     expect(config).not.toContain("script-src 'self' 'unsafe-inline'");
     expect(config).toContain(
-      "connect-src 'self' https://mc.yandex.ru https://*.mc.yandex.ru https://*.ingest.sentry.io https://*.sentry.io"
+      "connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://*.mc.yandex.ru https://*.ingest.sentry.io https://*.sentry.io"
     );
     expect(config).toContain('frame-src https://yandex.ru https://yandex.com');
     expect(config).toContain("default-src 'none'; base-uri 'none';");
@@ -259,7 +260,7 @@ describe('nginx runtime import artifacts', () => {
   it('serves updated price, robots and sitemaps before build-time fallbacks', () => {
     expect(config).toContain('root /usr/share/nginx/html;');
     expect(config).toContain(
-      'location ~ ^/(robots\\.txt|sitemap(?:-[A-Za-z0-9-]+)?\\.xml|price\\.xls|price-buyer\\.xlsx)$'
+      'location ~ ^/(yandex-products\\.xml|robots\\.txt|sitemap(?:-[A-Za-z0-9-]+)?\\.xml|price\\.xls|price-buyer\\.xlsx)$'
     );
     expect(config).toContain('root /usr/share/nginx;');
     expect(config).toContain(

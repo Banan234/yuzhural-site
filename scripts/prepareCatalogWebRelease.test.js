@@ -150,6 +150,9 @@ it('updates and rolls back HTML/assets against actual Nginx while retaining the 
   const f = await fixture(),
     native = await nativeNginx(f);
   const before = await fs.readFile(f.active + '/products.json', 'utf8');
+  const feedPath = f.active + '/public/yandex-products.xml';
+  await fs.writeFile(feedPath, '<stale-feed/>');
+  await fs.writeFile(feedPath + '.gz', 'stale compressed feed');
   try {
     if (native) {
       expect(
@@ -163,6 +166,10 @@ it('updates and rolls back HTML/assets against actual Nginx while retaining the 
       log: null,
     });
     expect(await fs.readFile(f.active + '/products.json', 'utf8')).toBe(before);
+    expect(await fs.readFile(feedPath, 'utf8')).toContain('<yml_catalog ');
+    await expect(fs.stat(feedPath + '.gz')).rejects.toMatchObject({
+      code: 'ENOENT',
+    });
     expect(await fs.readFile(f.active + '/public/price.xls', 'utf8')).toBe(
       'SYNTHETIC_XLS'
     );

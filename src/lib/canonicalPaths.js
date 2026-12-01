@@ -16,7 +16,6 @@ const TRAILING_SLASH_CANONICAL_PATHS = new Set([
   '/services/analogs',
   '/services/drum',
   '/services/shipping',
-  '/services/manufacturers',
   '/contacts',
   '/delivery',
   '/payment',

@@ -1,5 +1,5 @@
 import { prepareProductDetail } from '../lib/productPresentation.js';
-import { groupProductOffers } from '../shared/productOffers.js';
+import { getDefaultProductOfferId, groupProductOffers } from '../shared/productOffers.js';
 import { getImageVariants } from '../lib/responsiveImages.js';
 import {
   getCatalogQueryItems,
@@ -1780,7 +1780,7 @@ export async function prerenderProducts(
           ...group,
           slug: product.slug,
           sku: product.sku,
-          selectedOfferId: product.id,
+          selectedOfferId: getDefaultProductOfferId(group, product.slug),
         }
       : product;
     const productImage = getProductImage(product);

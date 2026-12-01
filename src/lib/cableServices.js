@@ -35,7 +35,7 @@ const ALL_CABLE_SERVICES = [
     short: 'Справочник',
     number: '04',
     description:
-      'Назначение марок, расшифровка обозначений и документы изготовителей.',
+      'Назначение марок и расшифровка обозначений.',
   },
   {
     key: 'analogs',
@@ -64,18 +64,9 @@ const ALL_CABLE_SERVICES = [
     description:
       'Масса, объём и габариты грузовых мест для самостоятельного заказа перевозчика. Проверка размещения в транспорте.',
   },
-  {
-    key: 'manufacturers',
-    path: '/services/manufacturers/',
-    title: 'Производители кабеля',
-    short: 'Производители',
-    number: '09',
-    description:
-      'Изготовители и опубликованные ими таблицы для точной марки и конструкции кабеля.',
-  },
 ];
 export const CABLE_SERVICES = ALL_CABLE_SERVICES.filter(
-  (service) => !['shipping', 'manufacturers'].includes(service.key)
+  (service) => service.key !== 'shipping'
 );
 export const SERVICES_PATH = '/services/';
 export function getCableService(key) {

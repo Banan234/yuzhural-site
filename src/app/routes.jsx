@@ -76,7 +76,7 @@ export function createRouteObjects({
   if (ServicesPage)
     children.push({ path: 'services', element: <ServicesPage /> });
   if (CableKnowledgePage) {
-    for (const mode of ['marking', 'reference', 'analogs', 'manufacturers']) {
+    for (const mode of ['marking', 'reference', 'analogs']) {
       children.push({
         path: `services/${mode}`,
         element: <CableKnowledgePage key={mode} mode={mode} />,

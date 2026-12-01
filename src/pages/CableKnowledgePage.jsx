@@ -11,10 +11,9 @@ import {
   getCableComparisons,
   normalizeKnowledgeMark,
 } from '../../shared/cableKnowledge';
-import { CABLE_MASS_ENTRIES, CABLE_MASS_SOURCES } from '../lib/cableMass';
+import { CABLE_MASS_ENTRIES } from '../lib/cableMass';
 import {
   catalogSearchUrl,
-  requestServiceHelp,
   serviceUrl,
 } from '../lib/cableServices';
 
@@ -24,51 +23,6 @@ const MARKS = [
     ...CABLE_MASS_ENTRIES.map((row) => row.mark),
   ]),
 ].sort((a, b) => a.localeCompare(b, 'ru', { numeric: true }));
-function sourceLinks(mark) {
-  const rows = CABLE_MASS_ENTRIES.filter(
-    (row) => normalizeKnowledgeMark(row.mark) === normalizeKnowledgeMark(mark)
-  );
-  const sources = new Map();
-  for (const row of rows) {
-    const source = CABLE_MASS_SOURCES[row.sourceId];
-    const key = `${source.publisher}|${source.url}`;
-    if (!sources.has(key))
-      sources.set(key, {
-        publisher: source.publisher,
-        url: source.url,
-        page: row.sourcePage,
-        configurations: new Set(),
-      });
-    sources.get(key).configurations.add(row.configuration);
-  }
-  return [...sources.values()];
-}
-function Sources({ sources }) {
-  return sources.length ? (
-    <ul className="service-source-list">
-      {sources.map((source) => (
-        <li key={source.url}>
-          <a
-            href={`${source.url}${source.page ? `#page=${source.page}` : ''}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {source.publisher} — таблица изготовителя ↗
-          </a>
-          <small>
-            В справочнике: {source.configurations.size} конструкций. Наличие на
-            нашем складе уточняйте отдельно.
-          </small>
-        </li>
-      ))}
-    </ul>
-  ) : (
-    <p className="service-muted">
-      Для этой марки в справочнике пока нет таблицы изготовителя.
-    </p>
-  );
-}
-
 export default function CableKnowledgePage({
   mode: requestedMode = 'marking',
 }) {
@@ -95,14 +49,13 @@ export default function CableKnowledgePage({
   }, [queryKey]);
   const decoded = useMemo(() => decodeCableDesignation(input), [input]);
   const comparisons = getCableComparisons(input);
-  const sources = sourceLinks(decoded.mark || input.trim());
   const filtered = MARKS.filter(
     (mark) =>
       normalizeKnowledgeMark(mark).includes(normalizeKnowledgeMark(input)) &&
       (!group || decodeCableDesignation(mark).family?.group === group)
   );
   const detail = decoded.family;
-  const report = `${input}\n${detail?.description || 'Марка не найдена в проверенном справочнике.'}\n${decoded.tokens.map((token) => `${token.code}: ${token.text}`).join('\n')}\n${decoded.size || ''}${decoded.voltageKv ? `\nУказанное напряжение: ${decoded.voltageKv} кВ` : ''}${decoded.unknown ? `\nНе распознано: ${decoded.unknown}` : ''}\n${detail ? `Источник: ${detail.source}` : ''}`;
+  const report = `${input}\n${detail?.description || 'Марка не найдена в проверенном справочнике.'}\n${decoded.tokens.map((token) => `${token.code}: ${token.text}`).join('\n')}\n${decoded.size || ''}${decoded.voltageKv ? `\nУказанное напряжение: ${decoded.voltageKv} кВ` : ''}${decoded.unknown ? `\nНе распознано: ${decoded.unknown}` : ''}`;
   const analogReport = `Нужна проверка замены: ${input}\nЧисло жил: ${cores || 'уточнить'}; сечение: ${section || 'уточнить'} мм²; напряжение: ${voltage || 'уточнить'} кВ\n${comparisons.map((item) => `${item.reason}\nМарки для сравнения: ${item.marks.join(', ')}\nПроверить: ${item.check}`).join('\n\n')}\nИсполнение и условия эксплуатации требуют согласования перед заменой.`;
   return (
     <ServiceLayout serviceKey={mode}>
@@ -114,11 +67,7 @@ export default function CableKnowledgePage({
           label={
             mode === 'marking'
               ? 'Марка или полное обозначение кабеля'
-              : mode === 'reference'
-                ? 'Найти марку в справочнике'
-                : mode === 'manufacturers'
-                  ? 'Точная марка кабеля'
-                  : 'Исходная марка кабеля'
+              : 'Исходная марка кабеля'
           }
           onChange={(value) => {
             if (mode === 'analogs') trackEvent('service-action', { operation: 'analog-search' });
@@ -216,16 +165,11 @@ export default function CableKnowledgePage({
                     </div>
                   )}
                 </dl>
-                <p className="service-muted">
-                  <a href={detail.source} target="_blank" rel="noreferrer">
-                    Документация изготовителя ↗
-                  </a>
-                </p>
               </>
             ) : (
               <p>
                 Проверенная расшифровка этой марки пока не добавлена. Передайте
-                обозначение менеджеру — он уточнит конструкцию по документации.
+                обозначение менеджеру для уточнения конструкции.
               </p>
             )}
             {decoded.unknown && detail && (
@@ -240,12 +184,6 @@ export default function CableKnowledgePage({
                 Размер записан неоднозначно. Проверьте скобки, число жил и
                 сечение; числовые параметры не определены.
               </aside>
-            )}
-            {sources.length > 0 && (
-              <div className="service-knowledge-documents">
-                <h3>Документы и таблицы изготовителей</h3>
-                <Sources sources={sources} />
-              </div>
             )}
             {detail && (
               <div className="services-actions">
@@ -267,7 +205,7 @@ export default function CableKnowledgePage({
             Смысл букв зависит от марки и их положения. Индекс «нг» означает
             нераспространение горения при заданных испытаниях; огнестойкость
             обозначают отдельно. Температуры, область применения и пожарный
-            класс сверяйте по документам точного исполнения.
+            класс зависят от точного исполнения.
           </aside>
         </>
       )}
@@ -276,22 +214,16 @@ export default function CableKnowledgePage({
           <div className="service-reference-grid">
             {filtered.slice(0, limit).map((mark) => {
               const family = decodeCableDesignation(mark).family;
-              const refs = sourceLinks(mark);
+              const hasMass = CABLE_MASS_ENTRIES.some(
+                (row) => normalizeKnowledgeMark(row.mark) === normalizeKnowledgeMark(mark)
+              );
               return (
                 <article className="service-panel" key={mark}>
                   <h2>{mark}</h2>
                   <p>
                     {family?.description ||
-                      'Технические параметры этой марки доступны в опубликованных таблицах изготовителей.'}
+                      'Для этой марки доступен расчёт веса и диаметра.'}
                   </p>
-                  <Sources sources={refs} />
-                  {family && !refs.length && (
-                    <p>
-                      <a href={family.source} target="_blank" rel="noreferrer">
-                        Каталог изготовителя ↗
-                      </a>
-                    </p>
-                  )}
                   <div className="service-chips">
                     <Link to={catalogSearchUrl(mark)}>Товары</Link>
                     <button
@@ -307,7 +239,7 @@ export default function CableKnowledgePage({
                     >
                       Описание и расшифровка →
                     </button>
-                    {refs.length > 0 && (
+                    {hasMass && (
                       <Link to={serviceUrl('weight', { mark })}>
                         Вес и диаметр
                       </Link>
@@ -328,63 +260,8 @@ export default function CableKnowledgePage({
               </button>
             </div>
           )}
-          {!filtered.length && (
-            <aside className="service-note">
-              Такой марки в справочнике пока нет.{' '}
-              <button
-                type="button"
-                className="button-secondary"
-                onClick={() =>
-                  requestServiceHelp('Найти документацию на кабель', input)
-                }
-              >
-                Запросить документацию
-              </button>
-            </aside>
-          )}
+          {!filtered.length && <aside className="service-note">Такой марки в справочнике пока нет.</aside>}
         </>
-      )}
-      {mode === 'manufacturers' && (
-        <section className="service-panel" style={{ marginTop: 20 }}>
-          <h2>
-            {input.trim() ? `Документация для ${input}` : 'Выберите марку'}
-          </h2>
-          {input.trim() && (
-            <>
-              <Sources sources={sources} />
-              {!sources.length && detail && (
-                <p>
-                  <a href={detail.source} target="_blank" rel="noreferrer">
-                    Открыть каталог с описанием семейства {detail.mark}
-                  </a>
-                </p>
-              )}
-              <div className="services-actions">
-                <Link className="button-secondary" to={catalogSearchUrl(input)}>
-                  Проверить продукцию в каталоге
-                </Link>
-                <button
-                  type="button"
-                  className="button-primary"
-                  onClick={() =>
-                    requestServiceHelp(
-                      'Уточнить изготовителя кабеля',
-                      `Марка: ${input}. Нужны изготовитель фактической партии, паспорт и технические характеристики.`
-                    )
-                  }
-                >
-                  Уточнить изготовителя партии
-                </button>
-              </div>
-            </>
-          )}
-          <aside className="service-note">
-            Здесь перечислены источники, которые содержат точную марку в нашем
-            справочнике. Это не полный список заводов и не подтверждение
-            изготовителя товара на складе. Изготовителя партии проверяем по
-            паспорту.
-          </aside>
-        </section>
       )}
       {mode === 'analogs' && (
         <>

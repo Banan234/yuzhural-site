@@ -366,7 +366,7 @@ export function decodeCableDesignation(value) {
     else if (!groupCores && cores && crossSection)
       size = `${cores} жил × ${crossSection} мм²${groundCores ? ` + ${groundCores} жил × ${groundSection} мм²` : ''}`;
     else
-      size = `Конструкция: ${input.slice(specification.index, specification.index + specification.length)}. Размеры групп уточняйте по документации.`;
+      size = `Конструкция: ${input.slice(specification.index, specification.index + specification.length)}. Размеры отдельных групп требуют уточнения.`;
   }
   return {
     input,

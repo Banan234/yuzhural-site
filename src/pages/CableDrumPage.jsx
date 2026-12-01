@@ -119,7 +119,7 @@ export default function CableDrumPage() {
   const report =
     mode === 'geometry'
       ? `Оценка по геометрии намотки\nКабель: ${params.get('mark') || 'уточнить'}\nНаружный диаметр кабеля: ${geometry.cableDiameterMm} мм\nДиаметр шейки: ${geometry.coreDiameterMm} мм\nФактический диаметр намотки: ${geometry.windingDiameterMm} мм\nРабочая ширина: ${geometry.widthMm} мм\nПолных слоёв: ${geo?.layers || 0}; витков в слое: ${geo?.turns || 0}\nОриентировочная длина: ${valid ? FORMAT.format(result) : 'нет результата'} м\nРядная плотная намотка круглого кабеля. Частичные слои, зазоры и допуски не учтены.`
-      : `Оценка по массе\nМасса брутто: ${gross} кг; масса тары и упаковки: ${tare} кг\nМасса нетто: ${net === null ? 'не определена' : FORMAT.format(net)} кг\nМасса 1 км кабеля: ${perKm} кг/км\nОриентировочная длина: ${valid ? FORMAT.format(result) : 'нет результата'} м${selectedRow ? `\n${selectedRow.mark} ${selectedRow.configuration}; ${selectedRow.voltageKv ?? 'напряжение не указано'} кВ\nИсточник: ${selectedRow.sourceUrl || CABLE_MASS_SOURCES[selectedRow.sourceId].url}` : '\nУдельная масса введена пользователем.'}\nТочность зависит от фактической массы тары и удельной массы партии.`;
+      : `Оценка по массе\nМасса брутто: ${gross} кг; масса тары и упаковки: ${tare} кг\nМасса нетто: ${net === null ? 'не определена' : FORMAT.format(net)} кг\nМасса 1 км кабеля: ${perKm} кг/км\nОриентировочная длина: ${valid ? FORMAT.format(result) : 'нет результата'} м${selectedRow ? `\n${selectedRow.mark} ${selectedRow.configuration}; ${selectedRow.voltageKv ?? 'напряжение не указано'} кВ` : '\nУдельная масса введена пользователем.'}\nТочность зависит от фактической массы тары и удельной массы партии.`;
   function selectDrum(id) {
     setDrumId(id);
     trackEvent('service-action', { operation: 'drum-preset', outcome: id ? 'selected' : 'manual' });
@@ -330,20 +330,6 @@ export default function CableDrumPage() {
                   />
                 </label>
               </div>
-              {selectedRow && (
-                <p>
-                  <a
-                    href={
-                      selectedRow.sourceUrl ||
-                      CABLE_MASS_SOURCES[selectedRow.sourceId].url
-                    }
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Открыть источник удельной массы ↗
-                  </a>
-                </p>
-              )}
             </>
           )}
         </section>

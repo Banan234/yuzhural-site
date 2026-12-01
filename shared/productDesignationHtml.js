@@ -28,17 +28,11 @@ export function buildProductDesignationHtml(
         `<p class="product-designation__notice">${escape(warning)}</p>`
     )
     .join('');
-  const sources = decoded.sources.length
-    ? `<strong>Источники расшифровки</strong><ul>${decoded.sources.map(({ title, url }) => `<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(title)} ↗</a></li>`).join('')}</ul>`
-    : '';
   const search = decoded.unknown.length
     ? `<a href="${escape(decoded.searchUrl)}" target="_blank" rel="noopener noreferrer">Найти полное обозначение в Google ↗</a>`
-    : '';
-  const manufacturerTexts = decoded.manufacturerTexts.length
-    ? `<div class="product-designation__manufacturer-texts"><h3>Описание и применение по данным изготовителей</h3><p class="product-designation__sources">Краткое изложение технического назначения семейства. Полные тексты и условия применения — в оригиналах. Указан изготовитель документации; завод конкретной партии уточняется по паспорту.</p>${decoded.manufacturerTexts.map((text) => `<details><summary>${escape(text.manufacturer)} · ${escape(text.originalHeading)}</summary><p>${escape(text.text)}</p><a href="${escape(text.url)}" target="_blank" rel="noopener noreferrer">${escape(text.sourceTitle)}${text.pages.length ? `, стр. PDF: ${escape(text.pages.join(', '))}` : ''} ↗</a></details>`).join('')}</div>`
     : '';
   const description = decoded.description
     ? `<p>${escape(decoded.description)}</p>`
     : '';
-  return `<section class="product-designation" aria-labelledby="product-designation-title"><h2 id="product-designation-title" class="section-title section-title--left">Расшифровка обозначения</h2><p class="product-designation__name">${escape(decoded.designation)}</p>${description}${tokens ? `<dl class="product-designation__tokens">${tokens}</dl>` : ''}${unknown}${warnings}${manufacturerTexts}<div class="product-designation__sources">${sources}${search}<p>Описание относится к обозначению марки. Характеристики конкретного исполнения определяются паспортом и ГОСТ/ТУ изделия.</p></div></section>`;
+  return `<section class="product-designation" aria-labelledby="product-designation-title"><h2 id="product-designation-title" class="section-title section-title--left">Расшифровка обозначения</h2><p class="product-designation__name">${escape(decoded.designation)}</p>${description}${tokens ? `<dl class="product-designation__tokens">${tokens}</dl>` : ''}${unknown}${warnings}<div class="product-designation__sources">${search}<p>Описание относится к обозначению марки. Характеристики конкретного исполнения определяются паспортом и ГОСТ/ТУ изделия.</p></div></section>`;
 }

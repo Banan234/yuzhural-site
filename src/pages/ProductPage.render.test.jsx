@@ -143,16 +143,9 @@ describe('ProductPage', () => {
       await screen.findByRole('heading', { name: /расшифровк/i })
     ).toBeInTheDocument();
     expect(screen.getByText('Изоляция жил из ПВХ')).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /применение.*изготовител/i })
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Камский кабель.*применени/i)).toBeInTheDocument();
-    expect(screen.getByText(/Подольсккабель.*применени/i)).toBeInTheDocument();
-    expect(
-      screen.getAllByRole('link', {
-        name: /ХКА.*каталог кабельной продукции/,
-      })[0]
-    ).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.queryByRole('heading', { name: /применение.*изготовител/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /документация изготовителей/i })).not.toBeInTheDocument();
+    expect(screen.queryByText('Источники расшифровки')).not.toBeInTheDocument();
   });
 
   it('скрывает служебное описание и неподтверждённую расшифровку', async () => {

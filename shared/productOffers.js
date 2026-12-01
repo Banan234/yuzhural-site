@@ -123,6 +123,15 @@ export function groupProductOffers(products) {
   });
 }
 
+export function getDefaultProductOfferId(group, slug) {
+  const linkedOffer = group.offers.find((offer) => offer.slug === slug);
+  if (slug !== group.slug) return linkedOffer?.id;
+  // Offers are sorted by price. Match YML by skipping unavailable rows.
+  return group.offers.find((offer) =>
+    Number(offer.stock) > 0 && Number.isFinite(Number(offer.price)) && Number(offer.price) > 0
+  )?.id ?? linkedOffer?.id;
+}
+
 // Always use a source offer's id, price and balance for cart/quote operations.
 export function getProductPurchaseItem(product, offerId) {
   if (!product?.offers?.length) return product;

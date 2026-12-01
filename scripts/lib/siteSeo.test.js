@@ -13,10 +13,94 @@ import {
   buildSitemapPagesXml,
   buildSitemapProductXmlFiles,
   buildSitemapProductsXml,
+  buildYandexProductFeed,
   writeSeoArtifacts,
 } from './siteSeo.js';
 
 const SITE = 'https://example.test';
+
+it('exports only distinct sellable products with an eligible picture', () => {
+  const product = {
+    id: 1, slug: 'test-cable', title: 'Кабель & провод', price: 12.35,
+    stock: 5, unit: 'м', category: 'Кабели', image: '/product-images/cable.jpg',
+  };
+  const xml = buildYandexProductFeed({
+    siteUrl: SITE,
+    now: new Date('2026-12-01T10:00:00Z'),
+    products: [
+      product,
+      { ...product, slug: 'duplicate-id' },
+      { ...product, id: 2 },
+      { ...product, id: 3, slug: 'pending', dataStatus: 'pending' },
+      { ...product, id: 4, slug: 'out-of-stock', stock: 0 },
+      { ...product, id: 5, slug: 'no-price', price: null },
+      { ...product, id: 6, slug: 'placeholder', image: '/product-placeholder.svg' },
+    ],
+  });
+  expect(xml.match(/<offer id=/g)).toHaveLength(1);
+  expect(xml).toContain('<name>Кабель &amp; провод</name>');
+  expect(xml).toContain('<price>12.35</price>');
+  expect(xml).not.toContain('<vendor>');
+  expect(xml).toContain(`<picture>${SITE}/product-images/cable.jpg</picture>`);
+  expect(xml).toContain(`<url>${SITE}/product/test-cable</url>`);
+});
+
+it('exports the visible description and its sections', () => {
+  const xml = buildYandexProductFeed({
+    siteUrl: SITE,
+    products: [{
+      id: 1, slug: 'test-cable', title: 'Кабель', price: 12.35,
+      stock: 5, unit: 'м', image: '/product-images/cable.jpg',
+      catalogContent: {
+        text: 'Описание товара',
+        construction: 'Жилы & оболочка',
+        application: 'Стационарная прокладка',
+        selection: 'Проверить сечение',
+      },
+    }],
+  });
+  expect(xml).toContain([
+    '<description>Описание товара',
+    'Конструкция: Жилы &amp; оболочка',
+    'Где применяется: Стационарная прокладка',
+    'Как выбрать: Проверить сечение</description>',
+  ].join('\n\n'));
+});
+
+it('uses the stable product URL and the cheapest purchasable stock offer', () => {
+  const product = {
+    id: 838, slug: 'canonical-cable', title: 'ВВГнг(А)-LS 3х2.5',
+    price: 127.1, stock: 138, unit: 'м', image: '/product-images/cable.jpg',
+    manufacturer: ' Завод & партнёры ',
+  };
+  const xml = buildYandexProductFeed({
+    siteUrl: SITE,
+    products: [
+      { ...product, id: 8020, slug: 'second-offer', price: 113.8, stock: 406 },
+      product,
+      { ...product, id: 8021, slug: 'sold-out', price: 100, stock: 0 },
+    ],
+  });
+  expect(xml.match(/<offer id=/g)).toHaveLength(1);
+  expect(xml).toContain('<offer id="838"');
+  expect(xml).toContain('<price>113.80</price>');
+  expect(xml).toContain('<vendor>Завод &amp; партнёры</vendor>');
+  expect(xml).toContain(`<url>${SITE}/product/canonical-cable</url>`);
+});
+
+it.each([[113.475, '113.47'], [9999.999, '10000.00'], [125.757, '125.76']])(
+  'formats %s like the card JSON-LD',
+  (price, expected) => {
+    const xml = buildYandexProductFeed({
+      siteUrl: SITE,
+      products: [{
+        id: 1, slug: 'test-cable', title: 'Кабель', price,
+        stock: 5, unit: 'м', image: '/product-images/cable.jpg',
+      }],
+    });
+    expect(xml).toContain(`<price>${expected}</price>`);
+  }
+);
 
 describe('buildSitemapPagesXml', () => {
   it('содержит только статические маршруты и обёрнут <urlset>', () => {

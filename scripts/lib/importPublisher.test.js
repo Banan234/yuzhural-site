@@ -85,6 +85,7 @@ describe('publishImportArtifacts', () => {
     const dataDir = path.join(projectRoot, 'data');
     const sharedDir = path.join(projectRoot, 'shared');
     await fs.mkdir(sharedDir, { recursive: true });
+    await fs.mkdir(dataDir);
     const paths = {
       outputFile: path.join(catalogDir, 'products.json'),
       registryFile: path.join(catalogDir, 'productRegistry.json'),
@@ -211,6 +212,7 @@ describe('publishImportArtifacts', () => {
         slug: 'new-99',
         mark: 'КСБ',
         name: 'КСБ 2х2х0,8',
+        image: '/product-images/release-test.jpg',
         sourceName: 'КСБ 2х2х0,8',
         price: 123.45,
         stock: 56,
@@ -248,6 +250,9 @@ describe('publishImportArtifacts', () => {
     );
     expect(savedHtml).toContain('"price":123.45');
     expect(savedHtml).toContain('"stock":56');
+    const feedPath = path.join(publicDir, 'yandex-products.xml');
+    const feedBefore = await fs.readFile(feedPath, 'utf8');
+    expect(feedBefore).toContain('<price>123.45</price>');
     const oldPointer = await fs.readlink(catalogDir);
     await expect(
       publishImportArtifacts({
@@ -257,6 +262,7 @@ describe('publishImportArtifacts', () => {
       })
     ).rejects.toThrow(/шаблон/);
     expect(await fs.readlink(catalogDir)).toBe(oldPointer);
+    expect(await fs.readFile(feedPath, 'utf8')).toBe(feedBefore);
     expect(
       await fs.readFile(path.join(publicDir, 'product/new-99.html'), 'utf8')
     ).toBe(savedHtml);
@@ -296,6 +302,10 @@ describe('publishImportArtifacts', () => {
       products: updated,
       sourcePriceBuffer: Buffer.from('synthetic next workbook'),
     });
+    const updatedFeed = await fs.readFile(feedPath, 'utf8');
+    expect(updatedFeed).toContain('<price>321.09</price>');
+    expect(updatedFeed).not.toContain('<price>123.45</price>');
+
     expect(
       await fs.readFile(path.join(publicDir, 'product/new-99.html'), 'utf8')
     ).toContain('"price":321.09');

@@ -16,7 +16,6 @@ import {
 } from '../lib/cableMass';
 import {
   CABLE_DRUMS,
-  CABLE_DRUM_SOURCE,
   getCableDrum,
 } from '../lib/cableDrums';
 import { catalogSearchUrl, serviceUrl } from '../lib/cableServices';
@@ -58,12 +57,6 @@ function voltages(mark, configuration) {
       ).map((row) => row.voltageKv)
     ),
   ].sort((a, b) => (a ?? -1) - (b ?? -1));
-}
-function sourceHref(row) {
-  return (
-    row.sourceUrl ||
-    `${CABLE_MASS_SOURCES[row.sourceId].url}${row.sourcePage ? `#page=${row.sourcePage}` : ''}`
-  );
 }
 function csvCell(value) {
   const text = String(value ?? '');
@@ -149,14 +142,6 @@ export default function CableWeightPage() {
       )
     : mass;
   const valid = Boolean(shipment);
-  const sources = [
-    ...new Set(
-      rows.map(
-        (row) =>
-          `${CABLE_MASS_SOURCES[row.sourceId].publisher}: ${sourceHref(row)}`
-      )
-    ),
-  ];
   const current = valid
     ? {
         mark,
@@ -170,9 +155,8 @@ export default function CableWeightPage() {
         diameter,
         average,
         drumsKg: shipment.drumsKg || 0,
-        sources,
         drumDescription: includeDrums
-          ? `${drumMaterial === 'custom' ? 'Фактическая масса тары' : `${drumMaterial === 'wood' ? 'Деревянный' : 'Металлический'} барабан №${drumNumber}`}, ${drumCount} шт.; ${formatMass(shipment.drumsKg)} кг${drumMaterial !== 'custom' ? `; ${CABLE_DRUM_SOURCE.url}` : ''}`
+          ? `${drumMaterial === 'custom' ? 'Фактическая масса тары' : `${drumMaterial === 'wood' ? 'Деревянный' : 'Металлический'} барабан №${drumNumber}`}, ${drumCount} шт.; ${formatMass(shipment.drumsKg)} кг`
           : 'Без тары',
       }
     : null;
@@ -188,7 +172,7 @@ export default function CableWeightPage() {
     reportItems
       .map(
         (item, index) =>
-          `${index + 1}. ${item.mark} ${item.configuration}; ${item.voltageKv === null ? 'напряжение в таблице не указано' : `${item.voltageKv} кВ`}; ${item.length} м\nКабель: ${massRange(item.cableMinKg, item.cableMaxKg)} кг; тара: ${formatMass(item.drumsKg)} кг; итого: ${massRange(item.minKg, item.maxKg)} кг\nДиаметр: ${item.diameter ? range(item.diameter.minMm, item.diameter.maxMm) + ' мм' : 'нет данных'}\n${item.average ? `Средняя масса кабеля ${formatMass(item.average.massKg)} кг, средний диаметр ${FORMAT.format(item.average.diameterMm)} мм (изготовителей: ${item.average.count})\n` : ''}${item.drumDescription}\n${item.sources.join('\n')}`
+          `${index + 1}. ${item.mark} ${item.configuration}; ${item.voltageKv === null ? 'напряжение в таблице не указано' : `${item.voltageKv} кВ`}; ${item.length} м\nКабель: ${massRange(item.cableMinKg, item.cableMaxKg)} кг; тара: ${formatMass(item.drumsKg)} кг; итого: ${massRange(item.minKg, item.maxKg)} кг\nДиаметр: ${item.diameter ? range(item.diameter.minMm, item.diameter.maxMm) + ' мм' : 'нет данных'}\n${item.average ? `Средняя масса кабеля ${formatMass(item.average.massKg)} кг, средний диаметр ${FORMAT.format(item.average.diameterMm)} мм (изготовителей: ${item.average.count})\n` : ''}${item.drumDescription}`
       )
       .join('\n\n') +
     `\n\nОбщая расчётная масса: ${massRange(total.minKg, total.maxKg)} кг. Масса упаковки не включена. Значения из таблиц не подтверждают фактическую массу складской партии.`;
@@ -203,7 +187,6 @@ export default function CableWeightPage() {
       'Тара, кг',
       'Диаметр минимум, мм',
       'Диаметр максимум, мм',
-      'Источники',
       'Средняя масса кабеля, кг',
       'Средний наружный диаметр, мм',
       'Изготовителей в среднем',
@@ -218,7 +201,6 @@ export default function CableWeightPage() {
       item.drumsKg,
       item.diameter?.minMm,
       item.diameter?.maxMm,
-      item.sources.join(' | '),
       item.average?.massKg,
       item.average?.diameterMm,
       item.average?.count,
@@ -279,7 +261,7 @@ export default function CableWeightPage() {
         <aside className="service-note">
           <strong>Из карточки товара: {requested}.</strong> Выберите точное
           исполнение в справочнике. Изготовитель, конструкция и напряжение
-          должны совпадать с документацией изделия.
+          должны соответствовать выбранному исполнению.
         </aside>
       )}
       <div className="service-two-columns">
@@ -437,15 +419,7 @@ export default function CableWeightPage() {
               </div>
               {drumMaterial !== 'custom' && (
                 <p className="service-muted">
-                  Справочная масса тары:{' '}
-                  <a
-                    href={CABLE_DRUM_SOURCE.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {CABLE_DRUM_SOURCE.publisher}
-                  </a>
-                  . Фактическая масса может отличаться.
+                  Фактическая масса тары может отличаться от справочной.
                 </p>
               )}
             </div>
@@ -628,7 +602,7 @@ export default function CableWeightPage() {
       <aside className="service-note">
         <strong>Как устроен расчёт.</strong> Масса = длина в метрах × масса 1 км
         / 1000. Масса тары прибавляется отдельно. Для марки и конструкции,
-        которых нет в справочнике, требуется таблица изготовителя. Параметры
+        которых нет в справочнике, расчёт недоступен. Параметры
         похожей марки автоматически не подставляются.
       </aside>
     </ServiceLayout>

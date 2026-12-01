@@ -1,3 +1,8 @@
+import { prepareProductConstructionDetail } from '../../lib/catalogConstructionDetail.js';
+import { buildProductDesignation } from '../../shared/productDesignation.js';
+import { groupProductOffers } from '../../shared/productOffers.js';
+import { getProductImage } from '../../shared/productImages.js';
+import { getProductDescriptionBlocks } from '../../shared/productBuyerContent.js';
 import { isProductPending } from '../../shared/productAvailability.js';
 // Файл генерирует sitemap, robots.txt и SEO-файлы на основе актуального каталога и настроек сайта.
 
@@ -381,6 +386,87 @@ async function removeStaleProductSitemaps(outputDir) {
   );
 }
 
+const YANDEX_FEED_FILENAME = 'yandex-products.xml';
+
+export function buildYandexProductFeed({ siteUrl, products = [], now = new Date() } = {}) {
+  const base = normalizeSitemapSiteUrl(siteUrl);
+  const categories = new Map();
+  const offers = [];
+  const seenIds = new Set();
+  const seenSlugs = new Set();
+  const tag = (name, value) => `<${name}>${escapeXml(value)}</${name}>`;
+  const sourceIds = new Set();
+  const uniqueProducts = products.filter((product) => {
+    if (product.id == null) return true;
+    const id = String(product.id);
+    if (sourceIds.has(id)) return false;
+    sourceIds.add(id);
+    return true;
+  });
+  for (const product of groupProductOffers(uniqueProducts)) {
+    if (isProductPending(product)) continue;
+    const availablePrices = (product.offers || [product])
+      .filter((offer) => Number(offer.stock) > 0)
+      .map((offer) => Number(offer.price))
+      .filter((price) => Number.isFinite(price) && price > 0);
+    if (!availablePrices.length) continue;
+    // Match the two-decimal price in the card's Product JSON-LD.
+    const price = Math.min(...availablePrices).toFixed(2);
+    if (price === '0.00') continue;
+    const id = String(product.id ?? '');
+    const { slug } = product;
+    const title = String(product.title || product.fullName || product.name || '').trim();
+    if (!/^[a-zA-Z0-9_-]{1,80}$/.test(id) || !/^[a-z0-9-]+$/.test(slug || '') ||
+        !title || title.length > 150 || seenIds.has(id) || seenSlugs.has(slug)) continue;
+
+    const image = getProductImage(product);
+    if (!/^\/(?!\/)[^?#]+\.(?:png|jpe?g|webp)$/i.test(image)) continue;
+    const category = product.catalogSubcategory || product.catalogCategory || product.category || 'Кабельно-проводниковая продукция';
+    if (!categories.has(category)) categories.set(category, categories.size + 1);
+    const unit = String(product.unit || '').trim();
+    const manufacturer = String(product.manufacturer || '').trim();
+    const detail = prepareProductConstructionDetail(product, buildProductDesignation(product));
+    const { description: intro, sections } = getProductDescriptionBlocks(detail);
+    const description = [
+      intro?.trim(),
+      ...sections.map(([label, content]) => `${label}: ${content.trim()}`),
+    ].filter(Boolean).join('\n\n') ||
+      [title, unit && `Цена указана за ${unit}.`].filter(Boolean).join(' ');
+    seenIds.add(id);
+    seenSlugs.add(slug);
+    offers.push([
+      `    <offer id="${id}" available="true">`,
+      tag('name', title),
+      manufacturer ? tag('vendor', manufacturer) : '',
+      tag('url', `${base}/product/${slug}`),
+      tag('price', price),
+      tag('currencyId', 'RUR'),
+      tag('categoryId', categories.get(category)),
+      tag('picture', new URL(image, base).href),
+      tag('description', description.slice(0, 3000)),
+      unit ? `<param name="Единица продажи">${escapeXml(unit)}</param>` : '',
+      '    </offer>',
+    ].filter(Boolean).join('\n'));
+  }
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    `<yml_catalog date="${now.toISOString()}">`,
+    '<shop>',
+    tag('name', 'ЮУЭК'),
+    tag('company', 'ЮжУралЭлектроКабель'),
+    tag('url', base),
+    '<categories>',
+    ...Array.from(categories, ([name, id]) => `<category id="${id}">${escapeXml(name)}</category>`),
+    '</categories>',
+    '<offers>',
+    ...offers,
+    '</offers>',
+    '</shop>',
+    '</yml_catalog>',
+    '',
+  ].join('\n');
+}
+
 export async function writeSeoArtifacts({
   outputDir,
   siteUrl,
@@ -421,6 +507,7 @@ export async function writeSeoArtifacts({
     [SITEMAP_FILES.categories, categoriesXml],
     ...productXmlFiles.map(({ filename, xml }) => [filename, xml]),
     ['robots.txt', robotsTxt],
+    [YANDEX_FEED_FILENAME, buildYandexProductFeed({ siteUrl, products })],
   ];
 
   for (const [filename, contents] of writes) {

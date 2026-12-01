@@ -232,7 +232,7 @@ export async function syncRuntimeArtifacts({
     // otherwise nginx could serve stale .br/.gz siblings copied from public/.
     for (const name of await fs.readdir(tmpDir)) {
       if (
-        /^(?:sitemap(?:-[A-Za-z0-9-]+)?\.xml|robots\.txt|price\.xls|price-buyer\.xlsx|redirects\.(?:json|nginx\.conf))$/.test(
+        /^(?:sitemap(?:-[A-Za-z0-9-]+)?\.xml|yandex-products\.xml|robots\.txt|price\.xls|price-buyer\.xlsx|redirects\.(?:json|nginx\.conf))$/.test(
           name
         )
       ) {

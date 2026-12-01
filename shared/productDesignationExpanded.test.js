@@ -96,7 +96,8 @@ describe('additional manufacturer constructions and import boundaries', () => {
     ).toBe(true);
     const html = buildProductDesignationHtml(product);
     expect(html).toContain('HELUKABEL');
-    expect(html).toContain(designationDecoded.manufacturerTexts[0].text);
+    expect(html).not.toContain(designationDecoded.manufacturerTexts[0].text);
+    expect(html).not.toContain(designationDecoded.manufacturerTexts[0].url);
     expect(decode('HELUKABEL', 'HELUKABEL 2х0.75').officialComplete).toBe(
       false
     );

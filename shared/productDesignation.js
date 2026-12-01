@@ -934,7 +934,7 @@ function sizeTokens(product, family, designation) {
     if (spec)
       rows.push({
         code: designation.slice(spec.index, spec.index + spec.length),
-        text: 'Конфигурация в исходном обозначении; единицы и назначение чисел уточняются по документации этой марки',
+        text: 'Конфигурация в исходном обозначении; единицы и назначение чисел требуют уточнения',
       });
     return { rows, warnings };
   }
@@ -1484,7 +1484,7 @@ export function buildProductDesignation(product = {}) {
     for (const token of tokens) {
       if (/оболоч/iu.test(token.text) && /полиэтилен|ПЭ/iu.test(token.text))
         token.text =
-          'Оболочка; материал исполнения HF уточняется по его документации';
+          'Оболочка; материал исполнения HF требует уточнения';
     }
     size.warnings.push(
       'Описание полиэтиленовой оболочки базового исполнения не подтверждает материал оболочки исполнения HF.'
