@@ -220,6 +220,27 @@ describe('useCartStore.syncWithCatalog', () => {
   });
 });
 
+it('restores legacy cut rows with the saved preferred variant', async () => {
+  const { cableCutItem } = await import('../lib/cableCut.js');
+  const first = { id: 838, sku: 'YU-0000838', price: 127.1, stock: 138 };
+  const second = { id: 8020, sku: 'YU-0008020', price: 113.8, stock: 406, slug: 'second' };
+  const product = { offers: [first, second] };
+  localStorage.setItem('yuzhural-cart', JSON.stringify({
+    version: 1,
+    state: { items: [{
+      ...cableCutItem(product, second, 2),
+      id: first.id,
+      sku: first.sku,
+      price: first.price,
+    }] },
+  }));
+  const store = await freshStore();
+  store.getState().addItem(cableCutItem(product, second, 1));
+  expect(store.getState().items).toMatchObject([
+    { id: 'cut:8020', sku: second.sku, slug: 'second', price: second.price, quantity: 3 },
+  ]);
+});
+
 it('stores selected cut offers as separate cart rows', async () => {
   const { cableCutItem, planCartCableCuts, quoteCutItems } = await import('../lib/cableCut.js');
   const store = await freshStore();

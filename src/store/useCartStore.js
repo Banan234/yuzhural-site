@@ -29,13 +29,23 @@ export const useCartStore = createItemsStore({
   withQuantity: true,
   maxItems: MAX_CART_ITEMS,
   normalizeQuantity: clampCartQuantity,
-  normalizeStoredItem: (item) => ({
-    ...item,
-    ...(item.cutToLength && item.preferredCutOfferId != null
-      ? { id: `cut:${item.preferredCutOfferId}` }
-      : {}),
-    quantity: clampCartQuantity(item, item.quantity),
-  }),
+  normalizeStoredItem: (item) => {
+    const preferred = item.cutToLength
+      ? item.cutOffers?.find((offer) => offer.id === item.preferredCutOfferId)
+      : undefined;
+    return {
+      ...item,
+      ...(item.cutToLength && item.preferredCutOfferId != null
+        ? { id: `cut:${item.preferredCutOfferId}` }
+        : {}),
+      ...(preferred ? {
+        sku: preferred.sku || item.sku,
+        slug: preferred.slug || item.slug,
+        price: preferred.price ?? item.price,
+      } : {}),
+      quantity: clampCartQuantity(item, item.quantity),
+    };
+  },
   prepareItem: (product) => ({
     ...product,
     ...(!product.manual && isGeneratedCableImage(product.image)
