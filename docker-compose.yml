@@ -15,14 +15,19 @@ services:
     image: ${APP_IMAGE:-yuzhural-site-app}:${DEPLOY_TAG:-latest}
     container_name: yuzhural-app
     restart: unless-stopped
+    logging: &production-logging
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
     env_file:
       - path: ${APP_ENV_FILE:-.env}
         required: false
     environment:
-      # Прокси-цепочка nginx → app: один прыжок, доверяем X-Forwarded-* от Nginx.
+      # Caddy передаёт адрес клиента через loopback-порт Docker и Nginx.
       NODE_ENV: production
       PORT: 3001
-      TRUSTED_PROXY_IPS: ${TRUSTED_PROXY_IPS:-172.30.0.10}
+      TRUSTED_PROXY_IPS: ${TRUSTED_PROXY_IPS:-172.30.0.10,172.30.0.1}
       # API и Nginx читают один каталог выпуска; importPrice переключает его целиком.
       CATALOG_PRODUCTS_FILE: /app/data/catalog-current/products.json
       PUBLIC_ARTIFACTS_DIR: /app/data/catalog-current/public
@@ -63,6 +68,7 @@ services:
     image: ${WEB_IMAGE:-yuzhural-site-web}:${DEPLOY_TAG:-latest}
     container_name: yuzhural-web
     restart: unless-stopped
+    logging: *production-logging
     ports:
       # По умолчанию Nginx доступен только локально для внешнего TLS reverse proxy.
       # Для другого локального upstream задайте WEB_HTTP_BIND=127.0.0.1:8081.

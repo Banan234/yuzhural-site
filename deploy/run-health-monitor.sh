@@ -7,6 +7,7 @@ source "$SCRIPT_DIR/lib.sh"
 
 PROJECT_ROOT="$(default_project_root)"
 ENV_FILE=""
+monitor_args=()
 
 while [[ "$#" -gt 0 ]]; do
   case "$1" in
@@ -17,6 +18,10 @@ while [[ "$#" -gt 0 ]]; do
     --env-file)
       ENV_FILE="$2"
       shift 2
+      ;;
+    --test-email)
+      monitor_args+=(--test-email)
+      shift
       ;;
     *)
       echo "Unknown argument: $1" >&2
@@ -39,11 +44,11 @@ fi
 exec_env=()
 for env_name in MONITOR_BASE_URL MONITOR_WEBHOOK_URL MONITOR_ALERT_WEBHOOK_URL \
   MONITOR_REQUIRE_FORMS MONITOR_CHECK_FORMS MONITOR_CHECK_VK MONITOR_TIMEOUT_MS \
-  MONITOR_RETRIES MONITOR_PRODUCT_PATH MONITOR_STATE_FILE SITE_URL VITE_SITE_URL \
+  MONITOR_RETRIES MONITOR_SLOW_MS PRICE_IMPORT_REPORT_TO PRICE_IMPORT_REPORT_FROM MONITOR_PRODUCT_PATH MONITOR_STATE_FILE SITE_URL VITE_SITE_URL \
   INTERNAL_METRICS_TOKEN VK_SMOKE_ALLOW_DISABLED; do
   if declare -p "$env_name" >/dev/null 2>&1; then
     export "$env_name"
     exec_env+=(-e "$env_name")
   fi
 done
-compose_cmd "$PROJECT_ROOT" "$ENV_FILE" exec -T "${exec_env[@]}" app node scripts/monitorHealth.js
+compose_cmd "$PROJECT_ROOT" "$ENV_FILE" exec -T ${exec_env[@]+"${exec_env[@]}"} app node scripts/monitorHealth.js ${monitor_args[@]+"${monitor_args[@]}"}

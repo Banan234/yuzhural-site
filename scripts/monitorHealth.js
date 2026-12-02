@@ -2,6 +2,7 @@
 
 import { promises as fs } from 'fs';
 import path from 'path';
+import nodemailer from 'nodemailer';
 import { fileURLToPath, pathToFileURL } from 'url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -67,6 +68,8 @@ export function getMonitorConfig({
     timeoutMs: parsePositiveInteger(env.MONITOR_TIMEOUT_MS, DEFAULT_TIMEOUT_MS),
     retries: parseNonNegativeInteger(env.MONITOR_RETRIES, DEFAULT_RETRIES),
     checkForms,
+    emailTo: String(env.PRICE_IMPORT_REPORT_TO || '').trim(),
+    slowMs: parsePositiveInteger(env.MONITOR_SLOW_MS, 2000),
     requireForms: parseBoolean(env.MONITOR_REQUIRE_FORMS, false),
     checkRuntime: Boolean(internalToken),
     checkVk,
@@ -92,6 +95,12 @@ export function buildMonitorChecks(config) {
     { key: 'api', path: '/api/health', kind: 'api' },
   ];
 
+  if (config.emailTo) {
+    checks.push(
+      { key: 'catalog', path: '/catalog/', kind: 'html' },
+      { key: 'catalogApi', path: '/api/products?page=1&limit=1', kind: 'catalogApi' }
+    );
+  }
   if (config.checkForms) {
     checks.push({ key: 'forms', path: '/api/forms/health', kind: 'forms' });
   }
@@ -128,12 +137,12 @@ function redactUrl(value) {
 
 async function readResponsePayload(response) {
   if (!response || typeof response.text !== 'function') return {};
-  const text = (await response.text()).slice(0, 16_384);
+  const text = await response.text();
   if (!text.trim()) return {};
   try {
     return JSON.parse(text);
   } catch {
-    return { text };
+    return { text: text.slice(0, 16_384) };
   }
 }
 
@@ -144,6 +153,7 @@ function responseIsSuccessful(response) {
 function evaluateMonitorResponse(check, response, payload, config) {
   const status = Number(response?.status) || 0;
   const statusText = String(payload?.status || '').trim();
+  if (status === 429) return { ok: false, reason: 'достигнут лимит запросов' };
 
   if (check.kind === 'forms') {
     if (config.requireForms) {
@@ -251,6 +261,10 @@ function evaluateMonitorResponse(check, response, payload, config) {
     return { ok: false, reason: `HTTP ${status || 'ошибка сети'}` };
   }
 
+  if (check.kind === 'catalogApi' && (payload?.ok !== true || !Array.isArray(payload.items) || !payload.items.length)) {
+    return { ok: false, reason: 'API каталога не вернул товары' };
+  }
+
   if (check.kind === 'api' && payload?.ok !== true) {
     return { ok: false, reason: 'API не подтвердил ok=true' };
   }
@@ -302,6 +316,14 @@ export async function checkMonitorEndpoint(
         durationMs: Date.now() - startedAt,
         attempts: attempt + 1,
       };
+      if (
+        lastResult.ok && config.emailTo &&
+        ['homepage', 'catalog', 'catalogApi', 'product'].includes(check.key) &&
+        lastResult.durationMs > config.slowMs
+      ) {
+        lastResult.ok = false;
+        lastResult.reason = 'медленный ответ';
+      }
       if (lastResult.ok || attempt === config.retries) return lastResult;
     } catch (error) {
       lastResult = {
@@ -348,19 +370,26 @@ export function formatMonitorNotification({
   status,
   results,
   now = new Date(),
+  baseUrl,
+  slowMs,
 }) {
   const failed = results.filter((result) => !result.ok);
-  const title = status === 'up' ? 'Сайт восстановлен' : 'Сбой сайта';
+  const title = status === 'up' ? 'Сайт восстановлен'
+    : failed.every((item) => item.reason === 'медленный ответ') ? 'Сайт отвечает медленно' : 'Сбой сайта';
   const lines = results.map((result) => {
     const marker = result.ok ? 'OK' : 'FAIL';
-    const detail = result.ok
-      ? `${result.status || 'ok'} за ${result.durationMs} мс`
-      : result.reason;
-    return `${marker} ${result.key}: ${detail}`;
+    const detail = result.ok ? '' : result.reason;
+    const metrics = result.path
+      ? [result.path, result.status ? `HTTP ${result.status}` : 'без HTTP-ответа',
+          `${result.durationMs} мс`, `попыток: ${result.attempts}`].join(', ')
+      : '';
+    return `${marker} ${result.key}: ${[detail, metrics].filter(Boolean).join(' — ')}`;
   });
 
   return [
     title,
+    ...(baseUrl ? [`Сайт: ${redactUrl(baseUrl)}`] : []),
+    ...(slowMs ? [`Порог медленного ответа: ${slowMs} мс`] : []),
     `Время: ${now.toISOString()}`,
     failed.length > 0
       ? `Проблемы: ${failed.map((item) => item.key).join(', ')}`
@@ -415,6 +444,32 @@ export async function sendMonitorNotification(
   }
 }
 
+export async function sendMonitorEmail(env, text, createTransport = nodemailer.createTransport) {
+  const from = env.PRICE_IMPORT_REPORT_FROM?.trim() || env.SMTP_FROM;
+  const to = env.PRICE_IMPORT_REPORT_TO?.trim();
+  if (![from, to, env.SMTP_HOST, env.SMTP_USER, env.SMTP_PASS].every((value) => value?.trim())) {
+    return { ok: false, error: 'не заполнены настройки SMTP или получатель отчёта импорта' };
+  }
+  const secure = String(env.SMTP_SECURE ?? 'true').toLowerCase() === 'true';
+  const transport = createTransport({
+    host: env.SMTP_HOST,
+    port: Number(env.SMTP_PORT || (secure ? 465 : 587)),
+    secure,
+    auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
+  });
+  try {
+    const result = await transport.sendMail({
+      from, to, subject: `ЮУЭК — ${text.split('\n', 1)[0]}`, text,
+    });
+    return { ok: Boolean(result.accepted?.length && !result.rejected?.length) };
+  } finally {
+    transport.close?.();
+  }
+}
+
 export async function runHealthMonitor({
   env = process.env,
   projectPath = projectRoot,
@@ -423,6 +478,7 @@ export async function runHealthMonitor({
   now = new Date(),
   readState = (stateFile) => loadState(stateFile),
   writeState = (stateFile, state) => saveState(stateFile, state),
+  notifyEmail = sendMonitorEmail,
   notify = (webhookUrl, message, options) =>
     sendMonitorNotification(webhookUrl, message, options),
 } = {}) {
@@ -446,40 +502,49 @@ export async function runHealthMonitor({
   const transitioned = nextStatus !== previousStatus;
   const changedFailure =
     nextStatus === 'down' && summary.signature !== previousState.signature;
-  const shouldNotify =
-    Boolean(config.webhookUrl) &&
-    ((nextStatus === 'down' &&
-      (transitioned || changedFailure || previousState.notified !== true)) ||
-      (nextStatus === 'up' &&
-        (previousStatus === 'down' ||
-          previousState.notificationPending === true)));
-
-  let notification = { ok: false, skipped: true };
-  if (shouldNotify) {
-    try {
-      notification = await notify(
-        config.webhookUrl,
-        formatMonitorNotification({ status: nextStatus, results, now }),
-        { fetchImpl, timeoutMs: config.timeoutMs }
-      );
-    } catch {
-      notification = { ok: false, error: 'ошибка отправки уведомления' };
+  const message = formatMonitorNotification({
+    status: nextStatus, results, now, baseUrl: config.baseUrl,
+    slowMs: config.emailTo ? config.slowMs : undefined,
+  });
+  async function deliver(enabled, previous, send) {
+    const attempted = enabled && (nextStatus === 'down'
+      ? transitioned || changedFailure || previous.notified !== true
+      : previousStatus === 'down' || previous.notificationPending === true);
+    let result = { ok: false, skipped: true };
+    if (attempted) {
+      try {
+        result = await send(message);
+      } catch {
+        result = { ok: false, error: 'ошибка отправки уведомления' };
+      }
     }
+    return {
+      attempted, result,
+      state: {
+        notified: attempted ? result?.ok === true
+          : !transitioned && !changedFailure && previous.notified === true,
+        notificationPending: attempted ? result?.ok !== true
+          : !transitioned && !changedFailure && previous.notificationPending === true,
+      },
+    };
   }
+  const webhook = await deliver(Boolean(config.webhookUrl), previousState,
+    (text) => notify(config.webhookUrl, text, { fetchImpl, timeoutMs: config.timeoutMs }));
+  const email = await deliver(Boolean(config.emailTo), previousState.email || {},
+    (text) => notifyEmail(env, text));
+  const shouldNotify = webhook.attempted || email.attempted;
+  const notification = {
+    ok: shouldNotify && [webhook, email].every((channel) => !channel.attempted || channel.result?.ok === true),
+    skipped: !shouldNotify,
+  };
 
   await writeState(config.stateFile, {
     version: 2,
     status: nextStatus,
     signature: summary.signature,
     checkedAt: now.toISOString(),
-    notified: shouldNotify
-      ? notification?.ok === true
-      : !transitioned && !changedFailure && previousState.notified === true,
-    notificationPending: shouldNotify
-      ? notification?.ok !== true
-      : !transitioned &&
-        !changedFailure &&
-        previousState.notificationPending === true,
+    ...webhook.state,
+    email: email.state,
   });
 
   return {
@@ -489,6 +554,8 @@ export async function runHealthMonitor({
     transitioned,
     shouldNotify,
     notification,
+    emailNotification: email.result,
+    webhookNotification: webhook.result,
     results,
     config: {
       baseUrl: redactUrl(config.baseUrl),
@@ -499,16 +566,31 @@ export async function runHealthMonitor({
 
 function usage() {
   return [
-    'Usage: node scripts/monitorHealth.js',
+    'Usage: node scripts/monitorHealth.js [--test-email]',
     '',
     'Environment: MONITOR_BASE_URL, MONITOR_WEBHOOK_URL, INTERNAL_METRICS_TOKEN,',
-    'MONITOR_REQUIRE_FORMS, MONITOR_CHECK_VK, MONITOR_PRODUCT_PATH, MONITOR_STATE_FILE.',
+    'MONITOR_REQUIRE_FORMS, MONITOR_CHECK_VK, MONITOR_PRODUCT_PATH, MONITOR_STATE_FILE,',
+    'MONITOR_SLOW_MS, PRICE_IMPORT_REPORT_TO and the import SMTP settings.',
   ].join('\n');
 }
 
 async function main(argv = process.argv.slice(2)) {
   if (argv.includes('--help') || argv.includes('-h')) {
     console.log(usage());
+    return;
+  }
+
+  if (argv.includes('--test-email')) {
+    const { baseUrl } = getMonitorConfig();
+    const text = [
+      'ТЕСТ оповещения сайта',
+      baseUrl ? `Сайт: ${redactUrl(baseUrl)}` : '',
+      `Время: ${new Date().toISOString()}`,
+      'Тестовое письмо на адрес получения отчётов импорта прайса. Действия не требуются.',
+    ].filter(Boolean).join('\n');
+    const result = await sendMonitorEmail(process.env, text).catch(() => ({ ok: false }));
+    console.log(result.ok ? 'SMTP принял тестовое письмо' : result.error || 'SMTP не подтвердил отправку');
+    if (!result.ok) process.exitCode = 1;
     return;
   }
 

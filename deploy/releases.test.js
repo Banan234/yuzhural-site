@@ -52,6 +52,10 @@ printf '%s|%s\\n' "$DEPLOY_TAG" "$*" >> "$FAKE_LOG"
 case " $* " in
  *" build "*) exit "\${FAKE_BUILD_EXIT:-0}";;
  *" up "*) echo "partial-app=$DEPLOY_TAG" > "$FAKE_PARTIAL";exit "\${FAKE_UP_EXIT:-0}";;
+ *" config --images "*) echo "test-app:$DEPLOY_TAG";;
+ *" image rm "*) exit "\${FAKE_IMAGE_RM_EXIT:-0}";;
+ *" image ls "*) printf '%s\\n' test-app:good3 test-app:good2 test-app:good1 test-app:in-use other-app:old;;
+ *" ps -a --format "*) echo test-app:in-use;;
  *" ps "*) printf 'app\\nweb\\n';;
  *"web tar "*) tar -cf - -C "$FAKE_WEB_ROOT" index.html .vite/manifest.json;;
  *"node --input-type=module -"*) cat >/dev/null;exit "\${FAKE_PREPARE_EXIT:-0}";;
@@ -136,6 +140,31 @@ it('advances history only after smoke; redeploying same tag preserves previous g
   expect((await f.state()).PREVIOUS_GOOD_RELEASE_TAG).toBe('good2');
   expect(f.run('rollback.sh').status).toBe(0);
   expect((await f.state()).LIVE_RELEASE_TAG).toBe('good2');
+});
+it('removes only obsolete release tags after smoke succeeds', async () => {
+  const f = await fixture();
+  expect(f.run('deploy-release.sh', ['--tag', 'good3'], { FAKE_SMOKE_EXIT: '9' }).status).toBe(9);
+  expect(await fs.readFile(f.root + '/calls', 'utf8')).not.toContain('image rm');
+
+  expect(f.run('deploy-release.sh', ['--tag', 'good3']).status).toBe(0);
+  const calls = await fs.readFile(f.root + '/calls', 'utf8');
+  expect(calls.split('\n').filter((call) => call.includes('image rm'))).toEqual([
+    'good3|image rm -- test-app:good1',
+  ]);
+});
+it('keeps a successful release and its rollback tag when cleanup fails', async () => {
+  const f = await fixture();
+  const result = f.run('deploy-release.sh', ['--tag', 'good3'], {
+    FAKE_IMAGE_RM_EXIT: '1',
+  });
+
+  expect(result.status).toBe(0);
+  expect(result.stderr).toContain('could not remove old image test-app:good1');
+  expect(await f.state()).toMatchObject({
+    LAST_DEPLOY_STATUS: 'success',
+    LIVE_RELEASE_TAG: 'good3',
+    PREVIOUS_GOOD_RELEASE_TAG: 'good2',
+  });
 });
 it('records a failed rollback and preserves last good for the next retry', async () => {
   const f = await fixture();

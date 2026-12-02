@@ -338,3 +338,60 @@ describe('persistent notification incident state', () => {
     ).toBe(true);
   });
 });
+
+it('sends monitoring mail to the import recipient and rejects an unaccepted delivery', async () => {
+  const { sendMonitorEmail } = await import('./monitorHealth.js');
+  const env = {
+    PRICE_IMPORT_REPORT_TO: 'reports@example.test',
+    SMTP_FROM: 'system@example.test',
+    SMTP_HOST: 'smtp.example.test',
+    SMTP_USER: 'system@example.test',
+    SMTP_PASS: 'synthetic-only',
+  };
+  const sendMail = vi.fn()
+    .mockResolvedValueOnce({ accepted: [], rejected: ['reports@example.test'] })
+    .mockResolvedValueOnce({ accepted: ['reports@example.test'], rejected: [] });
+  const createTransport = () => ({ sendMail });
+  const message = 'Сбой сайта\n/catalog/ — HTTP 429';
+  expect(await sendMonitorEmail(env, message, createTransport)).toEqual({ ok: false });
+  expect(await sendMonitorEmail(env, message, createTransport)).toEqual({ ok: true });
+  expect(sendMail.mock.calls[0][0]).toMatchObject({
+    to: env.PRICE_IMPORT_REPORT_TO,
+    subject: 'ЮУЭК — Сбой сайта',
+    text: message,
+  });
+});
+
+it('retries email without duplicating a successful webhook and reports recovery', async () => {
+  let state = {};
+  const notify = vi.fn().mockResolvedValue({ ok: true });
+  const notifyEmail = vi.fn().mockResolvedValueOnce({ ok: false }).mockResolvedValue({ ok: true });
+  const run = (status) => runHealthMonitor({
+    env: {
+      MONITOR_BASE_URL: 'https://example.test',
+      MONITOR_CHECK_FORMS: 'false',
+      MONITOR_WEBHOOK_URL: 'https://hooks.example.test',
+      PRICE_IMPORT_REPORT_TO: 'reports@example.test',
+      MONITOR_RETRIES: '0',
+    },
+    fetchImpl: (url) => new URL(url).pathname === '/api/products'
+      ? mockResponse(status, { ok: status === 200, items: [{}] })
+      : new URL(url).pathname === '/catalog/'
+        ? healthyFetch('https://example.test/')
+        : healthyFetch(url),
+    readState: async () => state,
+    writeState: async (_, next) => { state = next; },
+    notify,
+    notifyEmail,
+  });
+  const first = await run(429);
+  expect(first.notification.ok).toBe(false);
+  await run(429);
+  await run(429);
+  expect(notify).toHaveBeenCalledTimes(1);
+  expect(notifyEmail).toHaveBeenCalledTimes(2);
+  expect(notifyEmail.mock.calls[0][1]).toMatch(/HTTP 429/);
+  const recovered = await run(200);
+  expect(recovered.notification.ok).toBe(true);
+  expect(notifyEmail.mock.calls[2][1]).toContain('Сайт восстановлен');
+});

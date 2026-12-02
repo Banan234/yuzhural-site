@@ -95,3 +95,22 @@ RELEASE_PHASE="complete"
 write_release_state success
 trap - EXIT INT TERM
 echo "[deploy] success tag=$DEPLOY_TAG"
+
+# Keep the release state authoritative even if Docker cleanup fails.
+if release_images="$(compose_cmd "$PROJECT_ROOT" "$ENV_FILE" config --images)" &&
+   local_images="$(docker image ls --format '{{.Repository}}:{{.Tag}}')" &&
+   container_images="$(docker ps -a --format '{{.Image}}')"; then
+  while IFS= read -r image; do
+    tag="${image##*:}"
+    case "$tag" in
+      latest|'<none>'|"$CURRENT_LIVE_RELEASE_TAG"|"$OLD_PREVIOUS_GOOD_RELEASE_TAG") continue ;;
+    esac
+    if ! grep -Fxq -- "${image%:*}:$DEPLOY_TAG" <<< "$release_images" ||
+       grep -Fxq -- "$image" <<< "$container_images"; then
+      continue
+    fi
+    docker image rm -- "$image" || echo "[deploy] could not remove old image $image" >&2
+  done <<< "$local_images"
+else
+  echo "[deploy] could not inventory images for cleanup" >&2
+fi
