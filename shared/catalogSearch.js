@@ -14,7 +14,7 @@ const VOLTAGE = new RegExp(
   `(?<![a-zа-я0-9.])(${NUMBER})(?:\\s*[/]\\s*(${NUMBER}))?\\s*(кв|kv|в|v)(?=$|[^a-zа-я])`,
   'gi'
 );
-const MODIFIERS = /нг(?:\s*\(\s*[аa]\s*\))?|frls|frhf|lsltx|ls|hf|ltx/gi;
+const MODIFIERS = /нг(?:\s*\(\s*[аa]\s*\)|[аa](?=[\s-]*(?:frls|frhf|lsltx|ls|hf|ltx|$)|[^a-zа-я]))?|frls|frhf|lsltx|ls|hf|ltx/gi;
 const LATIN_LOOKALIKES = {
   a: 'а',
   b: 'в',
@@ -202,9 +202,9 @@ function extractModifiers(text) {
     )
       return flag;
     const key = flag.startsWith('нг')
-      ? flag.includes('(')
-        ? 'нг(а)'
-        : 'нг'
+      ? flag === 'нг'
+        ? 'нг'
+        : 'нг(а)'
       : flag.toLowerCase();
     if (key === 'lsltx') {
       flags.add('ls');
@@ -604,6 +604,10 @@ export function isExactCatalogSearch(items, search) {
   );
 }
 
+function compareAvailability(a, b) {
+  return Number(Number(b.product.stock) > 0) - Number(Number(a.product.stock) > 0);
+}
+
 export function searchCatalogProducts(items, search) {
   if (search == null || search === '') return items;
   if (typeof search !== 'string') return [];
@@ -617,7 +621,8 @@ export function searchCatalogProducts(items, search) {
   // contains undocumented numeric fields (class, register, optical sizes).
   const exactTitles = plan.sku
     ? []
-    : [...(index.titles.get(normalizeCatalogSearchText(search)) || [])];
+    : [...(index.titles.get(normalizeCatalogSearchText(search)) || [])]
+        .sort(compareAvailability);
   let matches;
   if (exactSku.length) matches = exactSku;
   else if (plan.sku || !plan.hasIntent) matches = [];
@@ -628,16 +633,16 @@ export function searchCatalogProducts(items, search) {
     matches = candidates.filter((d) =>
       plan.terms.every((t) => termMatches(d, t))
     );
-    // Preserve useful fragments such as "вг" only when no mark prefix exists.
-    // Never relax numeric constraints or use fragments for a complete known mark.
-    if (
-      !matches.length &&
-      plan.terms.length === 1 &&
-      plan.terms[0].length === 2 &&
-      !index.markKeys.has(compact(plan.terms[0]))
-    ) {
+    // Try infixes of marks only after ordinary text matching.
+    if (!matches.length) {
       matches = candidates.filter((d) =>
-        d.tokens.some((t) => t.includes(plan.terms[0]))
+        plan.terms.every((term) =>
+          termMatches(d, term) ||
+          (!index.markKeys.has(term) &&
+            ((/^[a-zа-я]{2,}$/.test(term) && d.markKey.includes(term)) ||
+              (plan.terms.length === 1 && term.length === 2 &&
+                d.tokens.some((token) => token.includes(term)))))
+        )
       );
     }
     const score = (d) =>
@@ -645,7 +650,7 @@ export function searchCatalogProducts(items, search) {
       (plan.terms.length === 1 && d.markKey === compact(plan.terms[0])
         ? 30
         : 0);
-    matches.sort((a, b) => score(b) - score(a));
+    matches.sort((a, b) => score(b) - score(a) || compareAvailability(a, b));
   }
   const result = (
     exactSku.length ? exactSku : [...new Set([...exactTitles, ...matches])]
@@ -682,9 +687,19 @@ export function getCatalogSearchCorrections(items, search, limit = 3) {
     return [];
   const index = getIndex(items),
     suggestions = new Map();
+  const plan = parseCatalogSearch(search, index);
+  if (plan.sku || !plan.hasIntent) return [];
+  const constraints = ({ raw, text, terms, modifiers, ...rest }) => JSON.stringify(rest);
+  const originalConstraints = constraints(plan);
+  const knownMarks = plan.terms.filter((term) => index.markKeys.has(compact(term)));
   function add(query) {
+    if (query === search || suggestions.has(query)) return;
+    const corrected = parseCatalogSearch(query, index);
+    if (constraints(corrected) !== originalConstraints ||
+        !plan.modifiers.every((flag) => corrected.modifiers.includes(flag)) ||
+        !knownMarks.every((mark) => corrected.terms.includes(mark))) return;
     const count = searchCatalogProducts(items, query).length;
-    if (count && query !== search) suggestions.set(query, { query, count });
+    if (count) suggestions.set(query, { query, count });
   }
   const latin = "qwertyuiop[]asdfghjkl;'zxcvbnm,.",
     russian = 'йцукенгшщзхъфывапролджэячсмитьбю';
@@ -699,12 +714,11 @@ export function getCatalogSearchCorrections(items, search, limit = 3) {
         .join('');
     })
   );
-  const plan = parseCatalogSearch(search, index);
   for (const term of plan.terms) {
     if (term.length < 4 || /\d/.test(term) || index.markKeys.has(compact(term)))
       continue;
     for (const mark of index.correctionWords) {
-      if (!/^[а-яa-z]{4,20}$/.test(mark) || !editDistanceOne(term, mark))
+      if (!/^[а-яa-z]{3,20}$/.test(mark) || !editDistanceOne(term, mark))
         continue;
       add(normalizeCatalogSearchText(search).replace(term, mark));
     }
@@ -712,4 +726,50 @@ export function getCatalogSearchCorrections(items, search, limit = 3) {
   return [...suggestions.values()]
     .sort((a, b) => b.count - a.count)
     .slice(0, limit);
+}
+
+export function resolveCatalogSearch(items, search) {
+  const matches = searchCatalogProducts(items, search);
+  if (matches.length) return { items: matches, corrections: [] };
+  const corrections = getCatalogSearchCorrections(items, search, Infinity);
+  const distinctResults = new Map();
+  for (const correction of corrections) {
+    const products = searchCatalogProducts(items, correction.query);
+    const marks = [...new Set(products.map((product) => compact(product.mark)))].sort();
+    const key = JSON.stringify(products.map((product) => product.sku ?? product.slug).sort());
+    if (!distinctResults.has(key)) distinctResults.set(key, { ...correction, products, marks });
+  }
+  const options = [...distinctResults.values()];
+  if (options.length === 1 && options[0].marks.length === 1 && options[0].marks[0]) {
+    const { query, products } = options[0];
+    return { items: products, correctedQuery: query, corrections: [] };
+  }
+  return {
+    items: matches,
+    corrections: options.slice(0, 3).map(({ query, count }) => ({ query, count })),
+  };
+}
+
+export function getCatalogSizeAlternative(items, search) {
+  const index = getIndex(items);
+  const plan = parseCatalogSearch(search, index);
+  if (plan.invalid || plan.sku || !plan.dimensions.length) return null;
+
+  const marks = new Map(index.marks.map((mark) => [
+    mark,
+    words(extractModifiers(mark).rest).join(' '),
+  ]));
+  const roots = new Set([...marks.values()].filter((root) => plan.terms.includes(root)));
+  if (roots.size !== 1) return null;
+
+  const sizeWithUnit = new RegExp(
+    `${DIMENSIONS.source}(?:\\s*(?:мм\\s*(?:2|\\^2)|квадрат(?:а|ов)?)(?![a-zа-я0-9]))?`,
+    'gi'
+  );
+  const query = plan.text.replace(sizeWithUnit, ' ').replace(/\s+/g, ' ').trim();
+  const matches = searchCatalogProducts(items, query);
+  const matchingMarks = new Set(matches.map((product) => normalizeCatalogSearchText(product.mark)));
+  if (matchingMarks.size !== 1) return null;
+  const [mark] = matchingMarks;
+  return roots.has(marks.get(mark)) ? { query, mark, matches } : null;
 }

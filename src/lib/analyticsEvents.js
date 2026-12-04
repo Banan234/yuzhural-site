@@ -20,6 +20,8 @@ const fields = {
   'lead-submit': ['source'],
   'lead-widget-open': ['source'],
   'lead-widget-submit': ['source', 'channel'],
+  'form-start': ['operation'],
+  'form-field': ['operation', 'field', 'choice'],
   'form-attempt': ['operation', 'count'],
   'form-success': ['operation', 'count'],
   'form-failure': ['operation', 'outcome', 'count'],

@@ -125,6 +125,7 @@ export default function ContactRequestForm() {
   return (
     <form
       className="home-contact-form ym-hide-content"
+      data-analytics-form="contact"
       onSubmit={submit}
       noValidate
       aria-label="Заявка на связь"

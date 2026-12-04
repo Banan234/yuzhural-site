@@ -400,6 +400,7 @@ export default function FloatingLeadWidget({
 
           <form
             className="floating-lead-widget__shell"
+            data-analytics-form="chat"
             onSubmit={handleSubmit}
             noValidate
           >

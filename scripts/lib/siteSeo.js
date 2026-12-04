@@ -40,7 +40,7 @@ export const SITEMAP_FILES = {
 export const MAX_SITEMAP_URLS = 50_000;
 
 const STATIC_ROUTES = [
-  ...Object.values(PURCHASE_PAGES).map((page) => ({
+  ...[PURCHASE_PAGES.order, PURCHASE_PAGES.quality].map((page) => ({
     path: page.path,
     changefreq: 'monthly',
     priority: '0.5',

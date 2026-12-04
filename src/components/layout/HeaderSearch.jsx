@@ -7,6 +7,8 @@ import { captureException } from '../../lib/errorTracking';
 import { CATALOG_CANONICAL_PATH } from '../../lib/canonicalPaths.js';
 import { fetchProductSuggestions } from '../../lib/productsApi';
 
+const RECENT_SEARCH_KEY = 'yuek.recentCatalogSearches';
+const RECENT_SEARCH_LIMIT = 5;
 const SEARCH_SUGGESTIONS_LIMIT = 7;
 const SEARCH_SUGGESTIONS_DEBOUNCE_MS = 300;
 const HEADER_SEARCH_INPUT_ID = 'header-search';
@@ -64,6 +66,7 @@ export default function HeaderSearch() {
   const navigate = useNavigate();
   const location = useLocation();
   const [headerSearch, setHeaderSearch] = useState('');
+  const [recentSearches, setRecentSearches] = useState([]);
   const [searchPlaceholder, setSearchPlaceholder] = useState(
     SEARCH_PLACEHOLDERS[0]
   );
@@ -79,22 +82,57 @@ export default function HeaderSearch() {
   const searchSuggestionsDebounceTimerRef = useRef(null);
   const suggestionListRef = useRef(null);
   const normalizedHeaderSearch = normalizeSearchSuggestionKey(headerSearch);
-  const shouldShowSearchSuggestions = Boolean(
-    isSearchSuggestionsOpen &&
-    normalizedHeaderSearch &&
-    (isSearchCatalogLoading || searchSuggestions.length > 0)
-  );
+  const showRecentSearches = !headerSearch.trim();
+  const options = showRecentSearches
+    ? recentSearches.map((query) => ({ key: `recent:${query}`, query, mark: query, type: 'recent' }))
+    : searchSuggestions;
+  if (showRecentSearches && options.length) {
+    options.push({ key: 'clear-history', type: 'clear-history', mark: 'Очистить историю' });
+  }
+  const shouldShowSearchSuggestions = isSearchSuggestionsOpen &&
+    (options.length > 0 || Boolean(normalizedHeaderSearch && isSearchCatalogLoading));
   const shouldShowSearchLoadingStatus =
     shouldShowSearchSuggestions &&
     isSearchCatalogLoading &&
     searchSuggestions.length === 0;
   const activeSearchSuggestion =
     activeSearchSuggestionIndex >= 0
-      ? searchSuggestions[activeSearchSuggestionIndex]
+      ? options[activeSearchSuggestionIndex]
       : null;
   const activeSearchSuggestionId = activeSearchSuggestion
     ? getHeaderSearchSuggestionId(activeSearchSuggestionIndex)
     : undefined;
+
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(RECENT_SEARCH_KEY));
+      if (Array.isArray(stored)) {
+        setRecentSearches(stored.filter((value) =>
+          typeof value === 'string' && value.trim() && value.length <= 256
+        ).slice(0, RECENT_SEARCH_LIMIT));
+      }
+    } catch {
+      // The search remains available without browser storage.
+    }
+  }, []);
+
+  function updateRecentSearches(searches) {
+    setRecentSearches(searches);
+    try {
+      if (searches.length) window.localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(searches));
+      else window.localStorage.removeItem(RECENT_SEARCH_KEY);
+    } catch {
+      // Keep history in memory if the browser blocks storage.
+    }
+  }
+
+  function rememberSearch(query) {
+    if (!query || query.length > 256) return;
+    const remaining = recentSearches.filter((previous) =>
+      previous.toLowerCase() !== query.toLowerCase()
+    );
+    updateRecentSearches([query, ...remaining].slice(0, RECENT_SEARCH_LIMIT));
+  }
 
   useEffect(() => {
     const list = suggestionListRef.current;
@@ -207,6 +245,7 @@ export default function HeaderSearch() {
     }
 
     if (value) {
+      rememberSearch(value);
       trackEvent('search-submit', { length: Math.min(value.length, 128), source: 'header' });
     }
 
@@ -311,11 +350,22 @@ export default function HeaderSearch() {
   }
 
   function handleSearchSuggestionSelect(suggestion) {
+    if (suggestion.type === 'clear-history') {
+      updateRecentSearches([]);
+      setActiveSearchSuggestionIndex(-1);
+      return;
+    }
+
     const query = suggestion.query || suggestion.mark;
+    rememberSearch(query);
     setHeaderSearch(query);
     setIsSearchSuggestionsOpen(false);
     setActiveSearchSuggestionIndex(-1);
     trackEvent('search-submit', { length: Math.min(query.length, 128), source: 'header-suggestion' });
+    if (suggestion.type === 'product') {
+      navigate(`/product/${encodeURIComponent(suggestion.slug)}`);
+      return;
+    }
     const params = new URLSearchParams({ search: query });
     if (suggestion.filterMark) params.set('mark', suggestion.filterMark);
     navigate(`${CATALOG_CANONICAL_PATH}?${params}`);
@@ -342,7 +392,7 @@ export default function HeaderSearch() {
       return;
     }
 
-    if (searchSuggestions.length === 0) {
+    if (options.length === 0) {
       return;
     }
 
@@ -350,10 +400,10 @@ export default function HeaderSearch() {
     setIsSearchSuggestionsOpen(true);
     setActiveSearchSuggestionIndex((index) => {
       if (event.key === 'ArrowDown') {
-        return index < searchSuggestions.length - 1 ? index + 1 : 0;
+        return index < options.length - 1 ? index + 1 : 0;
       }
 
-      return index > 0 ? index - 1 : searchSuggestions.length - 1;
+      return index > 0 ? index - 1 : options.length - 1;
     });
   }
 
@@ -423,9 +473,14 @@ export default function HeaderSearch() {
         ref={suggestionListRef}
         className="site-header__search-suggestions"
         role="listbox"
-        aria-label="Подсказки поиска по каталогу"
+        aria-label={showRecentSearches ? 'Недавние запросы' : 'Подсказки поиска по каталогу'}
         hidden={!shouldShowSearchSuggestions}
       >
+        {showRecentSearches && recentSearches.length > 0 && (
+          <div className="site-header__search-suggestion-status" role="presentation">
+            Недавние запросы
+          </div>
+        )}
         {shouldShowSearchLoadingStatus ? (
           <div
             id={HEADER_SEARCH_STATUS_ID}
@@ -436,7 +491,7 @@ export default function HeaderSearch() {
             Ищем товары...
           </div>
         ) : (
-          searchSuggestions.map((suggestion, index) => {
+          options.map((suggestion, index) => {
             const isActive = activeSearchSuggestionIndex === index;
 
             return (
@@ -448,6 +503,8 @@ export default function HeaderSearch() {
                 aria-selected={isActive}
                 tabIndex={-1}
                 className={`site-header__search-suggestion${
+                  suggestion.type === 'product' ? ' site-header__search-suggestion--product' : ''
+                }${
                   isActive ? ' site-header__search-suggestion--active' : ''
                 }`}
                 onMouseDown={(event) => event.preventDefault()}
@@ -455,14 +512,22 @@ export default function HeaderSearch() {
                 onClick={() => handleSearchSuggestionSelect(suggestion)}
               >
                 <span className="site-header__search-suggestion-mark">
-                  {suggestion.type === 'correction'
+                  {suggestion.type === 'product'
+                    ? suggestion.title
+                    : suggestion.type === 'all'
+                    ? suggestion.correctedQuery
+                      ? `Показать результаты по «${suggestion.correctedQuery}»`
+                      : 'Показать все результаты'
+                    : suggestion.type === 'correction'
                     ? `Возможно: ${suggestion.mark}`
                     : suggestion.mark}
                 </span>
                 <span className="site-header__search-suggestion-count">
-                  {suggestion.type === 'task' && !suggestion.count
+                  {suggestion.type === 'product'
+                    ? `${suggestion.sku} · ${suggestion.inStock ? 'В наличии' : 'Нет в наличии'}`
+                    : suggestion.type === 'task' && !suggestion.count
                     ? 'Уточнить подбор'
-                    : formatPositionCount(suggestion.count)}
+                    : suggestion.count != null ? formatPositionCount(suggestion.count) : null}
                 </span>
               </button>
             );

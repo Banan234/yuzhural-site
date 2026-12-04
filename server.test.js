@@ -1944,19 +1944,20 @@ describe('catalog buyer search API', () => {
           `${base}/api/products/suggestions?${new URLSearchParams({ search })}`
         )
       ).json();
-      expect(suggestions.items).toHaveLength(1);
-      const suggestion = suggestions.items[0];
+      expect(suggestions.items[0]).toMatchObject({ type: 'product', slug: expect.any(String) });
+      const suggestion = suggestions.items.at(-1);
+      expect(suggestion.type).toBe('all');
       expect(suggestion.query).toBe(search);
       const listing = await (
         await fetch(
-          `${base}/api/products?${new URLSearchParams({ search: suggestion.query, mark: suggestion.filterMark, limit: '24' })}`
+          `${base}/api/products?${new URLSearchParams({ search: suggestion.query, limit: '24' })}`
         )
       ).json();
       expect(listing.meta.total).toBe(suggestion.count);
       expect(listing.items.map((item) => item.id)).toEqual([101]);
     });
   });
-  it('keeps the requested query and offers corrections only as separate actions', async () => {
+  it('keeps the requested query and shows results for an unambiguous correction', async () => {
     const { app } = createProductCatalogApp();
     await withTestServer(app, async (base) => {
       const search = 'ddu 3x2.5';
@@ -1965,11 +1966,11 @@ describe('catalog buyer search API', () => {
           `${base}/api/products?${new URLSearchParams({ search, limit: '24' })}`
         )
       ).json();
-      expect(listing.items).toEqual([]);
-      expect(listing.meta.search.query).toBe(search);
-      expect(listing.meta.search.corrections[0]).toMatchObject({
-        query: 'ввг 3x2.5',
-        count: 1,
+      expect(listing.items.map((item) => item.id)).toEqual([101]);
+      expect(listing.meta.search).toMatchObject({
+        query: search,
+        correctedQuery: 'ввг 3x2.5',
+        corrections: [],
       });
     });
   });
@@ -1985,7 +1986,30 @@ describe('catalog buyer search API', () => {
       expect(listing.meta.search).toMatchObject({
         matchedBeforeFilters: 1,
         corrections: [],
+        removeFilters: [],
       });
+    });
+  });
+  it('counts matches recovered by removing a single filter or changing size', async () => {
+    const { app } = createProductCatalogApp();
+    await withTestServer(app, async (base) => {
+      async function search(params) {
+        return (await fetch(
+          `${base}/api/products?${new URLSearchParams({ ...params, limit: '24' })}`
+        )).json();
+      }
+
+      const byPrice = await search({ search: 'ВВГ 3х2,5 LS', priceMin: '10000' });
+      expect(byPrice.meta.search.removeFilters).toEqual([{ key: 'priceMin', count: 1 }]);
+
+      const missingSize = await search({ search: 'ВВГ 3х99 LS', priceMin: '1' });
+      expect(missingSize.meta.total).toBe(0);
+      const option = missingSize.meta.search.otherSizes;
+      expect(option).toEqual({ query: 'ввг ls', mark: 'ВВГнг-LS', count: 1 });
+      const relaxed = await search({ search: option.query, mark: option.mark, priceMin: '1' });
+      expect(relaxed.meta.total).toBe(option.count);
+      expect(relaxed.items.map((item) => item.id)).toEqual([101]);
+      expect((await search({ search: 'ВВГ 3х99 FRLS' })).meta.search.otherSizes).toBeUndefined();
     });
   });
 });

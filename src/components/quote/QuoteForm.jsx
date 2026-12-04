@@ -313,7 +313,7 @@ export default function QuoteForm({
         </div>
       ) : null}
 
-      <form className="quote-form" onSubmit={handleSubmit} noValidate>
+      <form className="quote-form" data-analytics-form="quote" onSubmit={handleSubmit} noValidate>
         <HoneypotField
           value={honeypot}
           onChange={(event) => setHoneypot(event.target.value)}

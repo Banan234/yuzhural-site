@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import {
   getCatalogSearchCorrections,
   searchCatalogProducts,
+  resolveCatalogSearch,
 } from './catalogSearch.js';
 import { buildProductSuggestions } from '../lib/catalogQuery.js';
 
 const product = (sku, title, extras = {}) => ({
   sku,
+  slug: sku.toLowerCase(),
   title,
   fullName: title,
   mark: title.split(' ')[0],
@@ -175,6 +177,10 @@ describe('buyer intent and numeric safety', () => {
     expect(find('ВВГ')).not.toContain(aluminum);
     expect(find('ВВГ')).not.toContain(control);
     expect(find('ВВГ 3х2.5')[0]).toBe(plain);
+    expect(searchCatalogProducts([noStock, plain], plain.title)).toEqual([
+      plain,
+      noStock,
+    ]);
   });
   it('keeps pair configurations and additional conductors exact', () => {
     expect(find('КПС 1x2x0,50')).toEqual([pairs]);
@@ -217,10 +223,17 @@ describe('text, modifiers, aliases, and exact articles', () => {
     'vvgng(a)-ls 3x2.5',
     'BBГнг(A)-LS 3x2.5',
     'ВВГнг(А)-ЛС 3х2.5',
+    'ввг нгалс 3х2,5',
+    'ввгнга-лс 3х2,5',
+    'ВВГ нга LS 3х2,5',
+    'vvgngals 3x2.5',
   ])('matches word order and notation: %s', (q) => {
     expect(find(q)).toEqual([ls]);
   });
   it('does not replace fire performance requirements', () => {
+    expect(find('ввг нгалс')).toEqual([ls, large]);
+    expect(find('ввг нгафрлс 3х2,5')).toEqual([frls]);
+    expect(find('ввг нгалс 3х2')).toEqual([]);
     expect(find('ВВГ 3х2.5 FRLS')).toEqual([frls]);
     expect(find('ВВГ 3х2.5 LS')).not.toContain(frls);
     expect(find('ВВГ нг(А) 3х2.5')).not.toContain(noGroup);
@@ -306,23 +319,44 @@ describe('explicit spelling recovery and suggestions', () => {
     expect(getCatalogSearchCorrections(catalog, 'ВВГ 3х25.1')).toEqual([]);
     expect(getCatalogSearchCorrections(catalog, 'ВВГ 999')).toEqual([]);
   });
-  it('suggestions use the same matches and preserve all query constraints', () => {
+  it('offers product cards that satisfy every constraint and a full results action', () => {
     const suggestions = buildProductSuggestions(catalog, 'ВВГ 3х2.5 LS', 7);
-    expect(suggestions).toHaveLength(1);
-    expect(suggestions[0]).toMatchObject({
-      mark: 'ВВГ',
-      query: 'ВВГ 3х2.5 LS',
-      filterMark: 'ВВГ',
+    expect(suggestions).toEqual([
+      expect.objectContaining({ type: 'product', sku: ls.sku, slug: ls.slug }),
+      expect.objectContaining({ type: 'product', sku: noGroup.sku }),
+      expect.objectContaining({ type: 'all', query: 'ВВГ 3х2.5 LS', count: 2 }),
+    ]);
+  });
+  it('finds compact Cyrillic modifiers in header suggestions', () => {
+    expect(buildProductSuggestions(catalog, 'ввг нгалс', 7).at(-1)).toMatchObject({
+      type: 'all',
       count: 2,
     });
-    const selected = find(suggestions[0].query).filter(
-      (p) => p.mark === suggestions[0].filterMark
-    );
-    expect(selected).toHaveLength(suggestions[0].count);
   });
-  it('returns correction actions when no product matches', () => {
-    expect(
-      buildProductSuggestions(catalog, 'ПУГБ 6 белый', 7)[0]
-    ).toMatchObject({ type: 'correction', query: 'пугв 6 белый', count: 1 });
+  it('matches an internal mark fragment with exact dimensions', () => {
+    expect(find('вв 3х2.5')).toContain(ls);
+    expect(find('вв 3х2.25')).toEqual([]);
+    expect(find('угв 1x6 белый')).toEqual([white]);
+  });
+  it('shows products immediately for an unambiguous layout error or typo', () => {
+    expect(resolveCatalogSearch(catalog, 'ddu 3x2.5 LS')).toMatchObject({
+      items: [ls, noGroup],
+      correctedQuery: 'ввг 3x2.5 ls',
+      corrections: [],
+    });
+    expect(buildProductSuggestions(catalog, 'ПУГБ 6 белый', 7)[0])
+      .toMatchObject({ type: 'product', sku: white.sku });
+    expect(resolveCatalogSearch(catalog, 'ddu 3x2.25').items).toEqual([]);
+    expect(resolveCatalogSearch(catalog, 'sku ddu').items).toEqual([]);
+  });
+  it('offers alternatives when a typo could mean different brands', () => {
+    const a = product('A', 'ПУГГ 1х6', { mark: 'ПУГГ', cores: 1, crossSection: 6 });
+    expect(resolveCatalogSearch([white, a], 'ПУГБ 1х6')).toEqual({
+      items: [],
+      corrections: [
+        { query: 'пугв 1х6', count: 1 },
+        { query: 'пугг 1х6', count: 1 },
+      ],
+    });
   });
 });

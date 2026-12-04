@@ -159,6 +159,25 @@ function getServerCatalogPageSizeOptions() {
   return CATALOG_PAGE_SIZE_OPTIONS;
 }
 
+const SEARCH_FILTER_REMOVAL_LABELS = {
+  priceMin: 'Убрать минимальную цену',
+  priceMax: 'Убрать максимальную цену',
+  flat: 'Снять фильтр по форме',
+  material: 'Снять фильтр по материалу',
+  construction: 'Снять фильтр по конструкции',
+  cores: 'Снять фильтр по числу жил',
+  section: 'Снять фильтр по сечению',
+  voltage: 'Снять фильтр по напряжению',
+  appType: 'Снять фильтр по применению',
+  powerGroup: 'Снять фильтр по группе кабеля',
+  spe: 'Показать кабели с любой изоляцией',
+  mark: 'Снять фильтр по марке',
+};
+
+function searchActionCount(count) {
+  return `${count} ${russianCountNoun(count, { one: 'позиция', few: 'позиции', many: 'позиций' })}`;
+}
+
 export default function CatalogPage() {
   const pageSizeOptions = useSyncExternalStore(
     subscribeToCatalogWidth,
@@ -381,6 +400,18 @@ export default function CatalogPage() {
   );
   const visibleCount =
     productsMeta.pagination?.total ?? productsMeta.total ?? products.length;
+  const { removeFilters = [], otherSizes } = productsMeta.search ?? {};
+
+  function searchActionLocation(changes) {
+    const params = new URLSearchParams(location.search);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value == null) params.delete(key);
+      else params.set(key, value);
+    }
+    params.delete('page');
+    return { pathname: location.pathname, search: `?${params}` };
+  }
+
   const isPowerCableCategory =
     activeCategoryParam === POWER_CABLE_CATEGORY_SLUG ||
     activeCategory?.slug === POWER_CABLE_CATEGORY_SLUG;
@@ -466,7 +497,28 @@ export default function CatalogPage() {
           {!isLoading && !error && filters.search && (
             <div className="catalog-search-feedback ym-hide-content" role="status">
               <p>Поиск: «{filters.search}»</p>
+              {productsMeta.search?.correctedQuery && (
+                <p>Показаны результаты по запросу «{productsMeta.search.correctedQuery}».</p>
+              )}
+              {visibleCount === 0 && (removeFilters.length > 0 || otherSizes) && (
+                <div className="catalog-search-feedback__actions">
+                  {removeFilters.map(({ key, count }) => (
+                    <Link key={key} className="button-secondary" to={searchActionLocation({ [key]: null })}>
+                      {SEARCH_FILTER_REMOVAL_LABELS[key]} · {searchActionCount(count)}
+                    </Link>
+                  ))}
+                  {otherSizes && (
+                    <Link
+                      className="button-secondary"
+                      to={searchActionLocation({ search: otherSizes.query, mark: filters.mark || otherSizes.mark })}
+                    >
+                      Посмотреть другие размеры · {searchActionCount(otherSizes.count)}
+                    </Link>
+                  )}
+                </div>
+              )}
               {visibleCount === 0 &&
+                removeFilters.length === 0 &&
                 productsMeta.search?.matchedBeforeFilters > 0 && (
                   <p>
                     Товары найдены, но не подходят под выбранные фильтры.{' '}
@@ -509,16 +561,16 @@ export default function CatalogPage() {
               {productsMeta.search?.corrections?.length > 0 && (
                 <p>
                   Возможно, вы искали:{' '}
-                  {productsMeta.search.corrections.map(({ query }, index) => (
-                    <span key={query}>
-                      {index > 0 && ' · '}
-                      <Link
-                        to={`/catalog/?${new URLSearchParams({ search: query })}`}
-                      >
-                        {query}
-                      </Link>
-                    </span>
-                  ))}
+                  {productsMeta.search.corrections.map(({ query }, index) => {
+                    return (
+                      <span key={query}>
+                        {index > 0 && ' · '}
+                        <Link to={searchActionLocation({ search: query })}>
+                          {query}
+                        </Link>
+                      </span>
+                    );
+                  })}
                 </p>
               )}
             </div>

@@ -64,7 +64,8 @@ import {
   DEFAULT_PRODUCTS_LIMIT,
   MAX_PRODUCTS_LIMIT,
   buildProductSuggestions,
-  getCatalogSearchCorrections,
+  buildEmptySearchActions,
+  resolveBuyerSearch,
   createCatalogQueryStore,
   hasProductFilters,
   parseLimit,
@@ -1761,11 +1762,9 @@ export function createApp({
         allItems,
         categorySlug
       );
-      const taskResult = searchCatalogByTask(baseItems, req.query.search);
-      const searchResults = taskResult?.items ?? catalogQueryStore.getSearchFilteredProducts(
-        baseItems,
-        req.query.search
-      );
+      const searchResult = resolveBuyerSearch(baseItems, req.query.search);
+      const taskResult = searchResult.task;
+      const searchResults = searchResult.items;
       const markKey =
         typeof req.query.mark === 'string'
           ? normalizeMarkKey(req.query.mark)
@@ -1832,10 +1831,14 @@ export function createApp({
               ? {
                   query: req.query.search.trim(),
                   matchedBeforeFilters: searchResults.length,
-                  corrections: searchResults.length || taskResult
-                    ? []
-                    : getCatalogSearchCorrections(baseItems, req.query.search),
-                  ...(taskResult && { task: taskResult.task }),
+                  corrections: searchResult.corrections ?? [],
+                  correctedQuery: searchResult.correctedQuery,
+                  ...(total === 0 && buildEmptySearchActions({
+                    baseItems, searchResult, searchedItems, query: req.query, taskResult,
+                  })),
+                  ...(taskResult && { task: taskResult }),
+                  length: searchResult.length,
+                  gostUnconfirmed: searchResult.gostUnconfirmed,
                 }
               : null,
           // Дерево категорий считаем всегда по полному каталогу, чтобы фильтр в URL

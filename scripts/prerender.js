@@ -107,6 +107,7 @@ export const STATIC_ROUTES = [
   },
   ...Object.values(PURCHASE_PAGES).map((page) => ({
     path: page.path,
+    canonical: page === PURCHASE_PAGES.specification ? '/' : undefined,
     title: `${page.title} — ${SITE_NAME}`,
     description: page.description,
     h1: page.title,
@@ -1371,7 +1372,10 @@ export async function prerenderStatic(
   for (const route of STATIC_ROUTES) {
     const canonicalPath = route.canonical || toCanonicalSitePath(route.path);
     const canonical = absoluteUrl(canonicalPath);
-    const staticJsonLd = buildStaticPageJsonLd(canonicalPath);
+    const staticJsonLd =
+      route.path === PURCHASE_PAGES.specification.path
+        ? null
+        : buildStaticPageJsonLd(canonicalPath);
     const staticJsonLdId = getStaticPageJsonLdId(canonicalPath);
     const prerenderData =
       route.path === '/'

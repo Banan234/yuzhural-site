@@ -50,12 +50,24 @@ it('offers an explicit correction without replacing the query', async () => {
       },
     },
   });
-  renderCatalogPage('/catalog/?search=ddu%203х2.5');
+  renderCatalogPage('/catalog/?search=ddu%203х2.5&priceMin=100&page=3');
   const correction = await screen.findByRole('link', { name: 'ВВГ 3х2.5' });
   expect(correction.getAttribute('href')).toBe(
-    `/catalog/?${new URLSearchParams({ search: 'ВВГ 3х2.5' })}`
+    `/catalog/?${new URLSearchParams({ search: 'ВВГ 3х2.5', priceMin: '100' })}`
   );
   expect(screen.getByRole('status')).toHaveTextContent('ddu 3х2.5');
+});
+
+it('labels results from an automatic correction', async () => {
+  fetchProducts.mockResolvedValue({
+    items: [],
+    meta: {
+      total: 0,
+      search: { matchedBeforeFilters: 1, correctedQuery: 'ввг 3x2.5' },
+    },
+  });
+  renderCatalogPage('/catalog/?search=ddu%203x2.5');
+  expect(await screen.findByText('Показаны результаты по запросу «ввг 3x2.5».')).toBeVisible();
 });
 
 it('explains when filters hide existing search matches', async () => {
@@ -70,6 +82,21 @@ it('explains when filters hide existing search matches', async () => {
     'href',
     `/catalog/?${new URLSearchParams({ search: 'ВВГ 185' })}`
   );
+});
+
+it('links to other sizes while retaining filters and resetting the page', async () => {
+  fetchProducts.mockResolvedValue({
+    items: [],
+    meta: {
+      total: 0,
+      search: { otherSizes: { query: 'ввг ls', mark: 'ВВГ', count: 3 } },
+    },
+  });
+  renderCatalogPage('/catalog/?search=ВВГ+3х99+LS&priceMin=100&page=3');
+  const link = await screen.findByRole('link', { name: 'Посмотреть другие размеры · 3 позиции' });
+  expect(link).toHaveAttribute('href', `/catalog/?${new URLSearchParams({
+    search: 'ввг ls', priceMin: '100', mark: 'ВВГ',
+  })}`);
 });
 
 it('explains an empty task search and carries the original query into the request', async () => {

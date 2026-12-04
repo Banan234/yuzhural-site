@@ -124,6 +124,7 @@ describe('buildSitemapPagesXml', () => {
     expect(xml).not.toContain('/product/');
     expect(xml).not.toContain('/catalog/silovoy-kabel');
     expect(xml).not.toContain('/cart');
+    expect(xml).not.toContain('/specification/');
     expect(xml).not.toContain('/internal/runtime');
   });
 

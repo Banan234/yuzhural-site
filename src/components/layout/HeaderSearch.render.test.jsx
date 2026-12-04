@@ -27,7 +27,10 @@ function setup(entry = '/catalog/') {
     input: screen.getByRole('combobox', { name: 'Поиск по каталогу' }),
   };
 }
-beforeEach(() => fetchProductSuggestions.mockReset().mockResolvedValue([]));
+beforeEach(() => {
+  localStorage.clear();
+  fetchProductSuggestions.mockReset().mockResolvedValue([]);
+});
 afterEach(() => vi.useRealTimers());
 
 it('starts a new search without stale mark, price, category, cores or page filters', async () => {
@@ -81,6 +84,47 @@ it('keyboard selection applies an explicit correction and preserves dimensions',
   expect(new URLSearchParams(router.state.location.search).has('mark')).toBe(
     false
   );
+});
+it('opens a product card from a keyboard-selected suggestion', async () => {
+  fetchProductSuggestions.mockResolvedValue([
+    {
+      key: 'product:vvg-3x25',
+      type: 'product',
+      query: 'ввг нгалс',
+      slug: 'vvg-3x25',
+      title: 'ВВГнг(А)-LS 3х2,5',
+      sku: 'YU-101',
+      inStock: true,
+    },
+    { key: 'all', type: 'all', query: 'ввг нгалс', count: 6 },
+  ]);
+  const { router, input } = setup('/catalog/?search=ввг%20нгалс');
+  fireEvent.focus(input);
+  expect(await screen.findByRole('option', { name: /YU-101 · В наличии/ })).toBeVisible();
+  expect(screen.getByRole('option', { name: /Показать все результаты/ })).toBeVisible();
+  fireEvent.keyDown(input, { key: 'ArrowDown' });
+  fireEvent.keyDown(input, { key: 'Enter' });
+  await waitFor(() => expect(router.state.location.pathname).toBe('/product/vvg-3x25'));
+});
+
+it('reopens recent searches with the keyboard and clears stored history', async () => {
+  const key = 'yuek.recentCatalogSearches';
+  localStorage.setItem(key, JSON.stringify(['КГ', 'ВВГ 3х2,5']));
+  const { router, input } = setup();
+  fireEvent.focus(input);
+  expect(screen.getByRole('listbox', { name: 'Недавние запросы' })).toBeVisible();
+  fireEvent.keyDown(input, { key: 'ArrowDown' });
+  fireEvent.keyDown(input, { key: 'ArrowDown' });
+  fireEvent.keyDown(input, { key: 'Enter' });
+  await waitFor(() => expect(new URLSearchParams(router.state.location.search).get('search'))
+    .toBe('ВВГ 3х2,5'));
+  expect(JSON.parse(localStorage.getItem(key))).toEqual(['ВВГ 3х2,5', 'КГ']);
+
+  fireEvent.change(input, { target: { value: '' } });
+  fireEvent.keyDown(input, { key: 'ArrowUp' });
+  fireEvent.keyDown(input, { key: 'Enter' });
+  expect(localStorage.getItem(key)).toBeNull();
+  expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
 });
 it('discards a response for an older query even if the server ignores cancellation', async () => {
   vi.useFakeTimers();

@@ -493,6 +493,15 @@
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
 }
+.site-header__search-suggestion--product {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
+}
+.site-header__search-suggestion--product .site-header__search-suggestion-mark {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
 .site-header__actions {
   display: flex;
   align-items: center;

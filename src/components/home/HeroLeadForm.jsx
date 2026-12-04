@@ -526,6 +526,7 @@ export default function HeroLeadForm({
       {!isSubmitted ? (
         <form
           className="hero-lead-form ym-hide-content"
+          data-analytics-form={isCallback ? 'callback' : isQuote ? 'quote' : 'lead'}
           onSubmit={handleSubmit}
           noValidate
           aria-busy={isSubmitting}
